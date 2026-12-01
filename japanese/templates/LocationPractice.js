@@ -66,7 +66,9 @@ export default /*html*/`
           <div class="loc-sentence">
             <template v-for="(token, i) in sentence" :key="i">
               <span v-if="token.blank" class="loc-blank" :class="{ filled: locked || revealed }">
-                <template v-if="locked || revealed">{{ answerText }}</template>
+                <template v-if="locked || revealed">
+                  <PhraseToRuby :text="answerText"></PhraseToRuby>
+                </template>
               </span>
               <template v-else-if="token.reading">
                 <PhraseToRuby :text="token.text"></PhraseToRuby>

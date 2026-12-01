@@ -156,7 +156,7 @@ export default /*html*/`
           >&#8250;</button>
         </div>
 
-        <article class="topic-article" :class="'lvl-' + currentMeta.level" :style="zoomLevel">
+        <article class="topic-article" :class="['lvl-' + currentMeta.level, feedbackClass]" :style="zoomLevel">
           <div class="topic-head">
             <div class="topic-preview-top">
               <span class="topic-kind">💬 Phrase</span>
@@ -164,7 +164,8 @@ export default /*html*/`
             </div>
 
             <h1 class="topic-title phrase-title">
-              <PhraseToRuby :text="currentPhrase.japanese"></PhraseToRuby>
+              <SpokenPhrase v-if="speechActive" :segments="speechSegments"></SpokenPhrase>
+              <PhraseToRuby v-else :text="currentPhrase.japanese"></PhraseToRuby>
             </h1>
 
             <p class="topic-lead">{{ currentPhrase.english }}</p>
@@ -176,12 +177,26 @@ export default /*html*/`
             <div class="phrase-actions">
               <button type="button" class="action-pill" @click="speak(currentPhrase.japanese)">🔊 Listen</button>
               <button
+                v-if="supported"
+                type="button"
+                class="action-pill speak-pill"
+                :class="{ listening }"
+                :aria-pressed="listening"
+                :title="listening ? 'Stop listening' : 'Say the phrase out loud'"
+                @click="toggleSpeaking"
+              >🎤 {{ listening ? 'Listening...' : 'Speak' }}</button>
+              <button
                 type="button"
                 class="action-pill"
                 :class="{ on: currentMeta.favorite }"
                 :aria-pressed="currentMeta.favorite"
                 @click="toggleFavorite(currentPhrase.id)"
               >{{ currentMeta.favorite ? '★ Saved' : '☆ Save' }}</button>
+            </div>
+
+            <div v-if="speechStatus" class="speak-status" :class="speechStatusClass" role="status">
+              <span>{{ speechStatus }}</span>
+              <span v-if="heard" class="speak-heard">{{ heard }}</span>
             </div>
           </div>
 

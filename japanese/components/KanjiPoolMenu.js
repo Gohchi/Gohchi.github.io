@@ -100,6 +100,13 @@ export default {
         .sort(([a], [b]) => rank(a) - rank(b))
         .map(([level, items]) => ({ key: level || 'none', level, items }));
     },
+    // every group of the matrix with the words its separator button controls (the open ones)
+    matrixGroups() {
+      return this.groups.map(group => {
+        const words = group.items.filter(({ locked }) => !locked).map(({ word }) => word);
+        return { ...group, words, on: words.filter(w => this.isOn(w)).length };
+      });
+    },
     // one chip per tag, counting only the words that can be picked (not locked)
     tagList() {
       const map = new Map();
@@ -128,10 +135,15 @@ export default {
     tagGroups() {
       const chibariyoTags = this.tagList.filter(({ tag }) => isChibariyoTag(tag));
       const otherTags = this.tagList.filter(({ tag }) => !isChibariyoTag(tag));
-      if (!chibariyoTags.length) return [{ key: 'tags', label: '', tags: otherTags }];
+      // a word can have several tags, so the group counts each word once
+      const withWords = group => {
+        const words = [...new Set(group.tags.flatMap(t => t.words))];
+        return { ...group, words, on: words.filter(w => this.isOn(w)).length };
+      };
+      if (!chibariyoTags.length) return [withWords({ key: 'tags', label: '', tags: otherTags })];
       return [
-        { key: 'chibariyo', label: 'Chibariyo', tags: chibariyoTags },
-        ...(otherTags.length ? [{ key: 'tags', label: 'Tags', tags: otherTags }] : []),
+        withWords({ key: 'chibariyo', label: 'Chibariyo', tags: chibariyoTags }),
+        ...(otherTags.length ? [withWords({ key: 'tags', label: 'Tags', tags: otherTags })] : []),
       ];
     },
   },
@@ -164,6 +176,7 @@ export default {
       this.emitExcluded([...hidden, ...newlyExcluded]);
     },
     // all words of the tag are in the pool -> turn them off; otherwise turn them all on
+    // (a group works the same way: { words, on } of every word under its separator)
     toggleTag({ words, on }) {
       const set = new Set(words);
       this.emitExcluded(on === words.length
@@ -223,7 +236,14 @@ export default {
 
         <div v-if="tagList.length" class="pool-tags" role="group" aria-label="Select by tag">
           <template v-for="group in tagGroups" :key="group.key">
-            <div v-if="group.label" class="pool-level">{{ group.label }}</div>
+            <button
+              v-if="group.label"
+              type="button"
+              class="pool-level pool-level-button"
+              :class="{ on: group.on === group.words.length, some: group.on > 0 && group.on < group.words.length }"
+              :title="(group.on === group.words.length ? 'Unselect' : 'Select') + ' every word under ' + group.label"
+              @click="toggleTag(group)"
+            >{{ group.label }} <small>{{ group.on }}/{{ group.words.length }}</small></button>
             <button
               v-for="t in group.tags" :key="t.tag"
               type="button"
@@ -236,8 +256,16 @@ export default {
         </div>
 
         <div v-if="shownItems.length" class="pool-groups">
-          <section v-for="group in groups" :key="group.key" class="pool-group" :class="{ locked: group.locked }">
-            <div v-if="group.level" class="pool-level">{{ group.level }}</div>
+          <section v-for="group in matrixGroups" :key="group.key" class="pool-group" :class="{ locked: group.locked }">
+            <button
+              v-if="group.level"
+              type="button"
+              class="pool-level pool-level-button"
+              :class="{ on: group.words.length && group.on === group.words.length, some: group.on > 0 && group.on < group.words.length }"
+              :disabled="!group.words.length"
+              :title="group.words.length ? (group.on === group.words.length ? 'Unselect' : 'Select') + ' every word under ' + group.level : 'Nothing to select yet'"
+              @click="toggleTag(group)"
+            >{{ group.level }} <small v-if="group.words.length">{{ group.on }}/{{ group.words.length }}</small></button>
             <div v-if="group.note" class="pool-note">{{ group.note }}</div>
             <div class="pool-grid">
               <button

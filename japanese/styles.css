@@ -1728,7 +1728,7 @@ body {
       margin-bottom: 8px;
     }
 
-    ul {
+    > ul {
       list-style: none;
       margin: 0;
       padding: 0;
@@ -1736,32 +1736,32 @@ body {
       overflow-y: auto;
       border: 1px solid #ddd;
       border-radius: 10px;
-    }
+      
+      > li {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        padding: 6px 10px;
+        font-size: 13px;
+        border-bottom: 1px solid #eee;
 
-    li {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      padding: 6px 10px;
-      font-size: 13px;
-      border-bottom: 1px solid #eee;
-
-      &:last-child {
-        border-bottom: none;
-      }
-
-      &.history-bad {
-        background: #fff5f5;
-        
-        .history-prompt {
-          color: black;
+        &:last-child {
+          border-bottom: none;
         }
-      }
 
-      &.buttons {
-        justify-content: center;
-        cursor: pointer;
+        &.history-bad {
+          background: #fff5f5;
+          
+          .history-prompt {
+            color: black;
+          }
+        }
+
+        &.buttons {
+          justify-content: center;
+          cursor: pointer;
+        }
       }
     }
 
@@ -4506,6 +4506,51 @@ body header > .title > .keyboard-toolbar-buttons {
 
   &:first-child {
     margin-top: .1rem;
+  }
+}
+
+/* group name as a button: selects / unselects every word of the group.
+   Higher specificity to beat the generic ".keyboard-toolbar-buttons button" look */
+.keyboard-toolbar-buttons .filter-menu .pool-level-button {
+  height: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  color: inherit;
+  font: inherit;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+
+  small {
+    opacity: .7;
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  &:hover {
+    filter: none;
+    opacity: 1;
+    color: var(--color-salmon);
+  }
+
+  &.some,
+  &.on {
+    color: var(--color-salmon);
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: default;
+    color: inherit;
+    opacity: .45;
   }
 }
 
