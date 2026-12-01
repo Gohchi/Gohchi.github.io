@@ -94,6 +94,26 @@ export default /*html*/`
         </label>
       </section>
 
+      <section class="settings-chibariyo">
+        <p class="eyebrow">ちばりよ · Chibariyo</p>
+        <h2>Chibariyo</h2>
+
+        <label class="settings-check">
+          <input
+            type="checkbox"
+            :checked="chibariyo.on"
+            @change="chibariyo.set($event.target.checked)"
+          />
+          <span>
+            <strong>I'm a Chibariyo student</strong>
+            <small>
+              Turns on the filters and options made for Chibariyo students, like the weekly
+              "chibariyo-week" tags in the Pool menus and on the word cards. Off by default.
+            </small>
+          </span>
+        </label>
+      </section>
+
       <section class="settings-pools">
         <p class="eyebrow">漢字プール · Kanji pools</p>
         <h2>Kanji listed in the practices</h2>

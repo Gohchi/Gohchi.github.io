@@ -10,6 +10,7 @@
 // The list stores EXCLUDED words, so new words added to the data are in the pool by default.
 
 import { showLocked } from 'data/show-locked.js';
+import { visibleTags, isChibariyoTag } from 'data/chibariyo.js';
 import { claimPopover, releasePopover, newPopoverId } from 'data/popovers.js';
 
 export default {
@@ -103,7 +104,7 @@ export default {
     tagList() {
       const map = new Map();
       this.openItems.forEach(({ word, tags }) => {
-        (tags || []).forEach(tag => {
+        visibleTags(tags).forEach(tag => {
           if (!map.has(tag)) map.set(tag, []);
           map.get(tag).push(word);
         });
@@ -114,7 +115,24 @@ export default {
           words,
           on: words.filter(w => this.isOn(w)).length,
         }))
-        .sort((a, b) => b.words.length - a.words.length || a.tag.localeCompare(b.tag));
+        // Chibariyo tags first, in week order (week-2 before week-10); then the biggest tags
+        .sort((a, b) => {
+          const aChibariyo = isChibariyoTag(a.tag);
+          const bChibariyo = isChibariyoTag(b.tag);
+          if (aChibariyo !== bChibariyo) return aChibariyo ? -1 : 1;
+          if (aChibariyo) return a.tag.localeCompare(b.tag, undefined, { numeric: true });
+          return b.words.length - a.words.length || a.tag.localeCompare(b.tag);
+        });
+    },
+    // Chibariyo weeks sit under their own separator; the other tags follow under "Tags"
+    tagGroups() {
+      const chibariyoTags = this.tagList.filter(({ tag }) => isChibariyoTag(tag));
+      const otherTags = this.tagList.filter(({ tag }) => !isChibariyoTag(tag));
+      if (!chibariyoTags.length) return [{ key: 'tags', label: '', tags: otherTags }];
+      return [
+        { key: 'chibariyo', label: 'Chibariyo', tags: chibariyoTags },
+        ...(otherTags.length ? [{ key: 'tags', label: 'Tags', tags: otherTags }] : []),
+      ];
     },
   },
   methods: {
@@ -151,6 +169,10 @@ export default {
       this.emitExcluded(on === words.length
         ? [...new Set([...this.excluded, ...words])]
         : this.excluded.filter(w => !set.has(w)));
+    },
+    // under the "Chibariyo" separator the prefix is redundant: chibariyo-week-1 -> week-1
+    tagLabel(tag) {
+      return isChibariyoTag(tag) ? tag.replace(/^chibariyo-/, '') : tag;
     },
     cellSize(word) {
       const length = [...word].length;
@@ -200,14 +222,17 @@ export default {
         </div>
 
         <div v-if="tagList.length" class="pool-tags" role="group" aria-label="Select by tag">
-          <button
-            v-for="t in tagList" :key="t.tag"
-            type="button"
-            class="pool-tag"
-            :class="{ on: t.on === t.words.length, some: t.on > 0 && t.on < t.words.length }"
-            :title="'Select / deselect every word tagged ' + t.tag"
-            @click="toggleTag(t)"
-          >{{ t.tag }} <small>{{ t.on }}/{{ t.words.length }}</small></button>
+          <template v-for="group in tagGroups" :key="group.key">
+            <div v-if="group.label" class="pool-level">{{ group.label }}</div>
+            <button
+              v-for="t in group.tags" :key="t.tag"
+              type="button"
+              class="pool-tag"
+              :class="{ on: t.on === t.words.length, some: t.on > 0 && t.on < t.words.length }"
+              :title="'Select / deselect every word tagged ' + t.tag"
+              @click="toggleTag(t)"
+            >{{ tagLabel(t.tag) }} <small>{{ t.on }}/{{ t.words.length }}</small></button>
+          </template>
         </div>
 
         <div v-if="shownItems.length" class="pool-groups">

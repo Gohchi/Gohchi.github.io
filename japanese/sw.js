@@ -1,4 +1,4 @@
-const CACHE_NAME = 'japanese-store-v1.29';
+const CACHE_NAME = 'japanese-store-v1.31';
 const CACHE_ASSETS = [
   '/common.js',
   '/japanese/',
@@ -84,6 +84,7 @@ const CACHE_ASSETS = [
   '/japanese/data/popovers.js',
   '/japanese/data/show-locked.js',
   '/japanese/data/romaji-input.js',
+  '/japanese/data/chibariyo.js',
   '/japanese/data/songs/index.js',
   '/japanese/data/songs/akg-world_world_world.js',
   '/japanese/templates/AdjectivesPractice.js',
