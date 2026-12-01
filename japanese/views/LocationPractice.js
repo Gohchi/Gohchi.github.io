@@ -122,7 +122,7 @@ export default {
       return this.scene?.layout.depth ? 'depth-' + this.scene.layout.depth : '';
     },
     answerText() {
-      return this.target ? `${this.target.word} (${this.target.reading})` : '';
+      return this.target ? this.target.word : '';
     },
   },
   methods: {
