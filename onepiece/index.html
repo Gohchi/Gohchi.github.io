@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+	<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P1FG5RC4F7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-P1FG5RC4F7');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <meta charset="UTF-8">
+
+		<title>One Piece TCG | Collection</title>
+		<link rel="stylesheet" href="styles.css">
+
+    <link rel="icon" type="image/svg+xml" href="/onepiece/images/icons/favicon.svg" />
+    <meta name="apple-mobile-web-app-title" content="OPTCG" />
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <meta property="og:url" content="https://www.fromprototype.com/onepiece/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="One Piece TCG | My collection" />
+    <meta property="og:description" content="My One Piece Card Game collection." />
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0b1d3a">
+
+    <script defer src="../common.js"></script>
+    <script defer charset="utf-8" src="register.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "vue": "/cdn/vue.esm-browser.prod.js",
+          "vue-router": "/cdn/vue-router.esm-browser.prod.js",
+          "components/": "./components/",
+          "templates/": "./templates/",
+          "views/": "./views/",
+          "data/": "./data/",
+          "store": "./store.js"
+        }
+      }
+    </script>
+    <script type="module" src="scripts.js" defer></script>
+	</head>
+	<body id="app">
+    <div id="loading">
+      <p>Setting sail…</p>
+      <div class="spinner"></div>
+    </div>
+
+    <div class="main hidden">
+      <router-view />
+    </div>
+	</body>
+  <script>
+    const intervalId = setInterval(() => {
+      const mountPoint = document.getElementById('app');
+      if (mountPoint && mountPoint.__vue_app__) {
+        document.getElementById('loading').classList.add('hidden');
+        document.querySelector('.main').classList.remove('hidden');
+        clearInterval(intervalId);
+      }
+    }, 100);
+  </script>
+</html>
