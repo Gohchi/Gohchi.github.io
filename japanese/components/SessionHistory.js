@@ -1,6 +1,10 @@
 import { toRefs } from 'vue';
+import PhraseToRuby from 'components/PhraseToRuby.js';
 
 export default {
+  components: {
+    PhraseToRuby,
+  },
   props: {
     entries: {
       type: Array,
@@ -29,7 +33,8 @@ export default {
         >
           <span class="history-icon">{{ entry.isCorrect ? '✅' : '❌' }}</span>
           <span class="history-prompt">
-            {{ entry.prompt }}<template v-if="entry.detail"> ({{ entry.detail }})</template>
+            <PhraseToRuby :text="entry.prompt" />
+            <template v-if="entry.detail"> ({{ entry.detail }})</template>
           </span>
           <span class="history-chosen">chose: {{ entry.chosen }}</span>
           <span v-if="!entry.isCorrect" class="history-correct">correct: {{ entry.correctAnswer }}</span>
