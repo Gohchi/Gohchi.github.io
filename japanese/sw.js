@@ -1,4 +1,4 @@
-const CACHE_NAME = 'japanese-store-v1.30';
+const CACHE_NAME = 'japanese-store-v1.31';
 const CACHE_ASSETS = [
   '/common.js',
   '/japanese/',
@@ -42,6 +42,7 @@ const CACHE_ASSETS = [
   '/japanese/components/PhraseToRuby.js',
   '/japanese/components/SessionHistory.js',
   '/japanese/components/Sources.js',
+  '/japanese/components/SpokenPhrase.js',
   '/japanese/components/WordCorner.js',
   '/japanese/data/adjectives.js',
   '/japanese/data/admin.js',

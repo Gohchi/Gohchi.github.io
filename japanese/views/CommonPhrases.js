@@ -3,10 +3,12 @@ import { useRouter } from 'vue-router';
 import PhraseToRuby from 'components/PhraseToRuby.js';
 import MainHeader from 'components/MainHeader.js';
 import FilterMenu, { loadSelection, saveSelection } from 'components/FilterMenu.js';
+import SpokenPhrase, { matchSpeech } from 'components/SpokenPhrase.js';
 import template from 'templates/CommonPhrases.js';
 
 import { phrases } from 'data/phrases.js';
 import { getFavorites, toggleFavorite } from 'data/favorites.js';
+import { feedbackMixin } from 'data/feedback.js';
 
 import {
   zoomStore,
@@ -27,6 +29,18 @@ const SCOPE_KEY = 'common-phrases-scope';
 
 const normalize = text => String(text ?? '').toLowerCase();
 
+const SpeechRecognitionAPI = typeof window !== 'undefined'
+  ? (window.SpeechRecognition || window.webkitSpeechRecognition)
+  : null;
+
+const ERROR_MESSAGES = {
+  'not-allowed': 'Microphone permission was denied. Allow it in your browser and try again.',
+  'service-not-allowed': 'Speech recognition is not allowed in this browser or context.',
+  'audio-capture': 'No microphone was found.',
+  'network': 'Speech recognition needs a network connection.',
+  'language-not-supported': 'Japanese is not supported by this recognizer.',
+};
+
 // View model of a phrase for the cards / the detail header
 function describe(phrase, favorites) {
   const tags = phrase.tags || [];
@@ -44,10 +58,12 @@ function describe(phrase, favorites) {
 }
 
 export default {
+  mixins: [feedbackMixin],
   components: {
     PhraseToRuby,
     MainHeader,
     FilterMenu,
+    SpokenPhrase,
   },
   props: {
     phrase: String, // route param id; undefined = show the list
@@ -73,6 +89,114 @@ export default {
     },
     toggleFavorite(id) {
       this.favorites = toggleFavorite(id);
+    },
+
+    // --- speaking the phrase out loud ---
+    setSpeechStatus(text, kind = '') {
+      this.speechStatus = text;
+      this.speechStatusClass = kind;
+    },
+    resetSpeech() {
+      this.stopListening();
+      this.speechActive = false;
+      this.speechSegments = [];
+      this.heard = '';
+      this.setSpeechStatus('');
+    },
+    toggleSpeaking() {
+      if (this.listening) this.stopListening();
+      else this.startListening();
+    },
+    startListening() {
+      if (!this.supported || !this.currentPhrase || this.listening) return;
+
+      // the phrase must not be heard by its own microphone
+      window.speechSynthesis?.cancel();
+
+      const target = this.currentPhrase.japanese;
+      const recognition = new SpeechRecognitionAPI();
+      recognition.lang = 'ja-JP';
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 5;
+      recognition.continuous = false;
+
+      this.internals.gotResult = false;
+      this.internals.hadError = false;
+      this.internals.recognition = recognition;
+
+      recognition.onstart = () => {
+        this.listening = true;
+        this.heard = '';
+        this.speechActive = true;
+        this.speechSegments = matchSpeech(target, '').segments;
+        this.setSpeechStatus('Listening... say the phrase.');
+      };
+
+      recognition.onresult = event => {
+        const result = event.results[event.results.length - 1];
+        const alternatives = [...result].map(({ transcript }) => transcript.trim()).filter(Boolean);
+        if (!alternatives.length) return;
+
+        // the best alternative: the one that matches the most of the phrase
+        const best = alternatives
+          .map(text => ({ text, ...matchSpeech(target, text) }))
+          .reduce((top, item) => (item.matchedCount > top.matchedCount ? item : top));
+
+        this.heard = best.text;
+        this.speechSegments = best.segments; // live: the kana light up while speaking
+
+        if (result.isFinal) {
+          this.internals.gotResult = true;
+          this.grade(best);
+        }
+      };
+
+      recognition.onerror = event => {
+        this.internals.hadError = true;
+        if (event.error === 'aborted') return;
+        if (event.error === 'no-speech') {
+          this.setSpeechStatus("Didn't hear anything. Try again.", 'bad');
+          return;
+        }
+        this.setSpeechStatus(ERROR_MESSAGES[event.error] || `Speech recognition error: ${event.error}`, 'bad');
+      };
+
+      recognition.onend = () => {
+        this.listening = false;
+        this.internals.recognition = null;
+        if (!this.internals.gotResult && !this.internals.hadError) {
+          this.setSpeechStatus("Didn't catch that. Try again.", 'bad');
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch (error) {
+        this.listening = false;
+        this.setSpeechStatus('Could not start the microphone.', 'bad');
+      }
+    },
+    stopListening() {
+      const { recognition } = this.internals;
+      if (recognition) {
+        // detach first: abort() fires onend / onerror for a recognition that is already discarded
+        recognition.onend = recognition.onerror = recognition.onresult = null;
+        try { recognition.abort(); } catch (e) { /* ignore */ }
+        this.internals.recognition = null;
+      }
+      this.listening = false;
+    },
+    // same feedback as the practices: green card animation when right, shake when wrong
+    grade({ complete, text }) {
+      if (complete) {
+        this.speechStreak++;
+        this.flash(true, this.speechStreak);
+        this.setSpeechStatus('Correct!', 'ok');
+      } else {
+        this.speechStreak = 0;
+        this.flash(false);
+        this.setSpeechStatus(`Heard "${text}". Try again.`, 'bad');
+      }
     },
 
     // --- filters ---
@@ -130,6 +254,15 @@ export default {
       phrases,
       favorites: getFavorites(),
       listScroll: 0,
+
+      supported: !!SpeechRecognitionAPI,
+      listening: false,
+      speechActive: false, // the title shows the matched kana instead of the plain phrase
+      speechSegments: [],
+      heard: '',
+      speechStatus: '',
+      speechStatusClass: '',
+      speechStreak: 0,
 
       query: '',
       searchOpen: false, // mobile only: panel under the header
@@ -259,8 +392,14 @@ export default {
         .map(({ item }) => describe(item, this.favorites));
     },
   },
+  created() {
+    // non-reactive state
+    this.internals = { recognition: null, gotResult: false, hadError: false };
+  },
   watch: {
     phrase(now, before) {
+      this.resetSpeech(); // another phrase (or back to the list): start clean
+
       // back on the list: the router scrolls to the top, so restore after it
       if (!now && before) {
         this.$nextTick(() => requestAnimationFrame(() => window.scrollTo(0, this.listScroll || 0)));
@@ -271,6 +410,7 @@ export default {
     window.addEventListener('keydown', this.onKeydown);
   },
   beforeUnmount() {
+    this.stopListening();
     window.removeEventListener('keydown', this.onKeydown);
   },
   template,

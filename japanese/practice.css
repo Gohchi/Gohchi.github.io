@@ -500,3 +500,97 @@
   0%, 100% { color: inherit; }
   30% { color: var(--fb-bad); }
 }
+
+/* ---------- common phrases: say the phrase out loud ---------- */
+/* Same right/wrong feedback as the practices (the keyframes above), applied to the phrase article
+   by feedbackMixin (data/feedback.js). The understood kana / kanji turn chopsticks yellow. */
+
+.common-phrases {
+  --fb-ok: #1fb57a;
+  --fb-bad: #e5484d;
+  --card-bg: transparent;
+  --card-shadow: 0 0 0 0 transparent;
+
+  .spoken-seg {
+    transition: color .2s ease;
+
+    &.matched { color: var(--color-chopsticks); }
+  }
+
+  .speak-pill.listening {
+    border-color: var(--color-salmon);
+    color: var(--color-salmon);
+    animation: mic-pulse 1.2s ease-in-out infinite;
+  }
+
+  .speak-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .2rem .8rem;
+    margin-top: .75rem;
+    font-size: .95rem;
+
+    .speak-heard {
+      font-family: "Zen Antique Soft", serif;
+      opacity: .7;
+    }
+
+    &.ok { color: var(--fb-ok); animation: fb-pop .35s ease-out; }
+    &.bad { color: var(--fb-bad); animation: fb-pop .35s ease-out; }
+  }
+
+  .topic-article {
+    position: relative;
+    overflow: hidden; /* clips the ring animation */
+    border-radius: 18px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 30%;
+      width: 8rem;
+      height: 8rem;
+      margin: -4rem 0 0 -4rem;
+      border: 3px solid transparent;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &.feedback-ok {
+      animation: fb-card-ok .7s ease-out;
+
+      &::after {
+        border-color: var(--fb-ok);
+        animation: fb-ring .65s ease-out;
+      }
+      .topic-title { animation: fb-pop .5s ease-out; }
+
+      &.feedback-streak {
+        animation: fb-card-streak 1s ease-out;
+
+        &::after {
+          border-color: var(--fb-gold, #f5a623);
+          border-width: 6px;
+          animation: fb-ring-big .9s ease-out;
+        }
+      }
+    }
+
+    &.feedback-bad {
+      animation: fb-shake .45s ease-out, fb-card-bad .7s ease-out;
+
+      &::after {
+        border-color: var(--fb-bad);
+        animation: fb-ring .5s ease-out;
+      }
+      .topic-title { animation: fb-flash-bad .6s ease-out; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .common-phrases .speak-pill.listening { animation: none; }
+}
