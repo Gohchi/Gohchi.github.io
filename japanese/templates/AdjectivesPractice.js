@@ -42,7 +42,7 @@ export default /*html*/`
             :mastered="adjStats"
             :memory="adjMemory"
             :memory-max="MAX_MEMORY"
-            :info="targetAdj.tags?.length ? [typeLabel, ...targetAdj.tags] : typeLabel"
+            :info="targetAdj.tags?.length ? [typeLabel, ...cleanTags(targetAdj.tags)] : typeLabel"
           />
 
           <!-- the reading goes only over the kanji (okurigana stays plain).

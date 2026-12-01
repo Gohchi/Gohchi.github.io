@@ -3,6 +3,7 @@ import SessionHistory from 'components/SessionHistory.js';
 import WordCorner from 'components/WordCorner.js';
 import FilterMenu, { loadSelection, saveSelection } from 'components/FilterMenu.js';
 import KanjiPoolMenu from 'components/KanjiPoolMenu.js';
+import { visibleTags } from 'data/chibariyo.js';
 import InfoIcons from 'components/InfoIcons.js';
 import template from 'templates/AdjectivesPractice.js';
 import KanaSpellInput from 'components/KanaSpellInput.js';
@@ -127,6 +128,7 @@ export default {
     },
   },
   methods: {
+    cleanTags: visibleTags, // hides the Chibariyo tags unless Settings says so
     pushHistory(entry) {
       this.sessionHistory.unshift({ ...entry, id: Date.now() + '-' + Math.random() });
       if (this.sessionHistory.length > HISTORY_LIMIT) {

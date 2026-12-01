@@ -2974,7 +2974,8 @@ body {
   }
 
   .settings-display,
-  .settings-typing {
+  .settings-typing,
+  .settings-chibariyo {
     margin-bottom: 2.5rem;
 
     h2 { margin: 0 0 .75rem; }
@@ -4496,6 +4497,16 @@ body header > .title > .keyboard-toolbar-buttons {
 
 .pool-popover .pool-group:first-child .pool-level {
   margin-top: .1rem;
+}
+
+/* separators inside the tag chips ("Chibariyo ————") take a full row */
+.pool-popover .pool-tags .pool-level {
+  flex: 0 0 100%;
+  margin: .35rem 0 .15rem;
+
+  &:first-child {
+    margin-top: .1rem;
+  }
 }
 
 .pool-popover .pool-empty {

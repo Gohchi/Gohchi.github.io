@@ -5,10 +5,12 @@
 //             order instead of by JLPT level. A locked section is always listed (grayed out) with its `note`,
 //             which explains how to open it.
 //   excluded: [word, ...]                           words the user turned OFF (v-model:excluded)
+//   skipUntranslated: leaves out the words that have no `meaning` yet (kana have none by design, so it is opt-in)
 //
 // The list stores EXCLUDED words, so new words added to the data are in the pool by default.
 
 import { showLocked } from 'data/show-locked.js';
+import { visibleTags, isChibariyoTag } from 'data/chibariyo.js';
 import { claimPopover, releasePopover, newPopoverId } from 'data/popovers.js';
 
 export default {
@@ -30,6 +32,7 @@ export default {
       type: Array,
       default: () => [],
     },
+    skipUntranslated: Boolean,
     emptyText: {
       type: String,
       default: 'No words for the selected JLPT levels.',
@@ -47,19 +50,23 @@ export default {
     },
   },
   computed: {
+    // every word the matrix can list: words with no translation yet are skipped when asked to
+    candidates() {
+      return this.skipUntranslated ? this.items.filter(({ meaning }) => meaning && meaning.trim()) : this.items;
+    },
     // locked words are listed (grayed out) unless Settings > Display hides them.
     // Locked sections are always listed: they say what is needed to open them.
     shownItems() {
-      return showLocked.on || this.sections.length ? this.items : this.items.filter(({ locked }) => !locked);
+      return showLocked.on || this.sections.length ? this.candidates : this.candidates.filter(({ locked }) => !locked);
     },
     excludedSet() {
       return new Set(this.excluded);
     },
     includedCount() {
-      return this.items.filter(({ word, locked }) => !locked && !this.excludedSet.has(word)).length;
+      return this.candidates.filter(({ word, locked }) => !locked && !this.excludedSet.has(word)).length;
     },
     openItems() {
-      return this.items.filter(({ locked }) => !locked);
+      return this.candidates.filter(({ locked }) => !locked);
     },
     // what the counters compare against: with sections, only what can be picked now
     totalCount() {
@@ -97,7 +104,7 @@ export default {
     tagList() {
       const map = new Map();
       this.openItems.forEach(({ word, tags }) => {
-        (tags || []).forEach(tag => {
+        visibleTags(tags).forEach(tag => {
           if (!map.has(tag)) map.set(tag, []);
           map.get(tag).push(word);
         });
@@ -108,7 +115,24 @@ export default {
           words,
           on: words.filter(w => this.isOn(w)).length,
         }))
-        .sort((a, b) => b.words.length - a.words.length || a.tag.localeCompare(b.tag));
+        // Chibariyo tags first, in week order (week-2 before week-10); then the biggest tags
+        .sort((a, b) => {
+          const aChibariyo = isChibariyoTag(a.tag);
+          const bChibariyo = isChibariyoTag(b.tag);
+          if (aChibariyo !== bChibariyo) return aChibariyo ? -1 : 1;
+          if (aChibariyo) return a.tag.localeCompare(b.tag, undefined, { numeric: true });
+          return b.words.length - a.words.length || a.tag.localeCompare(b.tag);
+        });
+    },
+    // Chibariyo weeks sit under their own separator; the other tags follow under "Tags"
+    tagGroups() {
+      const chibariyoTags = this.tagList.filter(({ tag }) => isChibariyoTag(tag));
+      const otherTags = this.tagList.filter(({ tag }) => !isChibariyoTag(tag));
+      if (!chibariyoTags.length) return [{ key: 'tags', label: '', tags: otherTags }];
+      return [
+        { key: 'chibariyo', label: 'Chibariyo', tags: chibariyoTags },
+        ...(otherTags.length ? [{ key: 'tags', label: 'Tags', tags: otherTags }] : []),
+      ];
     },
   },
   methods: {
@@ -119,7 +143,7 @@ export default {
       this.$emit('update:excluded', list);
     },
     toggle(word) {
-      if (this.items.find(item => item.word === word)?.locked) return;
+      if (this.candidates.find(item => item.word === word)?.locked) return;
       this.emitExcluded(this.isOn(word)
         ? [...this.excluded, word]
         : this.excluded.filter(w => w !== word));
@@ -145,6 +169,10 @@ export default {
       this.emitExcluded(on === words.length
         ? [...new Set([...this.excluded, ...words])]
         : this.excluded.filter(w => !set.has(w)));
+    },
+    // under the "Chibariyo" separator the prefix is redundant: chibariyo-week-1 -> week-1
+    tagLabel(tag) {
+      return isChibariyoTag(tag) ? tag.replace(/^chibariyo-/, '') : tag;
     },
     cellSize(word) {
       const length = [...word].length;
@@ -194,14 +222,17 @@ export default {
         </div>
 
         <div v-if="tagList.length" class="pool-tags" role="group" aria-label="Select by tag">
-          <button
-            v-for="t in tagList" :key="t.tag"
-            type="button"
-            class="pool-tag"
-            :class="{ on: t.on === t.words.length, some: t.on > 0 && t.on < t.words.length }"
-            :title="'Select / deselect every word tagged ' + t.tag"
-            @click="toggleTag(t)"
-          >{{ t.tag }} <small>{{ t.on }}/{{ t.words.length }}</small></button>
+          <template v-for="group in tagGroups" :key="group.key">
+            <div v-if="group.label" class="pool-level">{{ group.label }}</div>
+            <button
+              v-for="t in group.tags" :key="t.tag"
+              type="button"
+              class="pool-tag"
+              :class="{ on: t.on === t.words.length, some: t.on > 0 && t.on < t.words.length }"
+              :title="'Select / deselect every word tagged ' + t.tag"
+              @click="toggleTag(t)"
+            >{{ tagLabel(t.tag) }} <small>{{ t.on }}/{{ t.words.length }}</small></button>
+          </template>
         </div>
 
         <div v-if="shownItems.length" class="pool-groups">
@@ -227,4 +258,4 @@ export default {
       </div>
     </div>
   `,
-};
+};

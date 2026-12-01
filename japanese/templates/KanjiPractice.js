@@ -17,6 +17,7 @@ export default /*html*/`
             label="Pool"
             title="Choose which kanji to practice"
             :items="poolItems"
+            skip-untranslated
             :excluded="excludedWords"
             @update:excluded="setExcluded"
           />

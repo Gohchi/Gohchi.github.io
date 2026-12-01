@@ -53,7 +53,8 @@ export default {
   },
   data() {
     const ctx = unlockContext();
-    const all = wordsData.filter(({ type }) => type === 'kanji');
+    // kanji without a translation yet are skipped everywhere (practice, pool, counters)
+    const all = wordsData.filter(({ type, meaning }) => type === 'kanji' && meaning && meaning.trim());
     const status = Object.fromEntries(all.map(item => [item.word, wordStatus(item, ctx)]));
 
     return {
