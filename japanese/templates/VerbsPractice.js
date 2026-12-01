@@ -91,13 +91,6 @@ export default /*html*/`
           </template>
 
           <div id="verb-status" :class="verbStatusClass">{{ verbStatus }}</div>
-
-          <div class="row">
-            <button v-if="inputMode === 'type'" @click="checkVerbAnswer">Check</button>
-            <button @click="revealAnswer">Reveal</button>
-            <button @click="newVerbTarget">Skip</button>
-            <button @click="resetVerbScore">Reset</button>
-          </div>
         </template>
 
         <template v-else>
@@ -107,5 +100,15 @@ export default /*html*/`
 
       <SessionHistory :entries="sessionHistory" />
     </main>
+
+    <!-- actions live here so the card only keeps the exercise -->
+    <footer class="practice-footer" v-if="targetVerb">
+      <div class="row">
+        <button v-if="inputMode === 'type'" @click="checkVerbAnswer">Check</button>
+        <button @click="revealAnswer">Reveal</button>
+        <button @click="newVerbTarget">Skip</button>
+        <button @click="resetVerbScore">Reset</button>
+      </div>
+    </footer>
   </div>
-`;
+`;

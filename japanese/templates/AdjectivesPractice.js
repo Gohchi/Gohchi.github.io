@@ -80,13 +80,6 @@ export default /*html*/`
           </template>
 
           <div id="adj-status" :class="statusClass">{{ status }}</div>
-
-          <div class="row">
-            <button v-if="inputMode === 'type'" @click="checkTypeAnswer">Check</button>
-            <button @click="revealAnswer">Reveal</button>
-            <button @click="newTarget">Skip</button>
-            <button @click="resetScore">Reset</button>
-          </div>
         </template>
 
         <template v-else>
@@ -96,5 +89,15 @@ export default /*html*/`
 
       <SessionHistory :entries="sessionHistory" />
     </main>
+
+    <!-- actions live here so the card only keeps the exercise -->
+    <footer class="practice-footer" v-if="targetAdj">
+      <div class="row">
+        <button v-if="inputMode === 'type'" @click="checkTypeAnswer">Check</button>
+        <button @click="revealAnswer">Reveal</button>
+        <button @click="newTarget">Skip</button>
+        <button @click="resetScore">Reset</button>
+      </div>
+    </footer>
   </div>
-`;
+`;
