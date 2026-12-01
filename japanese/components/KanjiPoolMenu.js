@@ -5,6 +5,7 @@
 //             order instead of by JLPT level. A locked section is always listed (grayed out) with its `note`,
 //             which explains how to open it.
 //   excluded: [word, ...]                           words the user turned OFF (v-model:excluded)
+//   skipUntranslated: leaves out the words that have no `meaning` yet (kana have none by design, so it is opt-in)
 //
 // The list stores EXCLUDED words, so new words added to the data are in the pool by default.
 
@@ -30,6 +31,7 @@ export default {
       type: Array,
       default: () => [],
     },
+    skipUntranslated: Boolean,
     emptyText: {
       type: String,
       default: 'No words for the selected JLPT levels.',
@@ -47,19 +49,23 @@ export default {
     },
   },
   computed: {
+    // every word the matrix can list: words with no translation yet are skipped when asked to
+    candidates() {
+      return this.skipUntranslated ? this.items.filter(({ meaning }) => meaning && meaning.trim()) : this.items;
+    },
     // locked words are listed (grayed out) unless Settings > Display hides them.
     // Locked sections are always listed: they say what is needed to open them.
     shownItems() {
-      return showLocked.on || this.sections.length ? this.items : this.items.filter(({ locked }) => !locked);
+      return showLocked.on || this.sections.length ? this.candidates : this.candidates.filter(({ locked }) => !locked);
     },
     excludedSet() {
       return new Set(this.excluded);
     },
     includedCount() {
-      return this.items.filter(({ word, locked }) => !locked && !this.excludedSet.has(word)).length;
+      return this.candidates.filter(({ word, locked }) => !locked && !this.excludedSet.has(word)).length;
     },
     openItems() {
-      return this.items.filter(({ locked }) => !locked);
+      return this.candidates.filter(({ locked }) => !locked);
     },
     // what the counters compare against: with sections, only what can be picked now
     totalCount() {
@@ -119,7 +125,7 @@ export default {
       this.$emit('update:excluded', list);
     },
     toggle(word) {
-      if (this.items.find(item => item.word === word)?.locked) return;
+      if (this.candidates.find(item => item.word === word)?.locked) return;
       this.emitExcluded(this.isOn(word)
         ? [...this.excluded, word]
         : this.excluded.filter(w => w !== word));
@@ -227,4 +233,4 @@ export default {
       </div>
     </div>
   `,
-};
+};
