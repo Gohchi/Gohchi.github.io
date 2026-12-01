@@ -109,8 +109,6 @@ export default /*html*/`
               </button>
             </div>
           </template>
-
-          <div :class="statusClass">{{ status }}</div>
         </template>
 
         <template v-else>
@@ -131,4 +129,4 @@ export default /*html*/`
       </div>
     </footer>
   </div>
-`;
+`;
