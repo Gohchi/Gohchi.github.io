@@ -4,6 +4,12 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isUser(uid) { return signedIn() && request.auth.uid == uid; }
     function validName(name) { return name is string && name.matches('^[a-z0-9_-]{3,20}$'); }
+    // the site owner (data/admin.js): reads everything on the admin page #/admin
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'martin.akg1991@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
 
     // username -> uid (one owner per username)
     match /usernames/{name} {
@@ -32,10 +38,10 @@ service cloud.firestore {
       }
     }
 
-    // orders: the buyer creates them, buyer + seller read, only the status changes
+    // orders: the buyer creates them, buyer + seller (and the admin) read, only the status changes
     match /orders/{orderId} {
-      allow read: if signedIn()
-        && (resource.data.buyerUid == request.auth.uid || resource.data.sellerUid == request.auth.uid);
+      allow read: if isAdmin() || (signedIn()
+        && (resource.data.buyerUid == request.auth.uid || resource.data.sellerUid == request.auth.uid));
       allow create: if signedIn()
         && request.resource.data.buyerUid == request.auth.uid
         && request.resource.data.sellerUid != request.auth.uid
@@ -47,6 +53,11 @@ service cloud.firestore {
           || (resource.data.buyerUid == request.auth.uid
               && resource.data.status == 'pending'
               && request.resource.data.status == 'cancelled'));
+    }
+
+    // Admin: everyone's carts (owners keep their access above)
+    match /{path=**}/private/{doc} {
+      allow read: if isAdmin();
     }
 
     // Market: read everyone's sale / wanted docs in one collection-group query

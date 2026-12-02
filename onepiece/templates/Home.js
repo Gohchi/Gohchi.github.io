@@ -99,6 +99,9 @@ export default /*html*/`
             <strong>Orders</strong>
             <span class="muted small">{{ ordersStore.pendingReceived ? ordersStore.pendingReceived + ' new to review' : 'Sales and purchases' }}</span>
           </router-link>
+          <router-link v-if="authStore.isAdmin" to="/admin" class="quick">
+            <strong>Admin</strong><span class="muted small">Users, usage and card data</span>
+          </router-link>
         </section>
       </template>
     </main>

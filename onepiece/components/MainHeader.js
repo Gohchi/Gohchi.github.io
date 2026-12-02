@@ -107,6 +107,7 @@ export default {
             <router-link to="/orders" class="nav-link" active-class="on">
               Orders<span v-if="ordersStore.pendingReceived" class="nav-badge alert" :title="ordersStore.pendingReceived + ' new'">{{ ordersStore.pendingReceived }}</span>
             </router-link>
+            <router-link v-if="authStore.isAdmin" to="/admin" class="nav-link" active-class="on">Admin</router-link>
           </template>
         </nav>
 

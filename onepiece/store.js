@@ -23,6 +23,7 @@ import { buildOrder } from 'data/orders.js';
 import { sanitizeProfile } from 'data/profile.js';
 import { loadPublicDoc, forgetUser } from 'data/public.js';
 import { migrateLegacy } from 'data/migrate.js';
+import { isAdmin } from 'data/admin.js';
 
 const SILENT_AUTH_ERRORS = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'];
 const AUTH_ERRORS = {
@@ -43,6 +44,10 @@ export const authStore = reactive({
   get uid() {
     return this.user?.uid || null;
   },
+  // the site owner (see data/admin.js)
+  get isAdmin() {
+    return isAdmin(this.user);
+  },
   async init() {
     setTimeout(() => {
       if (this.status === 'checking') this.status = '';
@@ -51,7 +56,7 @@ export const authStore = reactive({
     try {
       await watchAuth(async user => {
         this.user = user
-          ? { uid: user.uid, email: user.email ?? '', displayName: user.displayName ?? '', photoURL: user.photoURL ?? '' }
+          ? { uid: user.uid, email: user.email ?? '', emailVerified: !!user.emailVerified, displayName: user.displayName ?? '', photoURL: user.photoURL ?? '' }
           : null;
         if (user) {
           try {

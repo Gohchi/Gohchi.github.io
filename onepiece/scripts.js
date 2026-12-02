@@ -10,6 +10,7 @@ import Cart from 'views/Cart.js';
 import Orders from 'views/Orders.js';
 import Market from 'views/Market.js';
 import Wanted from 'views/Wanted.js';
+import Admin from 'views/Admin.js';
 import { authStore, profileStore } from 'store';
 
 const app = createApp({});
@@ -54,6 +55,7 @@ const routes = [
   { path: '/profile', component: Profile, name: 'profile' },
   { path: '/cart', component: Cart, name: 'cart' },
   { path: '/orders', component: Orders, name: 'orders' },
+  { path: '/admin', component: Admin, name: 'admin' },
   { path: '/:pathMatch(.*)*', name: '404', component: NotFound },
 ];
 
