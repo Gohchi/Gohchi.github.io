@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onepiece-store-v1.2';
+const CACHE_NAME = 'onepiece-store-v1.3';
 const CACHE_ASSETS = [
   '/common.js',
   '/onepiece/',
@@ -17,7 +17,10 @@ const CACHE_ASSETS = [
   '/onepiece/components/OrderCard.js',
   '/onepiece/components/QrShare.js',
   '/onepiece/components/SaleForm.js',
+  '/onepiece/components/StatTable.js',
   '/onepiece/components/WantedBox.js',
+  '/onepiece/data/admin.js',
+  '/onepiece/data/adminStats.js',
   '/onepiece/data/cards.js',
   '/onepiece/data/cart.js',
   '/onepiece/data/collection.js',
@@ -32,6 +35,7 @@ const CACHE_ASSETS = [
   '/onepiece/data/sale.js',
   '/onepiece/data/storage.js',
   '/onepiece/data/wanted.js',
+  '/onepiece/templates/Admin.js',
   '/onepiece/templates/Cart.js',
   '/onepiece/templates/Collection.js',
   '/onepiece/templates/Home.js',
@@ -41,6 +45,7 @@ const CACHE_ASSETS = [
   '/onepiece/templates/Profile.js',
   '/onepiece/templates/Sale.js',
   '/onepiece/templates/Wanted.js',
+  '/onepiece/views/Admin.js',
   '/onepiece/views/Cart.js',
   '/onepiece/views/Collection.js',
   '/onepiece/views/Home.js',
@@ -81,6 +86,8 @@ self.addEventListener('fetch', e => {
   // Card images use the browser HTTP cache, API JSON is cached by data/optcg-api.js
   // and Firebase must always hit the network: only own files go through here.
   if (url.origin !== self.location.origin) return;
+  // our card data copy changes after each sync: data/optcg-api.js caches it for a day
+  if (url.pathname.startsWith('/onepiece/data/db/')) return;
 
   e.respondWith(
     caches.match(request).then(res => res || fetch(request))

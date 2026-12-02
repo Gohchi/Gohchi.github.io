@@ -6,10 +6,11 @@
 // Firestore layout:
 //   usernames/{name}                 { uid }                                unique usernames
 //   profiles/{uid}                   { username, displayName, updatedAt }   public profile
-//   profiles/{uid}/optcg/collection  { json, updatedAt }                    public
-//   profiles/{uid}/optcg/sale        { json, updatedAt }                    public
-//   profiles/{uid}/private/cart      { json, updatedAt }                    owner only
-//   orders/{id}                      { buyerUid, sellerUid, items, status… } buyer + seller
+//   profiles/{uid}/optcg/collection  { json, kind, updatedAt }              public
+//   profiles/{uid}/optcg/sale        { json, kind, updatedAt }              public
+//   profiles/{uid}/optcg/wanted      { json, kind, updatedAt }              public
+//   profiles/{uid}/private/cart      { json, updatedAt }                    owner only (+ admin)
+//   orders/{id}                      { buyerUid, sellerUid, items, status… } buyer + seller (+ admin)
 //   optcg/collection, optcg/sale     old single-owner data (read-only, see data/migrate.js)
 //
 // The security rules that go with this are in /onepiece/firestore.rules.
@@ -186,4 +187,38 @@ export async function listOrders(field, uid) {
 export async function setOrderStatus(id, status) {
   const { fs, db } = await loadFirebase();
   await fs.updateDoc(fs.doc(db, 'orders', id), { status, updatedAt: fs.serverTimestamp() });
+}
+
+// ---------------------------------------------------------------------------
+// Admin (#/admin): read everything to show how the app is used.
+// Orders and carts need isAdmin() in firestore.rules.
+// ---------------------------------------------------------------------------
+
+// every doc of one subcollection of profiles/{uid}/ (group: 'optcg' | 'private'):
+// [{ uid, id, value, updatedAt }]
+export async function listUserDocs(group) {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDocs(fs.collectionGroup(db, group));
+  return snap.docs
+    .filter(doc => doc.ref.parent.parent?.parent?.id === 'profiles')
+    .map(doc => ({
+      uid: doc.ref.parent.parent.id,
+      id: doc.id,
+      value: parse(doc.data().json),
+      updatedAt: toDate(doc.data().updatedAt),
+    }));
+}
+
+// [{ uid, username, displayName, updatedAt }]
+export async function listProfiles() {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDocs(fs.collection(db, 'profiles'));
+  return snap.docs.map(doc => ({ ...doc.data(), uid: doc.id, updatedAt: toDate(doc.data().updatedAt) }));
+}
+
+// every order, newest first
+export async function listAllOrders() {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDocs(fs.collection(db, 'orders'));
+  return snap.docs.map(fromSnap).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 }
