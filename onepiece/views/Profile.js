@@ -1,4 +1,5 @@
 import MainHeader from 'components/MainHeader.js';
+import QrShare from 'components/QrShare.js';
 import template from 'templates/Profile.js';
 
 import { authStore, profileStore } from 'store';
@@ -8,7 +9,7 @@ const CHECK_DELAY = 400;
 
 // Username (public URL) + display name.
 export default {
-  components: { MainHeader },
+  components: { MainHeader, QrShare },
   data() {
     return {
       authStore,

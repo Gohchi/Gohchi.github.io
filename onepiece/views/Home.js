@@ -1,4 +1,5 @@
 import MainHeader from 'components/MainHeader.js';
+import QrShare from 'components/QrShare.js';
 import template from 'templates/Home.js';
 
 import { authStore, profileStore, cartStore, ordersStore } from 'store';
@@ -6,7 +7,7 @@ import { normalizeUsername, USERNAME_PATTERN, publicLink } from 'data/profile.js
 
 // Landing page: find someone by username, and (signed in) quick links to my pages.
 export default {
-  components: { MainHeader },
+  components: { MainHeader, QrShare },
   data() {
     return {
       authStore,
