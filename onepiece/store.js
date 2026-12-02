@@ -4,7 +4,7 @@ import {
   watchAuth,
   signInWithGoogle,
   signOutUser,
-  readDoc,
+  readDocMeta,
   writeDoc,
   getUsername,
   getProfile,
@@ -17,6 +17,8 @@ import { loadLocal, saveLocal, hasPending, setPending } from 'data/storage.js';
 import { COLLECTION_DOC, emptyCollection, sanitizeCollection, toEntry } from 'data/collection.js';
 import { SALE_DOC, emptySale, sanitizeSale, toItem } from 'data/sale.js';
 import { CART_DOC, emptyCart, sanitizeCart } from 'data/cart.js';
+import { WANTED_DOC, emptyWanted, sanitizeWanted, makeList, newListId, toWantedItem } from 'data/wanted.js';
+import { loadMarket } from 'data/market.js';
 import { buildOrder } from 'data/orders.js';
 import { sanitizeProfile } from 'data/profile.js';
 import { loadPublicDoc, forgetUser } from 'data/public.js';
@@ -100,7 +102,8 @@ export const authStore = reactive({
 const PUSH_DELAY = 1500;
 
 // Shared load / save logic. `extra` adds the doc's own getters and methods.
-function syncedDoc({ path, cacheKey, pendingKey }, empty, sanitize, extra) {
+// `onSaved` runs after every successful push.
+function syncedDoc({ path, cacheKey, pendingKey, onSaved }, empty, sanitize, extra) {
   let uid = null;
   let pushTimer = null;
   const cache = () => `${cacheKey}:${uid}`;
@@ -131,13 +134,17 @@ function syncedDoc({ path, cacheKey, pendingKey }, empty, sanitize, extra) {
       const loadingUid = uid;
       this.status = 'loading';
       try {
-        const remote = await readDoc(path(loadingUid));
+        const remote = await readDocMeta(path(loadingUid));
         if (loadingUid !== uid) return; // signed out / switched meanwhile
         if (hasPending(pending())) {
           this.flush(); // local edits made offline win
         } else {
-          this.data = sanitize(remote);
+          this.data = sanitize(remote.value);
           saveLocal(cache(), this.data);
+          // docs saved before the Market existed: add `kind` once so the Market finds them
+          if (remote.exists && !remote.kind) {
+            writeDoc(path(loadingUid), remote.value).catch(error => console.warn('[sync] kind backfill failed', error));
+          }
         }
         this.fromCache = false;
         this.status = 'ready';
@@ -170,6 +177,7 @@ function syncedDoc({ path, cacheKey, pendingKey }, empty, sanitize, extra) {
         if (pushingUid !== uid) return;
         setPending(pending(), false);
         this.saveStatus = 'saved';
+        onSaved?.();
       } catch (error) {
         console.warn('[sync] push failed, will retry', error);
         this.saveStatus = error?.code === 'permission-denied' ? 'denied' : 'error';
@@ -214,7 +222,7 @@ export const collectionStore = syncedDoc(COLLECTION_DOC, emptyCollection, saniti
 });
 
 // my cards for sale
-export const saleStore = syncedDoc(SALE_DOC, emptySale, sanitizeSale, {
+export const saleStore = syncedDoc({ ...SALE_DOC, onSaved: () => marketStore.markStale() }, emptySale, sanitizeSale, {
   get items() {
     return this.data.items;
   },
@@ -362,7 +370,57 @@ export const cartStore = syncedDoc(CART_DOC, emptyCart, sanitizeCart, {
   },
 });
 
-const STORES = [collectionStore, saleStore, cartStore];
+// my "looking for" lists
+export const wantedStore = syncedDoc({ ...WANTED_DOC, onSaved: () => marketStore.markStale() }, emptyWanted, sanitizeWanted, {
+  get lists() {
+    return this.data.lists;
+  },
+  // [{ listId, name, q }] of the lists that have this card
+  listsWith(cardId) {
+    return Object.entries(this.data.lists)
+      .filter(([, list]) => list.items[cardId])
+      .map(([listId, list]) => ({ listId, name: list.name, q: list.items[cardId].q }));
+  },
+  // highest quantity wanted in any list (0 = not wanted)
+  wantedQty(cardId) {
+    return Math.max(0, ...this.listsWith(cardId).map(entry => entry.q));
+  },
+  addList(name, note) {
+    const id = newListId();
+    this.data = { ...this.data, lists: { ...this.data.lists, [id]: makeList(name, note) } };
+    this.changed();
+    return id;
+  },
+  updateList(listId, { name, note }) {
+    const list = this.data.lists[listId];
+    if (!list) return;
+    const next = makeList(name ?? list.name, note ?? list.note);
+    this.data = {
+      ...this.data,
+      lists: { ...this.data.lists, [listId]: { ...list, name: next.name, note: next.note } },
+    };
+    this.changed();
+  },
+  removeList(listId) {
+    const lists = { ...this.data.lists };
+    delete lists[listId];
+    this.data = { ...this.data, lists };
+    this.changed();
+  },
+  // q = 0 removes the card from that list
+  setItem(listId, card, qty) {
+    const list = this.data.lists[listId];
+    if (!list) return;
+    const q = Math.max(0, Math.min(99, Math.round(Number(qty) || 0)));
+    const items = { ...list.items };
+    if (q) items[card.id] = toWantedItem(card, q, items[card.id]?.addedAt);
+    else delete items[card.id];
+    this.data = { ...this.data, lists: { ...this.data.lists, [listId]: { ...list, items } } };
+    this.changed();
+  },
+});
+
+const STORES = [collectionStore, saleStore, cartStore, wantedStore];
 const flushAll = () => Promise.all(STORES.map(store => store.flush()));
 
 // worst save status of all docs, for the header
@@ -458,6 +516,67 @@ export const ordersStore = reactive({
     this.placed = update(this.placed);
     // delivered: those copies are no longer for sale
     if (status === 'completed' && order.sellerUid === authStore.uid) saleStore.reduce(order.items);
+  },
+});
+
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Market: everyone's sale + wanted docs, joined by card (see data/market.js)
+// ---------------------------------------------------------------------------
+
+const MARKET_MAX_AGE = 5 * 60 * 1000;
+
+export const marketStore = reactive({
+  index: {},
+  status: 'idle', // 'idle' | 'loading' | 'ready' | 'error'
+  error: '',
+  indexUrl: '', // Firestore console link when the collection-group index is missing
+  loadedAt: 0,
+  stale: false,
+
+  offers(cardId) {
+    return this.index[cardId]?.offers || [];
+  },
+  demand(cardId) {
+    return this.index[cardId]?.wantedBy || [];
+  },
+  // others looking for it (not me)
+  demandFromOthers(cardId) {
+    return this.demand(cardId).filter(person => person.uid !== authStore.uid);
+  },
+  offersFromOthers(cardId) {
+    return this.offers(cardId).filter(offer => offer.uid !== authStore.uid);
+  },
+  markStale() {
+    this.stale = true;
+  },
+  // loads when never loaded, stale or older than 5 minutes (force: always)
+  async load(force = false) {
+    if (this.status === 'loading') return;
+    const fresh = this.status === 'ready' && !this.stale && Date.now() - this.loadedAt < MARKET_MAX_AGE;
+    if (fresh && !force) return;
+    this.status = 'loading';
+    this.error = '';
+    this.indexUrl = '';
+    try {
+      this.index = await loadMarket();
+      this.loadedAt = Date.now();
+      this.stale = false;
+      this.status = 'ready';
+    } catch (error) {
+      console.warn('[market] could not load', error);
+      const link = String(error?.message || '').match(/https:\/\/console\.firebase\.google\.com\S+/);
+      if (error?.code === 'failed-precondition' && link) {
+        this.indexUrl = link[0];
+        this.error = 'The Market needs a Firestore index. Create it once from the Firebase console, then wait a minute.';
+      } else if (error?.code === 'permission-denied') {
+        this.error = 'The Market isn’t public yet (Firestore rules).';
+      } else {
+        this.error = 'Could not load the Market. Are you offline?';
+      }
+      this.status = 'error';
+    }
   },
 });
 

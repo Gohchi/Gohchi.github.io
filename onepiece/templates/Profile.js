@@ -77,6 +77,11 @@ export default /*html*/`
               <code>{{ link('collection') }}</code>
               <QrShare :url="link('collection')" title="My collection" :filename="'optcg-collection-' + current.username" />
             </li>
+            <li>
+              <router-link :to="'/wanted/' + current.username">Looking for</router-link>
+              <code>{{ link('wanted') }}</code>
+              <QrShare :url="link('wanted')" title="Cards I’m looking for" :filename="'optcg-wanted-' + current.username" />
+            </li>
           </ul>
         </section>
       </template>

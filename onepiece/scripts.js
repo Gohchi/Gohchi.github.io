@@ -8,6 +8,8 @@ import Manage from 'views/Manage.js';
 import Profile from 'views/Profile.js';
 import Cart from 'views/Cart.js';
 import Orders from 'views/Orders.js';
+import Market from 'views/Market.js';
+import Wanted from 'views/Wanted.js';
 import { authStore, profileStore } from 'store';
 
 const app = createApp({});
@@ -16,7 +18,7 @@ const NotFound = {
   template: /*html*/`<main class="page"><div class="empty"><h2>404</h2><p>That route doesn’t exist.</p><router-link to="/">Back home</router-link></div></main>`
 };
 
-// #/sale and #/collection without a username: go to mine once the profile is known.
+// #/sale, #/collection and #/wanted without a username: go to mine once the profile is known.
 const MyPage = kind => ({
   data: () => ({ authStore, profileStore }),
   computed: {
@@ -44,7 +46,10 @@ const routes = [
   { path: '/collection/:username', component: Collection, name: 'collection', props: true },
   { path: '/sale/:username', component: Sale, name: 'sale', props: true },
   { path: '/collection', component: MyPage('collection') },
+  { path: '/wanted/:username', component: Wanted, name: 'wanted', props: true },
   { path: '/sale', component: MyPage('sale') },
+  { path: '/wanted', component: MyPage('wanted') },
+  { path: '/market', component: Market, name: 'market' },
   { path: '/manage/:source?', component: Manage, name: 'manage', props: true },
   { path: '/profile', component: Profile, name: 'profile' },
   { path: '/cart', component: Cart, name: 'cart' },

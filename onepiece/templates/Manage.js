@@ -73,6 +73,8 @@ export default /*html*/`
               :card="card"
               :qty="collectionStore.qty(card.id)"
               :price-tag="priceTag(card)"
+              :demand="marketStore.demandFromOthers(card.id).length"
+              :wanted="wantedStore.wantedQty(card.id) > 0"
               editable
               @open="selected = $event"
               @change="onChange"

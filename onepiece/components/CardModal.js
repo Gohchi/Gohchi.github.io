@@ -1,5 +1,7 @@
 import SaleForm from 'components/SaleForm.js';
-import { authStore, saleStore } from 'store';
+import OfferList from 'components/OfferList.js';
+import WantedBox from 'components/WantedBox.js';
+import { authStore, saleStore, marketStore } from 'store';
 import { getSourceCards } from 'data/optcg-api.js';
 import { fromApi, colorList, COLOR_HEX, formatPrice } from 'data/cards.js';
 import { conditionLabel } from 'data/sale.js';
@@ -9,8 +11,10 @@ import { conditionLabel } from 'data/sale.js';
 //  - editable: it's my card -> collection −/+ and the sale form
 //  - saleItem: the listing shown to visitors (price, condition, copies)
 //  - canBuy: someone else's listing -> "Add to cart"
+//  - offers: Market mode -> every seller of the card
+// Signed-in users also get the "Looking for" box, and sellers see who is looking for it.
 export default {
-  components: { SaleForm },
+  components: { SaleForm, OfferList, WantedBox },
   props: {
     card: Object, // null = closed
     qty: { type: Number, default: 0 },
@@ -18,12 +22,22 @@ export default {
     saleItem: Object,
     canBuy: Boolean,
     cartQty: { type: Number, default: 0 },
+    offers: Array,
   },
   emits: ['close', 'change', 'add-to-cart'],
   data() {
-    return { authStore, saleStore, full: null, loadingDetails: false };
+    return { authStore, saleStore, marketStore, full: null, loadingDetails: false };
   },
   computed: {
+    // other collectors looking for this card (from the Market)
+    demand() {
+      return this.card ? this.marketStore.demandFromOthers(this.card.id) : [];
+    },
+    demandNames() {
+      const names = this.demand.slice(0, 5).map(person => person.displayName || '@' + person.username);
+      const more = this.demand.length - names.length;
+      return names.join(', ') + (more > 0 ? ` and ${more} more` : '');
+    },
     details() {
       return { ...this.card, ...(this.full || {}) };
     },
@@ -119,6 +133,17 @@ export default {
             </div>
           </div>
 
+          <section v-if="offers" class="offers-box">
+            <p class="offers-title"><strong>{{ offers.length }} {{ offers.length === 1 ? 'seller' : 'sellers' }}</strong></p>
+            <OfferList v-if="offers.length" :card="details" :offers="offers" />
+            <p v-else class="muted small">Nobody is selling it right now.</p>
+          </section>
+
+          <p v-if="demand.length" class="demand-note" :title="demandNames">
+            ♥ {{ demand.length }} {{ demand.length === 1 ? 'collector is' : 'collectors are' }} looking for this:
+            <span class="muted">{{ demandNames }}</span>
+          </p>
+
           <dl class="stats">
             <template v-for="[label, value] in stats" :key="label">
               <dt>{{ label }}</dt><dd>{{ value }}</dd>
@@ -147,6 +172,8 @@ export default {
             @save="list"
             @remove="unlist"
           />
+
+          <WantedBox :card="details" :busy="loadingDetails" />
         </div>
       </div>
     </div>

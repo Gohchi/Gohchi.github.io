@@ -69,27 +69,54 @@ export async function signOutUser() {
 }
 
 // ---------------------------------------------------------------------------
-// JSON docs: { json: '<stringified value>', updatedAt }
+// JSON docs: { json: '<stringified value>', kind, updatedAt }
 // path: ['profiles', uid, 'optcg', 'sale']
+// `kind` (the doc name) lets the Market find every user's sale / wanted doc
+// with one collection-group query.
 // ---------------------------------------------------------------------------
 
-export async function readDoc(path) {
-  const { fs, db } = await loadFirebase();
-  const snap = await fs.getDoc(fs.doc(db, ...path));
-  if (!snap.exists()) return null;
+const parse = json => {
   try {
-    return JSON.parse(snap.data().json);
+    return JSON.parse(json);
   } catch {
     return null;
   }
+};
+
+export async function readDoc(path) {
+  return (await readDocMeta(path)).value;
+}
+
+// { exists, value, kind }
+export async function readDocMeta(path) {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDoc(fs.doc(db, ...path));
+  if (!snap.exists()) return { exists: false, value: null, kind: null };
+  const data = snap.data();
+  return { exists: true, value: parse(data.json), kind: data.kind ?? null };
 }
 
 export async function writeDoc(path, value) {
   const { fs, db } = await loadFirebase();
   await fs.setDoc(fs.doc(db, ...path), {
     json: JSON.stringify(value),
+    kind: path[path.length - 1],
     updatedAt: fs.serverTimestamp(),
   });
+}
+
+// Every user's public sale + wanted docs: [{ uid, kind, value }]
+// Needs the rule `match /{path=**}/optcg/{doc} { allow read: if true; }` and a
+// collection-group index on `kind` (Firestore's error message links to it).
+export async function queryMarket() {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDocs(fs.query(
+    fs.collectionGroup(db, 'optcg'),
+    fs.where('kind', 'in', ['sale', 'wanted']),
+  ));
+  return snap.docs
+    .filter(doc => doc.ref.parent.parent?.parent?.id === 'profiles') // skip the old optcg/* docs
+    .map(doc => ({ uid: doc.ref.parent.parent.id, kind: doc.data().kind, value: parse(doc.data().json) }));
 }
 
 // ---------------------------------------------------------------------------

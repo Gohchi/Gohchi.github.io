@@ -54,6 +54,8 @@ export default /*html*/`
               :card="card"
               :qty="card.forSale"
               :price-tag="priceTag(card)"
+              :demand="isMine ? marketStore.demandFromOthers(card.id).length : 0"
+              :wanted="!isMine && wantedStore.wantedQty(card.id) > 0"
               @open="selectedId = $event.id"
             />
           </section>
