@@ -33,3 +33,7 @@ export const setPending = (key, value) => {
     // ignore
   }
 };
+
+// short unique id for lists / groups ("lz3k9x2a8f")
+export const newId = () =>
+  Date.now().toString(36) + Math.random().toString(36).slice(2, 6);

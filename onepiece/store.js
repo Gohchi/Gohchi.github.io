@@ -13,10 +13,10 @@ import {
   listOrders,
   setOrderStatus,
 } from 'data/firebase.js';
-import { loadLocal, saveLocal, hasPending, setPending } from 'data/storage.js';
+import { loadLocal, saveLocal, hasPending, setPending, newId } from 'data/storage.js';
 import { COLLECTION_DOC, emptyCollection, sanitizeCollection, toEntry } from 'data/collection.js';
-import { SALE_DOC, emptySale, sanitizeSale, toItem } from 'data/sale.js';
-import { CART_DOC, emptyCart, sanitizeCart } from 'data/cart.js';
+import { SALE_DOC, emptySale, sanitizeSale, toItem, makeGroup, forMoney } from 'data/sale.js';
+import { CART_DOC, emptyCart, sanitizeCart, offerOf, toPrice } from 'data/cart.js';
 import { WANTED_DOC, emptyWanted, sanitizeWanted, makeList, newListId, toWantedItem } from 'data/wanted.js';
 import { loadMarket } from 'data/market.js';
 import { buildOrder } from 'data/orders.js';
@@ -234,7 +234,7 @@ export const saleStore = syncedDoc({ ...SALE_DOC, onSaved: () => marketStore.mar
   item(id) {
     return this.data.items[id] || null;
   },
-  // values: { q, price, cond, note }; q = 0 removes the listing
+  // values: { q, mode, price, cond, note, group }; q = 0 removes the listing
   list(card, values) {
     const items = { ...this.data.items };
     const item = toItem(card, values, items[card.id]?.listedAt);
@@ -248,6 +248,33 @@ export const saleStore = syncedDoc({ ...SALE_DOC, onSaved: () => marketStore.mar
     const items = { ...this.data.items };
     delete items[id];
     this.data = { ...this.data, items };
+    this.changed();
+  },
+  // --- groups (optional, each has its own page #/sale/:username/:groupId + QR) ---
+  get groups() {
+    return this.data.groups || {};
+  },
+  addGroup(name, note) {
+    const id = newId();
+    this.data = { ...this.data, groups: { ...this.groups, [id]: makeGroup(name, note) } };
+    this.changed();
+    return id;
+  },
+  updateGroup(groupId, { name, note }) {
+    const group = this.groups[groupId];
+    if (!group) return;
+    const next = makeGroup(name ?? group.name, note ?? group.note);
+    this.data = { ...this.data, groups: { ...this.groups, [groupId]: { ...group, name: next.name, note: next.note } } };
+    this.changed();
+  },
+  // the cards stay listed, just without a group
+  removeGroup(groupId) {
+    if (!this.groups[groupId]) return;
+    const groups = { ...this.groups };
+    delete groups[groupId];
+    const items = Object.fromEntries(Object.entries(this.data.items)
+      .map(([id, item]) => [id, item.group === groupId ? { ...item, group: '' } : item]));
+    this.data = { ...this.data, groups, items };
     this.changed();
   },
   // sold copies leave the listing (order delivered)
@@ -293,9 +320,11 @@ export const cartStore = syncedDoc(CART_DOC, emptyCart, sanitizeCart, {
       ? { ...sellers[seller.uid], items: { ...sellers[seller.uid].items } }
       : { username: seller.username, displayName: seller.displayName || '', items: {} };
     if (q) {
+      const mode = card.mode || 'sale';
       entry.items[card.id] = {
         q,
-        price: card.ask ?? card.price ?? null,
+        mode,
+        price: forMoney(mode) ? (card.ask ?? null) : null,
         name: card.name,
         code: card.code || card.id,
         rarity: card.rarity || '',
@@ -307,6 +336,29 @@ export const cartStore = syncedDoc(CART_DOC, emptyCart, sanitizeCart, {
     if (Object.keys(entry.items).length) sellers[seller.uid] = entry;
     else delete sellers[seller.uid];
     this.data = { ...this.data, sellers };
+    this.changed();
+  },
+  // --- trade offer: my cards (from my collection) + cash for one seller ---
+  giveQty(sellerUid, cardId) {
+    return this.data.sellers[sellerUid]?.give?.[cardId]?.q || 0;
+  },
+  // card: my collection card (data/cards.js shape); q is capped at the copies I own
+  setGive(sellerUid, card, qty) {
+    const seller = this.data.sellers[sellerUid];
+    if (!seller) return;
+    const owned = collectionStore.qty(card.id);
+    const q = Math.max(0, Math.min(owned, Math.round(Number(qty) || 0)));
+    const give = { ...(seller.give || {}) };
+    if (q) give[card.id] = { q, name: card.name, code: card.code || card.id, rarity: card.rarity || '' };
+    else delete give[card.id];
+    this.data = { ...this.data, sellers: { ...this.data.sellers, [sellerUid]: { ...seller, give } } };
+    this.changed();
+  },
+  // '' = offer the subtotal of the priced cards
+  setCash(sellerUid, value) {
+    const seller = this.data.sellers[sellerUid];
+    if (!seller) return;
+    this.data = { ...this.data, sellers: { ...this.data.sellers, [sellerUid]: { ...seller, cash: toPrice(value) } } };
     this.changed();
   },
   removeSeller(sellerUid) {
@@ -336,11 +388,12 @@ export const cartStore = syncedDoc(CART_DOC, emptyCart, sanitizeCart, {
       const sale = sanitizeSale(await loadPublicDoc(sellerUid, 'sale'));
       const messages = [];
       const items = { ...seller.items };
+      const give = { ...(seller.give || {}) };
 
       for (const [id, item] of Object.entries(items)) {
         const listed = sale.items[id];
         if (!listed) {
-          messages.push(`${item.name} is no longer for sale (removed from the cart).`);
+          messages.push(`${item.name} is no longer listed (removed from the cart).`);
           delete items[id];
           continue;
         }
@@ -348,20 +401,42 @@ export const cartStore = syncedDoc(CART_DOC, emptyCart, sanitizeCart, {
           messages.push(`${item.name}: only ${listed.q} left (quantity updated).`);
           items[id] = { ...items[id], q: listed.q };
         }
-        if ((listed.price ?? null) !== (item.price ?? null)) {
+        if ((listed.mode || 'sale') !== item.mode) {
+          messages.push(`${item.name}: now ${listed.mode === 'trade' ? 'trade only' : listed.mode === 'both' ? 'for sale or trade' : 'for sale only'} (updated).`);
+          items[id] = { ...items[id], mode: listed.mode, price: listed.price ?? null };
+        } else if ((listed.price ?? null) !== (item.price ?? null)) {
           messages.push(`${item.name}: the price changed (updated).`);
           items[id] = { ...items[id], price: listed.price ?? null };
         }
       }
+      // the cards I offer must still be in my collection
+      for (const [id, item] of Object.entries(give)) {
+        const owned = collectionStore.qty(id);
+        if (!owned) {
+          messages.push(`${item.name} is no longer in your collection (removed from your offer).`);
+          delete give[id];
+        } else if (item.q > owned) {
+          messages.push(`${item.name}: you only have ${owned} (offer updated).`);
+          give[id] = { ...item, q: owned };
+        }
+      }
+
+      const fixed = { ...seller, items, give };
+      const offer = offerOf(fixed);
+      if (Object.keys(items).length && offer.problem && !messages.length) messages.push(offer.problem);
 
       if (messages.length) {
         problems[sellerUid] = messages;
-        if (Object.keys(items).length) sellers[sellerUid] = { ...seller, items };
+        if (Object.keys(items).length) sellers[sellerUid] = fixed;
         else delete sellers[sellerUid];
         continue;
       }
-      const list = Object.entries(items).map(([id, item]) => ({ id, ...item }));
-      orders.push(buildOrder(buyer, { uid: sellerUid, username: seller.username, displayName: seller.displayName }, list));
+      orders.push(buildOrder(
+        buyer,
+        { uid: sellerUid, username: seller.username, displayName: seller.displayName },
+        offer.items,
+        offer.trading ? { give: offer.give, cash: offer.cash } : null,
+      ));
     }
 
     if (orders.length) {

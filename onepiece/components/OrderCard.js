@@ -1,7 +1,8 @@
-import { statusLabel, nextActions, ACTION_LABELS, STATUSES } from 'data/orders.js';
+import { statusLabel, nextActions, ACTION_LABELS, STATUSES, orderKind } from 'data/orders.js';
+import { KIND_LABELS } from 'data/cart.js';
 import { formatPrice, imageUrl } from 'data/cards.js';
 
-// One order. role: 'seller' (received) or 'buyer' (my purchases).
+// One order or trade offer. role: 'seller' (received) or 'buyer' (my purchases / offers).
 export default {
   props: {
     order: { type: Object, required: true },
@@ -28,6 +29,19 @@ export default {
     hint() {
       return STATUSES[this.order.status]?.hint || '';
     },
+    kind() {
+      return orderKind(this.order);
+    },
+    kindLabel() {
+      return KIND_LABELS[this.kind];
+    },
+    giveTitle() {
+      return this.role === 'seller' ? 'They offer in exchange' : 'You offer in exchange';
+    },
+    itemsTitle() {
+      if (this.kind === 'buy') return '';
+      return this.role === 'seller' ? 'Your cards' : 'Their cards';
+    },
   },
   methods: {
     formatPrice,
@@ -52,20 +66,47 @@ export default {
           </p>
           <p class="muted small">{{ date }}</p>
         </div>
-        <span class="status-pill" :class="order.status" :title="hint">{{ statusLabel(order.status) }}</span>
+        <div class="order-pills">
+          <span v-if="kind !== 'buy'" class="kind-pill" :data-kind="kind">{{ kindLabel }}</span>
+          <span class="status-pill" :class="order.status" :title="hint">{{ statusLabel(order.status) }}</span>
+        </div>
       </header>
 
+      <p v-if="itemsTitle" class="order-section-title small">{{ itemsTitle }}</p>
       <ul class="order-items">
         <li v-for="item in order.items" :key="item.id">
           <img :src="imageUrl(item.id)" alt="" loading="lazy" width="36" height="50" />
           <span class="order-item-name">{{ item.name }} <span class="muted small">{{ item.id }}</span></span>
           <span class="order-item-qty">×{{ item.q }}</span>
-          <span class="order-item-price">{{ item.price != null ? formatPrice(item.price * item.q) : 'to agree' }}</span>
+          <span class="order-item-price">
+            <template v-if="item.mode === 'trade'">trade</template>
+            <template v-else>{{ item.price != null ? formatPrice(item.price * item.q) : 'to agree' }}</template>
+          </span>
         </li>
       </ul>
 
+      <template v-if="kind !== 'buy'">
+        <p class="order-section-title small">{{ giveTitle }}</p>
+        <ul class="order-items give-list">
+          <li v-for="item in order.give" :key="item.id">
+            <img :src="imageUrl(item.id)" alt="" loading="lazy" width="36" height="50" />
+            <span class="order-item-name">{{ item.name }} <span class="muted small">{{ item.id }}</span></span>
+            <span class="order-item-qty">×{{ item.q }}</span>
+            <span class="order-item-price"></span>
+          </li>
+          <li v-if="order.cash > 0" class="order-cash">
+            <span class="order-item-name">+ cash</span>
+            <span class="order-item-price">{{ formatPrice(order.cash) }}</span>
+          </li>
+        </ul>
+      </template>
+
       <footer class="order-foot">
-        <span class="order-total">
+        <span v-if="kind !== 'buy'" class="order-total">
+          {{ order.give.reduce((n, item) => n + item.q, 0) }} cards<template v-if="order.cash > 0"> + <strong>{{ formatPrice(order.cash) }}</strong></template>
+          for {{ order.copies }} {{ order.copies === 1 ? 'card' : 'cards' }}
+        </span>
+        <span v-else class="order-total">
           Total <strong>{{ formatPrice(order.total) }}</strong>
           <span v-if="order.unpriced" class="muted small">+ {{ order.unpriced }} to agree</span>
         </span>

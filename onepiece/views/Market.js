@@ -6,6 +6,7 @@ import template from 'templates/Market.js';
 
 import { authStore, collectionStore, wantedStore, marketStore } from 'store';
 import { marketCard } from 'data/market.js';
+import { forMoney, forTrade, listingTag } from 'data/sale.js';
 import { emptyFilters, filterCards, sortCards, formatPrice, MARKET_SORTS } from 'data/cards.js';
 
 const PAGE = 60;
@@ -50,11 +51,14 @@ export default {
       return Object.entries(this.marketStore.index).map(([id, item]) => {
         // my own offers / wishes don't count in the numbers I see
         const offers = this.marketStore.offersFromOthers(id);
-        const prices = offers.map(offer => offer.price).filter(price => price != null);
+        const money = offers.filter(offer => forMoney(offer.mode));
+        const prices = money.map(offer => offer.price).filter(price => price != null);
         return {
           ...marketCard(id, item),
           sellers: offers.length,
           ask: prices.length ? Math.min(...prices) : null,
+          sale: money.length > 0,
+          trade: offers.some(offer => forTrade(offer.mode)),
           demand: this.marketStore.demandFromOthers(id).length,
         };
       });
@@ -108,10 +112,9 @@ export default {
   methods: {
     priceTag(card) {
       if (!card.sellers) return '';
-      const offers = this.marketStore.offersFromOthers(card.id);
-      const prices = offers.map(offer => offer.price).filter(price => price != null);
-      if (!prices.length) return 'Ask';
-      return (offers.length > 1 ? 'from ' : '') + formatPrice(Math.min(...prices));
+      const money = this.marketStore.offersFromOthers(card.id).filter(offer => forMoney(offer.mode));
+      const format = price => (money.length > 1 ? 'from ' : '') + formatPrice(price);
+      return listingTag(card.ask, card, format);
     },
     caption(card) {
       if (this.view === 'wanted' && !card.sellers) return `♥ ${card.demand} looking · not for sale`;

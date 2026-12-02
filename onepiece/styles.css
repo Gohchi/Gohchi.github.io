@@ -1146,3 +1146,132 @@ code {
   border-left: 0;
   border-radius: 0 0 2px 0;
 }
+
+/* "looking for": per-list link + quantity view switch */
+.list-toolbar { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.list-link { color: inherit; text-decoration: none; }
+.list-link:hover, .list-link:focus-visible { color: var(--accent); text-decoration: underline; }
+
+/* ---------- trades ---------- */
+.mode-switch { margin: 0 0 10px; }
+.mode-pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: light-dark(#e0f2ea, #123d2e);
+  color: var(--ok);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.trade-label { color: var(--ok); font-weight: 700; }
+.kind-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: light-dark(#e0f2ea, #123d2e);
+  color: var(--ok);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.kind-pill[data-kind="mixed"] { background: light-dark(#fff3d6, #3d3112); color: light-dark(#8a5a00, var(--gold)); }
+
+/* cart: cards offered in exchange */
+.trade-box {
+  margin: 4px 0 12px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+.trade-box-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.trade-box-head > div { display: flex; flex-direction: column; gap: 2px; }
+.give-list .cart-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.cash-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; font-weight: 600; font-size: 0.9rem; }
+.cash-field input {
+  font: inherit;
+  width: 8em;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.cash-field .muted { font-weight: 400; flex-basis: 100%; }
+.cart-problem { margin: 8px 0 0; text-align: right; }
+
+.trade-picker { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.trade-search {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.trade-picker > p { margin: 0; }
+.trade-options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.trade-option {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.trade-option img { width: 40px; height: auto; border-radius: 3px; }
+.trade-option.wanted { border-color: var(--ok); }
+.trade-option.picked { box-shadow: 0 0 0 2px var(--gold) inset; }
+.trade-option-info { display: flex; flex-direction: column; min-width: 0; }
+.trade-option-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trade-option .qty-controls { gap: 6px; }
+.wanted-tag { color: var(--ok); font-weight: 600; }
+
+/* orders */
+.order-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.order-section-title { margin: 12px 0 -4px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.order-items li.order-cash { grid-template-columns: 1fr auto; padding-left: 46px; }
+
+/* sale page groups */
+.group-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.group-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.group-chip.active { background: light-dark(var(--navy), var(--gold)); border-color: transparent; color: light-dark(var(--paper), #1b1b1f); }
+.group-chip.active .muted { color: inherit; opacity: 0.75; }
+.new-group { display: flex; gap: 6px; flex: 1 1 260px; }
+.new-group input {
+  font: inherit;
+  font-size: 0.85rem;
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+}

@@ -29,5 +29,6 @@ export function sanitizeProfile(input) {
 
 export const nameOf = profile => profile?.displayName || (profile?.username ? '@' + profile.username : '');
 
-export const publicLink = (kind, username) =>
-  `${location.origin}/onepiece/#/${kind}/${encodeURIComponent(username)}`;
+// sub: an extra path part, e.g. a "looking for" list id (#/wanted/mando/<listId>)
+export const publicLink = (kind, username, sub) =>
+  `${location.origin}/onepiece/#/${kind}/${encodeURIComponent(username)}${sub ? '/' + encodeURIComponent(sub) : ''}`;

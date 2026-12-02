@@ -2,24 +2,38 @@ import MainHeader from 'components/MainHeader.js';
 import CardFilters from 'components/CardFilters.js';
 import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
+import QrShare from 'components/QrShare.js';
 import template from 'templates/Sale.js';
 import publicPage from 'views/publicPage.js';
 
-import { collectionStore, cartStore, wantedStore, marketStore } from 'store';
-import { fromItem } from 'data/sale.js';
+import { collectionStore, saleStore, cartStore, wantedStore, marketStore } from 'store';
+import { fromItem, sortedGroups, listingTag, GROUP_NAME_MAX, NOTE_MAX, DEFAULT_GROUP_NAME } from 'data/sale.js';
+import { publicLink } from 'data/profile.js';
 import { emptyFilters, filterCards, sortCards, formatPrice, SALE_SORTS } from 'data/cards.js';
 
 const PAGE = 60;
 const RANGES = ['ask', 'cost', 'power', 'counter', 'life'];
+// #/sale/:username/ungrouped: the cards in no group
+const UNGROUPED = 'ungrouped';
 
-// #/sale/:username — public showcase of someone's cards for sale, searchable by every
+// #/sale/:username — public showcase of someone's cards for sale / trade, searchable by every
 // card property. Visitors add cards to their cart; the owner edits listings in the dialog.
+// #/sale/:username/:groupId shows one group of cards (each group has its own link + QR).
 export default {
   mixins: [publicPage('sale')],
-  components: { MainHeader, CardFilters, CardTile, CardModal },
+  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare },
+  props: {
+    groupId: String, // optional: a group id, or 'ungrouped'
+  },
   data() {
     return {
       collectionStore,
+      saleStore,
+      nameMax: GROUP_NAME_MAX,
+      noteMax: NOTE_MAX,
+      newGroup: '',
+      editing: null, // { name, note } of the open group
+      ungrouped: UNGROUPED,
       cartStore,
       wantedStore,
       marketStore,
@@ -32,8 +46,46 @@ export default {
     };
   },
   computed: {
-    cards() {
+    allCards() {
       return Object.entries(this.pageData.items).map(([id, item]) => fromItem(id, item));
+    },
+    groups() {
+      return sortedGroups(this.pageData).map(group => ({
+        ...group,
+        count: this.allCards.filter(card => card.groupId === group.id).length,
+      }));
+    },
+    ungroupedCount() {
+      return this.allCards.filter(card => !card.groupId).length;
+    },
+    // the open group (null = all cards or ungrouped)
+    single() {
+      return this.groupId && this.groupId !== UNGROUPED
+        ? this.groups.find(group => group.id === this.groupId) || null
+        : null;
+    },
+    missingGroup() {
+      return !!this.groupId && this.groupId !== UNGROUPED && !this.single;
+    },
+    cards() {
+      if (!this.groupId) return this.allCards;
+      if (this.groupId === UNGROUPED) return this.allCards.filter(card => !card.groupId);
+      return this.single ? this.allCards.filter(card => card.groupId === this.groupId) : [];
+    },
+    heading() {
+      if (this.single) return this.single.name;
+      if (this.groupId === UNGROUPED) return 'Not in a group';
+      return this.isMine ? 'My cards for sale & trade' : this.ownerName + '’s cards for sale & trade';
+    },
+    basePath() {
+      return '/sale/' + this.owner.profile.username;
+    },
+    // QR of what's shown: all cards, or the open group
+    shareLink() {
+      return this.groupId ? publicLink('sale', this.owner.profile.username, this.groupId) : this.pageLink;
+    },
+    shareFile() {
+      return 'optcg-sale-' + this.owner.profile.username + (this.groupId ? '-' + this.groupId : '');
     },
     // reselect from the live list, so the dialog follows edits
     selected() {
@@ -63,6 +115,10 @@ export default {
   watch: {
     filters: { deep: true, handler() { this.limit = PAGE; } },
     sort() { this.limit = PAGE; },
+    groupId() {
+      this.limit = PAGE;
+      this.editing = null;
+    },
   },
   created() {
     // demand badges on my own sale page
@@ -70,7 +126,33 @@ export default {
   },
   methods: {
     priceTag(card) {
-      return card.ask != null ? formatPrice(card.ask) : 'Ask';
+      return listingTag(card.ask, card, formatPrice);
+    },
+    groupPath(id) {
+      return this.basePath + '/' + id;
+    },
+    // --- owner only ---
+    addGroup() {
+      if (!this.isMine) return;
+      const id = this.saleStore.addGroup(this.newGroup || DEFAULT_GROUP_NAME);
+      this.newGroup = '';
+      this.$router.push(this.groupPath(id));
+    },
+    startEdit() {
+      this.editing = { name: this.single.name, note: this.single.note };
+    },
+    saveEdit() {
+      if (!this.editing || !this.single) return;
+      this.saleStore.updateGroup(this.single.id, this.editing);
+      this.editing = null;
+    },
+    removeGroup() {
+      const group = this.single;
+      if (!group) return;
+      const what = group.count ? ` Its ${group.count} ${group.count === 1 ? 'card stays' : 'cards stay'} listed, without a group.` : '';
+      if (!confirm(`Delete the group “${group.name}”?${what}`)) return;
+      this.saleStore.removeGroup(group.id);
+      this.$router.replace(this.basePath);
     },
     cartQty(card) {
       return this.seller ? this.cartStore.qtyOf(this.seller.uid, card.id) : 0;

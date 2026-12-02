@@ -4,7 +4,7 @@ import WantedBox from 'components/WantedBox.js';
 import { authStore, saleStore, marketStore } from 'store';
 import { getSourceCards } from 'data/optcg-api.js';
 import { fromApi, colorList, COLOR_HEX, formatPrice, qtyLevel } from 'data/cards.js';
-import { conditionLabel } from 'data/sale.js';
+import { conditionLabel, sortedGroups, modeLabel } from 'data/sale.js';
 
 // Big image + details. The collection doc only keeps a few fields, so the full card
 // (text, cost, power…) is looked up in its set from the API (cached).
@@ -29,6 +29,9 @@ export default {
     return { authStore, saleStore, marketStore, full: null, loadingDetails: false };
   },
   computed: {
+    saleGroups() {
+      return sortedGroups(this.saleStore.data);
+    },
     // other collectors looking for this card (from the Market)
     demand() {
       return this.card ? this.marketStore.demandFromOthers(this.card.id) : [];
@@ -91,6 +94,7 @@ export default {
     qtyLevel,
     formatPrice,
     conditionLabel,
+    modeLabel,
     close() {
       document.removeEventListener('keydown', this.onKey);
       this.$emit('close');
@@ -98,8 +102,9 @@ export default {
     onKey(event) {
       if (event.key === 'Escape') this.close();
     },
-    list(values) {
-      this.saleStore.list(this.details, values);
+    list({ newGroup, ...values }) {
+      const group = values.group === 'new' ? this.saleStore.addGroup(newGroup) : values.group;
+      this.saleStore.list(this.details, { ...values, group });
     },
     unlist() {
       this.saleStore.unlist(this.details.id);
@@ -120,14 +125,18 @@ export default {
           </p>
 
           <div v-if="saleItem && !editable" class="sale-box">
-            <span class="sale-price">{{ saleItem.price != null ? formatPrice(saleItem.price) : 'Price to agree' }}</span>
+            <span class="sale-price">
+              <template v-if="saleItem.mode === 'trade'">Trade only</template>
+              <template v-else>{{ saleItem.price != null ? formatPrice(saleItem.price) : 'Price to agree' }}</template>
+            </span>
+            <span v-if="saleItem.mode === 'both'" class="mode-pill">or trade</span>
             <span class="sale-info">{{ conditionLabel(saleItem.cond) }} · {{ saleItem.q }} available</span>
             <p v-if="saleItem.note" class="sale-note">{{ saleItem.note }}</p>
             <div v-if="canBuy" class="buy-row">
-              <button v-if="!authStore.uid" type="button" class="btn small" @click="authStore.signIn()">Sign in to buy</button>
+              <button v-if="!authStore.uid" type="button" class="btn small" @click="authStore.signIn()">Sign in to {{ saleItem.mode === 'trade' ? 'trade' : 'buy' }}</button>
               <template v-else>
                 <button type="button" class="btn small" :disabled="!canAddMore" @click="$emit('add-to-cart', details, 1)">
-                  {{ canAddMore ? 'Add to cart' : 'All copies in your cart' }}
+                  {{ !canAddMore ? 'All copies in your cart' : saleItem.mode === 'trade' ? 'Add to trade offer' : 'Add to cart' }}
                 </button>
                 <router-link v-if="cartQty" to="/cart" class="small">{{ cartQty }} in your cart →</router-link>
               </template>
@@ -169,6 +178,7 @@ export default {
             :item="myListing"
             :owned="qty"
             :market="details.price"
+            :groups="saleGroups"
             :busy="loadingDetails"
             @save="list"
             @remove="unlist"

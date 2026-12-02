@@ -7,6 +7,7 @@ import { sanitizeCollection } from './collection.js';
 import { sanitizeSale, fromItem } from './sale.js';
 import { sanitizeWanted, fromWantedItem } from './wanted.js';
 import { sanitizeCart, totalsOf } from './cart.js';
+import { orderKind } from './orders.js';
 import { imageUrl } from './cards.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -140,7 +141,9 @@ export function buildAdminStats({ profiles, publicDocs, privateDocs, orders }) {
   const ordersError = orders.error || '';
   const orderList = ordersError ? [] : orders;
   const byStatus = {};
+  const byKind = { buy: 0, trade: 0, mixed: 0 };
   for (const order of orderList) {
+    byKind[orderKind(order)]++;
     const status = order.status || 'pending';
     byStatus[status] = byStatus[status] || { count: 0, total: 0, copies: 0 };
     byStatus[status].count++;
@@ -181,7 +184,7 @@ export function buildAdminStats({ profiles, publicDocs, privateDocs, orders }) {
       wanted: { lists: wantedLists, cards: wantedIds.size, people: list.filter(entry => entry.wanted.cards > 0).length },
       matches: [...wantedIds].filter(id => offered.has(id)).length,
       carts,
-      orders: { count: orderList.length, byStatus },
+      orders: { count: orderList.length, byStatus, byKind },
     },
     top: { wanted: topOf(wanted), listed: topOf(listed), ordered: topOf(ordered) },
     recentOrders: orderList.slice(0, 20),

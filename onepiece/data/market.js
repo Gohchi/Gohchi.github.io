@@ -24,7 +24,8 @@ function profileOf(uid) {
   return profiles.get(uid);
 }
 
-const byPrice = (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity);
+// cheapest first; trade-only offers last
+const byPrice = (a, b) => (a.mode === 'trade') - (b.mode === 'trade') || (a.price ?? Infinity) - (b.price ?? Infinity);
 
 export async function loadMarket() {
   const rows = await queryMarket();
@@ -46,7 +47,7 @@ export async function loadMarket() {
 
     if (kind === 'sale') {
       for (const [id, item] of Object.entries(sanitizeSale(value).items)) {
-        entry(id, item.card).offers.push({ ...who, q: item.q, price: item.price, cond: item.cond, note: item.note });
+        entry(id, item.card).offers.push({ ...who, q: item.q, mode: item.mode, price: item.price, cond: item.cond, note: item.note });
       }
     } else if (kind === 'wanted') {
       for (const list of Object.values(sanitizeWanted(value).lists)) {

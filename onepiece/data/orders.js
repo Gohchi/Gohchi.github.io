@@ -28,9 +28,14 @@ export const ACTION_LABELS = {
   cancelled: 'Cancel order',
 };
 
-// buyer: { uid, username, displayName }, seller: { uid, username }, items: [{ id, q, price, name, code, rarity }]
-export function buildOrder(buyer, seller, items) {
+// buyer: { uid, username, displayName }, seller: { uid, username },
+// items: [{ id, q, mode, price, name, code, rarity }] (the seller's cards),
+// trade (optional): { give: [{ id, q, name, code, rarity }], cash }: the buyer's cards + money in exchange.
+// `total` is the money of the deal: the listed prices, or the cash offered in a trade.
+export function buildOrder(buyer, seller, items, trade = null) {
   const totals = totalsOf(items);
+  const give = (trade?.give || []).map(({ id, q, name, code, rarity }) => ({ id, q, name: name || id, code: code || id, rarity: rarity || '' }));
+  const cash = give.length ? Math.max(0, Math.round((Number(trade.cash) || 0) * 100) / 100) : null;
   return {
     buyerUid: buyer.uid,
     buyerUsername: buyer.username || '',
@@ -38,12 +43,21 @@ export function buildOrder(buyer, seller, items) {
     sellerUid: seller.uid,
     sellerUsername: seller.username || '',
     sellerName: seller.displayName || '',
-    items: items.map(({ id, q, price, name, code, rarity }) => ({
-      id, q, price: price ?? null, name, code, rarity: rarity || '',
+    kind: orderKind({ give, cash }),
+    items: items.map(({ id, q, mode, price, name, code, rarity }) => ({
+      id, q, mode: mode || 'sale', price: price ?? null, name: name || id, code: code || id, rarity: rarity || '',
     })),
-    total: totals.total,
+    give,
+    cash,
+    total: give.length ? cash : totals.total,
     copies: totals.copies,
-    unpriced: totals.unpriced,
+    unpriced: give.length ? 0 : totals.unpriced,
     status: 'pending',
   };
+}
+
+// 'buy' | 'trade' | 'mixed' (older orders have no `give`: purchases)
+export function orderKind(order) {
+  if (!order.give?.length) return 'buy';
+  return order.cash > 0 ? 'mixed' : 'trade';
 }

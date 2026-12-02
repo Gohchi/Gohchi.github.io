@@ -2,15 +2,17 @@ import {
   COLORS, RARITIES, TYPES, ATTRIBUTES, RANGE_FIELDS, SORTS,
   filtersActive, clearedFilters,
 } from 'data/cards.js';
-import { displayStore } from 'store';
+import QtyViewSwitch from 'components/QtyViewSwitch.js';
 
 // Search + filter bar. Mutates the `filters` object it receives (reactive in the parent).
 // "More filters" shows attribute + one min/max pair per key of filters.ranges.
 export default {
+  components: { QtyViewSwitch },
   props: {
     filters: { type: Object, required: true },
     sets: { type: Array, default: () => [] }, // [{ id, name }]: shows the set select when not empty
     showOwned: Boolean, // manage mode: all / owned / missing
+    showMode: Boolean, // listings: any / for sale / for trade
     sort: String, // shows the sort select when given (v-model:sort)
     sorts: { type: Array, default: () => SORTS },
     placeholder: { type: String, default: 'Search name, number, type or effect…' },
@@ -23,7 +25,6 @@ export default {
       types: TYPES,
       attributes: ATTRIBUTES,
       showMore: false,
-      displayStore,
     };
   },
   computed: {
@@ -78,6 +79,11 @@ export default {
         <select v-if="sort !== undefined" :value="sort" @change="$emit('update:sort', $event.target.value)" aria-label="Sort by">
           <option v-for="option in sorts" :key="option.key" :value="option.key">Sort: {{ option.label }}</option>
         </select>
+        <select v-if="showMode" v-model="filters.mode" aria-label="Sale or trade">
+          <option value="">Sale or trade</option>
+          <option value="sale">For sale</option>
+          <option value="trade">For trade</option>
+        </select>
         <div v-if="showOwned" class="segmented" role="group" aria-label="Ownership">
           <button type="button" :class="{ on: filters.owned === 'all' }" @click="filters.owned = 'all'">All</button>
           <button type="button" :class="{ on: filters.owned === 'owned' }" @click="filters.owned = 'owned'">Owned</button>
@@ -91,12 +97,7 @@ export default {
           @click="showMore = !showMore"
         >{{ showMore ? 'Fewer filters' : 'More filters' }}<template v-if="moreCount"> ({{ moreCount }})</template></button>
         <button v-if="active" type="button" class="btn ghost small" @click="clear">Clear</button>
-        <div class="segmented qty-view" role="group" aria-label="How to show copies">
-          <button type="button" :class="{ on: displayStore.qtyView === 'badge' }" :aria-pressed="displayStore.qtyView === 'badge'" title="Show the number of copies" @click="displayStore.setQtyView('badge')">×2</button>
-          <button type="button" :class="{ on: displayStore.qtyView === 'stack' }" :aria-pressed="displayStore.qtyView === 'stack'" title="Pile the copies" @click="displayStore.setQtyView('stack')">
-            <span class="stack-icon" aria-hidden="true"></span>Stack
-          </button>
-        </div>
+        <QtyViewSwitch />
       </div>
 
       <div v-if="hasMore && showMore" class="more-filters">

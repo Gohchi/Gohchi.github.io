@@ -1,6 +1,6 @@
 export default /*html*/`
   <div class="sale">
-    <MainHeader :subtitle="owner ? ownerName + ' · for sale' : 'For sale'" />
+    <MainHeader :subtitle="owner ? ownerName + ' · for sale & trade' : 'For sale & trade'" />
 
     <main class="page">
       <div v-if="pageStatus === 'loading'" class="empty">
@@ -22,20 +22,68 @@ export default /*html*/`
       <template v-else>
         <section class="hero">
           <div>
-            <p class="eyebrow">For sale · @{{ owner.profile.username }}</p>
-            <h1>{{ isMine ? 'My cards for sale' : ownerName + '’s cards for sale' }}</h1>
-            <p class="muted">Search by name, effect or crew, and filter by color, type, cost, power, life, counter or price.</p>
-            <router-link :to="'/collection/' + owner.profile.username" class="small">See the full collection →</router-link>
+            <p class="eyebrow">For sale & trade · @{{ owner.profile.username }}</p>
+            <form v-if="editing" class="list-edit" @submit.prevent="saveEdit">
+              <input v-model="editing.name" type="text" :maxlength="nameMax" aria-label="Group name" required />
+              <input v-model="editing.note" type="text" :maxlength="noteMax" placeholder="Note (optional)" aria-label="Group note" />
+              <div class="action-row start">
+                <button type="submit" class="btn small">Save</button>
+                <button type="button" class="btn ghost small" @click="editing = null">Cancel</button>
+              </div>
+            </form>
+            <template v-else>
+              <h1>{{ heading }}</h1>
+              <p v-if="single && single.note" class="muted">{{ single.note }}</p>
+            </template>
+            <p v-if="!groupId" class="muted">Search by name, effect or crew, and filter by color, type, cost, power, life, counter, price or sale / trade.</p>
+            <p v-else-if="single" class="muted small">A group of {{ ownerName }}’s cards for sale & trade.</p>
+            <div v-if="!missingGroup" class="action-row start">
+              <router-link v-if="groupId" :to="basePath" class="small">← All cards</router-link>
+              <router-link v-else :to="'/collection/' + owner.profile.username" class="small">See the full collection →</router-link>
+              <QrShare :url="shareLink" :title="heading" :filename="shareFile" />
+              <template v-if="isMine && single && !editing">
+                <button type="button" class="btn ghost small" @click="startEdit">Rename</button>
+                <button type="button" class="btn ghost small" @click="removeGroup">Delete group</button>
+              </template>
+            </div>
           </div>
-          <div class="summary two">
+          <div v-if="!missingGroup" class="summary two">
             <div class="summary-tile"><span class="summary-value">{{ totals.listings }}</span><span class="summary-label">cards listed</span></div>
             <div class="summary-tile"><span class="summary-value">{{ totals.copies }}</span><span class="summary-label">copies available</span></div>
           </div>
         </section>
 
-        <div v-if="!totals.listings" class="empty">
-          <p>Nothing for sale right now. Check back soon!</p>
-          <p v-if="isMine" class="small">To list a card, open it in <router-link to="/manage">Manage</router-link> or in your collection and use “Sell this card”.</p>
+        <nav v-if="groups.length || isMine" class="group-chips" aria-label="Groups">
+          <router-link :to="basePath" class="group-chip" :class="{ active: !groupId }">All <span class="muted">{{ allCards.length }}</span></router-link>
+          <router-link
+            v-for="group in groups" :key="group.id"
+            :to="groupPath(group.id)"
+            class="group-chip"
+            :class="{ active: groupId === group.id }"
+          >{{ group.name }} <span class="muted">{{ group.count }}</span></router-link>
+          <router-link
+            v-if="groups.length && ungroupedCount"
+            :to="groupPath(ungrouped)"
+            class="group-chip"
+            :class="{ active: groupId === ungrouped }"
+          >Ungrouped <span class="muted">{{ ungroupedCount }}</span></router-link>
+          <form v-if="isMine" class="new-group" @submit.prevent="addGroup">
+            <input v-model="newGroup" type="text" :maxlength="nameMax" placeholder="New group, e.g. Binder A" aria-label="New group name" />
+            <button type="submit" class="btn ghost small">Add group</button>
+          </form>
+        </nav>
+
+        <div v-if="missingGroup" class="empty">
+          <h2>Group not found</h2>
+          <p>{{ isMine ? 'This group was deleted.' : 'This group doesn’t exist anymore.' }}</p>
+          <router-link :to="basePath" class="btn ghost">See all the cards</router-link>
+        </div>
+
+        <div v-else-if="!totals.listings" class="empty">
+          <p v-if="single">No cards in this group yet.</p>
+          <p v-else>Nothing for sale or trade right now. Check back soon!</p>
+          <p v-if="isMine && single" class="small">Open any of your cards and pick this group in “List this card”.</p>
+          <p v-else-if="isMine" class="small">To list a card, open it in <router-link to="/manage">Manage</router-link> or in your collection and use “List this card”.</p>
         </div>
 
         <template v-else>
@@ -43,6 +91,7 @@ export default /*html*/`
             :filters="filters"
             :sets="setOptions"
             :sorts="sorts"
+            show-mode
             v-model:sort="sort"
           />
 
