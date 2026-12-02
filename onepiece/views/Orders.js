@@ -3,14 +3,16 @@ import OrderCard from 'components/OrderCard.js';
 import template from 'templates/Orders.js';
 
 import { authStore, ordersStore } from 'store';
+import { notifyStore } from 'data/notify.js';
 
-// Received (I'm the seller) and My purchases (I'm the buyer).
+// Received (I'm the seller) and My purchases (I'm the buyer). The lists update live (store.js).
 export default {
   components: { MainHeader, OrderCard },
   data() {
     return {
       authStore,
       ordersStore,
+      notifyStore,
       tab: 'received',
       busy: '', // order id being updated
       error: '',
@@ -28,7 +30,12 @@ export default {
     },
   },
   created() {
-    if (this.authStore.uid) this.ordersStore.load();
+    // the listener is already running; only retry after an error
+    if (this.authStore.uid && this.ordersStore.status === 'error') this.ordersStore.load();
+  },
+  // the 'New' marks are for this visit
+  unmounted() {
+    this.ordersStore.fresh = {};
   },
   methods: {
     async act(order, status) {

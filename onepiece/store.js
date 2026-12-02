@@ -1,4 +1,4 @@
-import { reactive } from 'vue';
+import { reactive, watch } from 'vue';
 
 import {
   watchAuth,
@@ -10,7 +10,7 @@ import {
   getProfile,
   saveProfile,
   createOrders,
-  listOrders,
+  watchOrders,
   setOrderStatus,
 } from 'data/firebase.js';
 import { loadLocal, saveLocal, hasPending, setPending, newId } from 'data/storage.js';
@@ -19,7 +19,8 @@ import { SALE_DOC, emptySale, sanitizeSale, toItem, makeGroup, forMoney } from '
 import { CART_DOC, emptyCart, sanitizeCart, offerOf, toPrice } from 'data/cart.js';
 import { WANTED_DOC, emptyWanted, sanitizeWanted, makeList, newListId, toWantedItem } from 'data/wanted.js';
 import { loadMarket } from 'data/market.js';
-import { buildOrder } from 'data/orders.js';
+import { buildOrder, orderNotice } from 'data/orders.js';
+import { notifyStore, setAttention } from 'data/notify.js';
 import { sanitizeProfile } from 'data/profile.js';
 import { loadPublicDoc, forgetUser } from 'data/public.js';
 import { migrateLegacy } from 'data/migrate.js';
@@ -442,7 +443,6 @@ export const cartStore = syncedDoc(CART_DOC, emptyCart, sanitizeCart, {
     if (orders.length) {
       await createOrders(orders);
       orders.forEach(order => delete sellers[order.sellerUid]);
-      ordersStore.load();
     }
     this.data = { ...this.data, sellers };
     this.changed();
@@ -556,41 +556,91 @@ export const profileStore = reactive({
 // Orders
 // ---------------------------------------------------------------------------
 
+// Live: Firestore listeners on my orders (as seller and as buyer). Every change after the first
+// snapshot is compared with the status I knew, and new orders / answers become notifications.
+const orderWatch = {
+  token: null, // the current subscription (late callbacks of older ones are ignored)
+  stops: [],
+  known: { received: null, placed: null }, // list -> Map(id -> status); null until the first snapshot
+};
+
+function stopOrderWatch() {
+  orderWatch.stops.forEach(stop => stop());
+  orderWatch.stops = [];
+  orderWatch.token = null;
+  orderWatch.known = { received: null, placed: null };
+}
+
 export const ordersStore = reactive({
   received: [], // I'm the seller
   placed: [], // I'm the buyer
   status: 'idle',
   error: '',
+  fresh: {}, // id -> true: received orders that arrived while the app was open (Orders clears it)
 
   get pendingReceived() {
     return this.received.filter(order => order.status === 'pending').length;
   },
-  async load() {
+  watch() {
+    stopOrderWatch();
     const uid = authStore.uid;
+    this.error = '';
     if (!uid) {
       this.received = [];
       this.placed = [];
+      this.fresh = {};
       this.status = 'idle';
       return;
     }
     this.status = 'loading';
-    this.error = '';
-    try {
-      const [received, placed] = await Promise.all([listOrders('sellerUid', uid), listOrders('buyerUid', uid)]);
-      if (authStore.uid !== uid) return;
-      this.received = received;
-      this.placed = placed;
-      this.status = 'ready';
-    } catch (error) {
+    const token = {};
+    orderWatch.token = token;
+    const onError = error => {
+      if (orderWatch.token !== token) return;
       console.warn('[orders] could not load', error);
       this.error = error?.code === 'permission-denied'
         ? 'Firestore refused to list the orders (check the rules).'
         : 'Could not load the orders. Are you offline?';
       this.status = 'error';
+    };
+    for (const [list, field] of [['received', 'sellerUid'], ['placed', 'buyerUid']]) {
+      watchOrders(field, uid, orders => {
+        if (orderWatch.token === token) this.apply(list, orders);
+      }, onError)
+        .then(stop => (orderWatch.token === token ? orderWatch.stops.push(stop) : stop()))
+        .catch(onError);
     }
   },
+  // the Refresh button: subscribe again
+  load() {
+    this.watch();
+  },
+  // list: 'received' | 'placed', orders: the whole list from the listener
+  apply(list, orders) {
+    const known = orderWatch.known[list];
+    if (known) {
+      for (const order of orders) {
+        const notice = orderNotice(list, order, known.get(order.id));
+        if (!notice) continue;
+        notifyStore.push(notice);
+        if (list === 'received' && !known.has(order.id)) this.fresh = { ...this.fresh, [order.id]: true };
+      }
+    }
+    orderWatch.known[list] = new Map(orders.map(order => [order.id, order.status]));
+    this[list] = orders;
+    if (orderWatch.known.received && orderWatch.known.placed) this.status = 'ready';
+    this.error = '';
+  },
   async setStatus(order, status) {
-    await setOrderStatus(order.id, status);
+    // my own change must not notify me: the listener sees it right away (local write)
+    const lists = Object.values(orderWatch.known).filter(known => known?.has(order.id));
+    lists.forEach(known => known.set(order.id, status));
+    try {
+      await setOrderStatus(order.id, status);
+    } catch (error) {
+      lists.forEach(known => known.set(order.id, order.status));
+      throw error;
+    }
     const update = list => list.map(item => (item.id === order.id ? { ...item, status, updatedAt: new Date() } : item));
     this.received = update(this.received);
     this.placed = update(this.placed);
@@ -695,8 +745,11 @@ export const displayStore = reactive({
 function bindUser(uid) {
   STORES.forEach(store => store.bind(uid));
   profileStore.load();
-  ordersStore.load();
+  ordersStore.watch();
 }
+
+// pending orders to review: on the tab title and the installed app's icon
+watch(() => ordersStore.pendingReceived, count => setAttention(count), { immediate: true });
 
 window.addEventListener('online', flushAll);
 window.addEventListener('beforeunload', event => {

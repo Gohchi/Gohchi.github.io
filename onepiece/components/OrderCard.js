@@ -8,6 +8,7 @@ export default {
     order: { type: Object, required: true },
     role: { type: String, required: true },
     busy: Boolean,
+    isNew: Boolean, // arrived while the app was open
   },
   emits: ['action'],
   computed: {
@@ -55,7 +56,7 @@ export default {
     },
   },
   template: /*html*/`
-    <article class="order-card" :class="'status-' + order.status">
+    <article class="order-card" :class="['status-' + order.status, { 'is-new': isNew }]">
       <header class="order-head">
         <div>
           <p class="order-party">
@@ -67,6 +68,7 @@ export default {
           <p class="muted small">{{ date }}</p>
         </div>
         <div class="order-pills">
+          <span v-if="isNew" class="new-pill">New</span>
           <span v-if="kind !== 'buy'" class="kind-pill" :data-kind="kind">{{ kindLabel }}</span>
           <span class="status-pill" :class="order.status" :title="hint">{{ statusLabel(order.status) }}</span>
         </div>

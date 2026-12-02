@@ -1,3 +1,4 @@
+import NotificationToasts from 'components/NotificationToasts.js';
 import { authStore, profileStore, cartStore, ordersStore, saveStatus } from 'store';
 
 const SAVE_LABELS = {
@@ -11,6 +12,7 @@ const SAVE_LABELS = {
 // Desktop: links inline. Phone: a menu button in the corner opens the links,
 // the profile and "Sign out" as a list.
 export default {
+  components: { NotificationToasts },
   props: {
     subtitle: String,
   },
@@ -128,6 +130,8 @@ export default {
         </div>
       </div>
       <p v-if="authStore.error" class="auth-error" role="alert">{{ authStore.error }}</p>
+      <!-- order notifications (every page has this header) -->
+      <Teleport to="body"><NotificationToasts /></Teleport>
     </header>
   `,
 };
