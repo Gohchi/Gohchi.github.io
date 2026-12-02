@@ -179,3 +179,7 @@ export function sortCards(cards, key) {
 
 export const formatPrice = value =>
   value == null || value === '' ? '—' : `$${Number(value).toFixed(2)}`;
+
+// quantity colors: 1, 2, 3, 4 (a full playset) and 5+ (extras, all look the same)
+export const QTY_LEVELS = 5;
+export const qtyLevel = q => Math.max(0, Math.min(QTY_LEVELS, Math.round(Number(q) || 0)));

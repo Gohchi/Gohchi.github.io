@@ -2,6 +2,7 @@ import {
   COLORS, RARITIES, TYPES, ATTRIBUTES, RANGE_FIELDS, SORTS,
   filtersActive, clearedFilters,
 } from 'data/cards.js';
+import { displayStore } from 'store';
 
 // Search + filter bar. Mutates the `filters` object it receives (reactive in the parent).
 // "More filters" shows attribute + one min/max pair per key of filters.ranges.
@@ -22,6 +23,7 @@ export default {
       types: TYPES,
       attributes: ATTRIBUTES,
       showMore: false,
+      displayStore,
     };
   },
   computed: {
@@ -89,6 +91,12 @@ export default {
           @click="showMore = !showMore"
         >{{ showMore ? 'Fewer filters' : 'More filters' }}<template v-if="moreCount"> ({{ moreCount }})</template></button>
         <button v-if="active" type="button" class="btn ghost small" @click="clear">Clear</button>
+        <div class="segmented qty-view" role="group" aria-label="How to show copies">
+          <button type="button" :class="{ on: displayStore.qtyView === 'badge' }" :aria-pressed="displayStore.qtyView === 'badge'" title="Show the number of copies" @click="displayStore.setQtyView('badge')">×2</button>
+          <button type="button" :class="{ on: displayStore.qtyView === 'stack' }" :aria-pressed="displayStore.qtyView === 'stack'" title="Pile the copies" @click="displayStore.setQtyView('stack')">
+            <span class="stack-icon" aria-hidden="true"></span>Stack
+          </button>
+        </div>
       </div>
 
       <div v-if="hasMore && showMore" class="more-filters">

@@ -1,5 +1,11 @@
+import { displayStore } from 'store';
+import { qtyLevel, QTY_LEVELS } from 'data/cards.js';
+
 // One card in a grid. View mode: image + qty badge. Editable: also -/+ controls,
 // and cards you don't own yet are dimmed.
+//
+// Copies show as a colored badge (×1…×4, ×5+ share a color) or, with the "Stack" view
+// (displayStore.qtyView), as the card piled diagonally once per copy (up to 5).
 export default {
   props: {
     card: { type: Object, required: true },
@@ -11,16 +17,42 @@ export default {
     caption: String, // extra line under the name (e.g. "3 sellers")
   },
   emits: ['open', 'change'],
+  data() {
+    return { displayStore };
+  },
+  computed: {
+    level() {
+      return qtyLevel(this.qty);
+    },
+    stacked() {
+      return this.displayStore.qtyView === 'stack';
+    },
+    // copies drawn behind the card
+    layers() {
+      return this.stacked ? Math.max(0, this.level - 1) : 0;
+    },
+    label() {
+      return `Open ${this.card.name} ${this.card.code}${this.qty > 0 ? `, ${this.qty} ${this.qty === 1 ? 'copy' : 'copies'}` : ''}`;
+    },
+  },
   template: /*html*/`
-    <article class="card-tile" :class="{ missing: editable && !qty, owned: qty > 0 }">
-      <button type="button" class="card-image" @click="$emit('open', card)" :aria-label="'Open ' + card.name + ' ' + card.code">
-        <img :src="card.image" :alt="card.name" loading="lazy" decoding="async" width="300" height="419" />
-        <span v-if="qty > 0" class="qty-badge">×{{ qty }}</span>
-        <span class="rarity-badge" :data-rarity="card.rarity">{{ card.rarity }}</span>
-        <span v-if="priceTag" class="price-tag">{{ priceTag }}</span>
-        <span v-if="demand > 0" class="demand-badge" :title="demand + (demand === 1 ? ' collector is' : ' collectors are') + ' looking for this'">♥ {{ demand }}</span>
-        <span v-if="wanted" class="wanted-badge" title="On your “looking for” list">★</span>
-      </button>
+    <article class="card-tile" :class="{ missing: editable && !qty, owned: qty > 0, stacked }">
+      <div class="card-stack" :style="{ '--max-layers': ${QTY_LEVELS - 1} }">
+        <img
+          v-for="n in layers" :key="n"
+          class="stack-layer"
+          :style="{ '--i': layers - n + 1 }"
+          :src="card.image" alt="" aria-hidden="true" loading="lazy" decoding="async" width="300" height="419"
+        />
+        <button type="button" class="card-image" @click="$emit('open', card)" :aria-label="label">
+          <img :src="card.image" :alt="card.name" loading="lazy" decoding="async" width="300" height="419" />
+          <span v-if="qty > 0 && !stacked" class="qty-badge" :data-qty="level">×{{ qty }}</span>
+          <span class="rarity-badge" :data-rarity="card.rarity">{{ card.rarity }}</span>
+          <span v-if="priceTag" class="price-tag">{{ priceTag }}</span>
+          <span v-if="demand > 0" class="demand-badge" :title="demand + (demand === 1 ? ' collector is' : ' collectors are') + ' looking for this'">♥ {{ demand }}</span>
+          <span v-if="wanted" class="wanted-badge" title="On your “looking for” list">★</span>
+        </button>
+      </div>
       <div class="card-meta">
         <span class="card-name" :title="card.name">{{ card.name }}</span>
         <span class="card-code">{{ card.id }}</span>

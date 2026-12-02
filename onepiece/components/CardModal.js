@@ -3,7 +3,7 @@ import OfferList from 'components/OfferList.js';
 import WantedBox from 'components/WantedBox.js';
 import { authStore, saleStore, marketStore } from 'store';
 import { getSourceCards } from 'data/optcg-api.js';
-import { fromApi, colorList, COLOR_HEX, formatPrice } from 'data/cards.js';
+import { fromApi, colorList, COLOR_HEX, formatPrice, qtyLevel } from 'data/cards.js';
 import { conditionLabel } from 'data/sale.js';
 
 // Big image + details. The collection doc only keeps a few fields, so the full card
@@ -88,6 +88,7 @@ export default {
     document.removeEventListener('keydown', this.onKey);
   },
   methods: {
+    qtyLevel,
     formatPrice,
     conditionLabel,
     close() {
@@ -156,11 +157,11 @@ export default {
           <div class="modal-qty">
             <template v-if="editable">
               <button type="button" class="qty-btn" :disabled="!qty" @click="$emit('change', details, qty - 1)" aria-label="Remove one">−</button>
-              <span class="qty-value big">{{ qty }}</span>
+              <span class="qty-value big" :data-qty="qtyLevel(qty)">{{ qty }}</span>
               <button type="button" class="qty-btn add" @click="$emit('change', details, qty + 1)" aria-label="Add one">+</button>
               <span class="muted small">in collection</span>
             </template>
-            <span v-else-if="qty" class="owned-pill">Owned ×{{ qty }}</span>
+            <span v-else-if="qty" class="owned-pill" :data-qty="qtyLevel(qty)">Owned ×{{ qty }}</span>
           </div>
 
           <SaleForm

@@ -586,6 +586,36 @@ export const marketStore = reactive({
 });
 
 // ---------------------------------------------------------------------------
+// Display preferences (this browser only)
+// ---------------------------------------------------------------------------
+
+const QTY_VIEW_KEY = 'optcg-qty-view';
+const QTY_VIEWS = ['badge', 'stack'];
+
+function loadQtyView() {
+  try {
+    const value = localStorage.getItem(QTY_VIEW_KEY);
+    return QTY_VIEWS.includes(value) ? value : 'badge';
+  } catch {
+    return 'badge';
+  }
+}
+
+// how copies show on a tile: 'badge' (×3) or 'stack' (cards piled diagonally)
+export const displayStore = reactive({
+  qtyView: loadQtyView(),
+  setQtyView(view) {
+    if (!QTY_VIEWS.includes(view)) return;
+    this.qtyView = view;
+    try {
+      localStorage.setItem(QTY_VIEW_KEY, view);
+    } catch {
+      // private mode: just for this visit
+    }
+  },
+});
+
+// ---------------------------------------------------------------------------
 
 function bindUser(uid) {
   STORES.forEach(store => store.bind(uid));

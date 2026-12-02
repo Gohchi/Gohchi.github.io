@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onepiece-store-v1.3';
+const CACHE_NAME = 'onepiece-store-v1.4';
 const CACHE_ASSETS = [
   '/common.js',
   '/onepiece/',
