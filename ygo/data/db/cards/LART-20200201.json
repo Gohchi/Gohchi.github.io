@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN014_UR_41420027",
+  "code": "LART-EN014",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 41420027,
+  "name": "Solemn Judgment",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Counter",
+  "attribute": null,
+  "archetype": "Solemn",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When a monster(s) would be Summoned, OR a Spell/Trap Card is activated: Pay half your LP; negate the Summon or activation, and if you do, destroy that card."
+ }
+]

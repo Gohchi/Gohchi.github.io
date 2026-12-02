@@ -1,0 +1,23 @@
+[
+ {
+  "id": "ROTD-ENSP1_UR_50354944",
+  "code": "ROTD-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 8.43,
+  "passcode": 50354944,
+  "name": "Gaia the Fierce Knight Origin",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "EARTH",
+  "archetype": "Gaia The Fierce Knight",
+  "level": 4,
+  "atk": 1600,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card can be treated as 2 Tributes for the Tribute Summon of a Warrior monster. You can only use each of the following effects of \"Gaia the Fierce Knight Origin\" once per turn. You can send 1 Level 5 or higher monster from your hand to the GY; Special Summon this card from your hand. During the Battle Phase (Quick Effect): You can banish this card from your GY, then target 1 monster on the field whose current ATK is different from its original ATK; its ATK becomes its original ATK."
+ }
+]

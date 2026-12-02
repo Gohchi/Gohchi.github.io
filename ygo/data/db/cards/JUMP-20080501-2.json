@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN024_UR_39439590",
+  "code": "JUMP-EN024",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 3.81,
+  "passcode": 39439590,
+  "name": "Cyber Dinosaur",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 7,
+  "atk": 2500,
+  "def": 1900,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When your opponent Special Summons a monster from their hand (except during the Damage Step): You can Special Summon this card from your hand."
+ }
+]

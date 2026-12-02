@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DPCT-EN001_UR_26701483",
+  "code": "DPCT-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 3.63,
+  "passcode": 26701483,
+  "name": "Card Ejector",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 3,
+  "atk": 400,
+  "def": 400,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Once per turn: You can target 1 card in your opponent's Graveyard; banish that target."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SJCS-EN004_UR_57728570",
+  "code": "SJCS-EN004",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 115033.33,
+  "passcode": 57728570,
+  "name": "Crush Card Virus",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Tribute 1 DARK monster with 1000 or less ATK; your opponent takes no damage until the end of the next turn after this card resolves, also, you look at your opponent's hand and all monsters they control, and if you do, destroy the monsters among them with 1500 or more ATK, then your opponent can destroy up to 3 monsters with 1500 or more ATK in their Deck."
+ }
+]

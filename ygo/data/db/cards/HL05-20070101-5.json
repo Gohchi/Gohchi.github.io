@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL05-EN006_UPR_73915051",
+  "code": "HL05-EN006",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 19.27,
+  "passcode": 73915051,
+  "name": "Scapegoat",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Quick-Play",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Special Summon 4 \"Sheep Tokens\" (Beast/EARTH/Level 1/ATK 0/DEF 0) in Defense Position. They cannot be Tributed for a Tribute Summon. You cannot Summon other monsters the turn you activate this card (but you can Normal Set)."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SP02-EN004_UR_62271284",
+  "code": "SP02-EN004",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 13.73,
+  "passcode": 62271284,
+  "name": "Justi-Break",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Activate only when your opponent declares an attack against a face-up Normal Monster you control. Destroy all monsters on the field, except face-up Attack Position Normal Monsters."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN017_UR_21208154",
+  "code": "JUMP-EN017",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 9.79,
+  "passcode": 21208154,
+  "name": "The Wicked Avatar",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Wicked God",
+  "level": 10,
+  "atk": -1,
+  "def": -1,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card cannot be Special Summoned. This card cannot be Normal Summoned or Set except by Tributing 3 monsters. Your opponent cannot activate Spell or Trap Cards until the end of their 2nd turn after this card is Normal Summoned. The ATK and DEF of this card are each 100 points higher than the highest face-up monster's ATK on the field (except \"The Wicked Avatar\")."
+ }
+]

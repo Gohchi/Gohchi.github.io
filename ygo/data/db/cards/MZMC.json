@@ -1,0 +1,23 @@
+[
+ {
+  "id": "MZMC-EN000_StR_32491822",
+  "code": "MZMC-EN000",
+  "rarity": "Starlight Rare",
+  "rarityCode": "StR",
+  "price": null,
+  "passcode": 32491822,
+  "name": "Hamon, Lord of Striking Thunder",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Thunder",
+  "attribute": "LIGHT",
+  "archetype": "Sacred Beast",
+  "level": 10,
+  "atk": 4000,
+  "def": 4000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by sending 3 face-up Continuous Spell Cards you control to the Graveyard, and cannot be Special Summoned by other ways. If this card destroys an opponent's monster by battle and sends it to the Graveyard: Inflict 1000 damage to your opponent. While this card is in face-up Defense Position, monsters your opponent controls cannot target monsters for attacks, except this one."
+ }
+]

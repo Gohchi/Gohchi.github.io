@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL05-EN004_UPR_87621407",
+  "code": "HL05-EN004",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 19.5,
+  "passcode": 87621407,
+  "name": "Dekoichi the Battlechanted Locomotive",
+  "type": "Flip Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 4,
+  "atk": 1400,
+  "def": 1000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "FLIP: Draw 1 card, then draw 1 additional card for each face-up \"Bokoichi the Freightening Car\" you control."
+ }
+]

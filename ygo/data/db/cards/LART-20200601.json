@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN016_UR_81439173",
+  "code": "LART-EN016",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 81439173,
+  "name": "Foolish Burial",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Send 1 monster from your Deck to the GY."
+ }
+]

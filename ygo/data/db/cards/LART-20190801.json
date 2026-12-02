@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN012_UR_82732705",
+  "code": "LART-EN012",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 82732705,
+  "name": "Skill Drain",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Continuous",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Activate by paying 1000 LP. Negate the effects of all face-up monsters while they are face-up on the field (but their effects can still be activated)."
+ }
+]

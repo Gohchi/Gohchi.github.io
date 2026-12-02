@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LIOV-ENSP1_UR_70389815",
+  "code": "LIOV-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 14.75,
+  "passcode": 70389815,
+  "name": "Amazing Time Ticket",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Quick-Play",
+  "attribute": null,
+  "archetype": "Amazement",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Pay 800 LP; apply this effect, depending whose turn it is.\r\n● Your turn: Add 1 \"Amazement\" card from your Deck to your hand.\r\n● Your opponent's turn: Set 1 \"Attraction\" Trap directly from your Deck. It can be activated this turn.\r\nYou can only activate 1 \"Amazing Time Ticket\" per turn."
+ }
+]

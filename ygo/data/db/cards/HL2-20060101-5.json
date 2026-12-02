@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL2-EN006_UPR_66788016",
+  "code": "HL2-EN006",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 13.08,
+  "passcode": 66788016,
+  "name": "Fissure",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied)."
+ }
+]

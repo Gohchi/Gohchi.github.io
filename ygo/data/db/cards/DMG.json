@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DMG-001_ScR_98502113",
+  "code": "DMG-001",
+  "rarity": "Secret Rare",
+  "rarityCode": "ScR",
+  "price": 92.62,
+  "passcode": 98502113,
+  "name": "Dark Paladin",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Spellcaster",
+  "attribute": "DARK",
+  "archetype": "Dark Magician",
+  "level": 8,
+  "atk": 2900,
+  "def": 2400,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "\"Dark Magician\" + \"Buster Blader\"\r\nMust be Fusion Summoned. When a Spell Card is activated (Quick Effect): You can discard 1 card; negate the activation, and if you do, destroy it. This card must be face-up on the field to activate and to resolve this effect. Gains 500 ATK for each Dragon monster on the field and in the GY."
+ }
+]

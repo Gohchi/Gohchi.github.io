@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL07-EN006_UPR_13839120",
+  "code": "HL07-EN006",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 14.62,
+  "passcode": 13839120,
+  "name": "Yellow Gadget",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "EARTH",
+  "archetype": "Gadget",
+  "level": 4,
+  "atk": 1200,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is Normal or Special Summoned: You can add 1 \"Green Gadget\" from your Deck to your hand."
+ }
+]

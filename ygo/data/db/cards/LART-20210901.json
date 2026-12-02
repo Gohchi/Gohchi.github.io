@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN039_UR_69140098",
+  "code": "LART-EN039",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 69140098,
+  "name": "Gemini Elf",
+  "type": "Normal Monster",
+  "frameType": "normal",
+  "race": "Spellcaster",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 4,
+  "atk": 1900,
+  "def": 900,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Elf twins that alternate their attacks."
+ }
+]

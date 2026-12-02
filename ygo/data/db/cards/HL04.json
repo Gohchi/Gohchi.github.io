@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL04-EN001_UPR_74131780",
+  "code": "HL04-EN001",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 12.14,
+  "passcode": 74131780,
+  "name": "Exiled Force",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 4,
+  "atk": 1000,
+  "def": 1000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "You can Tribute this card to target 1 monster on the field; destroy that target."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "OPTP-EN002_UR_77585513",
+  "code": "OPTP-EN002",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 219.41,
+  "passcode": 77585513,
+  "name": "Jinzo",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "DARK",
+  "archetype": "Jinzo",
+  "level": 6,
+  "atk": 2400,
+  "def": 1500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Trap Cards, and their effects on the field, cannot be activated. Negate all Trap effects on the field."
+ }
+]

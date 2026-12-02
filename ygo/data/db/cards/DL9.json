@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DL9-EN001_SR_90330453",
+  "code": "DL9-EN001",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 13.54,
+  "passcode": 90330453,
+  "name": "Last Day of Witch",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Destroy all face-up Spellcaster-Type monsters on the field."
+ }
+]

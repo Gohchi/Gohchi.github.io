@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN025_UR_13893596",
+  "code": "JUMP-EN025",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 49,
+  "passcode": 13893596,
+  "name": "Exodius the Ultimate Forbidden Lord",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "DARK",
+  "archetype": "Exodia",
+  "level": 10,
+  "atk": -1,
+  "def": 0,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by shuffling all monsters in your Graveyard into the Deck, and cannot be Special Summoned by other ways. When this card declares an attack: Send 1 monster from your hand or Deck to the Graveyard. This card gains 1000 ATK for each Normal Monster in your Graveyard. If this face-up card would leave the field, banish it instead. If there are 5 different \"Forbidden One\" cards in your Graveyard that were sent there by this card's effect, you win the Duel."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DL8-EN001_SR_21323861",
+  "code": "DL8-EN001",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 3.93,
+  "passcode": 21323861,
+  "name": "Acid Rain",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Destroy all face-up Machine-Type monsters on the field."
+ }
+]

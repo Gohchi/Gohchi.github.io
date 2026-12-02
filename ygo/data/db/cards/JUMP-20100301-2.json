@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN038_UR_33093439",
+  "code": "JUMP-EN038",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 3.82,
+  "passcode": 33093439,
+  "name": "Cyber Eltanin",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 10,
+  "atk": -1,
+  "def": -1,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing all LIGHT Machine monsters from your field and GY. This card's ATK/DEF become the number of monsters banished for its Special Summon x 500. If this card is Special Summoned: Send all other face-up monsters on the field to the GY."
+ }
+]

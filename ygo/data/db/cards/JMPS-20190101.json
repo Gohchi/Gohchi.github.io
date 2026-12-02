@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JMPS-EN008_UR_40044918",
+  "code": "JMPS-EN008",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 7.8,
+  "passcode": 40044918,
+  "name": "Elemental HERO Stratos",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "WIND",
+  "archetype": "Elemental HERO",
+  "level": 4,
+  "atk": 1800,
+  "def": 300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is Normal or Special Summoned: You can activate 1 of these effects.\r\n● Destroy Spells/Traps on the field, up to the number of \"HERO\" monsters you control, except this card.\r\n● Add 1 \"HERO\" monster from your Deck to your hand."
+ }
+]

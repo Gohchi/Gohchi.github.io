@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SHVI-ENSP1_UR_23220863",
+  "code": "SHVI-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 4.01,
+  "passcode": 23220863,
+  "name": "Magical Cavalry of Cxulub",
+  "type": "Pendulum Effect Monster",
+  "frameType": "effect_pendulum",
+  "race": "Dinosaur",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 4,
+  "atk": 1500,
+  "def": 1800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": 3,
+  "desc": "This card is unaffected by monsters' activated effects, except Pendulum Monsters'."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "ABPF-ENSP1_UR_3381441",
+  "code": "ABPF-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 8.78,
+  "passcode": 3381441,
+  "name": "Gravekeeper's Priestess",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "DARK",
+  "archetype": "Gravekeeper's",
+  "level": 3,
+  "atk": 1000,
+  "def": 1500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "While there is no face-up Field Spell, the field is treated as \"Necrovalley\". All \"Gravekeeper's\" monsters on the field gain 200 ATK/DEF."
+ }
+]

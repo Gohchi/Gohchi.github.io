@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN067_UR_68371799",
+  "code": "JUMP-EN067",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 4.46,
+  "passcode": 68371799,
+  "name": "Archfiend Commander",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Archfiend",
+  "level": 6,
+  "atk": 2500,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If you control an \"Archfiend\" card, you can Special Summon this card (from your hand), but it cannot attack this turn. You can only Special Summon \"Archfiend Commander\" once per turn this way. When Special Summoned this way: Target 1 \"Archfiend\" card you control; destroy that target. When this card is Tribute Summoned: You can target 1 Level 6 \"Archfiend\" monster in your Graveyard; Special Summon that target in face-up Defense Position."
+ }
+]

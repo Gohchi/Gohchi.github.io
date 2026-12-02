@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DUEA-ENSP1_UR_21970285",
+  "code": "DUEA-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 2.71,
+  "passcode": 21970285,
+  "name": "Dragon Horn Hunter",
+  "type": "Pendulum Normal Monster",
+  "frameType": "normal_pendulum",
+  "race": "Warrior",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 6,
+  "atk": 2300,
+  "def": 1000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": 3,
+  "desc": "[ Pendulum Effect ] \nAll Normal Monsters gain 200 ATK. You take no battle damage from battles involving Normal Monsters you control.\n\n[ Monster Effect ] \n''The horns were needed to prepare a medicine for her village, suffering from a plague. Unknown to her, the dragons burned and trampled her village, once displaced from their den.''"
+ }
+]

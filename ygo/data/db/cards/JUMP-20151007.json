@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN074_UR_72378329",
+  "code": "JUMP-EN074",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 5.48,
+  "passcode": 72378329,
+  "name": "Beast-Eyes Pendulum Dragon",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Dragon",
+  "attribute": "EARTH",
+  "archetype": "Pendulum Dragon",
+  "level": 8,
+  "atk": 3000,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 DARK Dragon-Type monster + 1 Beast-Type monster\nMust be either Fusion Summoned, or Special Summoned by Tributing the above cards you control (in which case you do not use \"Polymerization\"), and cannot be Special Summoned by other ways. If this card destroys a monster by battle: Inflict damage to your opponent equal to the original ATK of the Beast-Type Fusion Material used for this card's Summon."
+ }
+]

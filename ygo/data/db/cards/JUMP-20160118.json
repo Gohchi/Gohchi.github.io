@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN075_UR_52085072",
+  "code": "JUMP-EN075",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 16.09,
+  "passcode": 52085072,
+  "name": "Dystopia the Despondent",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 12,
+  "atk": 5000,
+  "def": 5000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand or Graveyard) by sending 4 face-up Level 1 monsters you control to the Graveyard, and cannot be Special Summoned by other ways. Other monsters you control cannot attack. During either player's Battle Step, once per battle involving this card: You can banish 1 Level 1 monster from your Graveyard; until the end of the Damage Step, this card is unaffected by other cards' effects, also it cannot be destroyed by battle."
+ }
+]

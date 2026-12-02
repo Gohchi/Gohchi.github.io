@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN016_UR_57793869",
+  "code": "JUMP-EN016",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 8.77,
+  "passcode": 57793869,
+  "name": "The Wicked Eraser",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Wicked God",
+  "level": 10,
+  "atk": -1,
+  "def": -1,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card cannot be Special Summoned. This card cannot be Normal Summoned or Set except by Tributing 3 monsters. The ATK and DEF of this card are each equal to the number of cards your opponent controls x 1000. When this card is destroyed and sent to the Graveyard, destroy all cards on the field. During your Main Phase, you can destroy this card."
+ }
+]

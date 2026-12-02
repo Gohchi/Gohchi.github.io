@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN015_UR_30068120",
+  "code": "LART-EN015",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 30068120,
+  "name": "Edge Imp Sabres",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Edge Imp",
+  "level": 3,
+  "atk": 1200,
+  "def": 800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If this card is in your GY: You can place 1 card from your hand on the top of the Deck; Special Summon this card in Defense Position. You can only use this effect of \"Edge Imp Sabres\" once per turn."
+ }
+]

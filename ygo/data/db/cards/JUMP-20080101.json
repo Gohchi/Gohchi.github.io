@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN018_UR_62180201",
+  "code": "JUMP-EN018",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 13.97,
+  "passcode": 62180201,
+  "name": "The Wicked Dreadroot",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Wicked God",
+  "level": 10,
+  "atk": 4000,
+  "def": 4000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card cannot be Special Summoned. This card cannot be Normal Summoned or Set except by Tributing 3 monsters. Halve the ATK and DEF of all monsters on the field, except this card."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN078_UR_89870349",
+  "code": "JUMP-EN078",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 74.73,
+  "passcode": 89870349,
+  "name": "Masked HERO Blast",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Warrior",
+  "attribute": "WIND",
+  "archetype": "Masked HERO",
+  "level": 6,
+  "atk": 2200,
+  "def": 1800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Must be Special Summoned with \"Mask Change\". If this card is Special Summoned: You can target 1 face-up monster your opponent controls; its ATK becomes half its current ATK. Once per turn (Quick Effect): You can pay 500 LP, then target 1 Spell/Trap your opponent controls; return it to the hand."
+ }
+]

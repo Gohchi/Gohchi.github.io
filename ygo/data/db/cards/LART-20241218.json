@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN074_UR_83764719",
+  "code": "LART-EN074",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 83764719,
+  "name": "Monster Reborn",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Target 1 monster in either GY; Special Summon it."
+ }
+]

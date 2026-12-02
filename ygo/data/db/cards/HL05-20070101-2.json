@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL05-EN003_UPR_95326659",
+  "code": "HL05-EN003",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 12.8,
+  "passcode": 95326659,
+  "name": "Crystal Beacon",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": "Crystal Beast",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Special Summon 1 \"Crystal Beast\" monster from your Deck. You must have 2 or more \"Crystal Beast\" cards in your Spell & Trap Card Zone to activate and to resolve this effect."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "AC19-EN024_UR_69181753",
+  "code": "AC19-EN024",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 6.5,
+  "passcode": 69181753,
+  "name": "Performapal Kuribohble",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Performapal",
+  "level": 1,
+  "atk": 300,
+  "def": 200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand, and if you do, change the attack target to this card, and proceed to damage calculation. If you would take battle damage from that battle, you gain that much LP instead."
+ }
+]

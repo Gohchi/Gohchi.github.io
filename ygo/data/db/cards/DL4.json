@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DL4-001_SR_46700124",
+  "code": "DL4-001",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 4.74,
+  "passcode": 46700124,
+  "name": "Machine King",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 6,
+  "atk": 2200,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card gains 100 ATK for each Machine-Type monster on the field."
+ }
+]

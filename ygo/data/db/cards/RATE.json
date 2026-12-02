@@ -1,0 +1,23 @@
+[
+ {
+  "id": "RATE-ENSP1_UR_22829942",
+  "code": "RATE-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 7.5,
+  "passcode": 22829942,
+  "name": "Fusion Recycling Plant",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Field",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Once per turn: You can discard 1 card; add 1 \"Polymerization\" from your Deck or GY to your hand. Once per turn, during the End Phase: You can target 1 monster in your GY that was used as a Fusion Material for a Fusion Summon this turn; add it to your hand."
+ }
+]

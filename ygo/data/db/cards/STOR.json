@@ -1,0 +1,23 @@
+[
+ {
+  "id": "STOR-ENSP1_UR_25373678",
+  "code": "STOR-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 7.43,
+  "passcode": 25373678,
+  "name": "Vortex the Whirlwind",
+  "type": "Synchro Monster",
+  "frameType": "synchro",
+  "race": "Winged Beast",
+  "attribute": "WIND",
+  "archetype": null,
+  "level": 5,
+  "atk": 2100,
+  "def": 700,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 Tuner + 1 or more non-Tuner Winged Beast-Type monsters\nWhen this card is destroyed by battle and sent to the Graveyard, you can Special Summon 1 Level 4 or lower Winged Beast-Type monster from your Deck."
+ }
+]

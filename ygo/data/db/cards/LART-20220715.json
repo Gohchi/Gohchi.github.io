@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN049_UR_77235086",
+  "code": "LART-EN049",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 77235086,
+  "name": "Cyber Angel Benten",
+  "type": "Ritual Effect Monster",
+  "frameType": "ritual",
+  "race": "Fairy",
+  "attribute": "LIGHT",
+  "archetype": "Cyber Angel",
+  "level": 6,
+  "atk": 1800,
+  "def": 1500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "You can Ritual Summon this card with \"Machine Angel Ritual\". If this card destroys a monster by battle and sends it to the GY: Inflict damage to your opponent equal to that monster's original DEF in the GY. If this card is Tributed: You can add 1 LIGHT Fairy monster from your Deck to your hand."
+ }
+]

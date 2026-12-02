@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL05-EN001_UPR_32710364",
+  "code": "HL05-EN001",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 154.94,
+  "passcode": 32710364,
+  "name": "Crystal Beast Ruby Carbuncle",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fairy",
+  "attribute": "LIGHT",
+  "archetype": "Crystal Beast",
+  "level": 3,
+  "atk": 300,
+  "def": 300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is Special Summoned: You can Special Summon as many \"Crystal Beast\" Monster Cards as possible from your Spell & Trap Zones. If this face-up card is destroyed in a Monster Zone, you can place it face-up in your Spell & Trap Zone as a Continuous Spell, instead of sending it to the GY."
+ }
+]

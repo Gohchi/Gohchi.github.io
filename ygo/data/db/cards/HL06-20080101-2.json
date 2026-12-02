@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL06-EN004_UPR_32807846",
+  "code": "HL06-EN004",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 30.3,
+  "passcode": 32807846,
+  "name": "Reinforcement of the Army",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Add 1 Level 4 or lower Warrior monster from your Deck to your hand."
+ }
+]

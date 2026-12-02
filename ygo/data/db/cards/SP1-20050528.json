@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SP1-EN002_UR_29654737",
+  "code": "SP1-EN002",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 6.94,
+  "passcode": 29654737,
+  "name": "Amazoness Chain Master",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "EARTH",
+  "archetype": "Amazoness",
+  "level": 4,
+  "atk": 1500,
+  "def": 1300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is destroyed by battle and sent to the GY: You can pay 1500 LP; look at your opponent's hand, then add 1 monster from their hand to your hand."
+ }
+]

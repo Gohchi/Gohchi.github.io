@@ -1,0 +1,23 @@
+[
+ {
+  "id": "PRIO-ENPL1_SFR_47741109",
+  "code": "PRIO-ENPL1",
+  "rarity": "Starfoil Rare",
+  "rarityCode": "SFR",
+  "price": 6.16,
+  "passcode": 47741109,
+  "name": "Sylvan Snapdrassinagon",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Plant",
+  "attribute": "DARK",
+  "archetype": "Sylvan",
+  "level": 1,
+  "atk": 900,
+  "def": 400,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If this card is sent from the field or the hand to the Graveyard: You can excavate the top card of your Deck, and if it is a Plant-Type monster, send it to the Graveyard. Otherwise, place it on the bottom of your Deck. If this card is excavated from the Deck and sent to the Graveyard by a card effect: You can excavate the top card of your Deck, and if it is a Plant-Type monster, send it to the Graveyard. Otherwise, place it on the bottom of your Deck."
+ }
+]

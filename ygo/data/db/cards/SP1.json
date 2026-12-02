@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SP1-EN001_UR_80316585",
+  "code": "SP1-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 19.61,
+  "passcode": 80316585,
+  "name": "Cyber Harpie Lady",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Winged Beast",
+  "attribute": "WIND",
+  "archetype": "Harpie",
+  "level": 4,
+  "atk": 1800,
+  "def": 1300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "(This card's name is always treated as \"Harpie Lady\".)"
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SDSC-ENSE1_UR_80304126",
+  "code": "SDSC-ENSE1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 80304126,
+  "name": "Magician's Valkyria",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 4,
+  "atk": 1600,
+  "def": 1800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Monsters your opponent controls cannot target face-up Spellcaster-Type monsters for attacks, except this one."
+ }
+]

@@ -1,0 +1,55 @@
+[
+ {
+  "id": "2017-EN001_EScR_662853",
+  "code": "2017-EN001",
+  "rarity": "Extra Secret",
+  "rarityCode": "EScR",
+  "price": null,
+  "passcode": 662853,
+  "name": "Sanctity of Dragon",
+  "type": "Link Monster",
+  "frameType": "link",
+  "race": "Dragon",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 0,
+  "atk": 3000,
+  "def": null,
+  "linkval": 5,
+  "linkmarkers": [
+   "Left",
+   "Right",
+   "Bottom-Left",
+   "Bottom",
+   "Bottom-Right"
+  ],
+  "scale": null,
+  "desc": "3+ Dragon Effect Monsters\nMust be Link Summoned. If this Extra Linked card attacks your opponent directly and reduces their LP to 0, you win the Match."
+ },
+ {
+  "id": "2017-EN002_EScR_662857",
+  "code": "2017-EN002",
+  "rarity": "Extra Secret",
+  "rarityCode": "EScR",
+  "price": null,
+  "passcode": 662857,
+  "name": "Iron Knight of Revolution",
+  "type": "Link Monster",
+  "frameType": "link",
+  "race": "Machine",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 0,
+  "atk": 2400,
+  "def": null,
+  "linkval": 4,
+  "linkmarkers": [
+   "Top",
+   "Left",
+   "Right",
+   "Bottom"
+  ],
+  "scale": null,
+  "desc": "3+ Machine Effect Monsters\nMust be Link Summoned. If this Extra Linked card attacks your opponent directly and reduces their LP to 0, you win the Match."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN073_UR_464362",
+  "code": "JUMP-EN073",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 5.29,
+  "passcode": 464362,
+  "name": "Frightfur Tiger",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Edge Imp",
+  "level": 6,
+  "atk": 1900,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "\"Edge Imp Sabres\" + 1 or more \"Fluffal\" monsters\nWhen this card is Fusion Summoned: You can target cards on the field, up to the number of Fusion Materials used for its Fusion Summon; destroy them. All \"Frightfur\" monsters you control gain 300 ATK for each \"Fluffal\" monster and \"Frightfur\" monster you control. You can only control 1 \"Frightfur Tiger\"."
+ }
+]

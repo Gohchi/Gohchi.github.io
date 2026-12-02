@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN013_UR_27770341",
+  "code": "LART-EN013",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 7.29,
+  "passcode": 27770341,
+  "name": "Super Rejuvenation",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Quick-Play",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "During the End Phase of the turn this card was activated, draw a number of cards equal to the combined number of Dragon monsters you discarded or Tributed from your hand or field this turn."
+ }
+]

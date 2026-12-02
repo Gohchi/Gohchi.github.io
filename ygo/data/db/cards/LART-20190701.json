@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN011_UR_73599290",
+  "code": "LART-EN011",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 73599290,
+  "name": "Soul Drain",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Continuous",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Activate by paying 1000 LP. Monsters that are banished, as well as monsters in the GY, cannot activate their effects."
+ }
+]

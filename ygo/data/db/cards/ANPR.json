@@ -1,0 +1,23 @@
+[
+ {
+  "id": "ANPR-ENSP1_UR_42024143",
+  "code": "ANPR-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 4.87,
+  "passcode": 42024143,
+  "name": "XX-Saber Gardestrike",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Beast-Warrior",
+  "attribute": "EARTH",
+  "archetype": "X-Saber",
+  "level": 5,
+  "atk": 2100,
+  "def": 1400,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If you have 2 or more \"X-Saber\" monsters in your Graveyard and control no monsters, you can Special Summon this card from your hand."
+ }
+]

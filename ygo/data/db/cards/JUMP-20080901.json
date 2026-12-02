@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN026_UR_38109772",
+  "code": "JUMP-EN026",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 4.47,
+  "passcode": 38109772,
+  "name": "Dragonic Knight",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Dragon",
+  "attribute": "FIRE",
+  "archetype": null,
+  "level": 7,
+  "atk": 2800,
+  "def": 2300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When the effect of an opponent's monster is activated that targets and destroys a card(s) you control, you can send the targeted card(s) to the Graveyard to Special Summon this card from your hand."
+ }
+]

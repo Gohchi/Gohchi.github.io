@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL2-EN005_UPR_2460565",
+  "code": "HL2-EN005",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 16.98,
+  "passcode": 2460565,
+  "name": "Marauding Captain",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 3,
+  "atk": 1200,
+  "def": 400,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Your opponent cannot target Warrior monsters for attacks, except this one. When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower monster from your hand."
+ }
+]

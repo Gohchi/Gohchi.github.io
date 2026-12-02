@@ -1,0 +1,23 @@
+[
+ {
+  "id": "UE02-EN001_UR_62873545",
+  "code": "UE02-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 16.1,
+  "passcode": 62873545,
+  "name": "Dragon Master Knight",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Dragon",
+  "attribute": "LIGHT",
+  "archetype": "Blue-Eyes",
+  "level": 12,
+  "atk": 5000,
+  "def": 5000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "\"Black Luster Soldier\" + \"Blue-Eyes Ultimate Dragon\"\r\nMust be Fusion Summoned. This card gains 500 ATK for each Dragon monster you control, except this card."
+ }
+]

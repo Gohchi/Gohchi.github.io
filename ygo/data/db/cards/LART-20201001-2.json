@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN029_UR_39275698",
+  "code": "LART-EN029",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 13.04,
+  "passcode": 39275698,
+  "name": "Harpie's Feather Rest",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": "Harpie",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Target 3 \"Harpie Lady\" and/or \"Harpie Lady Sisters\" in your GY; shuffle them into the Deck, then draw 1 card. If you controlled a Level 5 or higher \"Harpie\" monster when you activated this effect, draw 2 cards instead. For the rest of this turn after this card resolves, you cannot Special Summon monsters, except WIND monsters. You can only activate 1 \"Harpie's Feather Rest\" per turn."
+ }
+]

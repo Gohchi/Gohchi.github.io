@@ -1,0 +1,23 @@
+[
+ {
+  "id": "YDPR-ENS01_UR_300201002",
+  "code": "YDPR-ENS01",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 4.95,
+  "passcode": 300201002,
+  "name": "Destiny Draw (Skill Card)",
+  "type": "Skill Card",
+  "frameType": "skill",
+  "race": "Yugi",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "[If you lose 2000 or more LP, you can activate this Skill during your next Draw Phase.]\r\n\r\nDuring your Draw Phase, you may search your Deck for any card, reveal it to your opponent, and add it to your hand instead of drawing. If you do that, flip this card over."
+ }
+]

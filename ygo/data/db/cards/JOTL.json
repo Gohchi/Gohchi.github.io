@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JOTL-ENSP1_UR_11066358",
+  "code": "JOTL-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 4.06,
+  "passcode": 11066358,
+  "name": "Galaxy Serpent",
+  "type": "Normal Tuner Monster",
+  "frameType": "normal",
+  "race": "Dragon",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 2,
+  "atk": 1000,
+  "def": 0,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Your hopes and dreams will be refreshed if you catch a glimpse of this rare creature in the evening twilight, soaring in the Sea of Stars."
+ }
+]

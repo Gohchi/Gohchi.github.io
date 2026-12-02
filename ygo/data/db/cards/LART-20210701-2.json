@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN037_UR_81480461",
+  "code": "LART-EN037",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 13,
+  "passcode": 81480461,
+  "name": "Barrel Dragon",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 7,
+  "atk": 2600,
+  "def": 2200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Once per turn: You can target 1 monster your opponent controls; toss a coin 3 times and destroy it if at least 2 of the results are heads."
+ }
+]

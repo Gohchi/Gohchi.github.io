@@ -1,0 +1,23 @@
+[
+ {
+  "id": "CSOC-ENSP1_SR_1557341",
+  "code": "CSOC-ENSP1",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 5.18,
+  "passcode": 1557341,
+  "name": "Rose, Warrior of Revenge",
+  "type": "Tuner Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "FIRE",
+  "archetype": "Rose Dragon",
+  "level": 4,
+  "atk": 1600,
+  "def": 600,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card inflicts battle damage to your opponent: Inflict 300 damage to your opponent."
+ }
+]

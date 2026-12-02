@@ -1,0 +1,23 @@
+[
+ {
+  "id": "TAEV-ENSP1_SR_19041767",
+  "code": "TAEV-ENSP1",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 4.95,
+  "passcode": 19041767,
+  "name": "Gemini Summoner",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "WATER",
+  "archetype": null,
+  "level": 4,
+  "atk": 1500,
+  "def": 0,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Once per turn, during your opponent's End Phase: You can pay 500 LP; Normal Summon/Set 1 Gemini monster from your hand or Normal Summon 1 face-up Gemini monster you control. The first time this card would be destroyed by battle each turn, it is not destroyed."
+ }
+]

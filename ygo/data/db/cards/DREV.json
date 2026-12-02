@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DREV-ENSP1_UR_45815891",
+  "code": "DREV-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 4.58,
+  "passcode": 45815891,
+  "name": "Scrap Archfiend",
+  "type": "Synchro Monster",
+  "frameType": "synchro",
+  "race": "Fiend",
+  "attribute": "EARTH",
+  "archetype": "Archfiend",
+  "level": 7,
+  "atk": 2700,
+  "def": 1800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 Tuner + 1 or more non-Tuner monsters"
+ }
+]

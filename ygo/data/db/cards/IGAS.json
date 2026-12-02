@@ -1,0 +1,23 @@
+[
+ {
+  "id": "IGAS-ENSP1_UR_46271408",
+  "code": "IGAS-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 3.7,
+  "passcode": 46271408,
+  "name": "Sky Striker Maneuver - Scissors Cross",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": "Sky Striker",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If you control no monsters in your Main Monster Zone: Target 1 Level 4 \"Sky Striker Ace\" monster in your GY; add it to your hand, or if you have 3 or more Spells in your GY, you can Special Summon it instead."
+ }
+]

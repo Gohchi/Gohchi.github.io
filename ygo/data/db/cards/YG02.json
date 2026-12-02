@@ -1,0 +1,23 @@
+[
+ {
+  "id": "YG02-EN001_ScR_71564252",
+  "code": "YG02-EN001",
+  "rarity": "Secret Rare",
+  "rarityCode": "ScR",
+  "price": 59.39,
+  "passcode": 71564252,
+  "name": "Thunder King Rai-Oh",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Thunder",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 4,
+  "atk": 1900,
+  "def": 800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Neither player can add cards from their Deck to their hand except by drawing them. When your opponent would Special Summon exactly 1 monster (Quick Effect): You can send this face-up card to the GY; negate the Special Summon, and if you do, destroy it."
+ }
+]

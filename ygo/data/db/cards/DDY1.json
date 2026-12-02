@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DDY1-EN001_UR_54343893",
+  "code": "DDY1-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 10001.09,
+  "passcode": 54343893,
+  "name": "Vice Dragon",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Dragon",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 5,
+  "atk": 2000,
+  "def": 2400,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If your opponent controls a monster and you control no monsters, you can Special Summon this card (from your hand), but its original ATK and DEF become halved."
+ }
+]

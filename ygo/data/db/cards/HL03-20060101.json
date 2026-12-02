@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL03-EN002_UPR_31036355",
+  "code": "HL03-EN002",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 18.83,
+  "passcode": 31036355,
+  "name": "Creature Swap",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Each player chooses 1 monster they control and switches control of those monsters with each other. Those monsters cannot change their battle positions for the rest of this turn."
+ }
+]

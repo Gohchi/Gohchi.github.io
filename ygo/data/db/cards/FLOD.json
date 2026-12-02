@@ -1,0 +1,23 @@
+[
+ {
+  "id": "FLOD-ENSP1_UR_50213848",
+  "code": "FLOD-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 3.96,
+  "passcode": 50213848,
+  "name": "Monster Reborn Reborn",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Target 3 monsters in your GY; your opponent chooses 1, you Special Summon it, and if you do, banish the rest. You can only activate 1 \"Monster Reborn Reborn\" per turn."
+ }
+]

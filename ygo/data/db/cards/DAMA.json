@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DAMA-ENSP1_UR_2656842",
+  "code": "DAMA-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 21.35,
+  "passcode": 2656842,
+  "name": "Beetrooper Scout Buggy",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Insect",
+  "attribute": "WIND",
+  "archetype": "Beetrooper",
+  "level": 3,
+  "atk": 1000,
+  "def": 300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "You cannot Special Summon monsters, except Insect monsters. If this card is Normal or Special Summoned: You can Special Summon 1 \"Beetrooper Scout Buggy\" from your hand, Deck, or GY. You can only use this effect of \"Beetrooper Scout Buggy\" once per turn."
+ }
+]

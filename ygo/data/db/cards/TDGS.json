@@ -1,0 +1,23 @@
+[
+ {
+  "id": "TDGS-ENSP1_SR_69514125",
+  "code": "TDGS-ENSP1",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 16.22,
+  "passcode": 69514125,
+  "name": "Avenging Knight Parshath",
+  "type": "Synchro Monster",
+  "frameType": "synchro",
+  "race": "Fairy",
+  "attribute": "LIGHT",
+  "archetype": "Parshath",
+  "level": 8,
+  "atk": 2600,
+  "def": 2100,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 Tuner + 1 or more non-Tuner LIGHT monsters\nOnce per turn: You can target 1 face-up monster your opponent controls; change that target's battle position. If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent."
+ }
+]

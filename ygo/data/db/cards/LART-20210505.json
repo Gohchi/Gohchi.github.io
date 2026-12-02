@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN035_UR_38033121",
+  "code": "LART-EN035",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 38033121,
+  "name": "Dark Magician Girl",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "DARK",
+  "archetype": "Dark Magician",
+  "level": 6,
+  "atk": 2000,
+  "def": 1700,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Gains 300 ATK for every \"Dark Magician\" or \"Magician of Black Chaos\" in the GY."
+ }
+]

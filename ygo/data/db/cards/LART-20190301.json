@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN009_UR_97077563",
+  "code": "LART-EN009",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 97077563,
+  "name": "Call of the Haunted",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Continuous",
+  "attribute": null,
+  "archetype": "Call of the Haunted",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN038_UR_29013526",
+  "code": "LART-EN038",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 29013526,
+  "name": "Storming Wynn",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "WIND",
+  "archetype": null,
+  "level": 4,
+  "atk": 800,
+  "def": 1500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Once per turn, you can Tribute 1 WIND monster (except this card) to Special Summon 1 WIND monster from your hand. The monster Special Summoned by this effect is destroyed if \"Storming Wynn\" is removed from your side of the field."
+ }
+]

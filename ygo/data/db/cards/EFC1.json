@@ -1,0 +1,23 @@
+[
+ {
+  "id": "EFC1-EN001_NPR_85138716",
+  "code": "EFC1-EN001",
+  "rarity": "Normal Parallel Rare",
+  "rarityCode": "NPR",
+  "price": null,
+  "passcode": 85138716,
+  "name": "Rescue Rabbit",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Beast",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 4,
+  "atk": 300,
+  "def": 100,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Special Summoned from the Deck. You can banish this face-up card you control; Special Summon 2 Level 4 or lower Normal Monsters with the same name from your Deck, but destroy them during the End Phase. You can only use this effect of \"Rescue Rabbit\" once per turn."
+ }
+]

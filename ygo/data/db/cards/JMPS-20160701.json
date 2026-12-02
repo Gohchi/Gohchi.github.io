@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JMPS-EN003_UR_46986414",
+  "code": "JMPS-EN003",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 171.83,
+  "passcode": 46986414,
+  "name": "Dark Magician",
+  "type": "Normal Monster",
+  "frameType": "normal",
+  "race": "Spellcaster",
+  "attribute": "DARK",
+  "archetype": "Dark Magician",
+  "level": 7,
+  "atk": 2500,
+  "def": 2100,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "''The ultimate wizard in terms of attack and defense.''"
+ }
+]

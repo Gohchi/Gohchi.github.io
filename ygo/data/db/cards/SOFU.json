@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SOFU-ENSP1_UR_43534808",
+  "code": "SOFU-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 10.49,
+  "passcode": 43534808,
+  "name": "Token Collector",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 4,
+  "atk": 0,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If a Token is Special Summoned (except during the Damage Step): You can Special Summon this card from the GY (if it was there when the Token was Special Summoned) or hand (even if not). You can only use this effect of \"Token Collector\" once per turn. If this card is Special Summoned: Destroy as many Tokens on the field as possible, and if you do, this card gains 400 ATK for each Token destroyed. Neither player can Special Summon Tokens."
+ }
+]

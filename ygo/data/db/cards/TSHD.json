@@ -1,0 +1,23 @@
+[
+ {
+  "id": "TSHD-ENSP1_UR_5998840",
+  "code": "TSHD-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 7.1,
+  "passcode": 5998840,
+  "name": "XX-Saber Boggart Knight",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Beast-Warrior",
+  "attribute": "EARTH",
+  "archetype": "X-Saber",
+  "level": 4,
+  "atk": 1900,
+  "def": 1000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower \"X-Saber\" monster from your hand. Cannot be used as a Synchro Material, except for the Synchro Summon of an \"X-Saber\" Synchro Monster."
+ }
+]

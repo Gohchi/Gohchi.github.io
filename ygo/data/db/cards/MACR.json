@@ -1,0 +1,23 @@
+[
+ {
+  "id": "MACR-ENSP1_UR_42378577",
+  "code": "MACR-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 2.31,
+  "passcode": 42378577,
+  "name": "Pendulum Switch",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Continuous",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "You can target 1 card in your Pendulum Zone; Special Summon it. You can target 1 Pendulum Monster in your Monster Zone; place that Pendulum Monster in your Pendulum Zone. You can only use 1 \"Pendulum Switch\" effect per turn, and only once that turn."
+ }
+]

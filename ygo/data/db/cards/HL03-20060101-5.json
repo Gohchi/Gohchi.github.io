@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL03-EN006_UPR_51452091",
+  "code": "HL03-EN006",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 19.44,
+  "passcode": 51452091,
+  "name": "Royal Decree",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Continuous",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Negate all other Trap effects on the field."
+ }
+]

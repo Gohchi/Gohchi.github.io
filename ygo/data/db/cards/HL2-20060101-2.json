@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL2-EN003_UPR_26202165",
+  "code": "HL2-EN003",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 27.53,
+  "passcode": 26202165,
+  "name": "Sangan",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 3,
+  "atk": 1000,
+  "def": 600,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If this card is sent from the field to the GY: Add 1 monster with 1500 or less ATK from your Deck to your hand, but you cannot activate cards, or the effects of cards, with that name for the rest of this turn. You can only use this effect of \"Sangan\" once per turn."
+ }
+]

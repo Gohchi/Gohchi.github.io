@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN080_UR_30603688",
+  "code": "JUMP-EN080",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 29.86,
+  "passcode": 30603688,
+  "name": "Apprentice Illusion Magician",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "DARK",
+  "archetype": "Dark Magician",
+  "level": 6,
+  "atk": 2000,
+  "def": 1700,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "You can Special Summon this card (from your hand) by discarding 1 card. If this card is Normal or Special Summoned: You can add 1 \"Dark Magician\" from your Deck to your hand. During damage calculation, if your other DARK Spellcaster monster battles an opponent's monster (Quick Effect): You can send this card from your hand or face-up field to the GY; that monster you control gains 2000 ATK/DEF during that damage calculation only."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SBPR-EN002_ScR_68007326",
+  "code": "SBPR-EN002",
+  "rarity": "Secret Rare",
+  "rarityCode": "ScR",
+  "price": null,
+  "passcode": 68007326,
+  "name": "Guardian Angel Joan",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fairy",
+  "attribute": "LIGHT",
+  "archetype": "Fairy",
+  "level": 7,
+  "atk": 2800,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card destroys a monster by battle and sends it to the Graveyard: Gain Life Points equal to the original ATK of that destroyed monster in the Graveyard."
+ }
+]

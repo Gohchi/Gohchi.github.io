@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN079_UR_50915474",
+  "code": "LART-EN079",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 50915474,
+  "name": "Goddess of the Two Sides",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fairy",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 3,
+  "atk": 950,
+  "def": 700,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If this card is Normal or Special Summoned: You can add 1 monster from your Deck to your hand that has a coin tossing effect, except \"Goddess of the Two Sides\". During your Main Phase: You can toss a coin and call it. If you call it right, double the ATK of all monsters you currently control until the end of this turn. If you call it wrong, send as many monsters you control to the GY as possible (min. 1), and if you do, draw 1 card. You can only use each effect of \"Goddess of the Two Sides\" once per turn."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JMP-EN003_UR_50287060",
+  "code": "JMP-EN003",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 11.45,
+  "passcode": 50287060,
+  "name": "Archfiend of Gilfer",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Archfiend",
+  "level": 6,
+  "atk": 2200,
+  "def": 2500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is sent to the Graveyard: You can target 1 face-up monster on the field; equip that target with this card. That monster loses 500 ATK while equipped with this card."
+ }
+]

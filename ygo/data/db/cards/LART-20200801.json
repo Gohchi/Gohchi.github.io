@@ -1,0 +1,26 @@
+[
+ {
+  "id": "LART-EN026_UR_85696777",
+  "code": "LART-EN026",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 85696777,
+  "name": "Harpie Conductor",
+  "type": "Link Monster",
+  "frameType": "link",
+  "race": "Winged Beast",
+  "attribute": "WIND",
+  "archetype": "Harpie",
+  "level": null,
+  "atk": 1900,
+  "def": null,
+  "linkval": 2,
+  "linkmarkers": [
+   "Bottom-Left",
+   "Bottom-Right"
+  ],
+  "scale": null,
+  "desc": "2 WIND monsters\r\nThis card's name becomes \"Harpie Lady\" while on the field or in the GY. You can only use each of the following effects of \"Harpie Conductor\" once per turn.\r\n● If a \"Harpie\" monster(s) you control would be destroyed by battle or card effect, you can destroy 1 Spell/Trap you control instead.\r\n● If another face-up \"Harpie\" monster you control returns to your hand (except during the Damage Step): You can target 1 Special Summoned monster your opponent controls; return it to the hand."
+ }
+]

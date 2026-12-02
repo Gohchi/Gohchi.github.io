@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN080_UR_30118811",
+  "code": "LART-EN080",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 30118811,
+  "name": "Backup @Ignister",
+  "type": "Tuner Monster",
+  "frameType": "effect",
+  "race": "Cyberse",
+  "attribute": "DARK",
+  "archetype": "@Ignister",
+  "level": 3,
+  "atk": 1200,
+  "def": 800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If you control a Cyberse monster that was Special Summoned from the Extra Deck: You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can add 1 DARK Cyberse monster from your Deck to your hand, except \"Backup @Ignister\", then discard 1 card. You can only use each effect of \"Backup @Ignister\" once per turn."
+ }
+]

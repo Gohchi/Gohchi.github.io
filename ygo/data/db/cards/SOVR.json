@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SOVR-ENSP1_UR_39037517",
+  "code": "SOVR-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 1.19,
+  "passcode": 39037517,
+  "name": "Koa'ki Meiru Beetle",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Insect",
+  "attribute": "EARTH",
+  "archetype": "Koa'ki Meiru",
+  "level": 4,
+  "atk": 1900,
+  "def": 1500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "During each of your End Phases, destroy this card unless you send 1 \"Iron Core of Koa'ki Meiru\" from your hand to the Graveyard or reveal 1 Insect-Type monster in your hand. If a LIGHT or DARK monster is Special Summoned in Attack Position: Change that monster to Defense Position."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN025_UR_10383554",
+  "code": "LART-EN025",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 10383554,
+  "name": "Frightfur Leo",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Edge Imp",
+  "level": 7,
+  "atk": 2400,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "\"Edge Imp Saw\" + 1 \"Fluffal\" monster\nMust be Fusion Summoned and cannot be Special Summoned by other ways. You can target 1 face-up monster your opponent controls; destroy it, and if you do, inflict damage to your opponent equal to the destroyed monster's original ATK. You can only use this effect of \"Frightfur Leo\" once per turn. This card cannot attack your opponent directly during the turn you activate this effect."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN031_UR_79229522",
+  "code": "JUMP-EN031",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 15.72,
+  "passcode": 79229522,
+  "name": "Chimeratech Fortress Dragon",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Machine",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 8,
+  "atk": 0,
+  "def": 0,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "\"Cyber Dragon\" + 1+ Machine monsters\r\nCannot be used as Fusion Material. Must first be Special Summoned (from your Extra Deck) by sending the above cards from either field to the GY. (You do not use \"Polymerization\".) The original ATK of this card becomes 1000 x the number of Fusion Materials used for its Special Summon."
+ }
+]

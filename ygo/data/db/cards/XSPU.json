@@ -1,0 +1,23 @@
+[
+ {
+  "id": "XSPU-EN001_SR_78422252",
+  "code": "XSPU-EN001",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 5.04,
+  "passcode": 78422252,
+  "name": "XX-Saber Fulhelmknight",
+  "type": "Tuner Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "EARTH",
+  "archetype": "X-Saber",
+  "level": 3,
+  "atk": 1300,
+  "def": 1000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When an opponent's monster declares an attack: You can target the attacking monster; negate that attack. This effect can only be used once while this card is face-up on the field. If this card destroys an opponent's Defense Position monster by battle: You can target 1 Level 4 or lower \"X-Saber\" monster in your Graveyard; Special Summon it."
+ }
+]

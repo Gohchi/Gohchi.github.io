@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SJCS-EN006_UR_78700060",
+  "code": "SJCS-EN006",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 78700060,
+  "name": "Doomcaliber Knight",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 4,
+  "atk": 1900,
+  "def": 1800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Special Summoned. If a monster effect is activated (Quick Effect): Tribute this face-up card; negate the activation, and if you do, destroy that monster."
+ }
+]

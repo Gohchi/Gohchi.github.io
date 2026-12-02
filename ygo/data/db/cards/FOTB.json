@@ -1,0 +1,23 @@
+[
+ {
+  "id": "FOTB-ENSP1_SR_76459806",
+  "code": "FOTB-ENSP1",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 11.45,
+  "passcode": 76459806,
+  "name": "Volcanic Rocket",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Pyro",
+  "attribute": "FIRE",
+  "archetype": "Volcanic",
+  "level": 4,
+  "atk": 1900,
+  "def": 1400,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is Summoned: You can add 1 \"Blaze Accelerator\" card from your Deck or Graveyard to your hand."
+ }
+]

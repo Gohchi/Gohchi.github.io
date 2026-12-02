@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN006_UR_70903634",
+  "code": "LART-EN006",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 27.14,
+  "passcode": 70903634,
+  "name": "Right Arm of the Forbidden One",
+  "type": "Normal Monster",
+  "frameType": "normal",
+  "race": "Spellcaster",
+  "attribute": "DARK",
+  "archetype": "Exodia",
+  "level": 1,
+  "atk": 200,
+  "def": 300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "A forbidden right arm sealed by magic. Whosoever breaks this seal will know infinite power."
+ }
+]

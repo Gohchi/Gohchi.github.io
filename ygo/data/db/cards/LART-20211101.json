@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN041_UR_58932615",
+  "code": "LART-EN041",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 58932615,
+  "name": "Elemental HERO Burstinatrix",
+  "type": "Normal Monster",
+  "frameType": "normal",
+  "race": "Warrior",
+  "attribute": "FIRE",
+  "archetype": "Elemental HERO",
+  "level": 3,
+  "atk": 1200,
+  "def": 800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "A flame manipulator who was the first Elemental HERO woman. Her Burstfire burns away villainy."
+ }
+]

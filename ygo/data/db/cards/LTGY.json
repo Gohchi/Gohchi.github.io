@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LTGY-ENSP1_UR_76902476",
+  "code": "LTGY-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 2.63,
+  "passcode": 76902476,
+  "name": "Mecha Phantom Beast Turtletracer",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "WIND",
+  "archetype": "Mecha Phantom Beast",
+  "level": 3,
+  "atk": 500,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card's Level is increased by the total Levels of all \"Mecha Phantom Beast Tokens\" you control. While you control a Token, this card cannot be destroyed by battle or card effects. Each turn, the first \"Mecha Phantom Beast Token\" you control that would be destroyed by battle, is not destroyed."
+ }
+]

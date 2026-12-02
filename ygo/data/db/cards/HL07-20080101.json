@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL07-EN002_UPR_80344569",
+  "code": "HL07-EN002",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 11.3,
+  "passcode": 80344569,
+  "name": "Neo-Spacian Grand Mole",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Rock",
+  "attribute": "EARTH",
+  "archetype": "Neo-Spacian",
+  "level": 3,
+  "atk": 900,
+  "def": 300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "At the start of the Damage Step, if this card battles an opponent's monster: You can return both the opponent's monster and this card to the hand."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN030_UR_35686188",
+  "code": "LART-EN030",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 7.37,
+  "passcode": 35686188,
+  "name": "Tragedy",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When a face-up Attack Position monster(s) your opponent controls is changed to face-up Defense Position: Destroy all Defense Position monsters your opponent controls."
+ }
+]
