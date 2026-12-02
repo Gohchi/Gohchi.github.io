@@ -12,6 +12,7 @@ export default {
     filters: { type: Object, required: true },
     sets: { type: Array, default: () => [] }, // [{ id, name }]: shows the set select when not empty
     showOwned: Boolean, // manage mode: all / owned / missing
+    showMode: Boolean, // listings: any / for sale / for trade
     sort: String, // shows the sort select when given (v-model:sort)
     sorts: { type: Array, default: () => SORTS },
     placeholder: { type: String, default: 'Search name, number, type or effect…' },
@@ -77,6 +78,11 @@ export default {
         </select>
         <select v-if="sort !== undefined" :value="sort" @change="$emit('update:sort', $event.target.value)" aria-label="Sort by">
           <option v-for="option in sorts" :key="option.key" :value="option.key">Sort: {{ option.label }}</option>
+        </select>
+        <select v-if="showMode" v-model="filters.mode" aria-label="Sale or trade">
+          <option value="">Sale or trade</option>
+          <option value="sale">For sale</option>
+          <option value="trade">For trade</option>
         </select>
         <div v-if="showOwned" class="segmented" role="group" aria-label="Ownership">
           <button type="button" :class="{ on: filters.owned === 'all' }" @click="filters.owned = 'all'">All</button>

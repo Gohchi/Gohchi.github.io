@@ -45,7 +45,7 @@ const MyPage = kind => ({
 const routes = [
   { path: '/', component: Home, name: 'home' },
   { path: '/collection/:username', component: Collection, name: 'collection', props: true },
-  { path: '/sale/:username', component: Sale, name: 'sale', props: true },
+  { path: '/sale/:username/:groupId?', component: Sale, name: 'sale', props: true },
   { path: '/collection', component: MyPage('collection') },
   { path: '/wanted/:username/:listId?', component: Wanted, name: 'wanted', props: true },
   { path: '/sale', component: MyPage('sale') },

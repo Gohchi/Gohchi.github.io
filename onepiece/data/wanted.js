@@ -26,8 +26,7 @@ export const DEFAULT_LIST_NAME = 'Looking for';
 
 export const emptyWanted = () => ({ v: 1, lists: {}, updatedAt: null });
 
-export const newListId = () =>
-  Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+export { newId as newListId } from './storage.js';
 
 const cleanName = name => String(name ?? '').trim().slice(0, LIST_NAME_MAX) || DEFAULT_LIST_NAME;
 

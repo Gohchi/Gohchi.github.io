@@ -93,7 +93,7 @@ export default /*html*/`
             </div>
 
             <template v-if="!stats.errors.orders">
-              <h2 class="section-title">Orders <span class="muted small">({{ stats.totals.orders.count }})</span></h2>
+              <h2 class="section-title">Orders <span class="muted small">({{ stats.totals.orders.count }} · {{ stats.totals.orders.byKind.buy }} purchases · {{ stats.totals.orders.byKind.trade }} trades · {{ stats.totals.orders.byKind.mixed }} pay + trade)</span></h2>
               <div class="summary admin-summary">
                 <div v-for="status in orderStatuses" :key="status.key" class="summary-tile" :data-status="status.key">
                   <span class="summary-value">{{ status.count }}</span>

@@ -73,12 +73,13 @@ export const emptyFilters = (rangeKeys = []) => ({
   rarity: '',
   type: '',
   attribute: '',
+  mode: '', // '' | 'sale' | 'trade' (listings: card.sale / card.trade)
   owned: 'all', // 'all' | 'owned' | 'missing' (manage mode only)
   ranges: Object.fromEntries(rangeKeys.map(key => [key, { min: '', max: '' }])),
 });
 
 export const filtersActive = filters =>
-  ['query', 'set', 'color', 'rarity', 'type', 'attribute'].some(key => filters[key]) ||
+  ['query', 'set', 'color', 'rarity', 'type', 'attribute', 'mode'].some(key => filters[key]) ||
   filters.owned !== 'all' ||
   Object.values(filters.ranges || {}).some(range => range.min !== '' || range.max !== '');
 
@@ -103,6 +104,8 @@ export function filterCards(cards, filters, qtyOf = () => 0) {
     if (filters.rarity && card.rarity !== filters.rarity) return false;
     if (filters.type && card.type !== filters.type) return false;
     if (filters.attribute && !normalize(card.attribute).includes(normalize(filters.attribute))) return false;
+    if (filters.mode === 'sale' && !card.sale) return false;
+    if (filters.mode === 'trade' && !card.trade) return false;
     if (filters.owned === 'owned' && !qtyOf(card)) return false;
     if (filters.owned === 'missing' && qtyOf(card)) return false;
     for (const [key, range] of ranges) {

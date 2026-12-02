@@ -51,6 +51,7 @@ export default /*html*/`
           :sets="setOptions"
           :sorts="sorts"
           v-model:sort="sort"
+          show-mode
           placeholder="Search a card: name, number (OP01-001), type or effect…"
         />
 
