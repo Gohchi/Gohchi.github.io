@@ -11,6 +11,26 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
 
+    function canReadOrder() {
+      return isAdmin() || (signedIn()
+        && (resource.data.buyerUid == request.auth.uid || resource.data.sellerUid == request.auth.uid));
+    }
+    function canCreateOrder() {
+      return signedIn()
+        && request.resource.data.buyerUid == request.auth.uid
+        && request.resource.data.sellerUid != request.auth.uid
+        && request.resource.data.status == 'pending';
+    }
+    function canUpdateOrder() {
+      return signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && ((resource.data.sellerUid == request.auth.uid
+              && request.resource.data.status in ['accepted', 'completed', 'cancelled'])
+          || (resource.data.buyerUid == request.auth.uid
+              && resource.data.status == 'pending'
+              && request.resource.data.status == 'cancelled'));
+    }
+
     // username -> uid (one owner per username)
     match /usernames/{name} {
       allow read: if true;
@@ -28,31 +48,32 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == uid;
 
       // collection, sale, wanted: everyone reads, only the owner writes
+      // (optcg: One Piece, ygo: Yu-Gi-Oh! /ygo/)
       match /optcg/{doc} {
         allow read: if true;
         allow write: if isUser(uid);
       }
-      // cart: owner only
+      match /ygo/{doc} {
+        allow read: if true;
+        allow write: if isUser(uid);
+      }
+      // carts (cart: One Piece, ygo-cart: Yu-Gi-Oh!): owner only
       match /private/{doc} {
         allow read, write: if isUser(uid);
       }
     }
 
-    // orders: the buyer creates them, buyer + seller (and the admin) read, only the status changes
+    // orders (One Piece) and ygoOrders (Yu-Gi-Oh!): the buyer creates them, buyer + seller
+    // (and the admin) read, only the status changes
     match /orders/{orderId} {
-      allow read: if isAdmin() || (signedIn()
-        && (resource.data.buyerUid == request.auth.uid || resource.data.sellerUid == request.auth.uid));
-      allow create: if signedIn()
-        && request.resource.data.buyerUid == request.auth.uid
-        && request.resource.data.sellerUid != request.auth.uid
-        && request.resource.data.status == 'pending';
-      allow update: if signedIn()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
-        && ((resource.data.sellerUid == request.auth.uid
-              && request.resource.data.status in ['accepted', 'completed', 'cancelled'])
-          || (resource.data.buyerUid == request.auth.uid
-              && resource.data.status == 'pending'
-              && request.resource.data.status == 'cancelled'));
+      allow read: if canReadOrder();
+      allow create: if canCreateOrder();
+      allow update: if canUpdateOrder();
+    }
+    match /ygoOrders/{orderId} {
+      allow read: if canReadOrder();
+      allow create: if canCreateOrder();
+      allow update: if canUpdateOrder();
     }
 
     // Admin: everyone's carts (owners keep their access above)
@@ -62,6 +83,9 @@ service cloud.firestore {
 
     // Market: read everyone's sale / wanted docs in one collection-group query
     match /{path=**}/optcg/{doc} {
+      allow read: if true;
+    }
+    match /{path=**}/ygo/{doc} {
       allow read: if true;
     }
   }

@@ -1,0 +1,16 @@
+{
+  "id": "/ygo/",
+  "name": "Yu-Gi-Oh! TCG Collection",
+  "short_name": "YGO TCG",
+  "description": "My Yu-Gi-Oh! Trading Card Game collection",
+  "lang": "en",
+  "start_url": "/ygo/index.html",
+  "scope": "/ygo/",
+  "display": "standalone",
+  "background_color": "#1b0b2e",
+  "theme_color": "#1b0b2e",
+  "icons": [
+    { "src": "images/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "favicon.png", "sizes": "64x64", "type": "image/png" }
+  ]
+}

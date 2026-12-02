@@ -1,0 +1,99 @@
+export default /*html*/`
+  <div class="collection">
+    <MainHeader :subtitle="owner ? ownerName : 'Collection'" />
+
+    <main class="page">
+      <div v-if="pageStatus === 'loading'" class="empty">
+        <div class="spinner"></div>
+        <p>Loading the collection…</p>
+      </div>
+
+      <div v-else-if="pageStatus === 'notfound'" class="empty">
+        <h2>@{{ username }} not found</h2>
+        <p>There’s no one with that username.</p>
+        <router-link to="/" class="btn ghost">Search again</router-link>
+      </div>
+
+      <div v-else-if="pageStatus === 'error'" class="empty" role="alert">
+        <p>{{ pageError }}</p>
+        <button type="button" class="btn" @click="loadPage">Try again</button>
+      </div>
+
+      <template v-else>
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Collection · @{{ owner.profile.username }}</p>
+            <h1>{{ isMine ? 'My collection' : ownerName + '’s collection' }}</h1>
+            <p v-if="isMine && collectionStore.fromCache" class="muted small">Offline: showing the last saved copy.</p>
+            <div class="action-row start">
+              <router-link :to="'/sale/' + owner.profile.username" class="small">See the cards for sale →</router-link>
+              <QrShare
+                :url="pageLink"
+                :title="isMine ? 'My collection' : ownerName + '’s collection'"
+                :filename="'ygo-collection-' + owner.profile.username"
+              />
+            </div>
+          </div>
+          <div class="summary">
+            <div class="summary-tile"><span class="summary-value">{{ totals.unique }}</span><span class="summary-label">unique cards</span></div>
+            <div class="summary-tile"><span class="summary-value">{{ totals.copies }}</span><span class="summary-label">copies</span></div>
+            <div class="summary-tile"><span class="summary-value">{{ setProgress.length }}</span><span class="summary-label">sets</span></div>
+            <div class="summary-tile"><span class="summary-value">{{ totals.value }}</span><span class="summary-label">est. market value</span></div>
+          </div>
+        </section>
+
+        <div v-if="!totals.unique" class="empty">
+          <p>No cards here yet.</p>
+          <router-link v-if="isMine" to="/manage" class="btn">Start adding cards</router-link>
+        </div>
+
+        <template v-else>
+          <section class="set-progress" aria-label="Sets">
+            <button
+              v-for="set in setProgress" :key="set.id"
+              type="button"
+              class="set-chip"
+              :class="{ on: filters.set === set.id }"
+              :aria-pressed="filters.set === set.id"
+              @click="toggleSet(set.id)"
+            >
+              <span class="set-id">{{ set.id }}</span>
+              <span class="set-name">{{ set.name }}</span>
+              <span class="set-count">{{ set.owned }}<template v-if="set.size"> / {{ set.size }}</template></span>
+              <span v-if="set.percent != null" class="bar"><span :style="{ width: set.percent + '%' }"></span></span>
+            </button>
+          </section>
+
+          <CardFilters :filters="filters" :sets="setOptions" v-model:sort="sort" />
+
+          <p class="result-count muted small">{{ visible.length }} of {{ totals.unique }} cards</p>
+
+          <section class="card-grid">
+            <CardTile
+              v-for="card in shown" :key="card.id"
+              :card="card"
+              :qty="qty(card.id)"
+              :price-tag="priceTag(card)"
+              @open="selected = $event"
+            />
+          </section>
+
+          <div v-if="shown.length < visible.length" class="more">
+            <button type="button" class="btn" @click="limit += 60">Show more ({{ visible.length - shown.length }} left)</button>
+          </div>
+          <p v-if="!visible.length" class="empty">No cards match these filters.</p>
+        </template>
+      </template>
+    </main>
+
+    <CardModal
+      :card="selected"
+      :qty="selected ? qty(selected.id) : 0"
+      :editable="isMine"
+      @close="selected = null"
+      @change="onChange"
+    />
+
+    <PageFooter />
+  </div>
+`;
