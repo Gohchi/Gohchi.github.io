@@ -47,7 +47,7 @@ const routes = [
   { path: '/collection/:username', component: Collection, name: 'collection', props: true },
   { path: '/sale/:username', component: Sale, name: 'sale', props: true },
   { path: '/collection', component: MyPage('collection') },
-  { path: '/wanted/:username', component: Wanted, name: 'wanted', props: true },
+  { path: '/wanted/:username/:listId?', component: Wanted, name: 'wanted', props: true },
   { path: '/sale', component: MyPage('sale') },
   { path: '/wanted', component: MyPage('wanted') },
   { path: '/market', component: Market, name: 'market' },

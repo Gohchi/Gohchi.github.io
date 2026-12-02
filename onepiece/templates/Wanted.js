@@ -23,17 +23,33 @@ export default /*html*/`
         <section class="hero">
           <div>
             <p class="eyebrow">Looking for · @{{ owner.profile.username }}</p>
-            <h1>{{ isMine ? 'I’m looking for' : ownerName + ' is looking for' }}</h1>
-            <p class="muted">
+            <h1 v-if="single">{{ single.name }}</h1>
+            <h1 v-else>{{ isMine ? 'I’m looking for' : ownerName + ' is looking for' }}</h1>
+            <p v-if="single && single.note" class="muted">{{ single.note }}</p>
+            <p v-if="!missingList" class="muted">
               {{ totals.cards }} {{ totals.cards === 1 ? 'card' : 'cards' }}
               <template v-if="totals.cards"> · <strong>{{ totals.available }}</strong> for sale by other collectors</template>
             </p>
             <div class="action-row start">
+              <router-link v-if="listId" :to="'/wanted/' + owner.profile.username" class="small">
+                ← All {{ totals.lists }} {{ totals.lists === 1 ? 'list' : 'lists' }}
+              </router-link>
               <router-link :to="'/sale/' + owner.profile.username" class="small">Cards for sale →</router-link>
-              <QrShare v-if="isMine" :url="pageLink" title="I’m looking for" :filename="'optcg-wanted-' + owner.profile.username" />
+              <QrShare
+                v-if="isMine && single"
+                :url="listLink(single)"
+                :title="single.name"
+                :filename="'optcg-wanted-' + owner.profile.username + '-' + single.id"
+              />
+              <QrShare
+                v-else-if="isMine && !listId"
+                :url="pageLink"
+                title="I’m looking for (all lists)"
+                :filename="'optcg-wanted-' + owner.profile.username"
+              />
             </div>
           </div>
-          <form v-if="isMine" class="new-list" @submit.prevent="addList">
+          <form v-if="isMine && !listId" class="new-list" @submit.prevent="addList">
             <input v-model="newList" type="text" :maxlength="nameMax" placeholder="New list, e.g. Red Zoro deck" aria-label="New list name" />
             <button type="submit" class="btn small">Add list</button>
           </form>
@@ -43,7 +59,13 @@ export default /*html*/`
           Couldn’t check who sells these cards: {{ marketStore.error }}
         </p>
 
-        <div v-if="!lists.length" class="empty">
+        <div v-if="missingList" class="empty">
+          <h2>List not found</h2>
+          <p>{{ isMine ? 'This list was deleted.' : 'This list doesn’t exist anymore.' }}</p>
+          <router-link :to="'/wanted/' + owner.profile.username" class="btn ghost">See all the lists</router-link>
+        </div>
+
+        <div v-else-if="!lists.length" class="empty">
           <p v-if="isMine">
             No lists yet. Create one above, then open any card (in <router-link to="/manage">Manage</router-link>
             or the <router-link to="/market">Market</router-link>) and use “I’m looking for it”.
@@ -51,7 +73,11 @@ export default /*html*/`
           <p v-else>{{ ownerName }} isn’t looking for anything right now.</p>
         </div>
 
-        <section v-for="list in lists" :key="list.id" class="wanted-list">
+        <div v-if="totals.cards" class="list-toolbar">
+          <QtyViewSwitch />
+        </div>
+
+        <section v-for="list in shownLists" :key="list.id" class="wanted-list">
           <header class="wanted-list-head">
             <form v-if="editing && editing.id === list.id" class="list-edit" @submit.prevent="saveEdit">
               <input v-model="editing.name" type="text" :maxlength="nameMax" aria-label="List name" required />
@@ -63,14 +89,21 @@ export default /*html*/`
             </form>
             <template v-else>
               <div>
-                <h2>{{ list.name }}</h2>
-                <p v-if="list.note" class="muted small">{{ list.note }}</p>
+                <h2 v-if="listId">{{ list.name }}</h2>
+                <h2 v-else><router-link :to="listPath(list)" class="list-link" title="Open only this list">{{ list.name }}</router-link></h2>
+                <p v-if="list.note && !listId" class="muted small">{{ list.note }}</p>
                 <p class="muted small">
                   {{ list.cards.length }} {{ list.cards.length === 1 ? 'card' : 'cards' }}
                   <template v-if="list.available"> · <span class="ok">{{ list.available }} for sale</span></template>
                 </p>
               </div>
               <div v-if="isMine" class="action-row">
+                <QrShare
+                  v-if="!listId"
+                  :url="listLink(list)"
+                  :title="list.name"
+                  :filename="'optcg-wanted-' + owner.profile.username + '-' + list.id"
+                />
                 <button type="button" class="btn ghost small" @click="startEdit(list)">Rename</button>
                 <button type="button" class="btn ghost small" @click="removeList(list)">Delete</button>
               </div>

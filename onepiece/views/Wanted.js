@@ -2,6 +2,7 @@ import MainHeader from 'components/MainHeader.js';
 import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import QrShare from 'components/QrShare.js';
+import QtyViewSwitch from 'components/QtyViewSwitch.js';
 import template from 'templates/Wanted.js';
 import publicPage from 'views/publicPage.js';
 
@@ -10,11 +11,15 @@ import { sortedLists, fromWantedItem, LIST_NAME_MAX, LIST_NOTE_MAX, DEFAULT_LIST
 import { formatPrice } from 'data/cards.js';
 import { publicLink } from 'data/profile.js';
 
-// #/wanted/:username — public "looking for" lists. Each card shows who sells it
+// #/wanted/:username — public "looking for" lists; #/wanted/:username/:listId shows one list
+// (each has its own link + QR). Each card shows who sells it
 // (from the Market). On my own page I can manage the lists.
 export default {
   mixins: [publicPage('wanted')],
-  components: { MainHeader, CardTile, CardModal, QrShare },
+  components: { MainHeader, CardTile, CardModal, QrShare, QtyViewSwitch },
+  props: {
+    listId: String, // optional: show only this list
+  },
   data() {
     return {
       collectionStore,
@@ -36,8 +41,18 @@ export default {
         return { ...list, cards, available: cards.filter(card => this.offers(card.id).length).length };
       });
     },
+    // #/wanted/:username/:listId: just that list (null = all lists)
+    single() {
+      return this.listId ? this.lists.find(list => list.id === this.listId) || null : null;
+    },
+    missingList() {
+      return !!this.listId && !this.single;
+    },
+    shownLists() {
+      return this.listId ? (this.single ? [this.single] : []) : this.lists;
+    },
     totals() {
-      const ids = new Set(this.lists.flatMap(list => list.cards.map(card => card.id)));
+      const ids = new Set(this.shownLists.flatMap(list => list.cards.map(card => card.id)));
       const available = [...ids].filter(id => this.offers(id).length).length;
       return { cards: ids.size, available, lists: this.lists.length };
     },
@@ -69,6 +84,12 @@ export default {
     open(card) {
       this.selected = card;
     },
+    listPath(list) {
+      return `/wanted/${this.owner.profile.username}/${list.id}`;
+    },
+    listLink(list) {
+      return publicLink('wanted', this.owner.profile.username, list.id);
+    },
     // --- owner only ---
     addList() {
       if (!this.isMine) return;
@@ -87,6 +108,7 @@ export default {
       const count = Object.keys(list.items).length;
       if (count && !confirm(`Delete “${list.name}” and its ${count} ${count === 1 ? 'card' : 'cards'}?`)) return;
       this.wantedStore.removeList(list.id);
+      if (this.listId === list.id) this.$router.replace('/wanted/' + this.owner.profile.username);
     },
     setQty(list, card, q) {
       this.wantedStore.setItem(list.id, card, q);

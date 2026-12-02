@@ -16,6 +16,7 @@ const CACHE_ASSETS = [
   '/onepiece/components/OfferList.js',
   '/onepiece/components/OrderCard.js',
   '/onepiece/components/QrShare.js',
+  '/onepiece/components/QtyViewSwitch.js',
   '/onepiece/components/SaleForm.js',
   '/onepiece/components/StatTable.js',
   '/onepiece/components/WantedBox.js',
