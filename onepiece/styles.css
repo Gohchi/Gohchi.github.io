@@ -269,7 +269,7 @@ input[type="search"]:focus-visible, select:focus-visible, button:focus-visible, 
   cursor: pointer;
 }
 .segmented button + button { border-left: 1px solid var(--border); }
-.segmented button.on { background: var(--navy); color: var(--paper); }
+.segmented button.on { background: light-dark(var(--navy), var(--gold)); color: light-dark(var(--paper), #1b1b1f); }
 
 .result-count { margin: 4px 0 12px; }
 
@@ -714,7 +714,7 @@ code {
   color: var(--text);
   cursor: pointer;
 }
-.tabs [role="tab"].on { background: var(--navy); color: var(--paper); border-color: var(--navy); }
+.tabs [role="tab"].on { background: light-dark(var(--navy), var(--gold)); color: light-dark(var(--paper), #1b1b1f); border-color: light-dark(var(--navy), var(--gold)); }
 .tabs .refresh { margin-left: auto; }
 
 .order-list { display: flex; flex-direction: column; gap: 12px; }
@@ -1083,3 +1083,66 @@ code {
 .admin-dates { margin: 12px 0; }
 .change-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 .spinner.inline { display: inline-block; width: 14px; height: 14px; border-width: 2px; margin: 0 6px -2px 0; }
+
+/* ---------- copies: colors by count + stacked view ---------- */
+/* ×1 slate, ×2 blue, ×3 green, ×4 gold (a full playset), ×5+ red */
+:root {
+  --qty-1: #5d6b82;
+  --qty-2: #2d6cdf;
+  --qty-3: #1b8a5a;
+  --qty-4: #e9b949;
+  --qty-5: #c8102e;
+}
+[data-qty="1"] { --qty-bg: var(--qty-1); --qty-fg: #fff; }
+[data-qty="2"] { --qty-bg: var(--qty-2); --qty-fg: #fff; }
+[data-qty="3"] { --qty-bg: var(--qty-3); --qty-fg: #fff; }
+[data-qty="4"] { --qty-bg: var(--qty-4); --qty-fg: #1b1b1f; }
+[data-qty="5"] { --qty-bg: var(--qty-5); --qty-fg: #fff; }
+.qty-badge[data-qty], .owned-pill[data-qty] { background: var(--qty-bg); color: var(--qty-fg); }
+.qty-value.big[data-qty]:not([data-qty="0"]) {
+  background: var(--qty-bg);
+  color: var(--qty-fg);
+  border-radius: 999px;
+  padding: 0 12px;
+}
+
+.card-stack { position: relative; --step: 5px; }
+.card-tile.stacked .card-stack {
+  /* same room for every tile, so the grid stays aligned */
+  padding: 0 calc(var(--max-layers) * var(--step)) calc(var(--max-layers) * var(--step)) 0;
+}
+.card-stack .card-image { display: block; width: 100%; }
+.stack-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - var(--max-layers) * var(--step));
+  height: auto;
+  aspect-ratio: 300 / 419;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--surface-2);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  transform: translate(calc(var(--i) * var(--step)), calc(var(--i) * var(--step)));
+  filter: brightness(calc(1 - var(--i) * 0.1));
+  pointer-events: none;
+}
+
+.qty-view button { display: inline-flex; align-items: center; gap: 6px; }
+.stack-icon {
+  position: relative;
+  width: 10px;
+  height: 13px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  margin: 0 3px 3px 0;
+}
+.stack-icon::after {
+  content: '';
+  position: absolute;
+  inset: 2px -4.5px -4.5px 2px;
+  border: 1.5px solid currentColor;
+  border-top: 0;
+  border-left: 0;
+  border-radius: 0 0 2px 0;
+}
