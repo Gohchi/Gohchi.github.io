@@ -1,0 +1,78 @@
+const CACHE_NAME = 'onepiece-store-v1.0';
+const CACHE_ASSETS = [
+  '/common.js',
+  '/onepiece/',
+  '/onepiece/index.html',
+  '/onepiece/manifest.webmanifest',
+  '/onepiece/register.js',
+  '/onepiece/scripts.js',
+  '/onepiece/store.js',
+  '/onepiece/styles.css',
+  '/onepiece/images/icons/favicon.svg',
+  '/onepiece/components/CardFilters.js',
+  '/onepiece/components/CardModal.js',
+  '/onepiece/components/CardTile.js',
+  '/onepiece/components/MainHeader.js',
+  '/onepiece/components/OrderCard.js',
+  '/onepiece/components/SaleForm.js',
+  '/onepiece/data/cards.js',
+  '/onepiece/data/cart.js',
+  '/onepiece/data/collection.js',
+  '/onepiece/data/firebase.js',
+  '/onepiece/data/migrate.js',
+  '/onepiece/data/optcg-api.js',
+  '/onepiece/data/orders.js',
+  '/onepiece/data/profile.js',
+  '/onepiece/data/public.js',
+  '/onepiece/data/sale.js',
+  '/onepiece/data/storage.js',
+  '/onepiece/templates/Cart.js',
+  '/onepiece/templates/Collection.js',
+  '/onepiece/templates/Home.js',
+  '/onepiece/templates/Manage.js',
+  '/onepiece/templates/Orders.js',
+  '/onepiece/templates/Profile.js',
+  '/onepiece/templates/Sale.js',
+  '/onepiece/views/Cart.js',
+  '/onepiece/views/Collection.js',
+  '/onepiece/views/Home.js',
+  '/onepiece/views/Manage.js',
+  '/onepiece/views/Orders.js',
+  '/onepiece/views/Profile.js',
+  '/onepiece/views/publicPage.js',
+  '/onepiece/views/Sale.js',
+  '/cdn/vue.esm-browser.prod.js',
+  '/cdn/vue-router.esm-browser.prod.js',
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(CACHE_ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(
+      keys
+        .filter((key) => key.startsWith('onepiece-store-') && key !== CACHE_NAME)
+        .map((key) => caches.delete(key))
+    ))
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', e => {
+  const { request } = e;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  // Card images use the browser HTTP cache, API JSON is cached by data/optcg-api.js
+  // and Firebase must always hit the network: only own files go through here.
+  if (url.origin !== self.location.origin) return;
+
+  e.respondWith(
+    caches.match(request).then(res => res || fetch(request))
+  );
+});

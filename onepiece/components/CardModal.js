@@ -1,0 +1,154 @@
+import SaleForm from 'components/SaleForm.js';
+import { authStore, saleStore } from 'store';
+import { getSourceCards } from 'data/optcg-api.js';
+import { fromApi, colorList, COLOR_HEX, formatPrice } from 'data/cards.js';
+import { conditionLabel } from 'data/sale.js';
+
+// Big image + details. The collection doc only keeps a few fields, so the full card
+// (text, cost, power…) is looked up in its set from the API (cached).
+//  - editable: it's my card -> collection −/+ and the sale form
+//  - saleItem: the listing shown to visitors (price, condition, copies)
+//  - canBuy: someone else's listing -> "Add to cart"
+export default {
+  components: { SaleForm },
+  props: {
+    card: Object, // null = closed
+    qty: { type: Number, default: 0 },
+    editable: Boolean,
+    saleItem: Object,
+    canBuy: Boolean,
+    cartQty: { type: Number, default: 0 },
+  },
+  emits: ['close', 'change', 'add-to-cart'],
+  data() {
+    return { authStore, saleStore, full: null, loadingDetails: false };
+  },
+  computed: {
+    details() {
+      return { ...this.card, ...(this.full || {}) };
+    },
+    colors() {
+      return colorList(this.details.color).map(name => ({ name, hex: COLOR_HEX[name] }));
+    },
+    stats() {
+      const d = this.details;
+      return [
+        ['Type', d.type],
+        ['Cost', d.cost],
+        ['Life', d.life],
+        ['Power', d.power],
+        ['Counter', d.counter],
+        ['Attribute', d.attribute],
+        ['Market', d.price != null ? formatPrice(d.price) : null],
+      ].filter(([, value]) => value != null && value !== '');
+    },
+    myListing() {
+      return this.card && this.editable ? this.saleStore.item(this.card.id) : null;
+    },
+    canAddMore() {
+      return this.saleItem && this.cartQty < this.saleItem.q;
+    },
+  },
+  watch: {
+    card: {
+      immediate: true,
+      async handler(card) {
+        this.full = null;
+        if (!card) return;
+        document.addEventListener('keydown', this.onKey);
+        if (card.text != null || !card.setId) return;
+        this.loadingDetails = true;
+        try {
+          const list = await getSourceCards(card.setId);
+          const match = list.find(item => (item.card_image_id || item.card_set_id) === card.id);
+          if (match && this.card?.id === card.id) this.full = fromApi(match);
+        } catch {
+          // offline: show what the doc has
+        } finally {
+          this.loadingDetails = false;
+        }
+      },
+    },
+  },
+  unmounted() {
+    document.removeEventListener('keydown', this.onKey);
+  },
+  methods: {
+    formatPrice,
+    conditionLabel,
+    close() {
+      document.removeEventListener('keydown', this.onKey);
+      this.$emit('close');
+    },
+    onKey(event) {
+      if (event.key === 'Escape') this.close();
+    },
+    list(values) {
+      this.saleStore.list(this.details, values);
+    },
+    unlist() {
+      this.saleStore.unlist(this.details.id);
+    },
+  },
+  template: /*html*/`
+    <div v-if="card" class="modal-backdrop" @click.self="close">
+      <div class="modal" role="dialog" aria-modal="true" :aria-label="details.name">
+        <button type="button" class="modal-close" @click="close" aria-label="Close">✕</button>
+        <img class="modal-image" :src="details.image" :alt="details.name" />
+        <div class="modal-body">
+          <p class="eyebrow">{{ details.setId }} · {{ details.setName }}</p>
+          <h2>{{ details.name }}</h2>
+          <p class="modal-tags">
+            <span class="tag">{{ details.id }}</span>
+            <span class="tag rarity" :data-rarity="details.rarity">{{ details.rarity }}</span>
+            <span v-for="color in colors" :key="color.name" class="tag color" :style="{ '--chip': color.hex }">{{ color.name }}</span>
+          </p>
+
+          <div v-if="saleItem && !editable" class="sale-box">
+            <span class="sale-price">{{ saleItem.price != null ? formatPrice(saleItem.price) : 'Price to agree' }}</span>
+            <span class="sale-info">{{ conditionLabel(saleItem.cond) }} · {{ saleItem.q }} available</span>
+            <p v-if="saleItem.note" class="sale-note">{{ saleItem.note }}</p>
+            <div v-if="canBuy" class="buy-row">
+              <button v-if="!authStore.uid" type="button" class="btn small" @click="authStore.signIn()">Sign in to buy</button>
+              <template v-else>
+                <button type="button" class="btn small" :disabled="!canAddMore" @click="$emit('add-to-cart', details, 1)">
+                  {{ canAddMore ? 'Add to cart' : 'All copies in your cart' }}
+                </button>
+                <router-link v-if="cartQty" to="/cart" class="small">{{ cartQty }} in your cart →</router-link>
+              </template>
+            </div>
+          </div>
+
+          <dl class="stats">
+            <template v-for="[label, value] in stats" :key="label">
+              <dt>{{ label }}</dt><dd>{{ value }}</dd>
+            </template>
+          </dl>
+          <p v-if="details.subTypes" class="subtypes">{{ details.subTypes }}</p>
+          <p v-if="details.text" class="card-text">{{ details.text }}</p>
+          <p v-else-if="loadingDetails" class="muted small">Loading card text…</p>
+
+          <div class="modal-qty">
+            <template v-if="editable">
+              <button type="button" class="qty-btn" :disabled="!qty" @click="$emit('change', details, qty - 1)" aria-label="Remove one">−</button>
+              <span class="qty-value big">{{ qty }}</span>
+              <button type="button" class="qty-btn add" @click="$emit('change', details, qty + 1)" aria-label="Add one">+</button>
+              <span class="muted small">in collection</span>
+            </template>
+            <span v-else-if="qty" class="owned-pill">Owned ×{{ qty }}</span>
+          </div>
+
+          <SaleForm
+            v-if="editable"
+            :item="myListing"
+            :owned="qty"
+            :market="details.price"
+            :busy="loadingDetails"
+            @save="list"
+            @remove="unlist"
+          />
+        </div>
+      </div>
+    </div>
+  `,
+};

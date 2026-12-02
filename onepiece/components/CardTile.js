@@ -1,0 +1,30 @@
+// One card in a grid. View mode: image + qty badge. Editable: also -/+ controls,
+// and cards you don't own yet are dimmed.
+export default {
+  props: {
+    card: { type: Object, required: true },
+    qty: { type: Number, default: 0 },
+    editable: Boolean,
+    priceTag: String, // e.g. "$4.00" when the card is for sale
+  },
+  emits: ['open', 'change'],
+  template: /*html*/`
+    <article class="card-tile" :class="{ missing: editable && !qty, owned: qty > 0 }">
+      <button type="button" class="card-image" @click="$emit('open', card)" :aria-label="'Open ' + card.name + ' ' + card.code">
+        <img :src="card.image" :alt="card.name" loading="lazy" decoding="async" width="300" height="419" />
+        <span v-if="qty > 0" class="qty-badge">×{{ qty }}</span>
+        <span class="rarity-badge" :data-rarity="card.rarity">{{ card.rarity }}</span>
+        <span v-if="priceTag" class="price-tag">{{ priceTag }}</span>
+      </button>
+      <div class="card-meta">
+        <span class="card-name" :title="card.name">{{ card.name }}</span>
+        <span class="card-code">{{ card.id }}</span>
+      </div>
+      <div v-if="editable" class="qty-controls">
+        <button type="button" class="qty-btn" :disabled="!qty" @click="$emit('change', card, qty - 1)" :aria-label="'Remove one ' + card.name">−</button>
+        <span class="qty-value" aria-live="polite">{{ qty }}</span>
+        <button type="button" class="qty-btn add" @click="$emit('change', card, qty + 1)" :aria-label="'Add one ' + card.name">+</button>
+      </div>
+    </article>
+  `,
+};

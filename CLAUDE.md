@@ -1,0 +1,12 @@
+- Most of the sections of the website are made with Vue3 on the web, from a CDN. 
+- Use "views" directory for vue logic. 
+- Use "templates" directory for HTML in vue template. 
+- Use "components" directory for reusable elements. 
+- Use "data" directory for database like data. 
+- Use "images" directory for assets. 
+- Every section works as different PWA. 
+- Welcome.html is the main page.
+- In ./index.html there is a check for redirection depending on the device.
+- When working with similar functionalities, make them as components.
+- Always answer in English
+- Don't change the CACHE_NAME version. I'll do it manually since depends on the PR.

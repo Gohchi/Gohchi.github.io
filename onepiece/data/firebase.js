@@ -1,0 +1,162 @@
+// Thin wrapper around the Firebase web SDK.
+//
+// The SDK is loaded lazily with dynamic import() from Google's CDN, so there is no
+// build step, and if it can't be reached the app falls back to the cached copy.
+//
+// Firestore layout:
+//   usernames/{name}                 { uid }                                unique usernames
+//   profiles/{uid}                   { username, displayName, updatedAt }   public profile
+//   profiles/{uid}/optcg/collection  { json, updatedAt }                    public
+//   profiles/{uid}/optcg/sale        { json, updatedAt }                    public
+//   profiles/{uid}/private/cart      { json, updatedAt }                    owner only
+//   orders/{id}                      { buyerUid, sellerUid, items, status… } buyer + seller
+//   optcg/collection, optcg/sale     old single-owner data (read-only, see data/migrate.js)
+//
+// The security rules that go with this are in /onepiece/firestore.rules.
+
+const SDK_VERSION = '10.14.1'; // pin it, bump it on purpose
+const SDK = `https://www.gstatic.com/firebasejs/${SDK_VERSION}`;
+
+// These values are NOT secret; access is protected by the Firestore rules.
+export const firebaseConfig = {
+  apiKey: "AIzaSyAt6x1xGOs-GcMXdgu-Dd79F8fjfNLuQjg",
+  authDomain: "tcg-collection-pwa.firebaseapp.com",
+  projectId: "tcg-collection-pwa",
+  storageBucket: "tcg-collection-pwa.firebasestorage.app",
+  messagingSenderId: "1012590576914",
+  appId: "1:1012590576914:web:7f6a6a8b85ec50cc289fcb",
+  measurementId: "G-PZN1JQZCXG"
+};
+
+let loading = null;
+
+export function loadFirebase() {
+  if (!loading) {
+    loading = (async () => {
+      const [{ initializeApp }, auth, fs] = await Promise.all([
+        import(`${SDK}/firebase-app.js`),
+        import(`${SDK}/firebase-auth.js`),
+        import(`${SDK}/firebase-firestore.js`),
+      ]);
+      const app = initializeApp(firebaseConfig);
+      return { auth, authInstance: auth.getAuth(app), fs, db: fs.getFirestore(app) };
+    })();
+    // a failed load (offline) can be retried later
+    loading.catch(() => { loading = null; });
+  }
+  return loading;
+}
+
+// ---------------------------------------------------------------------------
+// Auth
+// ---------------------------------------------------------------------------
+
+export async function watchAuth(callback) {
+  const { auth, authInstance } = await loadFirebase();
+  return auth.onAuthStateChanged(authInstance, callback);
+}
+
+export async function signInWithGoogle() {
+  const { auth, authInstance } = await loadFirebase();
+  const provider = new auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  return auth.signInWithPopup(authInstance, provider);
+}
+
+export async function signOutUser() {
+  const { auth, authInstance } = await loadFirebase();
+  return auth.signOut(authInstance);
+}
+
+// ---------------------------------------------------------------------------
+// JSON docs: { json: '<stringified value>', updatedAt }
+// path: ['profiles', uid, 'optcg', 'sale']
+// ---------------------------------------------------------------------------
+
+export async function readDoc(path) {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDoc(fs.doc(db, ...path));
+  if (!snap.exists()) return null;
+  try {
+    return JSON.parse(snap.data().json);
+  } catch {
+    return null;
+  }
+}
+
+export async function writeDoc(path, value) {
+  const { fs, db } = await loadFirebase();
+  await fs.setDoc(fs.doc(db, ...path), {
+    json: JSON.stringify(value),
+    updatedAt: fs.serverTimestamp(),
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Profiles + usernames
+// ---------------------------------------------------------------------------
+
+// uid that owns the username, or null
+export async function getUsername(name) {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDoc(fs.doc(db, 'usernames', name));
+  return snap.exists() ? snap.data().uid : null;
+}
+
+export async function getProfile(uid) {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDoc(fs.doc(db, 'profiles', uid));
+  return snap.exists() ? snap.data() : null;
+}
+
+// One batch: release the old username, claim the new one, save the profile.
+// The rules check that profiles/{uid}.username points back to this uid.
+export async function saveProfile(uid, { username, displayName }, oldUsername) {
+  const { fs, db } = await loadFirebase();
+  const batch = fs.writeBatch(db);
+  if (oldUsername !== username) {
+    if (oldUsername) batch.delete(fs.doc(db, 'usernames', oldUsername));
+    batch.set(fs.doc(db, 'usernames', username), { uid });
+  }
+  batch.set(fs.doc(db, 'profiles', uid), {
+    username,
+    displayName,
+    updatedAt: fs.serverTimestamp(),
+  });
+  await batch.commit();
+}
+
+// ---------------------------------------------------------------------------
+// Orders
+// ---------------------------------------------------------------------------
+
+const toDate = value => value?.toDate?.() ?? null;
+const fromSnap = snap => {
+  const data = snap.data();
+  return { ...data, id: snap.id, createdAt: toDate(data.createdAt), updatedAt: toDate(data.updatedAt) };
+};
+
+// orders: [{ buyerUid, sellerUid, items, … }] -> ids, all written in one batch
+export async function createOrders(orders) {
+  const { fs, db } = await loadFirebase();
+  const batch = fs.writeBatch(db);
+  const ids = orders.map(order => {
+    const ref = fs.doc(fs.collection(db, 'orders'));
+    batch.set(ref, { ...order, createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp() });
+    return ref.id;
+  });
+  await batch.commit();
+  return ids;
+}
+
+// field: 'sellerUid' | 'buyerUid'. Sorted here: no composite index needed.
+export async function listOrders(field, uid) {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDocs(fs.query(fs.collection(db, 'orders'), fs.where(field, '==', uid)));
+  return snap.docs.map(fromSnap).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+export async function setOrderStatus(id, status) {
+  const { fs, db } = await loadFirebase();
+  await fs.updateDoc(fs.doc(db, 'orders', id), { status, updatedAt: fs.serverTimestamp() });
+}

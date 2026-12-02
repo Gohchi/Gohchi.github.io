@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isUser(uid) { return signedIn() && request.auth.uid == uid; }
+    function validName(name) { return name is string && name.matches('^[a-z0-9_-]{3,20}$'); }
+
+    // username -> uid (one owner per username)
+    match /usernames/{name} {
+      allow read: if true;
+      allow create: if signedIn() && validName(name)
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // public profile; its username must point back to this uid
+    match /profiles/{uid} {
+      allow read: if true;
+      allow create, update: if isUser(uid)
+        && validName(request.resource.data.username)
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == uid;
+
+      // collection + sale: everyone reads, only the owner writes
+      match /optcg/{doc} {
+        allow read: if true;
+        allow write: if isUser(uid);
+      }
+      // cart: owner only
+      match /private/{doc} {
+        allow read, write: if isUser(uid);
+      }
+    }
+
+    // orders: the buyer creates them, buyer + seller read, only the status changes
+    match /orders/{orderId} {
+      allow read: if signedIn()
+        && (resource.data.buyerUid == request.auth.uid || resource.data.sellerUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.buyerUid == request.auth.uid
+        && request.resource.data.sellerUid != request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && ((resource.data.sellerUid == request.auth.uid
+              && request.resource.data.status in ['accepted', 'completed', 'cancelled'])
+          || (resource.data.buyerUid == request.auth.uid
+              && resource.data.status == 'pending'
+              && request.resource.data.status == 'cancelled'));
+    }
+
+    // old single-owner data: read-only until migrated (data/migrate.js), then remove this block
+    match /optcg/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

@@ -1,0 +1,62 @@
+import { createApp } from 'vue';
+import { createRouter, createWebHashHistory } from 'vue-router';
+
+import Home from 'views/Home.js';
+import Collection from 'views/Collection.js';
+import Sale from 'views/Sale.js';
+import Manage from 'views/Manage.js';
+import Profile from 'views/Profile.js';
+import Cart from 'views/Cart.js';
+import Orders from 'views/Orders.js';
+import { authStore, profileStore } from 'store';
+
+const app = createApp({});
+
+const NotFound = {
+  template: /*html*/`<main class="page"><div class="empty"><h2>404</h2><p>That route doesn’t exist.</p><router-link to="/">Back home</router-link></div></main>`
+};
+
+// #/sale and #/collection without a username: go to mine once the profile is known.
+const MyPage = kind => ({
+  data: () => ({ authStore, profileStore }),
+  computed: {
+    target() {
+      if (this.authStore.status === 'checking') return null;
+      if (!this.authStore.uid) return '/';
+      if (this.profileStore.status !== 'ready' && this.profileStore.status !== 'error') return null;
+      const name = this.profileStore.profile?.username;
+      return name ? `/${kind}/${name}` : '/profile';
+    },
+  },
+  watch: {
+    target: {
+      immediate: true,
+      handler(target) {
+        if (target) this.$router.replace(target);
+      },
+    },
+  },
+  template: /*html*/`<div class="empty"><div class="spinner"></div></div>`,
+});
+
+const routes = [
+  { path: '/', component: Home, name: 'home' },
+  { path: '/collection/:username', component: Collection, name: 'collection', props: true },
+  { path: '/sale/:username', component: Sale, name: 'sale', props: true },
+  { path: '/collection', component: MyPage('collection') },
+  { path: '/sale', component: MyPage('sale') },
+  { path: '/manage/:source?', component: Manage, name: 'manage', props: true },
+  { path: '/profile', component: Profile, name: 'profile' },
+  { path: '/cart', component: Cart, name: 'cart' },
+  { path: '/orders', component: Orders, name: 'orders' },
+  { path: '/:pathMatch(.*)*', name: '404', component: NotFound },
+];
+
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes,
+  scrollBehavior() { return { top: 0 }; },
+});
+
+app.use(router);
+app.mount('#app');

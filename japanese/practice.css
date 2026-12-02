@@ -20,6 +20,12 @@
     padding: 0 1rem 2rem;
   }
 
+  /* the fixed action bar (.practice-footer) must never cover the session history:
+     leave its height plus some air, also on phones (beats the mobile `main` padding below) */
+  &:has(.practice-footer) main {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
   .session-history {
     width: 100%;
     max-width: 36rem;
