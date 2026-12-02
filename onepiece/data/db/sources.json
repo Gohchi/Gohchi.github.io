@@ -1,0 +1,368 @@
+{
+ "v": 1,
+ "checkedAt": "2026-12-02T18:11:09.412Z",
+ "updatedAt": "2026-12-02T18:11:09.412Z",
+ "totals": {
+  "sources": 58,
+  "cards": 4297
+ },
+ "sources": [
+  {
+   "id": "OP-01",
+   "name": "Romance Dawn",
+   "kind": "set",
+   "count": 154
+  },
+  {
+   "id": "OP-02",
+   "name": "Paramount War",
+   "kind": "set",
+   "count": 154
+  },
+  {
+   "id": "OP-03",
+   "name": "Pillars of Strength",
+   "kind": "set",
+   "count": 154
+  },
+  {
+   "id": "OP-04",
+   "name": "Kingdoms of Intrigue",
+   "kind": "set",
+   "count": 155
+  },
+  {
+   "id": "OP-05",
+   "name": "Awakening of the New Era",
+   "kind": "set",
+   "count": 154
+  },
+  {
+   "id": "OP-06",
+   "name": "Wings of the Captain",
+   "kind": "set",
+   "count": 151
+  },
+  {
+   "id": "OP-07",
+   "name": "500 Years in the Future",
+   "kind": "set",
+   "count": 151
+  },
+  {
+   "id": "EB-01",
+   "name": "Extra Booster: Memorial Collection",
+   "kind": "set",
+   "count": 80
+  },
+  {
+   "id": "OP-08",
+   "name": "Two Legends",
+   "kind": "set",
+   "count": 151
+  },
+  {
+   "id": "OP-09",
+   "name": "Emperors in the New World",
+   "kind": "set",
+   "count": 159
+  },
+  {
+   "id": "OP-10",
+   "name": "Royal Blood",
+   "kind": "set",
+   "count": 151
+  },
+  {
+   "id": "OP-11",
+   "name": "A Fist of Divine Speed",
+   "kind": "set",
+   "count": 156
+  },
+  {
+   "id": "EB-02",
+   "name": "Extra Booster: Anime 25th Collection",
+   "kind": "set",
+   "count": 105
+  },
+  {
+   "id": "OP-12",
+   "name": "Legacy of the Master",
+   "kind": "set",
+   "count": 155
+  },
+  {
+   "id": "PRB-01",
+   "name": "Premium Booster - The Best",
+   "kind": "set",
+   "count": 309
+  },
+  {
+   "id": "PRB-02",
+   "name": "Premium Booster - The Best - Vol. 2",
+   "kind": "set",
+   "count": 304
+  },
+  {
+   "id": "OP-13",
+   "name": "Carrying On His Will",
+   "kind": "set",
+   "count": 173
+  },
+  {
+   "id": "OP14-EB04",
+   "name": "The Azure Sea's Seven",
+   "kind": "set",
+   "count": 198
+  },
+  {
+   "id": "EB-03",
+   "name": "Extra Booster: One Piece Heroines Edition",
+   "kind": "set",
+   "count": 94
+  },
+  {
+   "id": "OP15-EB04",
+   "name": "Adventure on Kami's Island",
+   "kind": "set",
+   "count": 196
+  },
+  {
+   "id": "OP-16",
+   "name": "The Time of Battle",
+   "kind": "set",
+   "count": 153
+  },
+  {
+   "id": "OP-17",
+   "name": "The World's Strongest Warriors",
+   "kind": "set",
+   "count": 161
+  },
+  {
+   "id": "EB-05",
+   "name": "Extra Booster: One Piece Heroines Edition Vol. 2",
+   "kind": "set",
+   "count": 87
+  },
+  {
+   "id": "ST-01",
+   "name": "Starter Deck 1: Straw Hat Crew",
+   "kind": "deck",
+   "count": 17
+  },
+  {
+   "id": "ST-02",
+   "name": "Starter Deck 2: Worst Generation",
+   "kind": "deck",
+   "count": 17
+  },
+  {
+   "id": "ST-03",
+   "name": "Starter Deck 3: The Seven Warlords of The Sea",
+   "kind": "deck",
+   "count": 17
+  },
+  {
+   "id": "ST-04",
+   "name": "Starter Deck 4: Animal Kingdom Pirates",
+   "kind": "deck",
+   "count": 17
+  },
+  {
+   "id": "ST-05",
+   "name": "Starter Deck 5: Film Edition",
+   "kind": "deck",
+   "count": 17
+  },
+  {
+   "id": "ST-06",
+   "name": "Starter Deck 6: Absolute Justice",
+   "kind": "deck",
+   "count": 17
+  },
+  {
+   "id": "ST-07",
+   "name": "Starter Deck 7: Big Mom Pirates",
+   "kind": "deck",
+   "count": 17
+  },
+  {
+   "id": "ST-08",
+   "name": "Starter Deck 8: Monkey.D.Luffy",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-09",
+   "name": "Starter Deck 9: Yamato",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-10",
+   "name": "Ultra Deck: The Three Captains",
+   "kind": "deck",
+   "count": 17
+  },
+  {
+   "id": "ST-11",
+   "name": "Starter Deck 11: Uta",
+   "kind": "deck",
+   "count": 5
+  },
+  {
+   "id": "ST-12",
+   "name": "Starter Deck 12: Zoro and Sanji",
+   "kind": "deck",
+   "count": 17
+  },
+  {
+   "id": "ST-13",
+   "name": "Ultra Deck: The Three Brothers",
+   "kind": "deck",
+   "count": 35
+  },
+  {
+   "id": "ST-14",
+   "name": "Starter Deck 14: 3D2Y",
+   "kind": "deck",
+   "count": 17
+  },
+  {
+   "id": "ST-15",
+   "name": "Starter Deck 15: RED Edward.Newgate",
+   "kind": "deck",
+   "count": 13
+  },
+  {
+   "id": "ST-16",
+   "name": "Starter Deck 16: GREEN Uta",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-17",
+   "name": "Starter Deck 17: BLUE Donquixote Doflamingo",
+   "kind": "deck",
+   "count": 10
+  },
+  {
+   "id": "ST-18",
+   "name": "Starter Deck 18: PURPLE Monkey.D.Luffy",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-19",
+   "name": "Starter Deck 19: BLACK Smoker",
+   "kind": "deck",
+   "count": 14
+  },
+  {
+   "id": "ST-20",
+   "name": "Starter Deck 20: YELLOW Charlotte Katakuri",
+   "kind": "deck",
+   "count": 11
+  },
+  {
+   "id": "ST-21",
+   "name": "Starter Deck EX: Gear 5",
+   "kind": "deck",
+   "count": 32
+  },
+  {
+   "id": "ST-23",
+   "name": "Starter Deck 23: RED Shanks",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-24",
+   "name": "Starter Deck 24: GREEN Jewelry Bonney",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-25",
+   "name": "Starter Deck 25: BLUE Buggy",
+   "kind": "deck",
+   "count": 14
+  },
+  {
+   "id": "ST-26",
+   "name": "Starter Deck 26: PURPLE/BLACK Monkey.D.Luffy",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-27",
+   "name": "Starter Deck 27: BLACK Marshall.D.Teach",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-28",
+   "name": "Starter Deck 28: GREEN/YELLOW Yamato",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-22",
+   "name": "Starter Deck 22: Ace & Newgate",
+   "kind": "deck",
+   "count": 31
+  },
+  {
+   "id": "ST-30",
+   "name": "Starter Deck EX: Luffy & Ace",
+   "kind": "deck",
+   "count": 34
+  },
+  {
+   "id": "ST-31",
+   "name": "Starter Deck 31: RED Monkey.D.Luffy",
+   "kind": "deck",
+   "count": 14
+  },
+  {
+   "id": "ST-32",
+   "name": "Starter Deck 32: GREEN Roronoa Zoro",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-33",
+   "name": "Starter Deck 33: BLUE Kuzan",
+   "kind": "deck",
+   "count": 14
+  },
+  {
+   "id": "ST-34",
+   "name": "Starter Deck 34: PURPLE Charlotte Katakuri",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-35",
+   "name": "Starter Deck 35: RED/BLACK Sabo",
+   "kind": "deck",
+   "count": 15
+  },
+  {
+   "id": "ST-36",
+   "name": "Starter Deck 36: YELLOW Eustass\"Captain\"Kid",
+   "kind": "deck",
+   "count": 15
+  }
+ ],
+ "changes": {
+  "newSources": [],
+  "removedSources": [],
+  "added": 4297,
+  "removed": 0,
+  "priceChanges": 0,
+  "edited": 0,
+  "failed": []
+ }
+}
