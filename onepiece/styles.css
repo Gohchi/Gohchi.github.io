@@ -660,10 +660,6 @@ code {
   text-align: center;
 }
 .nav-badge.alert { background: var(--red); color: #fff; }
-@media (max-width: 600px) {
-  .header-nav { order: 3; flex-basis: 100%; overflow-x: auto; }
-  .profile-link span { display: none; }
-}
 
 /* ---------- buy ---------- */
 .buy-row { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
@@ -767,6 +763,131 @@ code {
   background: rgb(255 255 255 / 0.15);
   font-size: 0.9rem;
 }
-@media (max-width: 600px) {
-  .profile-link span.avatar-empty { display: inline-flex; }
+
+/* ---------- header menu ---------- */
+/* desktop: the menu wrapper is invisible, its children sit in the header row */
+.header-menu { display: contents; }
+.home-link { display: none; }
+.menu-button { display: none; }
+
+@media (max-width: 760px) {
+  .main-header { flex-wrap: nowrap; padding: 8px 12px; }
+  .brand { min-width: 0; }
+  .brand-text { min-width: 0; }
+  .brand-subtitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .menu-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    background: transparent;
+    color: var(--paper);
+    cursor: pointer;
+  }
+  .menu-icon { display: flex; flex-direction: column; gap: 5px; width: 20px; }
+  .menu-icon span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .menu-open .menu-icon span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-open .menu-icon span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-icon span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu-dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--navy);
+  }
+
+  /* the dropdown list */
+  .header-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 12px 14px;
+    background: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.35);
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+  }
+  .menu-open .header-menu { display: flex; }
+
+  .header-nav { flex-direction: column; gap: 2px; }
+  .home-link { display: block; }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  .header-auth {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin: 6px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+  }
+  .save-status { padding: 0 14px; }
+  .profile-link {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+  .profile-link.on { background: var(--gold); color: var(--navy); }
+  .header-auth .btn { padding: 10px 14px; font-size: 1rem; }
+
+  .auth-error { position: absolute; top: 100%; left: 12px; right: 12px; }
 }
+
+/* ---------- QR codes ---------- */
+.link-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.qr-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(360px, 100%);
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+  text-align: center;
+}
+.qr-dialog h2 { margin: 0; font-size: 1.15rem; padding: 0 30px; }
+.qr-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 264px;
+  height: 264px;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+.qr-frame img { width: 100%; height: auto; max-width: 240px; image-rendering: pixelated; }
+.qr-url { font-size: 0.75rem; max-width: 100%; }

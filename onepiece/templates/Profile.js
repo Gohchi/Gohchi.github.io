@@ -67,8 +67,16 @@ export default /*html*/`
         <section v-if="current" class="panel">
           <h2>Your public pages</h2>
           <ul class="link-list">
-            <li><router-link :to="'/sale/' + current.username">Cards for sale</router-link><code>{{ link('sale') }}</code></li>
-            <li><router-link :to="'/collection/' + current.username">Collection</router-link><code>{{ link('collection') }}</code></li>
+            <li>
+              <router-link :to="'/sale/' + current.username">Cards for sale</router-link>
+              <code>{{ link('sale') }}</code>
+              <QrShare :url="link('sale')" title="My cards for sale" :filename="'optcg-sale-' + current.username" />
+            </li>
+            <li>
+              <router-link :to="'/collection/' + current.username">Collection</router-link>
+              <code>{{ link('collection') }}</code>
+              <QrShare :url="link('collection')" title="My collection" :filename="'optcg-collection-' + current.username" />
+            </li>
           </ul>
         </section>
       </template>

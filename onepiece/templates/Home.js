@@ -43,12 +43,18 @@ export default /*html*/`
             <li>
               <router-link :to="'/sale/' + username">Cards for sale</router-link>
               <code>{{ link('sale') }}</code>
-              <button type="button" class="btn ghost small" @click="copy('sale')">{{ copied === 'sale' ? 'Copied!' : 'Copy link' }}</button>
+              <span class="link-actions">
+                <button type="button" class="btn ghost small" @click="copy('sale')">{{ copied === 'sale' ? 'Copied!' : 'Copy link' }}</button>
+                <QrShare :url="link('sale')" title="My cards for sale" :filename="'optcg-sale-' + username" />
+              </span>
             </li>
             <li>
               <router-link :to="'/collection/' + username">Collection</router-link>
               <code>{{ link('collection') }}</code>
-              <button type="button" class="btn ghost small" @click="copy('collection')">{{ copied === 'collection' ? 'Copied!' : 'Copy link' }}</button>
+              <span class="link-actions">
+                <button type="button" class="btn ghost small" @click="copy('collection')">{{ copied === 'collection' ? 'Copied!' : 'Copy link' }}</button>
+                <QrShare :url="link('collection')" title="My collection" :filename="'optcg-collection-' + username" />
+              </span>
             </li>
           </ul>
         </section>

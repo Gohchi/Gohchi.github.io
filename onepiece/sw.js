@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onepiece-store-v1.0';
+const CACHE_NAME = 'onepiece-store-v1.1';
 const CACHE_ASSETS = [
   '/common.js',
   '/onepiece/',
@@ -14,6 +14,7 @@ const CACHE_ASSETS = [
   '/onepiece/components/CardTile.js',
   '/onepiece/components/MainHeader.js',
   '/onepiece/components/OrderCard.js',
+  '/onepiece/components/QrShare.js',
   '/onepiece/components/SaleForm.js',
   '/onepiece/data/cards.js',
   '/onepiece/data/cart.js',
@@ -24,6 +25,7 @@ const CACHE_ASSETS = [
   '/onepiece/data/orders.js',
   '/onepiece/data/profile.js',
   '/onepiece/data/public.js',
+  '/onepiece/data/qrcode.js',
   '/onepiece/data/sale.js',
   '/onepiece/data/storage.js',
   '/onepiece/templates/Cart.js',
