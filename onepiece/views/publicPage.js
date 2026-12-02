@@ -1,4 +1,4 @@
-// Mixin for the public pages #/collection/:username and #/sale/:username.
+// Mixin for the public pages #/collection/:username, #/sale/:username and #/wanted/:username.
 // Resolves the username, then shows that user's doc. When it's my own page it uses
 // my reactive store instead, so my edits show up right away.
 
@@ -7,7 +7,7 @@ import { loadUser, loadPublicDoc } from 'data/public.js';
 import { sanitizeCollection } from 'data/collection.js';
 import { sanitizeSale } from 'data/sale.js';
 import { sanitizeWanted } from 'data/wanted.js';
-import { nameOf } from 'data/profile.js';
+import { nameOf, publicLink } from 'data/profile.js';
 
 const DOCS = {
   collection: { store: collectionStore, sanitize: sanitizeCollection },
@@ -37,6 +37,10 @@ export default docName => ({
     },
     ownerName() {
       return nameOf(this.owner?.profile) || '@' + this.username;
+    },
+    // shareable link to this page (QR codes)
+    pageLink() {
+      return this.owner ? publicLink(docName, this.owner.profile.username) : '';
     },
   },
   watch: {

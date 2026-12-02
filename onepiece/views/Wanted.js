@@ -56,9 +56,6 @@ export default {
       const available = [...ids].filter(id => this.offers(id).length).length;
       return { cards: ids.size, available, lists: this.lists.length };
     },
-    pageLink() {
-      return this.owner ? publicLink('wanted', this.owner.profile.username) : '';
-    },
   },
   created() {
     this.marketStore.load();

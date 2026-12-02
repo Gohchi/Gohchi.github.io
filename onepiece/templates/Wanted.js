@@ -36,15 +36,15 @@ export default /*html*/`
               </router-link>
               <router-link :to="'/sale/' + owner.profile.username" class="small">Cards for sale →</router-link>
               <QrShare
-                v-if="isMine && single"
+                v-if="single"
                 :url="listLink(single)"
                 :title="single.name"
                 :filename="'optcg-wanted-' + owner.profile.username + '-' + single.id"
               />
               <QrShare
-                v-else-if="isMine && !listId"
+                v-else-if="!listId"
                 :url="pageLink"
-                title="I’m looking for (all lists)"
+                :title="(isMine ? 'I’m' : ownerName + ' is') + ' looking for (all lists)'"
                 :filename="'optcg-wanted-' + owner.profile.username"
               />
             </div>
@@ -97,15 +97,17 @@ export default /*html*/`
                   <template v-if="list.available"> · <span class="ok">{{ list.available }} for sale</span></template>
                 </p>
               </div>
-              <div v-if="isMine" class="action-row">
+              <div v-if="isMine || !listId" class="action-row">
                 <QrShare
                   v-if="!listId"
                   :url="listLink(list)"
                   :title="list.name"
                   :filename="'optcg-wanted-' + owner.profile.username + '-' + list.id"
                 />
-                <button type="button" class="btn ghost small" @click="startEdit(list)">Rename</button>
-                <button type="button" class="btn ghost small" @click="removeList(list)">Delete</button>
+                <template v-if="isMine">
+                  <button type="button" class="btn ghost small" @click="startEdit(list)">Rename</button>
+                  <button type="button" class="btn ghost small" @click="removeList(list)">Delete</button>
+                </template>
               </div>
             </template>
           </header>

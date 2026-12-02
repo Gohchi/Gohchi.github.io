@@ -2,6 +2,7 @@ import MainHeader from 'components/MainHeader.js';
 import CardFilters from 'components/CardFilters.js';
 import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
+import QrShare from 'components/QrShare.js';
 import template from 'templates/Sale.js';
 import publicPage from 'views/publicPage.js';
 
@@ -16,7 +17,7 @@ const RANGES = ['ask', 'cost', 'power', 'counter', 'life'];
 // card property. Visitors add cards to their cart; the owner edits listings in the dialog.
 export default {
   mixins: [publicPage('sale')],
-  components: { MainHeader, CardFilters, CardTile, CardModal },
+  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare },
   data() {
     return {
       collectionStore,

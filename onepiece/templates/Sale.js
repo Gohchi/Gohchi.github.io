@@ -25,7 +25,14 @@ export default /*html*/`
             <p class="eyebrow">For sale · @{{ owner.profile.username }}</p>
             <h1>{{ isMine ? 'My cards for sale' : ownerName + '’s cards for sale' }}</h1>
             <p class="muted">Search by name, effect or crew, and filter by color, type, cost, power, life, counter or price.</p>
-            <router-link :to="'/collection/' + owner.profile.username" class="small">See the full collection →</router-link>
+            <div class="action-row start">
+              <router-link :to="'/collection/' + owner.profile.username" class="small">See the full collection →</router-link>
+              <QrShare
+                :url="pageLink"
+                :title="isMine ? 'My cards for sale' : ownerName + '’s cards for sale'"
+                :filename="'optcg-sale-' + owner.profile.username"
+              />
+            </div>
           </div>
           <div class="summary two">
             <div class="summary-tile"><span class="summary-value">{{ totals.listings }}</span><span class="summary-label">cards listed</span></div>

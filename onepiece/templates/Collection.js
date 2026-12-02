@@ -25,7 +25,14 @@ export default /*html*/`
             <p class="eyebrow">Collection · @{{ owner.profile.username }}</p>
             <h1>{{ isMine ? 'My collection' : ownerName + '’s collection' }}</h1>
             <p v-if="isMine && collectionStore.fromCache" class="muted small">Offline: showing the last saved copy.</p>
-            <router-link :to="'/sale/' + owner.profile.username" class="small">See the cards for sale →</router-link>
+            <div class="action-row start">
+              <router-link :to="'/sale/' + owner.profile.username" class="small">See the cards for sale →</router-link>
+              <QrShare
+                :url="pageLink"
+                :title="isMine ? 'My collection' : ownerName + '’s collection'"
+                :filename="'optcg-collection-' + owner.profile.username"
+              />
+            </div>
           </div>
           <div class="summary">
             <div class="summary-tile"><span class="summary-value">{{ totals.unique }}</span><span class="summary-label">unique cards</span></div>
