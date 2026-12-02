@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL05-EN002_UPR_41172955",
+  "code": "HL05-EN002",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 10.97,
+  "passcode": 41172955,
+  "name": "Green Gadget",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "EARTH",
+  "archetype": "Gadget",
+  "level": 4,
+  "atk": 1400,
+  "def": 600,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is Normal or Special Summoned: You can add 1 \"Red Gadget\" from your Deck to your hand."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN013_UR_37195861",
+  "code": "JUMP-EN013",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 13.06,
+  "passcode": 37195861,
+  "name": "Elemental HERO Ocean",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "WATER",
+  "archetype": "Elemental HERO",
+  "level": 4,
+  "atk": 1500,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Once per turn, during your Standby Phase: You can target 1 \"HERO\" monster you control or in your Graveyard; return that target to the hand."
+ }
+]

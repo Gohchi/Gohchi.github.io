@@ -1,0 +1,23 @@
+[
+ {
+  "id": "BOSH-ENSP1_UR_2396042",
+  "code": "BOSH-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 2.13,
+  "passcode": 2396042,
+  "name": "Steel Cavalry of Dinon",
+  "type": "Pendulum Effect Monster",
+  "frameType": "effect_pendulum",
+  "race": "Dinosaur",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 4,
+  "atk": 1600,
+  "def": 2600,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": 5,
+  "desc": "At the start of the Damage Step, if this card battles a Pendulum Monster: This card's ATK and DEF become half its current ATK and DEF until the end of the Damage Step."
+ }
+]

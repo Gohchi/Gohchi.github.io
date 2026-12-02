@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL05-EN005_UPR_95519486",
+  "code": "HL05-EN005",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 6.37,
+  "passcode": 95519486,
+  "name": "The Six Samurai - Zanji",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "LIGHT",
+  "archetype": "Six Samurai",
+  "level": 4,
+  "atk": 1800,
+  "def": 1300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "At the end of the Damage Step, if this card attacked: Destroy the monster this card attacked. You must control a face-up \"Six Samurai\" monster with a different name to activate and to resolve this effect. If this card would be destroyed, you can destroy another face-up \"Six Samurai\" monster you control instead."
+ }
+]

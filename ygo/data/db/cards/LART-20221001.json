@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN053_UR_80230510",
+  "code": "LART-EN053",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 80230510,
+  "name": "Tribute Burial",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "You cannot Special Summon for the rest of this turn. Once during this turn, you can conduct a Tribute Summon that requires 2 Tributes by banishing 1 monster from each Graveyard instead of Tributing (it is still treated as a Tribute Summon)."
+ }
+]

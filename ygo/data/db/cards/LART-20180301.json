@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN002_UR_8124921",
+  "code": "LART-EN002",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 27.3,
+  "passcode": 8124921,
+  "name": "Right Leg of the Forbidden One",
+  "type": "Normal Monster",
+  "frameType": "normal",
+  "race": "Spellcaster",
+  "attribute": "DARK",
+  "archetype": "Exodia",
+  "level": 1,
+  "atk": 200,
+  "def": 300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "A forbidden right leg sealed by magic. Whosoever breaks this seal will know infinite power."
+ }
+]

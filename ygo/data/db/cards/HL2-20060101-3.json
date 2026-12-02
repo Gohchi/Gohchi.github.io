@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL2-EN004_UPR_19613556",
+  "code": "HL2-EN004",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 33.94,
+  "passcode": 19613556,
+  "name": "Heavy Storm",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Destroy all Spell and Trap Cards on the field."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SJC-EN003_UR_55713623",
+  "code": "SJC-EN003",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 18530,
+  "passcode": 55713623,
+  "name": "Shrink",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Quick-Play",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Target 1 face-up monster on the field; its original ATK becomes halved until the end of this turn."
+ }
+]

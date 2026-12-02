@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SJC-EN001_UR_69015963",
+  "code": "SJC-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 24067.8,
+  "passcode": 69015963,
+  "name": "Cyber-Stein",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 2,
+  "atk": 700,
+  "def": 500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "You can pay 5000 LP; Special Summon 1 Fusion Monster from your Extra Deck in Attack Position."
+ }
+]

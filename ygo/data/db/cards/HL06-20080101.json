@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL06-EN003_UPR_7572887",
+  "code": "HL06-EN003",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 19.53,
+  "passcode": 7572887,
+  "name": "D.D. Warrior Lady",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "LIGHT",
+  "archetype": "D.D.",
+  "level": 4,
+  "atk": 1500,
+  "def": 1600,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "After damage calculation, when this card battles an opponent's monster: You can banish that monster, also banish this card."
+ }
+]

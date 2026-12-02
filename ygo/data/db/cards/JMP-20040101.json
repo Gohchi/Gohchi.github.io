@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JMP-002_UR_74677422",
+  "code": "JMP-002",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 9.78,
+  "passcode": 74677422,
+  "name": "Red-Eyes Black Dragon",
+  "type": "Normal Monster",
+  "frameType": "normal",
+  "race": "Dragon",
+  "attribute": "DARK",
+  "archetype": "Red-Eyes",
+  "level": 7,
+  "atk": 2400,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "''A ferocious dragon with a deadly attack.''"
+ }
+]

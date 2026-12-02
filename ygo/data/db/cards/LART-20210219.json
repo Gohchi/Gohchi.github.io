@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN032_UR_84243274",
+  "code": "LART-EN032",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 84243274,
+  "name": "VWXYZ-Dragon Catapult Cannon",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Machine",
+  "attribute": "LIGHT",
+  "archetype": "ABC",
+  "level": 8,
+  "atk": 3000,
+  "def": 2800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "\"VW-Tiger Catapult\" + \"XYZ-Dragon Cannon\"\r\nMust first be Special Summoned (from your Extra Deck) by banishing the above cards you control. (You do not use \"Polymerization\".) Once per turn: You can target 1 card your opponent controls; banish that target. When this card declares an attack on an opponent's monster: You can target the attack target; change that attack target's battle position. (Flip Effects are not activated.)"
+ }
+]

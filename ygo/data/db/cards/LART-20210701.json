@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN036_UR_94381039",
+  "code": "LART-EN036",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 94381039,
+  "name": "Celestia, Lightsworn Angel",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fairy",
+  "attribute": "LIGHT",
+  "archetype": "Lightsworn",
+  "level": 5,
+  "atk": 2300,
+  "def": 200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When you Tribute Summon this card by Tributing a \"Lightsworn\" monster: You can send the top 4 cards of your Deck to the GY, then target up to 2 cards your opponent controls; destroy those targets."
+ }
+]

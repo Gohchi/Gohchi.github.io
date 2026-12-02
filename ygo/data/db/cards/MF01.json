@@ -1,0 +1,23 @@
+[
+ {
+  "id": "MF01-EN001_NPR_61204971",
+  "code": "MF01-EN001",
+  "rarity": "Normal Parallel Rare",
+  "rarityCode": "NPR",
+  "price": null,
+  "passcode": 61204971,
+  "name": "Elemental HERO Thunder Giant",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Warrior",
+  "attribute": "LIGHT",
+  "archetype": "Elemental HERO",
+  "level": 6,
+  "atk": 2400,
+  "def": 1500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "\"Elemental HERO Sparkman\" + \"Elemental HERO Clayman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. Once per turn: You can discard 1 card to target 1 face-up monster on the field with original ATK less than the ATK of this card; destroy that target."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN068_UR_56993276",
+  "code": "LART-EN068",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 56993276,
+  "name": "Wattcancel",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Counter",
+  "attribute": null,
+  "archetype": "Watt",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When your opponent would Normal or Special Summon a monster: Discard 1 \"Watt\" monster; negate the Summon and destroy it."
+ }
+]

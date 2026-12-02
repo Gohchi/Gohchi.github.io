@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SD09-ENSS1_UR_99267150",
+  "code": "SD09-ENSS1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 46.36,
+  "passcode": 99267150,
+  "name": "Five-Headed Dragon",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Dragon",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 12,
+  "atk": 5000,
+  "def": 5000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "5 Dragon monsters\r\nMust be Fusion Summoned. Cannot be destroyed by battle with a DARK, EARTH, WATER, FIRE, or WIND monster."
+ }
+]

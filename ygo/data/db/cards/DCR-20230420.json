@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DCR-EN024_C_8794435",
+  "code": "DCR-EN024",
+  "rarity": "Common",
+  "rarityCode": "C",
+  "price": null,
+  "passcode": 8794435,
+  "name": "Maju Garzett",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Maju",
+  "level": 7,
+  "atk": -1,
+  "def": 0,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "The ATK of this card becomes equal to the combined original ATK of the 2 monsters you Tributed for the Tribute Summon of this card."
+ }
+]

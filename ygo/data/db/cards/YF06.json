@@ -1,0 +1,23 @@
+[
+ {
+  "id": "YF06-EN001_UR_39765958",
+  "code": "YF06-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 5.83,
+  "passcode": 39765958,
+  "name": "Hot Red Dragon Archfiend",
+  "type": "Synchro Monster",
+  "frameType": "synchro",
+  "race": "Dragon",
+  "attribute": "DARK",
+  "archetype": "Archfiend",
+  "level": 8,
+  "atk": 3000,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 Tuner + 1 or more non-Tuner monsters\nOnce per turn, during your Main Phase 1: You can destroy all other face-up Attack Position monsters on the field. Monsters other than this card cannot attack the turn you activate this effect."
+ }
+]

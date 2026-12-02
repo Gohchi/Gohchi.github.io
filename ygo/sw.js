@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ygo-store-v1.0';
+const CACHE_NAME = 'ygo-store-v1.1';
 const CACHE_ASSETS = [
   '/common.js',
   '/ygo/',

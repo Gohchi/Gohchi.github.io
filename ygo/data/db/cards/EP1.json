@@ -1,0 +1,23 @@
+[
+ {
+  "id": "EP1-EN000_C_42664989",
+  "code": "EP1-EN000",
+  "rarity": "Common",
+  "rarityCode": "C",
+  "price": null,
+  "passcode": 42664989,
+  "name": "Card of Sanctity",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Banish all other cards you control and in your hand (min. 1 from each); draw until you have 2 cards in your hand."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "YA04-EN001_UR_89907227",
+  "code": "YA04-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 10.6,
+  "passcode": 89907227,
+  "name": "White Aura Bihamut",
+  "type": "Synchro Monster",
+  "frameType": "synchro",
+  "race": "Fish",
+  "attribute": "WATER",
+  "archetype": "White",
+  "level": 10,
+  "atk": 3300,
+  "def": 3000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 Tuner Synchro Monster + 1+ non-Tuner monsters\r\nDuring your turn, when this card is Synchro Summoned: You can Special Summon 1 \"Divine Dragon Token\" (Fish/WATER/Level 10/ATK 3300/DEF 3000) in Defense Position. Once per opponent's turn, while you control no Tokens (Quick Effect): You can Special Summon 1 \"Divine Dragon Token\". If this card you control is destroyed by an opponent's card effect and sent to your GY, while you control a \"Divine Dragon Token\": You can Special Summon this card in Defense position."
+ }
+]

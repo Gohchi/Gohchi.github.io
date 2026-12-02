@@ -1,0 +1,23 @@
+[
+ {
+  "id": "YSD-ENS01_UR_20721928",
+  "code": "YSD-ENS01",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 7.83,
+  "passcode": 20721928,
+  "name": "Elemental HERO Sparkman",
+  "type": "Normal Monster",
+  "frameType": "normal",
+  "race": "Warrior",
+  "attribute": "LIGHT",
+  "archetype": "Elemental HERO",
+  "level": 4,
+  "atk": 1600,
+  "def": 1400,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "''An Elemental HERO and a warrior of light who proficiently wields many kinds of armaments. His Static Shockwave cuts off the path of villainy.''"
+ }
+]

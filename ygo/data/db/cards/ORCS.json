@@ -1,0 +1,23 @@
+[
+ {
+  "id": "ORCS-ENSP1_UR_87973893",
+  "code": "ORCS-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 7.54,
+  "passcode": 87973893,
+  "name": "Inzektor Axe - Zektahawk",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Equip",
+  "attribute": null,
+  "archetype": "Inzektor",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Equip only to an \"Inzektor\" monster. It gains 1000 ATK. When the equipped monster declares an attack, your opponent cannot activate Spell/Trap Cards."
+ }
+]

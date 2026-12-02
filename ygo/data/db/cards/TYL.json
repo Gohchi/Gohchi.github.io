@@ -1,0 +1,23 @@
+[
+ {
+  "id": "TYL-EN001_UR_68811206",
+  "code": "TYL-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 68811206,
+  "name": "Tyler the Great Warrior",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "EARTH",
+  "archetype": "Fan-Made Cards",
+  "level": 8,
+  "atk": 3000,
+  "def": 1500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This monster cannot be Special Summoned. When this card destroys a monster as a result of battle and sends it to the Graveyard, inflict damage to your opponent's Life Points equal to the ATK of the destroyed monster."
+ }
+]

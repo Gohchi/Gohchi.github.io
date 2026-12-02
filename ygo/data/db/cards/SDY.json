@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SDY-004_C_70781052",
+  "code": "SDY-004",
+  "rarity": "Common",
+  "rarityCode": "C",
+  "price": null,
+  "passcode": 70781052,
+  "name": "Summoned Skull",
+  "type": "Normal Monster",
+  "frameType": "normal",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Archfiend",
+  "level": 6,
+  "atk": 2500,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "A fiend with dark powers for confusing the enemy. Among the Fiend-Type monsters, this monster boasts considerable force.\n\n(This card is always treated as an \"Archfiend\" card.)"
+ }
+]

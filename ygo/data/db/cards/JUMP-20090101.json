@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN028_UR_64681432",
+  "code": "JUMP-EN028",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 11.52,
+  "passcode": 64681432,
+  "name": "Gandora the Dragon of Destruction",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Dragon",
+  "attribute": "DARK",
+  "archetype": "Gandora",
+  "level": 8,
+  "atk": 0,
+  "def": 0,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Special Summoned. You can pay half your LP; destroy as many cards on the field as possible (other than this card), and if you do, banish them. This card gains 300 ATK for each card destroyed this way. Once per turn, during the End Phase, if this card was Normal or Flip Summoned this turn: Send it to the Graveyard."
+ }
+]

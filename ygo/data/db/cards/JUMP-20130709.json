@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN065_UR_31563350",
+  "code": "JUMP-EN065",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 5.61,
+  "passcode": 31563350,
+  "name": "Zubaba General",
+  "type": "XYZ Monster",
+  "frameType": "xyz",
+  "race": "Warrior",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 4,
+  "atk": 2000,
+  "def": 1000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "2 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; equip 1 Warrior-Type monster from your hand to this card. This card gains ATK equal to the combined ATK of the monsters equipped to it by this effect."
+ }
+]

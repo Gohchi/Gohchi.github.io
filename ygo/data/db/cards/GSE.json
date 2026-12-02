@@ -1,0 +1,23 @@
+[
+ {
+  "id": "GSE-EN001_UScR_86188410",
+  "code": "GSE-EN001",
+  "rarity": "Ultra Secret Rare",
+  "rarityCode": "UScR",
+  "price": 10.58,
+  "passcode": 86188410,
+  "name": "Elemental HERO Wildheart",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "EARTH",
+  "archetype": "Elemental HERO",
+  "level": 4,
+  "atk": 1500,
+  "def": 1600,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card is unaffected by Trap effects."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "REDU-ENSP1_UR_19680539",
+  "code": "REDU-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 5.06,
+  "passcode": 19680539,
+  "name": "Noble Knight Gawayn",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "LIGHT",
+  "archetype": "Noble Knight",
+  "level": 4,
+  "atk": 1900,
+  "def": 500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If you control a LIGHT Normal Monster, you can Special Summon this card (from your hand) in Defense Position."
+ }
+]

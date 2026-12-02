@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL06-EN006_UPR_95956346",
+  "code": "HL06-EN006",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 13.92,
+  "passcode": 95956346,
+  "name": "Shining Angel",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fairy",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 4,
+  "atk": 1400,
+  "def": 800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 LIGHT monster with 1500 or less ATK from your Deck, in face-up Attack Position."
+ }
+]

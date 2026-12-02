@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN004_UR_33396948",
+  "code": "LART-EN004",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 42.75,
+  "passcode": 33396948,
+  "name": "Exodia the Forbidden One",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "DARK",
+  "archetype": "Exodia",
+  "level": 3,
+  "atk": 1000,
+  "def": 1000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If you have \"Right Leg of the Forbidden One\", \"Left Leg of the Forbidden One\", \"Right Arm of the Forbidden One\" and \"Left Arm of the Forbidden One\" in addition to this card in your hand, you win the Duel."
+ }
+]

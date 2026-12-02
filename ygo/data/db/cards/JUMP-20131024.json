@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN066_UR_98012938",
+  "code": "JUMP-EN066",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 5.08,
+  "passcode": 98012938,
+  "name": "Vulcan the Divine",
+  "type": "Synchro Monster",
+  "frameType": "synchro",
+  "race": "Beast-Warrior",
+  "attribute": "FIRE",
+  "archetype": null,
+  "level": 6,
+  "atk": 2000,
+  "def": 1600,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 Tuner + 1 or more non-Tuner monsters\nIf this card is Synchro Summoned: Target 1 face-up card you control and 1 face-up card your opponent controls; return those targets to the hand, but for the rest of this turn, you cannot activate cards, or the effects of cards, with the same name as those returned to the hand by this effect. You can only use this effect of \"Vulcan the Divine\" once per turn."
+ }
+]

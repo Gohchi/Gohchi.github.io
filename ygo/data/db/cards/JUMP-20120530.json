@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN060_UR_54719828",
+  "code": "JUMP-EN060",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 23.07,
+  "passcode": 54719828,
+  "name": "Number 16: Shock Master",
+  "type": "XYZ Monster",
+  "frameType": "xyz",
+  "race": "Fairy",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 4,
+  "atk": 2300,
+  "def": 1600,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "3 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card to declare 1 card type (Monster, Spell, or Trap); that type of card (if Spell or Trap) cannot be activated, or (if Monster) cannot activate its effects, until the end of your opponent's next turn."
+ }
+]

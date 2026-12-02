@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL07-EN001_UPR_83764719",
+  "code": "HL07-EN001",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 43.71,
+  "passcode": 83764719,
+  "name": "Monster Reborn",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Target 1 monster in either GY; Special Summon it."
+ }
+]

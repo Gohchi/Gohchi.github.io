@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SBPR-EN001_ScR_56747793",
+  "code": "SBPR-EN001",
+  "rarity": "Secret Rare",
+  "rarityCode": "ScR",
+  "price": null,
+  "passcode": 56747793,
+  "name": "United We Stand",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Equip",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "The equipped monster gains 800 ATK/DEF for each face-up monster you control."
+ }
+]

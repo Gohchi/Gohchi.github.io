@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SP1-EN003_UR_28649820",
+  "code": "SP1-EN003",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 8.85,
+  "passcode": 28649820,
+  "name": "Embodiment of Apophis",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Continuous",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "During either player's Main Phase: Special Summon this card as a Normal Monster (Reptile-Type/EARTH/Level 4/ATK 1600/DEF 1800). (This card is also still a Trap Card.)"
+ }
+]

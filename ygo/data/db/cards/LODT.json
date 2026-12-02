@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LODT-ENSP1_SR_71799173",
+  "code": "LODT-ENSP1",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 6.4,
+  "passcode": 71799173,
+  "name": "Guardian of Order",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "LIGHT",
+  "archetype": "Guardian",
+  "level": 8,
+  "atk": 2500,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If you control 2 or more LIGHT monsters, you can Special Summon this card (from your hand). You can only control 1 \"Guardian of Order\"."
+ }
+]

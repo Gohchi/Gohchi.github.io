@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL03-EN005_UPR_83011278",
+  "code": "HL03-EN005",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 15.79,
+  "passcode": 83011278,
+  "name": "Mystic Tomato",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Plant",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 4,
+  "atk": 1400,
+  "def": 1100,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 DARK monster with 1500 or less ATK from your Deck, in face-up Attack Position."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "YF04-EN001_UR_17377751",
+  "code": "YF04-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 13.6,
+  "passcode": 17377751,
+  "name": "Blackwing - Gram the Shining Star",
+  "type": "Synchro Monster",
+  "frameType": "synchro",
+  "race": "Winged Beast",
+  "attribute": "DARK",
+  "archetype": "Blackwing",
+  "level": 5,
+  "atk": 2200,
+  "def": 1500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 Tuner + 1 or more non-Tuner monsters\nMust first be Synchro Summoned. When this card is Synchro Summoned: You can Special Summon 1 Level 4 or lower non-Tuner \"Blackwing\" monster from your hand, but its effects are negated."
+ }
+]

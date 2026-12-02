@@ -1,0 +1,23 @@
+[
+ {
+  "id": "YF05-EN001_UR_83994433",
+  "code": "YF05-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 8.18,
+  "passcode": 83994433,
+  "name": "Stardust Spark Dragon",
+  "type": "Synchro Monster",
+  "frameType": "synchro",
+  "race": "Dragon",
+  "attribute": "LIGHT",
+  "archetype": "Stardust",
+  "level": 8,
+  "atk": 2500,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 Tuner + 1+ non-Tuner monsters\nOnce per turn (Quick Effect): You can target 1 face-up card you control; once during this turn, it cannot be destroyed by battle or card effects."
+ }
+]

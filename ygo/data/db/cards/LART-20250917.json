@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN078_UR_76913983",
+  "code": "LART-EN078",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 76913983,
+  "name": "Blackwing Armed Wing",
+  "type": "Synchro Monster",
+  "frameType": "synchro",
+  "race": "Winged Beast",
+  "attribute": "DARK",
+  "archetype": "Blackwing",
+  "level": 6,
+  "atk": 2300,
+  "def": 1000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 \"Blackwing\" Tuner + 1 or more non-Tuner monsters\nIf this card attacks a Defense Position monster, it gains 500 ATK during the Damage Step only, also inflict piercing battle damage to your opponent."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SBPR-EN004_ScR_71703785",
+  "code": "SBPR-EN004",
+  "rarity": "Secret Rare",
+  "rarityCode": "ScR",
+  "price": null,
+  "passcode": 71703785,
+  "name": "Palladium Oracle Mahad",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "LIGHT",
+  "archetype": "Dark Magician",
+  "level": 7,
+  "atk": 2500,
+  "def": 2100,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When you draw this card: You can reveal this card; Special Summon it from your hand. If this card battles a DARK monster, its ATK is doubled during the Damage Step only. If this card is destroyed by battle or card effect: You can Special Summon 1 \"Dark Magician\" from your hand, Deck, or Graveyard."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "YG04-EN001_UR_40854197",
+  "code": "YG04-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 54.24,
+  "passcode": 40854197,
+  "name": "Elemental HERO Absolute Zero",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Warrior",
+  "attribute": "WATER",
+  "archetype": "Elemental HERO",
+  "level": 8,
+  "atk": 2500,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 \"HERO\" monster + 1 WATER monster\r\nMust be Fusion Summoned. Gains 500 ATK for each WATER monster on the field, except \"Elemental HERO Absolute Zero\". If this card leaves the field: Destroy all monsters your opponent controls."
+ }
+]

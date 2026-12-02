@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JMP-EN005_ScR_23995346",
+  "code": "JMP-EN005",
+  "rarity": "Secret Rare",
+  "rarityCode": "ScR",
+  "price": 22.14,
+  "passcode": 23995346,
+  "name": "Blue-Eyes Ultimate Dragon",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Dragon",
+  "attribute": "LIGHT",
+  "archetype": "Blue-Eyes",
+  "level": 12,
+  "atk": 4500,
+  "def": 3800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "\"Blue-Eyes White Dragon\" + \"Blue-Eyes White Dragon\" + \"Blue-Eyes White Dragon\""
+ }
+]

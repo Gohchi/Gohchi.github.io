@@ -1,0 +1,23 @@
+[
+ {
+  "id": "YG09-EN001_UR_33574806",
+  "code": "YG09-EN001",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 14.48,
+  "passcode": 33574806,
+  "name": "Elemental HERO Escuridao",
+  "type": "Fusion Monster",
+  "frameType": "fusion",
+  "race": "Warrior",
+  "attribute": "DARK",
+  "archetype": "Elemental HERO",
+  "level": 8,
+  "atk": 2500,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "1 \"Elemental HERO\" monster + 1 DARK monster\nMust be Fusion Summoned and cannot be Special Summoned by other ways. This card gains 100 ATK for each \"Elemental HERO\" monster in your Graveyard."
+ }
+]

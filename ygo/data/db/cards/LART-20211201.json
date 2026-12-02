@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN042_UR_88369727",
+  "code": "LART-EN042",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 88369727,
+  "name": "Foolish Return",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Quick-Play",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Select 1 card in your opponent's Graveyard. Return it to the Deck."
+ }
+]

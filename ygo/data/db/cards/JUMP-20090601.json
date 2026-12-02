@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN032_UR_78651105",
+  "code": "JUMP-EN032",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 6.95,
+  "passcode": 78651105,
+  "name": "Beast King Barbaros",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Beast-Warrior",
+  "attribute": "EARTH",
+  "archetype": "Barbaros",
+  "level": 8,
+  "atk": 3000,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "You can Normal Summon/Set this card without Tributing, but its original ATK becomes 1900. You can Tribute 3 monsters to Tribute Summon (but not Set) this card. If Summoned this way: Destroy all cards your opponent controls."
+ }
+]

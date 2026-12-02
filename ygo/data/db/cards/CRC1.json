@@ -1,0 +1,23 @@
+[
+ {
+  "id": "CRC1-EN001_NPR_77699839",
+  "code": "CRC1-EN001",
+  "rarity": "Normal Parallel Rare",
+  "rarityCode": "NPR",
+  "price": null,
+  "passcode": 77699839,
+  "name": "Crocodile",
+  "type": "Normal Monster",
+  "frameType": "normal",
+  "race": "Reptile",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 3,
+  "atk": 1300,
+  "def": 1300,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "''Thirteen stripes on its belly. Thirteen holes on its feet. Wherever people express themselves without hesitation, the crocodile is said to appear with a quiet grin.''"
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "EVSD-ENS02_UR_300103003",
+  "code": "EVSD-ENS02",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 5.85,
+  "passcode": 300103003,
+  "name": "Bandit",
+  "type": "Skill Card",
+  "frameType": "skill",
+  "race": "Keith",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If your LP are 1500 or less, activate this Skill. Take control of 1 Set card in your opponent's Spell & Trap Zone. This Skill can only be used once per Duel. "
+ }
+]

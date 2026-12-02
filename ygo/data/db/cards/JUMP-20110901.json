@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN053_UR_68140974",
+  "code": "JUMP-EN053",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 2.49,
+  "passcode": 68140974,
+  "name": "Meklord Emperor Wisel",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Machine",
+  "attribute": "DARK",
+  "archetype": "Meklord",
+  "level": 1,
+  "atk": 2500,
+  "def": 2500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Normal Summoned/Set. Must be Special Summoned by its own effect, and cannot be Special Summoned by other ways. When a face-up monster you control is destroyed by a card effect and sent to the Graveyard (except during the Damage Step): You can Special Summon this card from your hand. Other monsters you control cannot declare an attack. Once per turn: You can target 1 Synchro Monster your opponent controls; equip that target to this card. This card gains ATK equal to the combined ATK of the monsters equipped to it by this effect. Once per turn, during either player's turn, when your opponent activates a Spell Card: You can negate the activation, and if you do, destroy it."
+ }
+]

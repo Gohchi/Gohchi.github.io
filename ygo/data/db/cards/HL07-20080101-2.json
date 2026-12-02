@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL07-EN003_UPR_89111398",
+  "code": "HL07-EN003",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 12.6,
+  "passcode": 89111398,
+  "name": "Dark Dust Spirit",
+  "type": "Spirit Monster",
+  "frameType": "effect",
+  "race": "Zombie",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 6,
+  "atk": 2200,
+  "def": 1800,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or flipped face-up: Return it to the hand. When this card is Normal Summoned or flipped face-up: Destroy all other face-up monsters on the field."
+ }
+]

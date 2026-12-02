@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SJCS-EN005_UR_75500286",
+  "code": "SJCS-EN005",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 24000,
+  "passcode": 75500286,
+  "name": "Gold Sarcophagus",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Banish 1 card from your Deck, face-up. During your second Standby Phase after this card's activation, add that card to the hand."
+ }
+]

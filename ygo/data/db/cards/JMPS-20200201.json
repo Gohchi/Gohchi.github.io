@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JMPS-ENS01_UR_300202002",
+  "code": "JMPS-ENS01",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 20.99,
+  "passcode": 300202002,
+  "name": "Beatdown!",
+  "type": "Skill Card",
+  "frameType": "skill",
+  "race": "Kaiba",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "[If you control a Level 5 or higher monster, you can activate this Skill.]\r\n\r\nAll monsters you currently control gain 300 ATK for each Level 5 or higher monster you control. At the end of your turn, flip this card over."
+ }
+]

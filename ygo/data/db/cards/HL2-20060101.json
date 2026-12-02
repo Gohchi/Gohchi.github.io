@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL2-EN002_UPR_5318639",
+  "code": "HL2-EN002",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 25.7,
+  "passcode": 5318639,
+  "name": "Mystical Space Typhoon",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Quick-Play",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Target 1 Spell/Trap on the field; destroy that target."
+ }
+]

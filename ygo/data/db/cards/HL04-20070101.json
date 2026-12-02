@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL04-EN002_UPR_72302403",
+  "code": "HL04-EN002",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 16.42,
+  "passcode": 72302403,
+  "name": "Swords of Revealing Light",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "After this card's activation, it remains on the field, but you must destroy it during the End Phase of your opponent's 3rd turn. When this card is activated: If your opponent controls a face-down monster, flip all monsters they control face-up. While this card is face-up on the field, your opponent's monsters cannot declare an attack."
+ }
+]

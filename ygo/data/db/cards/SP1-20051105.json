@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SP1-EN004_UR_17484499",
+  "code": "SP1-EN004",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 18.92,
+  "passcode": 17484499,
+  "name": "Exchange of the Spirit",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If both players have 15 or more cards in their Graveyards: Pay 1000 LP; each player swaps the cards in their Graveyard with the cards in their Deck, then shuffles their Deck. You can only activate 1 \"Exchange of the Spirit\" per Duel."
+ }
+]

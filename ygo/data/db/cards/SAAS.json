@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SAAS-EN001_SR_61737116",
+  "code": "SAAS-EN001",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 3.44,
+  "passcode": 61737116,
+  "name": "Elder of the Six Samurai",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "EARTH",
+  "archetype": "Six Samurai",
+  "level": 3,
+  "atk": 400,
+  "def": 0,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If your opponent controls a monster and you control no monsters, you can Special Summon this card (from your hand)."
+ }
+]

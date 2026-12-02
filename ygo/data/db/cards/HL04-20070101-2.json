@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL04-EN003_UPR_2134346",
+  "code": "HL04-EN003",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 15.3,
+  "passcode": 2134346,
+  "name": "Asura Priest",
+  "type": "Spirit Monster",
+  "frameType": "effect",
+  "race": "Fairy",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 4,
+  "atk": 1700,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or flipped face-up: Return it to the hand. This card can attack all monsters your opponent controls once each."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "PSV-EN023_C_2130625",
+  "code": "PSV-EN023",
+  "rarity": "Common",
+  "rarityCode": "C",
+  "price": null,
+  "passcode": 2130625,
+  "name": "Numinous Healer",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "You can only activate this card when you take damage to your Life Points. Increase your Life Points by 1000 points. Also, increase your Life Points by 500 points for each \"Numinous Healer\" card in your Graveyard."
+ }
+]

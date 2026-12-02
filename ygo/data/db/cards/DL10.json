@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DL10-EN001_SR_20101223",
+  "code": "DL10-EN001",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 97.8,
+  "passcode": 20101223,
+  "name": "Breath of Light",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Destroy all face-up Rock-Type monsters on the field."
+ }
+]

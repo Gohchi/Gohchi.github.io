@@ -1,0 +1,23 @@
+[
+ {
+  "id": "21CC-EN001_C_2139640",
+  "code": "21CC-EN001",
+  "rarity": "Common",
+  "rarityCode": "C",
+  "price": 11.27,
+  "passcode": 2139640,
+  "name": "Amabie",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fairy",
+  "attribute": "WATER",
+  "archetype": null,
+  "level": 3,
+  "atk": 0,
+  "def": 0,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "At the start of your Main Phase 1: You can reveal this card in your hand; each player gains 300 LP."
+ }
+]

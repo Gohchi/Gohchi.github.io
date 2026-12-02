@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN021_UR_75064463",
+  "code": "LART-EN021",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 75064463,
+  "name": "Harpie Queen",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Winged Beast",
+  "attribute": "WIND",
+  "archetype": "Harpie",
+  "level": 4,
+  "atk": 1900,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card's name becomes \"Harpie Lady\" while on the field or in the GY. You can discard this card to the GY; add 1 \"Harpies' Hunting Ground\" from your Deck to your hand."
+ }
+]

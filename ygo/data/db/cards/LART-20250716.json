@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN076_UR_39751094",
+  "code": "LART-EN076",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 39751094,
+  "name": "Otohime",
+  "type": "Spirit Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 3,
+  "atk": 0,
+  "def": 100,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or flipped face-up: Return it to the hand. When this card is Normal Summoned or flipped face-up: You can target 1 face-up monster your opponent controls; change that target's battle position."
+ }
+]

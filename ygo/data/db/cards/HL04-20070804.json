@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL04-EN004_UPR_79571449",
+  "code": "HL04-EN004",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 31.13,
+  "passcode": 79571449,
+  "name": "Graceful Charity",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Draw 3 cards, then discard 2 cards."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "WCPS-EN601_UR_501000004",
+  "code": "WCPS-EN601",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 501000004,
+  "name": "Testament of the Arcane Lords",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Spellcaster",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": 10,
+  "atk": 3000,
+  "def": 3000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card cannot be Special Summoned. This card must be Tribute Summoned by Tributing 3 Spellcaster-Type monsters on your side of the field. If this card attacks your opponent's Life Points directly and makes them 0, the controller of this card wins the Match."
+ }
+]

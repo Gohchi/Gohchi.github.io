@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN011_ScR_44910027",
+  "code": "JUMP-EN011",
+  "rarity": "Secret Rare",
+  "rarityCode": "ScR",
+  "price": 17.68,
+  "passcode": 44910027,
+  "name": "Victory Dragon",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Dragon",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 8,
+  "atk": 2400,
+  "def": 3000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card cannot be Special Summoned. To Tribute Summon this card, you must Tribute 3 Dragon-Type monsters. If this card attacks your opponent directly and reduces their Life Points to 0, you win the Match."
+ }
+]

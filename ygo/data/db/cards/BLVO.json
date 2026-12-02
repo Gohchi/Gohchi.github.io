@@ -1,0 +1,23 @@
+[
+ {
+  "id": "BLVO-ENSP1_UR_34611551",
+  "code": "BLVO-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 23.29,
+  "passcode": 34611551,
+  "name": "Armed Dragon Flash",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Quick-Play",
+  "attribute": null,
+  "archetype": "Armed Dragon",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Special Summon 1 Level 3 \"Armed Dragon\" monster from your Deck in Defense Position. You can only activate 1 \"Armed Dragon Flash\" per turn."
+ }
+]

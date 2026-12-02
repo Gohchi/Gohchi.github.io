@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN027_UR_5861892",
+  "code": "JUMP-EN027",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 4.91,
+  "passcode": 5861892,
+  "name": "Arcana Force EX - The Light Ruler",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fairy",
+  "attribute": "LIGHT",
+  "archetype": "Arcana Force",
+  "level": 10,
+  "atk": 4000,
+  "def": 4000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by sending 3 monsters you control to the Graveyard, and cannot be Special Summoned by other ways. When this card is Special Summoned: Toss a coin and gain the appropriate effect.\n● Heads: When this card destroys an opponent's monster by battle and sends it to the Graveyard: You can target 1 card in your Graveyard; add that target to your hand.\n● Tails: During either player's turn, when a Spell/Trap Card, or monster effect, that targets this card is activated: This card loses exactly 1000 ATK and you negate the activation, and if you do, destroy it."
+ }
+]

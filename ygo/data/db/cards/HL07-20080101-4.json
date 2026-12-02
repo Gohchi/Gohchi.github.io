@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL07-EN005_UPR_57953380",
+  "code": "HL07-EN005",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 7.55,
+  "passcode": 57953380,
+  "name": "Card of Safe Return",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Continuous",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When a monster is Special Summoned from your Graveyard, you can draw 1 card."
+ }
+]

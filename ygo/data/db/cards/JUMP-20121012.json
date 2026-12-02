@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN062_UR_56910167",
+  "code": "JUMP-EN062",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 16.24,
+  "passcode": 56910167,
+  "name": "Superdreadnought Rail Cannon Gustav Max",
+  "type": "XYZ Monster",
+  "frameType": "xyz",
+  "race": "Machine",
+  "attribute": "EARTH",
+  "archetype": "Train",
+  "level": 10,
+  "atk": 3000,
+  "def": 3000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "2 Level 10 monsters\r\nOnce per turn: You can detach 1 material from this card; inflict 2000 damage to your opponent."
+ }
+]

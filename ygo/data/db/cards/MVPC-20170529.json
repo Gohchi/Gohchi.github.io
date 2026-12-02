@@ -1,0 +1,23 @@
+[
+ {
+  "id": "MVPC-EN001_GUR_10000000",
+  "code": "MVPC-EN001",
+  "rarity": "Gold Rare",
+  "rarityCode": "GUR",
+  "price": null,
+  "passcode": 10000000,
+  "name": "Obelisk the Tormentor",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Divine-Beast",
+  "attribute": "DIVINE",
+  "archetype": "Egyptian God",
+  "level": 10,
+  "atk": 4000,
+  "def": 4000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Requires 3 Tributes to Normal Summon (cannot be Normal Set). This card's Normal Summon cannot be negated. When Normal Summoned, cards and effects cannot be activated. Neither player can target this card with card effects. Once per turn, during the End Phase, if this card was Special Summoned: Send it to the GY. You can Tribute 2 monsters; destroy all monsters your opponent controls. This card cannot declare an attack the turn this effect is activated."
+ }
+]

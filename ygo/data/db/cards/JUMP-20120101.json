@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN057_UR_51402908",
+  "code": "JUMP-EN057",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 7.73,
+  "passcode": 51402908,
+  "name": "The Supremacy Sun",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 10,
+  "atk": 3000,
+  "def": 3000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Cannot be Special Summoned, except by its own effect. After this face-up card on the field is destroyed and sent to the Graveyard, during the Standby Phase of the next turn: You can discard 1 card; Special Summon this card from the Graveyard."
+ }
+]

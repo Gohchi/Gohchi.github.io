@@ -1,0 +1,23 @@
+[
+ {
+  "id": "CRMS-ENSP1_SR_38898779",
+  "code": "CRMS-ENSP1",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 5.71,
+  "passcode": 38898779,
+  "name": "Colossal Fighter/Assault Mode",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Warrior",
+  "attribute": "DARK",
+  "archetype": "Assault Mode",
+  "level": 10,
+  "atk": 3300,
+  "def": 1500,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except with \"Assault Mode Activate\". When this card is Special Summoned, you can send up to 2 Warrior-Type monsters from your Deck to the Graveyard. All monsters your opponent controls lose 100 ATK for every Warrior-Type monster in your Graveyard. When this card on the field is destroyed, you can Special Summon 1 \"Colossal Fighter\" from your Graveyard."
+ }
+]

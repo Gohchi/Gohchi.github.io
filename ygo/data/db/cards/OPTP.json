@@ -1,0 +1,23 @@
+[
+ {
+  "id": "OPTP-EN001_SR_69599136",
+  "code": "OPTP-EN001",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": null,
+  "passcode": 69599136,
+  "name": "Floodgate Trap Hole",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": "Hole",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When your opponent Summons a monster(s): Change that monster(s) to face-down Defense Position. Monsters changed to face-down Defense Position by this effect cannot change their battle positions."
+ }
+]

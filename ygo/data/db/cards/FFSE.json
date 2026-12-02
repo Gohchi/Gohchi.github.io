@@ -1,0 +1,23 @@
+[
+ {
+  "id": "FFSE-EN001_SR_57103969",
+  "code": "FFSE-EN001",
+  "rarity": "Super Rare",
+  "rarityCode": "SR",
+  "price": 5.41,
+  "passcode": 57103969,
+  "name": "Fire Formation - Tenki",
+  "type": "Spell Card",
+  "frameType": "spell",
+  "race": "Continuous",
+  "attribute": null,
+  "archetype": "Fire Formation",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When this card is activated: You can add 1 Level 4 or lower Beast-Warrior monster from your Deck to your hand. All Beast-Warrior monsters you control gain 100 ATK. You can only activate 1 \"Fire Formation - Tenki\" per turn."
+ }
+]

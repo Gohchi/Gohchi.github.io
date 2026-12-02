@@ -1,0 +1,55 @@
+[
+ {
+  "id": "2019-EN003_UR_662855",
+  "code": "2019-EN003",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 867.04,
+  "passcode": 662855,
+  "name": "Amatsu-Okami of the Divine Peaks",
+  "type": "Link Monster",
+  "frameType": "link",
+  "race": "Dragon",
+  "attribute": "LIGHT",
+  "archetype": null,
+  "level": null,
+  "atk": 3000,
+  "def": null,
+  "linkval": 4,
+  "linkmarkers": [
+   "Top",
+   "Left",
+   "Right",
+   "Bottom"
+  ],
+  "scale": null,
+  "desc": "3+ Dragon Effect Monsters\r\nMust be Link Summoned. If this Extra Linked card attacks your opponent directly and reduces their LP to 0, you win the Match."
+ },
+ {
+  "id": "2019-EN004_UR_662854",
+  "code": "2019-EN004",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 394.55,
+  "passcode": 662854,
+  "name": "Noritoshi in Darkest Rainment",
+  "type": "Link Monster",
+  "frameType": "link",
+  "race": "Spellcaster",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": null,
+  "atk": 2500,
+  "def": null,
+  "linkval": 5,
+  "linkmarkers": [
+   "Left",
+   "Right",
+   "Bottom-Left",
+   "Bottom",
+   "Bottom-Right"
+  ],
+  "scale": null,
+  "desc": "3+ Spellcaster Effect Monsters\r\nMust be Link Summoned. If this Extra Linked card attacks your opponent directly and reduces their LP to 0, you win the Match."
+ }
+]

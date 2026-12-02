@@ -1,0 +1,23 @@
+[
+ {
+  "id": "DOCS-ENSP1_UR_93124273",
+  "code": "DOCS-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 4.02,
+  "passcode": 93124273,
+  "name": "Samurai Cavalry of Reptier",
+  "type": "Pendulum Effect Monster",
+  "frameType": "effect_pendulum",
+  "race": "Dinosaur",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 4,
+  "atk": 1800,
+  "def": 1200,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": 3,
+  "desc": "At the start of the Damage Step, if this card attacks an opponent's face-up monster that is not a Pendulum Monster: You can destroy that monster."
+ }
+]

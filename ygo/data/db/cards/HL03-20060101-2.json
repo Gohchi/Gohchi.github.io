@@ -1,0 +1,23 @@
+[
+ {
+  "id": "HL03-EN003_UPR_4206964",
+  "code": "HL03-EN003",
+  "rarity": "Ultra Parallel Rare",
+  "rarityCode": "UPR",
+  "price": 11.56,
+  "passcode": 4206964,
+  "name": "Trap Hole",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": "Hole",
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK: Target that monster; destroy that target."
+ }
+]

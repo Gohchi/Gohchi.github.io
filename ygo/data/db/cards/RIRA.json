@@ -1,0 +1,23 @@
+[
+ {
+  "id": "RIRA-ENSP1_UR_82319644",
+  "code": "RIRA-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 6.3,
+  "passcode": 82319644,
+  "name": "Tlakalel, His Malevolent Majesty",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Monarch",
+  "level": 5,
+  "atk": 2400,
+  "def": 1000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If this card is Tribute Summoned: You can destroy any number of face-up monsters your opponent controls whose combined ATK is less than or equal to the original ATK of the monster Tributed to Tribute Summon this card."
+ }
+]

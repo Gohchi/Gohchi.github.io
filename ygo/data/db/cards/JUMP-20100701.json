@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN040_UR_9666558",
+  "code": "JUMP-EN040",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 5.91,
+  "passcode": 9666558,
+  "name": "Golem Dragon",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Dragon",
+  "attribute": "EARTH",
+  "archetype": null,
+  "level": 4,
+  "atk": 200,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Your opponent cannot target face-up Dragon-Type monsters for attacks, except this one."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "JUMP-EN056_UR_7845138",
+  "code": "JUMP-EN056",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 3.93,
+  "passcode": 7845138,
+  "name": "Endless Decay",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Zombie",
+  "attribute": "DARK",
+  "archetype": null,
+  "level": 5,
+  "atk": -1,
+  "def": 0,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If you have 2000 LP or less, you can Special Summon this card (from your hand). If this card is Normal or Special Summoned: This card's ATK becomes half the opponent's LP."
+ }
+]

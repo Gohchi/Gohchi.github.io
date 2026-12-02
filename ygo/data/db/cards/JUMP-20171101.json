@@ -1,0 +1,25 @@
+[
+ {
+  "id": "JUMP-EN082_UR_41999284",
+  "code": "JUMP-EN082",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 16.46,
+  "passcode": 41999284,
+  "name": "Linkuriboh",
+  "type": "Link Monster",
+  "frameType": "link",
+  "race": "Cyberse",
+  "attribute": "DARK",
+  "archetype": "Kuriboh",
+  "level": 0,
+  "atk": 300,
+  "def": null,
+  "linkval": 1,
+  "linkmarkers": [
+   "Bottom"
+  ],
+  "scale": null,
+  "desc": "1 Level 1 Monster\r\nWhen an opponent's monster declares an attack: You can Tribute this card; change that opponent's monster's ATK to 0, until the end of this turn. If this card is in your GY (Quick Effect): You can Tribute 1 Level 1 monster; Special Summon this card. You can only use this effect of \"Linkuriboh\" once per turn."
+ }
+]

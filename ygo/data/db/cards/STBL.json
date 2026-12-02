@@ -1,0 +1,23 @@
+[
+ {
+  "id": "STBL-ENSP1_UR_31766317",
+  "code": "STBL-ENSP1",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 7.06,
+  "passcode": 31766317,
+  "name": "Archfiend Empress",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Fiend",
+  "attribute": "DARK",
+  "archetype": "Archfiend",
+  "level": 8,
+  "atk": 2900,
+  "def": 2100,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "If (exactly) 1 face-up DARK Fiend-Type monster on the field, except this card, would be destroyed, you can remove from play 1 DARK Fiend-Type monster from your Graveyard, instead. When this card is destroyed and sent from the field to the Graveyard, you can select 1 Level 6 or higher DARK Fiend-Type monster in your Graveyard, except \"Archfiend Empress\", and Special Summon it."
+ }
+]

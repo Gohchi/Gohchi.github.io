@@ -1,0 +1,23 @@
+[
+ {
+  "id": "LART-EN033_UR_82962242",
+  "code": "LART-EN033",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": null,
+  "passcode": 82962242,
+  "name": "Vampire Vamp",
+  "type": "Effect Monster",
+  "frameType": "effect",
+  "race": "Zombie",
+  "attribute": "DARK",
+  "archetype": "Vampire",
+  "level": 7,
+  "atk": 2000,
+  "def": 2000,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "Once per turn, when this card or a \"Vampire\" monster is Normal Summoned to your field: You can target 1 face-up monster your opponent controls, whose ATK is higher than this card's; equip it to this card. This card gains ATK equal to the combined original ATK of the monsters equipped to it by this effect. If this card is sent to the GY, while equipped with a card(s) by this effect: Special Summon this card."
+ }
+]

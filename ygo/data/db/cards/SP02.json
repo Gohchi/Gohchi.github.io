@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SP02-EN003_UR_2047519",
+  "code": "SP02-EN003",
+  "rarity": "Ultra Rare",
+  "rarityCode": "UR",
+  "price": 12.24,
+  "passcode": 2047519,
+  "name": "Hidden Soldiers",
+  "type": "Trap Card",
+  "frameType": "trap",
+  "race": "Normal",
+  "attribute": null,
+  "archetype": null,
+  "level": null,
+  "atk": null,
+  "def": null,
+  "linkval": null,
+  "linkmarkers": null,
+  "scale": null,
+  "desc": "When your opponent Normal or Flip Summons a monster: Special Summon 1 Level 4 or lower DARK monster from your hand."
+ }
+]
