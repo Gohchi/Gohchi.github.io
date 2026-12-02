@@ -3,21 +3,23 @@ import CardFilters from 'components/CardFilters.js';
 import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import template from 'templates/Collection.js';
+import publicPage from 'views/publicPage.js';
 
-import { authStore, collectionStore } from 'store';
+import { collectionStore, saleStore } from 'store';
 import { fromEntry } from 'data/collection.js';
 import { emptyFilters, filterCards, sortCards, formatPrice } from 'data/cards.js';
 
 const PAGE = 60; // render in chunks: big collections stay smooth on phones
 
-// View mode: public, read-only. The owner can still edit from the card dialog.
+// #/collection/:username — public, read-only. The owner can edit from the card dialog.
 export default {
+  mixins: [publicPage('collection')],
   components: { MainHeader, CardFilters, CardTile, CardModal },
   data() {
     return {
-      authStore,
       collectionStore,
-      filters: emptyFilters(),
+      saleStore,
+      filters: emptyFilters(['cost', 'power', 'counter', 'life', 'price']),
       sort: 'code',
       limit: PAGE,
       selected: null,
@@ -25,8 +27,8 @@ export default {
   },
   computed: {
     cards() {
-      const sets = this.collectionStore.sets;
-      return Object.entries(this.collectionStore.cards).map(([id, entry]) => fromEntry(id, entry, sets));
+      const { cards, sets } = this.pageData;
+      return Object.entries(cards).map(([id, entry]) => fromEntry(id, entry, sets));
     },
     visible() {
       return sortCards(filterCards(this.cards, this.filters), this.sort);
@@ -38,7 +40,7 @@ export default {
       let copies = 0;
       let value = 0;
       for (const card of this.cards) {
-        const q = this.collectionStore.qty(card.id);
+        const q = this.qty(card.id);
         copies += q;
         value += q * (Number(card.price) || 0);
       }
@@ -53,7 +55,7 @@ export default {
       }
       return [...bySet.values()]
         .map(set => {
-          const size = this.collectionStore.sets[set.id]?.size || 0;
+          const size = this.pageData.sets[set.id]?.size || 0;
           return { ...set, size, percent: size ? Math.min(100, Math.round((set.owned / size) * 100)) : null };
         })
         .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
@@ -67,11 +69,21 @@ export default {
     sort() { this.limit = PAGE; },
   },
   methods: {
+    qty(id) {
+      return this.pageData.cards[id]?.q || 0;
+    },
+    // price tags only on my own page (visitors see prices in the sale page)
+    priceTag(card) {
+      if (!this.isMine) return '';
+      const item = this.saleStore.item(card.id);
+      if (!item) return '';
+      return item.price != null ? formatPrice(item.price) : 'For sale';
+    },
     toggleSet(id) {
       this.filters.set = this.filters.set === id ? '' : id;
     },
     onChange(card, qty) {
-      if (this.authStore.isOwner) this.collectionStore.setQty(card, qty);
+      if (this.isMine) this.collectionStore.setQty(card, qty);
     },
   },
   template,

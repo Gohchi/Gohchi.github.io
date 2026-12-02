@@ -4,9 +4,11 @@ import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import template from 'templates/Manage.js';
 
-import { authStore, collectionStore } from 'store';
+import { authStore, collectionStore, saleStore, profileStore } from 'store';
 import { getSources, getSourceCards } from 'data/optcg-api.js';
-import { fromApi, emptyFilters, filterCards, sortCards } from 'data/cards.js';
+import { fromApi, emptyFilters, filterCards, sortCards, formatPrice } from 'data/cards.js';
+
+const RANGES = ['cost', 'power', 'counter', 'life', 'price'];
 
 // Manage mode (owner only): browse a set / starter deck from the API and set quantities.
 export default {
@@ -18,12 +20,14 @@ export default {
     return {
       authStore,
       collectionStore,
+      saleStore,
+      profileStore,
       sources: [],
       sourcesError: '',
       cards: [],
       loading: false,
       error: '',
-      filters: emptyFilters(),
+      filters: emptyFilters(RANGES),
       sort: 'code',
       selected: null,
     };
@@ -66,8 +70,8 @@ export default {
       },
     },
     // the owner may sign in on this page: remember the size of the set on screen
-    'authStore.isOwner'(isOwner) {
-      if (isOwner && this.current && this.cards.length) {
+    'authStore.uid'(uid) {
+      if (uid && this.current && this.cards.length) {
         this.collectionStore.rememberSet(this.current.id, this.current.name, this.cards.length);
       }
     },
@@ -89,7 +93,7 @@ export default {
         if (id !== this.currentId) return; // user already moved on
         this.cards = list.map(fromApi);
         const name = this.current?.name || this.cards[0]?.setName;
-        if (this.authStore.isOwner) this.collectionStore.rememberSet(id, name, this.cards.length);
+        if (this.authStore.uid) this.collectionStore.rememberSet(id, name, this.cards.length);
       } catch {
         this.error = 'Could not load this set. Are you offline?';
       } finally {
@@ -97,11 +101,16 @@ export default {
       }
     },
     selectSource(id) {
-      this.filters = { ...emptyFilters(), owned: this.filters.owned };
+      this.filters = { ...emptyFilters(RANGES), owned: this.filters.owned };
       this.$router.push({ name: 'manage', params: { source: id } });
     },
+    priceTag(card) {
+      const item = this.saleStore.item(card.id);
+      if (!item) return '';
+      return item.price != null ? formatPrice(item.price) : 'For sale';
+    },
     onChange(card, qty) {
-      if (this.authStore.isOwner) this.collectionStore.setQty(card, qty);
+      if (this.authStore.uid) this.collectionStore.setQty(card, qty);
     },
     // one copy of every card still missing in what is on screen (after filters)
     addMissing() {

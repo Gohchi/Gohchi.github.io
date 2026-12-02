@@ -1,17 +1,27 @@
+import SaleForm from 'components/SaleForm.js';
+import { authStore, saleStore } from 'store';
 import { getSourceCards } from 'data/optcg-api.js';
 import { fromApi, colorList, COLOR_HEX, formatPrice } from 'data/cards.js';
+import { conditionLabel } from 'data/sale.js';
 
 // Big image + details. The collection doc only keeps a few fields, so the full card
 // (text, cost, power…) is looked up in its set from the API (cached).
+//  - editable: it's my card -> collection −/+ and the sale form
+//  - saleItem: the listing shown to visitors (price, condition, copies)
+//  - canBuy: someone else's listing -> "Add to cart"
 export default {
+  components: { SaleForm },
   props: {
     card: Object, // null = closed
     qty: { type: Number, default: 0 },
     editable: Boolean,
+    saleItem: Object,
+    canBuy: Boolean,
+    cartQty: { type: Number, default: 0 },
   },
-  emits: ['close', 'change'],
+  emits: ['close', 'change', 'add-to-cart'],
   data() {
-    return { full: null, loadingDetails: false };
+    return { authStore, saleStore, full: null, loadingDetails: false };
   },
   computed: {
     details() {
@@ -32,6 +42,12 @@ export default {
         ['Market', d.price != null ? formatPrice(d.price) : null],
       ].filter(([, value]) => value != null && value !== '');
     },
+    myListing() {
+      return this.card && this.editable ? this.saleStore.item(this.card.id) : null;
+    },
+    canAddMore() {
+      return this.saleItem && this.cartQty < this.saleItem.q;
+    },
   },
   watch: {
     card: {
@@ -47,7 +63,7 @@ export default {
           const match = list.find(item => (item.card_image_id || item.card_set_id) === card.id);
           if (match && this.card?.id === card.id) this.full = fromApi(match);
         } catch {
-          // offline: show what the collection doc has
+          // offline: show what the doc has
         } finally {
           this.loadingDetails = false;
         }
@@ -58,12 +74,20 @@ export default {
     document.removeEventListener('keydown', this.onKey);
   },
   methods: {
+    formatPrice,
+    conditionLabel,
     close() {
       document.removeEventListener('keydown', this.onKey);
       this.$emit('close');
     },
     onKey(event) {
       if (event.key === 'Escape') this.close();
+    },
+    list(values) {
+      this.saleStore.list(this.details, values);
+    },
+    unlist() {
+      this.saleStore.unlist(this.details.id);
     },
   },
   template: /*html*/`
@@ -79,6 +103,22 @@ export default {
             <span class="tag rarity" :data-rarity="details.rarity">{{ details.rarity }}</span>
             <span v-for="color in colors" :key="color.name" class="tag color" :style="{ '--chip': color.hex }">{{ color.name }}</span>
           </p>
+
+          <div v-if="saleItem && !editable" class="sale-box">
+            <span class="sale-price">{{ saleItem.price != null ? formatPrice(saleItem.price) : 'Price to agree' }}</span>
+            <span class="sale-info">{{ conditionLabel(saleItem.cond) }} · {{ saleItem.q }} available</span>
+            <p v-if="saleItem.note" class="sale-note">{{ saleItem.note }}</p>
+            <div v-if="canBuy" class="buy-row">
+              <button v-if="!authStore.uid" type="button" class="btn small" @click="authStore.signIn()">Sign in to buy</button>
+              <template v-else>
+                <button type="button" class="btn small" :disabled="!canAddMore" @click="$emit('add-to-cart', details, 1)">
+                  {{ canAddMore ? 'Add to cart' : 'All copies in your cart' }}
+                </button>
+                <router-link v-if="cartQty" to="/cart" class="small">{{ cartQty }} in your cart →</router-link>
+              </template>
+            </div>
+          </div>
+
           <dl class="stats">
             <template v-for="[label, value] in stats" :key="label">
               <dt>{{ label }}</dt><dd>{{ value }}</dd>
@@ -97,6 +137,16 @@ export default {
             </template>
             <span v-else-if="qty" class="owned-pill">Owned ×{{ qty }}</span>
           </div>
+
+          <SaleForm
+            v-if="editable"
+            :item="myListing"
+            :owned="qty"
+            :market="details.price"
+            :busy="loadingDetails"
+            @save="list"
+            @remove="unlist"
+          />
         </div>
       </div>
     </div>

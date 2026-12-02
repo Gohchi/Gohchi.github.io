@@ -11,8 +11,11 @@
 
 import { imageUrl } from './cards.js';
 
-const CACHE_KEY = 'optcg-collection';
-const PENDING_KEY = 'optcg-collection-pending'; // local edits not pushed to Firestore yet
+export const COLLECTION_DOC = {
+  path: uid => ['profiles', uid, 'optcg', 'collection'],
+  cacheKey: 'optcg-collection',
+  pendingKey: 'optcg-collection-pending',
+};
 
 export const emptyCollection = () => ({ v: 1, cards: {}, sets: {}, updatedAt: null });
 
@@ -60,40 +63,3 @@ export const fromEntry = (id, entry, sets = {}) => ({
   image: imageUrl(id),
 });
 
-// ---------------------------------------------------------------------------
-// localStorage
-// ---------------------------------------------------------------------------
-
-export function loadLocal() {
-  try {
-    const raw = localStorage.getItem(CACHE_KEY);
-    return raw ? sanitizeCollection(JSON.parse(raw)) : null;
-  } catch {
-    return null;
-  }
-}
-
-export function saveLocal(collection) {
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify(collection));
-  } catch {
-    // ignore quota / privacy-mode errors
-  }
-}
-
-export const hasPending = () => {
-  try {
-    return localStorage.getItem(PENDING_KEY) === 'true';
-  } catch {
-    return false;
-  }
-};
-
-export const setPending = value => {
-  try {
-    if (value) localStorage.setItem(PENDING_KEY, 'true');
-    else localStorage.removeItem(PENDING_KEY);
-  } catch {
-    // ignore
-  }
-};

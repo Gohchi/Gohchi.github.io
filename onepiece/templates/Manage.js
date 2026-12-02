@@ -8,15 +8,17 @@ export default /*html*/`
         <p>Checking your session…</p>
       </div>
 
-      <div v-else-if="!authStore.isOwner" class="empty">
-        <h2>Owner only</h2>
-        <p v-if="authStore.user">This account can’t edit the collection.</p>
-        <p v-else>Sign in with the owner account to manage the collection.</p>
-        <button v-if="!authStore.user" type="button" class="btn" :disabled="authStore.status !== ''" @click="authStore.signIn()">Sign in with Google</button>
-        <router-link to="/" class="btn ghost">View the collection</router-link>
+      <div v-else-if="!authStore.uid" class="empty">
+        <h2>Sign in to manage your cards</h2>
+        <p>Anyone can keep a collection and sell cards. Sign in with Google to start.</p>
+        <button type="button" class="btn" :disabled="authStore.status !== ''" @click="authStore.signIn()">Sign in with Google</button>
       </div>
 
       <template v-else>
+        <p v-if="profileStore.status === 'ready' && !profileStore.profile" class="banner">
+          Your cards are saved, but nobody can see them yet:
+          <router-link to="/profile">choose a username</router-link> to get your public collection and sale pages.
+        </p>
         <section class="hero">
           <div>
             <p class="eyebrow">Manage</p>
@@ -70,6 +72,7 @@ export default /*html*/`
               v-for="card in visible" :key="card.id"
               :card="card"
               :qty="collectionStore.qty(card.id)"
+              :price-tag="priceTag(card)"
               editable
               @open="selected = $event"
               @change="onChange"
@@ -83,7 +86,7 @@ export default /*html*/`
     <CardModal
       :card="selected"
       :qty="selected ? collectionStore.qty(selected.id) : 0"
-      :editable="authStore.isOwner"
+      :editable="!!authStore.uid"
       @close="selected = null"
       @change="onChange"
     />

@@ -5,6 +5,7 @@ export default {
     card: { type: Object, required: true },
     qty: { type: Number, default: 0 },
     editable: Boolean,
+    priceTag: String, // e.g. "$4.00" when the card is for sale
   },
   emits: ['open', 'change'],
   template: /*html*/`
@@ -13,6 +14,7 @@ export default {
         <img :src="card.image" :alt="card.name" loading="lazy" decoding="async" width="300" height="419" />
         <span v-if="qty > 0" class="qty-badge">×{{ qty }}</span>
         <span class="rarity-badge" :data-rarity="card.rarity">{{ card.rarity }}</span>
+        <span v-if="priceTag" class="price-tag">{{ priceTag }}</span>
       </button>
       <div class="card-meta">
         <span class="card-name" :title="card.name">{{ card.name }}</span>

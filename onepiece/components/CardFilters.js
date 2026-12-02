@@ -1,26 +1,49 @@
-import { COLORS, RARITIES, TYPES, SORTS, emptyFilters } from 'data/cards.js';
+import {
+  COLORS, RARITIES, TYPES, ATTRIBUTES, RANGE_FIELDS, SORTS,
+  filtersActive, clearedFilters,
+} from 'data/cards.js';
 
 // Search + filter bar. Mutates the `filters` object it receives (reactive in the parent).
+// "More filters" shows attribute + one min/max pair per key of filters.ranges.
 export default {
   props: {
     filters: { type: Object, required: true },
     sets: { type: Array, default: () => [] }, // [{ id, name }]: shows the set select when not empty
     showOwned: Boolean, // manage mode: all / owned / missing
     sort: String, // shows the sort select when given (v-model:sort)
+    sorts: { type: Array, default: () => SORTS },
+    placeholder: { type: String, default: 'Search name, number, type or effect…' },
   },
   emits: ['update:sort'],
   data() {
-    return { colors: COLORS, rarities: RARITIES, types: TYPES, sorts: SORTS };
+    return {
+      colors: COLORS,
+      rarities: RARITIES,
+      types: TYPES,
+      attributes: ATTRIBUTES,
+      showMore: false,
+    };
   },
   computed: {
     active() {
-      const base = emptyFilters();
-      return Object.keys(base).some(key => this.filters[key] !== base[key]);
+      return filtersActive(this.filters);
+    },
+    rangeFields() {
+      return Object.keys(this.filters.ranges || {}).map(key => ({ key, ...RANGE_FIELDS[key] }));
+    },
+    hasMore() {
+      return this.rangeFields.length > 0;
+    },
+    // how many advanced filters are in use, for the toggle label
+    moreCount() {
+      const ranges = Object.values(this.filters.ranges || {})
+        .filter(range => range.min !== '' || range.max !== '').length;
+      return ranges + (this.filters.attribute ? 1 : 0);
     },
   },
   methods: {
     clear() {
-      Object.assign(this.filters, emptyFilters());
+      Object.assign(this.filters, clearedFilters(this.filters));
     },
   },
   template: /*html*/`
@@ -29,7 +52,7 @@ export default {
         v-model="filters.query"
         type="search"
         class="search"
-        placeholder="Search name, number or type (e.g. Straw Hat)…"
+        :placeholder="placeholder"
         aria-label="Search cards"
         autocomplete="off"
       />
@@ -58,7 +81,32 @@ export default {
           <button type="button" :class="{ on: filters.owned === 'owned' }" @click="filters.owned = 'owned'">Owned</button>
           <button type="button" :class="{ on: filters.owned === 'missing' }" @click="filters.owned = 'missing'">Missing</button>
         </div>
+        <button
+          v-if="hasMore"
+          type="button"
+          class="btn ghost small"
+          :aria-expanded="showMore"
+          @click="showMore = !showMore"
+        >{{ showMore ? 'Fewer filters' : 'More filters' }}<template v-if="moreCount"> ({{ moreCount }})</template></button>
         <button v-if="active" type="button" class="btn ghost small" @click="clear">Clear</button>
+      </div>
+
+      <div v-if="hasMore && showMore" class="more-filters">
+        <label class="range-field">
+          <span>Attribute</span>
+          <select v-model="filters.attribute">
+            <option value="">Any</option>
+            <option v-for="attribute in attributes" :key="attribute" :value="attribute">{{ attribute }}</option>
+          </select>
+        </label>
+        <fieldset v-for="field in rangeFields" :key="field.key" class="range-field">
+          <legend>{{ field.label }}</legend>
+          <div class="range-inputs">
+            <input v-model="filters.ranges[field.key].min" type="number" inputmode="decimal" min="0" :step="field.step" placeholder="min" :aria-label="field.label + ' minimum'" />
+            <span aria-hidden="true">–</span>
+            <input v-model="filters.ranges[field.key].max" type="number" inputmode="decimal" min="0" :step="field.step" placeholder="max" :aria-label="field.label + ' maximum'" />
+          </div>
+        </fieldset>
       </div>
     </section>
   `,

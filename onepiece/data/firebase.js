@@ -1,18 +1,18 @@
-// Thin wrapper around the Firebase web SDK (same project as /japanese).
+// Thin wrapper around the Firebase web SDK.
 //
 // The SDK is loaded lazily with dynamic import() from Google's CDN, so there is no
 // build step, and if it can't be reached the app falls back to the cached copy.
 //
 // Firestore layout:
-//   optcg/collection  ->  { json: '<stringified collection>', updatedAt }
+//   usernames/{name}                 { uid }                                unique usernames
+//   profiles/{uid}                   { username, displayName, updatedAt }   public profile
+//   profiles/{uid}/optcg/collection  { json, updatedAt }                    public
+//   profiles/{uid}/optcg/sale        { json, updatedAt }                    public
+//   profiles/{uid}/private/cart      { json, updatedAt }                    owner only
+//   orders/{id}                      { buyerUid, sellerUid, items, status… } buyer + seller
+//   optcg/collection, optcg/sale     old single-owner data (read-only, see data/migrate.js)
 //
-// Required Firestore rules (Firebase console -> Firestore -> Rules), next to the existing ones:
-//
-//   match /optcg/{doc} {
-//     allow read: if true;   // view mode is public
-//     allow write: if request.auth != null
-//                  && request.auth.token.email == 'martin.akg1991@gmail.com';
-//   }
+// The security rules that go with this are in /onepiece/firestore.rules.
 
 const SDK_VERSION = '10.14.1'; // pin it, bump it on purpose
 const SDK = `https://www.gstatic.com/firebasejs/${SDK_VERSION}`;
@@ -69,14 +69,13 @@ export async function signOutUser() {
 }
 
 // ---------------------------------------------------------------------------
-// Collection doc
+// JSON docs: { json: '<stringified value>', updatedAt }
+// path: ['profiles', uid, 'optcg', 'sale']
 // ---------------------------------------------------------------------------
 
-const collectionRef = ({ fs, db }) => fs.doc(db, 'optcg', 'collection');
-
-export async function readCollection() {
-  const firebase = await loadFirebase();
-  const snap = await firebase.fs.getDoc(collectionRef(firebase));
+export async function readDoc(path) {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDoc(fs.doc(db, ...path));
   if (!snap.exists()) return null;
   try {
     return JSON.parse(snap.data().json);
@@ -85,10 +84,79 @@ export async function readCollection() {
   }
 }
 
-export async function writeCollection(value) {
-  const firebase = await loadFirebase();
-  await firebase.fs.setDoc(collectionRef(firebase), {
+export async function writeDoc(path, value) {
+  const { fs, db } = await loadFirebase();
+  await fs.setDoc(fs.doc(db, ...path), {
     json: JSON.stringify(value),
-    updatedAt: firebase.fs.serverTimestamp(),
+    updatedAt: fs.serverTimestamp(),
   });
+}
+
+// ---------------------------------------------------------------------------
+// Profiles + usernames
+// ---------------------------------------------------------------------------
+
+// uid that owns the username, or null
+export async function getUsername(name) {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDoc(fs.doc(db, 'usernames', name));
+  return snap.exists() ? snap.data().uid : null;
+}
+
+export async function getProfile(uid) {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDoc(fs.doc(db, 'profiles', uid));
+  return snap.exists() ? snap.data() : null;
+}
+
+// One batch: release the old username, claim the new one, save the profile.
+// The rules check that profiles/{uid}.username points back to this uid.
+export async function saveProfile(uid, { username, displayName }, oldUsername) {
+  const { fs, db } = await loadFirebase();
+  const batch = fs.writeBatch(db);
+  if (oldUsername !== username) {
+    if (oldUsername) batch.delete(fs.doc(db, 'usernames', oldUsername));
+    batch.set(fs.doc(db, 'usernames', username), { uid });
+  }
+  batch.set(fs.doc(db, 'profiles', uid), {
+    username,
+    displayName,
+    updatedAt: fs.serverTimestamp(),
+  });
+  await batch.commit();
+}
+
+// ---------------------------------------------------------------------------
+// Orders
+// ---------------------------------------------------------------------------
+
+const toDate = value => value?.toDate?.() ?? null;
+const fromSnap = snap => {
+  const data = snap.data();
+  return { ...data, id: snap.id, createdAt: toDate(data.createdAt), updatedAt: toDate(data.updatedAt) };
+};
+
+// orders: [{ buyerUid, sellerUid, items, … }] -> ids, all written in one batch
+export async function createOrders(orders) {
+  const { fs, db } = await loadFirebase();
+  const batch = fs.writeBatch(db);
+  const ids = orders.map(order => {
+    const ref = fs.doc(fs.collection(db, 'orders'));
+    batch.set(ref, { ...order, createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp() });
+    return ref.id;
+  });
+  await batch.commit();
+  return ids;
+}
+
+// field: 'sellerUid' | 'buyerUid'. Sorted here: no composite index needed.
+export async function listOrders(field, uid) {
+  const { fs, db } = await loadFirebase();
+  const snap = await fs.getDocs(fs.query(fs.collection(db, 'orders'), fs.where(field, '==', uid)));
+  return snap.docs.map(fromSnap).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+export async function setOrderStatus(id, status) {
+  const { fs, db } = await loadFirebase();
+  await fs.updateDoc(fs.doc(db, 'orders', id), { status, updatedAt: fs.serverTimestamp() });
 }
