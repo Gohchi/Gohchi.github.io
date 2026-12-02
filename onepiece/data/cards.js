@@ -140,6 +140,18 @@ export const SALE_SORTS = [
   { key: 'power', label: 'Power' },
 ];
 
+export const MARKET_SORTS = [
+  { key: 'sellers', label: 'Most sellers' },
+  { key: 'demand', label: 'Most wanted' },
+  { key: 'askAsc', label: 'Price: low to high' },
+  { key: 'askDesc', label: 'Price: high to low' },
+  { key: 'name', label: 'Name' },
+  { key: 'code', label: 'Number' },
+  { key: 'rarity', label: 'Rarity' },
+  { key: 'cost', label: 'Cost' },
+  { key: 'power', label: 'Power' },
+];
+
 export function sortCards(cards, key) {
   const byCode = (a, b) => a.id.localeCompare(b.id, undefined, { numeric: true });
   // cards without the value always go last
@@ -158,6 +170,8 @@ export function sortCards(cards, key) {
     askDesc: byNumber('ask', -1),
     cost: byNumber('cost'),
     power: byNumber('power', -1),
+    sellers: byNumber('sellers', -1),
+    demand: byNumber('demand', -1),
     added: (a, b) => (b.addedAt || '').localeCompare(a.addedAt || '') || byCode(a, b),
   }[key] || byCode;
   return [...cards].sort(compare);

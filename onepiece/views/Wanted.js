@@ -1,0 +1,96 @@
+import MainHeader from 'components/MainHeader.js';
+import CardTile from 'components/CardTile.js';
+import CardModal from 'components/CardModal.js';
+import QrShare from 'components/QrShare.js';
+import template from 'templates/Wanted.js';
+import publicPage from 'views/publicPage.js';
+
+import { collectionStore, wantedStore, marketStore } from 'store';
+import { sortedLists, fromWantedItem, LIST_NAME_MAX, LIST_NOTE_MAX, DEFAULT_LIST_NAME } from 'data/wanted.js';
+import { formatPrice } from 'data/cards.js';
+import { publicLink } from 'data/profile.js';
+
+// #/wanted/:username — public "looking for" lists. Each card shows who sells it
+// (from the Market). On my own page I can manage the lists.
+export default {
+  mixins: [publicPage('wanted')],
+  components: { MainHeader, CardTile, CardModal, QrShare },
+  data() {
+    return {
+      collectionStore,
+      wantedStore,
+      marketStore,
+      nameMax: LIST_NAME_MAX,
+      noteMax: LIST_NOTE_MAX,
+      newList: '',
+      editing: null, // { id, name, note }
+      selected: null,
+    };
+  },
+  computed: {
+    lists() {
+      return sortedLists(this.pageData).map(list => {
+        const cards = Object.entries(list.items)
+          .map(([id, item]) => fromWantedItem(id, item))
+          .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+        return { ...list, cards, available: cards.filter(card => this.offers(card.id).length).length };
+      });
+    },
+    totals() {
+      const ids = new Set(this.lists.flatMap(list => list.cards.map(card => card.id)));
+      const available = [...ids].filter(id => this.offers(id).length).length;
+      return { cards: ids.size, available, lists: this.lists.length };
+    },
+    pageLink() {
+      return this.owner ? publicLink('wanted', this.owner.profile.username) : '';
+    },
+  },
+  created() {
+    this.marketStore.load();
+  },
+  methods: {
+    // sellers of a card, except the owner of this page
+    offers(cardId) {
+      return this.marketStore.offers(cardId).filter(offer => offer.uid !== this.owner?.uid);
+    },
+    priceTag(card) {
+      const offers = this.offers(card.id);
+      if (!offers.length) return '';
+      const prices = offers.map(offer => offer.price).filter(price => price != null);
+      return prices.length ? (offers.length > 1 ? 'from ' : '') + formatPrice(Math.min(...prices)) : 'Ask';
+    },
+    caption(card) {
+      const offers = this.offers(card.id);
+      if (!offers.length) return 'Not for sale yet';
+      return offers.length === 1
+        ? `For sale by ${offers[0].displayName || '@' + offers[0].username}`
+        : `${offers.length} sellers`;
+    },
+    open(card) {
+      this.selected = card;
+    },
+    // --- owner only ---
+    addList() {
+      if (!this.isMine) return;
+      this.wantedStore.addList(this.newList || DEFAULT_LIST_NAME);
+      this.newList = '';
+    },
+    startEdit(list) {
+      this.editing = { id: list.id, name: list.name, note: list.note };
+    },
+    saveEdit() {
+      if (!this.editing) return;
+      this.wantedStore.updateList(this.editing.id, { name: this.editing.name, note: this.editing.note });
+      this.editing = null;
+    },
+    removeList(list) {
+      const count = Object.keys(list.items).length;
+      if (count && !confirm(`Delete “${list.name}” and its ${count} ${count === 1 ? 'card' : 'cards'}?`)) return;
+      this.wantedStore.removeList(list.id);
+    },
+    setQty(list, card, q) {
+      this.wantedStore.setItem(list.id, card, q);
+    },
+  },
+  template,
+};

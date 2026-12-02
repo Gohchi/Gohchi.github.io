@@ -21,7 +21,7 @@ service cloud.firestore {
         && validName(request.resource.data.username)
         && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == uid;
 
-      // collection + sale: everyone reads, only the owner writes
+      // collection, sale, wanted: everyone reads, only the owner writes
       match /optcg/{doc} {
         allow read: if true;
         allow write: if isUser(uid);
@@ -49,10 +49,9 @@ service cloud.firestore {
               && request.resource.data.status == 'cancelled'));
     }
 
-    // old single-owner data: read-only until migrated (data/migrate.js), then remove this block
-    match /optcg/{doc} {
+    // Market: read everyone's sale / wanted docs in one collection-group query
+    match /{path=**}/optcg/{doc} {
       allow read: if true;
-      allow write: if false;
     }
   }
 }

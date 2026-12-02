@@ -93,10 +93,12 @@ export default {
       <div id="main-menu" class="header-menu">
         <nav class="header-nav" aria-label="Sections">
           <router-link to="/" class="nav-link home-link" exact-active-class="on">Home</router-link>
+          <router-link to="/market" class="nav-link" active-class="on">Market</router-link>
           <template v-if="authStore.uid">
             <template v-if="username">
               <router-link :to="'/collection/' + username" class="nav-link" active-class="on">Collection</router-link>
               <router-link :to="'/sale/' + username" class="nav-link" active-class="on">For sale</router-link>
+              <router-link :to="'/wanted/' + username" class="nav-link" active-class="on">Looking for</router-link>
             </template>
             <router-link to="/manage" class="nav-link" active-class="on">Manage</router-link>
             <router-link to="/cart" class="nav-link" active-class="on">

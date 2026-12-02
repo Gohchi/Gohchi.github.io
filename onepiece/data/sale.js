@@ -32,6 +32,15 @@ export const NOTE_MAX = 200;
 const CARD_FIELDS = ['code', 'name', 'setId', 'setName', 'rarity', 'color', 'type', 'cost', 'power',
   'counter', 'life', 'attribute', 'subTypes', 'text', 'price'];
 
+// full copy of a card (data/cards.js shape), kept inside sale / wanted items
+export function cardSnapshot(card) {
+  const snapshot = {};
+  for (const field of CARD_FIELDS) {
+    if (card?.[field] != null && card[field] !== '') snapshot[field] = card[field];
+  }
+  return snapshot;
+}
+
 export const emptySale = () => ({ v: 1, items: {}, updatedAt: null });
 
 const toPrice = value => {
@@ -44,10 +53,7 @@ export function sanitizeItem(input) {
   if (!input || typeof input !== 'object') return null;
   const q = Math.max(0, Math.min(999, Math.round(Number(input.q))));
   if (!q) return null;
-  const card = {};
-  for (const field of CARD_FIELDS) {
-    if (input.card?.[field] != null) card[field] = input.card[field];
-  }
+  const card = cardSnapshot(input.card);
   return {
     q,
     price: toPrice(input.price),
@@ -71,11 +77,7 @@ export function sanitizeSale(input) {
 
 // card (data/cards.js shape) + form values -> stored item
 export function toItem(card, { q, price, cond, note }, listedAt) {
-  const snapshot = {};
-  for (const field of CARD_FIELDS) {
-    if (card[field] != null && card[field] !== '') snapshot[field] = card[field];
-  }
-  return sanitizeItem({ q, price, cond, note, listedAt: listedAt || new Date().toISOString(), card: snapshot });
+  return sanitizeItem({ q, price, cond, note, listedAt: listedAt || new Date().toISOString(), card: cardSnapshot(card) });
 }
 
 // stored item -> card shape, plus the sale fields

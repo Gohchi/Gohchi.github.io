@@ -6,6 +6,9 @@ export default {
     qty: { type: Number, default: 0 },
     editable: Boolean,
     priceTag: String, // e.g. "$4.00" when the card is for sale
+    demand: { type: Number, default: 0 }, // collectors looking for it
+    wanted: Boolean, // it's on one of my "looking for" lists
+    caption: String, // extra line under the name (e.g. "3 sellers")
   },
   emits: ['open', 'change'],
   template: /*html*/`
@@ -15,10 +18,13 @@ export default {
         <span v-if="qty > 0" class="qty-badge">×{{ qty }}</span>
         <span class="rarity-badge" :data-rarity="card.rarity">{{ card.rarity }}</span>
         <span v-if="priceTag" class="price-tag">{{ priceTag }}</span>
+        <span v-if="demand > 0" class="demand-badge" :title="demand + (demand === 1 ? ' collector is' : ' collectors are') + ' looking for this'">♥ {{ demand }}</span>
+        <span v-if="wanted" class="wanted-badge" title="On your “looking for” list">★</span>
       </button>
       <div class="card-meta">
         <span class="card-name" :title="card.name">{{ card.name }}</span>
         <span class="card-code">{{ card.id }}</span>
+        <span v-if="caption" class="card-caption">{{ caption }}</span>
       </div>
       <div v-if="editable" class="qty-controls">
         <button type="button" class="qty-btn" :disabled="!qty" @click="$emit('change', card, qty - 1)" :aria-label="'Remove one ' + card.name">−</button>

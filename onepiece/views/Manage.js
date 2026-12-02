@@ -4,7 +4,7 @@ import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import template from 'templates/Manage.js';
 
-import { authStore, collectionStore, saleStore, profileStore } from 'store';
+import { authStore, collectionStore, saleStore, profileStore, wantedStore, marketStore } from 'store';
 import { getSources, getSourceCards } from 'data/optcg-api.js';
 import { fromApi, emptyFilters, filterCards, sortCards, formatPrice } from 'data/cards.js';
 
@@ -21,6 +21,8 @@ export default {
       authStore,
       collectionStore,
       saleStore,
+      wantedStore,
+      marketStore,
       profileStore,
       sources: [],
       sourcesError: '',
@@ -77,6 +79,7 @@ export default {
     },
   },
   async created() {
+    this.marketStore.load(); // demand badges
     try {
       this.sources = await getSources();
     } catch {

@@ -2,15 +2,17 @@
 // Resolves the username, then shows that user's doc. When it's my own page it uses
 // my reactive store instead, so my edits show up right away.
 
-import { authStore, collectionStore, saleStore } from 'store';
+import { authStore, collectionStore, saleStore, wantedStore } from 'store';
 import { loadUser, loadPublicDoc } from 'data/public.js';
 import { sanitizeCollection } from 'data/collection.js';
 import { sanitizeSale } from 'data/sale.js';
+import { sanitizeWanted } from 'data/wanted.js';
 import { nameOf } from 'data/profile.js';
 
 const DOCS = {
   collection: { store: collectionStore, sanitize: sanitizeCollection },
   sale: { store: saleStore, sanitize: sanitizeSale },
+  wanted: { store: wantedStore, sanitize: sanitizeWanted },
 };
 
 export default docName => ({

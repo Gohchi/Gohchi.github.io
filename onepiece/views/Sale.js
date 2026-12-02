@@ -5,7 +5,7 @@ import CardModal from 'components/CardModal.js';
 import template from 'templates/Sale.js';
 import publicPage from 'views/publicPage.js';
 
-import { collectionStore, cartStore } from 'store';
+import { collectionStore, cartStore, wantedStore, marketStore } from 'store';
 import { fromItem } from 'data/sale.js';
 import { emptyFilters, filterCards, sortCards, formatPrice, SALE_SORTS } from 'data/cards.js';
 
@@ -21,6 +21,8 @@ export default {
     return {
       collectionStore,
       cartStore,
+      wantedStore,
+      marketStore,
       filters: emptyFilters(RANGES),
       sort: 'added',
       sorts: SALE_SORTS,
@@ -61,6 +63,10 @@ export default {
   watch: {
     filters: { deep: true, handler() { this.limit = PAGE; } },
     sort() { this.limit = PAGE; },
+  },
+  created() {
+    // demand badges on my own sale page
+    this.$watch('isMine', isMine => { if (isMine) this.marketStore.load(); }, { immediate: true });
   },
   methods: {
     priceTag(card) {

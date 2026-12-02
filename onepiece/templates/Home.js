@@ -9,6 +9,20 @@ export default /*html*/`
         <p class="muted">Keep track of your One Piece Card Game collection, share it, and sell the cards you don’t need.</p>
       </section>
 
+      <form class="panel" role="search" @submit.prevent="findCard">
+        <h2>Find a card</h2>
+        <p class="muted small">See who is selling it in the Market.</p>
+        <div class="inline-search">
+          <input v-model="cardSearch" type="search" placeholder="Name or number, e.g. Zoro or OP01-025" aria-label="Card name or number" autocomplete="off" />
+          <button type="submit" class="btn">Search</button>
+        </div>
+      </form>
+
+      <router-link v-if="matches" to="/market?view=matches" class="panel match-banner">
+        <strong>{{ matches }} {{ matches === 1 ? 'card' : 'cards' }} you’re looking for {{ matches === 1 ? 'is' : 'are' }} for sale</strong>
+        <span class="small">See who sells {{ matches === 1 ? 'it' : 'them' }} →</span>
+      </router-link>
+
       <form class="panel" @submit.prevent="go('sale')">
         <h2>Find a collector</h2>
         <label class="field">
@@ -19,6 +33,7 @@ export default /*html*/`
         <div class="action-row start">
           <button type="submit" class="btn">Cards for sale</button>
           <button type="button" class="btn ghost" @click="go('collection')">Collection</button>
+          <button type="button" class="btn ghost" @click="go('wanted')">Looking for</button>
         </div>
       </form>
 
@@ -56,12 +71,26 @@ export default /*html*/`
                 <QrShare :url="link('collection')" title="My collection" :filename="'optcg-collection-' + username" />
               </span>
             </li>
+            <li>
+              <router-link :to="'/wanted/' + username">Looking for</router-link>
+              <code>{{ link('wanted') }}</code>
+              <span class="link-actions">
+                <button type="button" class="btn ghost small" @click="copy('wanted')">{{ copied === 'wanted' ? 'Copied!' : 'Copy link' }}</button>
+                <QrShare :url="link('wanted')" title="Cards I’m looking for" :filename="'optcg-wanted-' + username" />
+              </span>
+            </li>
           </ul>
         </section>
 
         <section class="quick-grid">
           <router-link to="/manage" class="quick">
             <strong>Manage</strong><span class="muted small">Add cards and list them for sale</span>
+          </router-link>
+          <router-link v-if="username" :to="'/wanted/' + username" class="quick">
+            <strong>Looking for</strong><span class="muted small">{{ wantedCount ? wantedCount + ' cards on your lists' : 'Make a list of cards you want' }}</span>
+          </router-link>
+          <router-link to="/market" class="quick">
+            <strong>Market</strong><span class="muted small">Every card for sale</span>
           </router-link>
           <router-link to="/cart" class="quick">
             <strong>Cart</strong><span class="muted small">{{ cartStore.count ? cartStore.count + ' cards' : 'Empty' }}</span>
