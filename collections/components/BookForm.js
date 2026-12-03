@@ -11,6 +11,7 @@ export default {
     const item = this.item || {};
     return {
       STATUSES,
+      // every field, so saving never drops one
       form: {
         id: item.id || '',
         number: item.number ?? '',
@@ -18,9 +19,17 @@ export default {
         title: item.title || '',
         originalTitle: item.originalTitle || '',
         author: item.author || '',
+        editors: item.editors || '',
         year: item.year ?? '',
+        editionYear: item.editionYear ?? '',
+        cover: item.cover || '',
         synopsis: item.synopsis || '',
         notes: item.notes || '',
+        format: item.format || '',
+        isbn: item.isbn || '',
+        translator: item.translator || '',
+        coverArtist: item.coverArtist || '',
+        source: item.source || '',
       },
     };
   },
@@ -65,7 +74,7 @@ export default {
         </label>
         <label class="field field-narrow">
           <span>Year</span>
-          <input v-model="form.year" type="number" inputmode="numeric">
+          <input v-model="form.year" type="number" inputmode="numeric" title="First published">
         </label>
       </div>
 
@@ -88,6 +97,50 @@ export default {
         <span>Notes <small>(edition, condition, where to find it…)</small></span>
         <textarea v-model="form.notes" rows="2"></textarea>
       </label>
+
+      <details class="form-more">
+        <summary>Edition details</summary>
+        <div class="form">
+          <div class="form-row">
+            <label class="field">
+              <span>Cover <small>(path or URL)</small></span>
+              <input v-model="form.cover" placeholder="images/…">
+            </label>
+            <label class="field field-narrow">
+              <span>Edition year</span>
+              <input v-model="form.editionYear" type="number" inputmode="numeric">
+            </label>
+          </div>
+          <label class="field">
+            <span>Edited by</span>
+            <input v-model="form.editors">
+          </label>
+          <div class="form-row">
+            <label class="field">
+              <span>Translation</span>
+              <input v-model="form.translator">
+            </label>
+            <label class="field">
+              <span>Cover art</span>
+              <input v-model="form.coverArtist">
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">
+              <span>Format</span>
+              <input v-model="form.format">
+            </label>
+            <label class="field">
+              <span>ISBN</span>
+              <input v-model="form.isbn">
+            </label>
+          </div>
+          <label class="field">
+            <span>Source (URL)</span>
+            <input v-model="form.source" type="url" placeholder="https://">
+          </label>
+        </div>
+      </details>
 
       <div class="form-actions">
         <button v-if="!isNew" type="button" class="button button-danger" :disabled="saving" @click="remove">Remove</button>

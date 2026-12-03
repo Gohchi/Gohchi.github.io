@@ -29,6 +29,19 @@ export default {
     showOriginal() {
       return this.item?.originalTitle && this.item.originalTitle !== this.item.title;
     },
+    // this edition's details, only the ones we know
+    edition() {
+      const item = this.item;
+      if (!item) return [];
+      return [
+        { label: 'Edition', value: [this.collection.publisher, item.editionYear].filter(Boolean).join(', ') },
+        { label: 'Edited by', value: item.editors },
+        { label: 'Translation', value: item.translator },
+        { label: 'Cover art', value: item.coverArtist },
+        { label: 'Format', value: item.format },
+        { label: 'ISBN', value: item.isbn },
+      ].filter(row => row.value && (row.label !== 'Edition' || item.editionYear));
+    },
   },
   watch: {
     'item.id'() {
@@ -96,11 +109,18 @@ export default {
               >{{ status.icon }} {{ status.label }}</button>
             </div>
             <span v-else class="status-pill" :class="'status-' + item.status">
-              {{ STATUSES[item.status].icon }} {{ item.status === 'have' ? 'In my collection' : 'Still looking for it' }}
+              {{ STATUSES[item.status].icon }} {{ STATUSES[item.status].long }}
             </span>
 
             <p v-if="item.synopsis" class="synopsis">{{ item.synopsis }}</p>
             <p v-if="item.notes" class="notes"><strong>Notes:</strong> {{ item.notes }}</p>
+
+            <dl v-if="edition.length" class="edition">
+              <template v-for="row in edition" :key="row.label">
+                <dt>{{ row.label }}</dt>
+                <dd>{{ row.value }}</dd>
+              </template>
+            </dl>
 
             <div class="links">
               <span class="muted">Read more:</span>

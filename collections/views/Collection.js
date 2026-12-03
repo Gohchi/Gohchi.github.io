@@ -7,7 +7,7 @@ import BookModal from 'components/BookModal.js';
 import ModalShell from 'components/ModalShell.js';
 import CollectionForm from 'components/CollectionForm.js';
 import { authStore, collectionsStore } from 'store';
-import { STATUSES, SORTS, stats, matches, sortItems, wantList } from 'data/collections.js';
+import { STATUSES, SORTS, stats, matches, sortItems, wantList, nextStatus } from 'data/collections.js';
 
 import template from 'templates/Collection.js';
 
@@ -24,8 +24,9 @@ export default {
     collectionsStore,
     STATUSES,
     SORTS,
+    nextStatus,
     query: '',
-    filter: 'all', // 'all' | 'have' | 'want'
+    filter: 'all', // 'all' | 'have' | 'want' | 'none'
     sort: 'number',
     draft: null,   // a new book being added
     editingCollection: false,
@@ -47,7 +48,8 @@ export default {
         { key: 'all', label: 'All', count: this.stats.total },
         { key: 'have', label: 'Have', count: this.stats.have },
         { key: 'want', label: 'Want', count: this.stats.want },
-      ];
+        { key: 'none', label: STATUSES.none.label, count: this.stats.none, title: 'Neither have nor want' },
+      ].filter(f => f.key === 'all' || f.count || this.filter === f.key);
     },
     visible() {
       if (!this.collection) return [];
@@ -123,7 +125,7 @@ export default {
       this.collectionsStore.setStatus(this.id, this.current.id, status);
     },
     toggle(item) {
-      this.collectionsStore.setStatus(this.id, item.id, item.status === 'have' ? 'want' : 'have');
+      this.collectionsStore.setStatus(this.id, item.id, nextStatus(item.status));
     },
     async saveCollection(form) {
       if (await this.collectionsStore.saveCollection(form)) this.editingCollection = false;

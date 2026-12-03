@@ -353,9 +353,12 @@ button:disabled { cursor: default; opacity: 0.55; }
 }
 .status-have .status-badge { background: var(--have); }
 .status-want .status-badge { background: var(--want); }
+.status-none .status-badge { background: var(--surface-2); color: var(--muted); border-color: var(--bg); }
 .status-toggle:hover:not(:disabled) { transform: scale(1.12); }
+/* the rest of the series stays in the background */
+.book-card.status-none .book-title { color: var(--muted); font-weight: 500; }
 
-/* ---------- drawn cover ("blue and silver") ---------- */
+/* ---------- covers ---------- */
 
 .cover {
   --cover: #1d3f8f;
@@ -364,17 +367,32 @@ button:disabled { cursor: default; opacity: 0.55; }
   flex-direction: column;
   aspect-ratio: 2 / 3;
   width: 100%;
-  padding: 14% 10% 10% 16%;
   border-radius: 3px 8px 8px 3px;
   overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 45%);
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cover-none { filter: grayscale(0.85) brightness(0.7); opacity: 0.75; }
+.book-open:hover .cover-none, .book-open:focus-visible .cover-none { filter: none; opacity: 1; }
+.cover-large.cover-none { filter: none; opacity: 1; }
+
+/* drawn cover ("blue series"), when there is no picture */
+.cover-drawn {
+  padding: 14% 10% 10% 16%;
   color: #e9edf3;
   background:
     linear-gradient(90deg, rgb(0 0 0 / 35%) 0 4%, rgb(255 255 255 / 12%) 4% 5%, transparent 5%),
     linear-gradient(160deg, color-mix(in srgb, var(--cover), white 12%), color-mix(in srgb, var(--cover), black 35%));
-  box-shadow: 0 6px 16px rgb(0 0 0 / 45%);
 }
 /* silver band */
-.cover::after {
+.cover-drawn::after {
   content: '';
   position: absolute;
   left: 5%;
@@ -384,7 +402,6 @@ button:disabled { cursor: default; opacity: 0.55; }
   background: linear-gradient(90deg, #8d96a4, #e4e8ee 45%, #a3abb8);
   opacity: 0.85;
 }
-.cover-want { filter: saturate(0.35) brightness(0.8); }
 .cover-number {
   font-family: Orbitron, sans-serif;
   font-size: 0.75rem;
@@ -490,6 +507,20 @@ button:disabled { cursor: default; opacity: 0.55; }
 }
 .status-pill.status-have { background: rgb(76 195 138 / 15%); color: var(--have); }
 .status-pill.status-want { background: rgb(240 183 74 / 15%); color: var(--want); }
+.status-pill.status-none { background: var(--surface-2); color: var(--muted); }
+
+.edition {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 0.85rem;
+}
+.edition dt { color: var(--muted); }
+.edition dd { margin: 0; }
 
 .segmented {
   display: inline-flex;
@@ -525,6 +556,8 @@ button:disabled { cursor: default; opacity: 0.55; }
 .field input, .field textarea { width: 100%; }
 .field input[type="color"] { height: 40px; padding: 4px; }
 .field textarea { resize: vertical; }
+.form-more summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+.form-more[open] summary { margin-bottom: 14px; }
 .form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 
 /* ---------- small screens ---------- */

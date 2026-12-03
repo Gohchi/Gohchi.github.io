@@ -1,4 +1,4 @@
-const CACHE_NAME = 'collections-v1.0';
+const CACHE_NAME = 'collections-v1.1';
 const CACHE_ASSETS = [
   '/common.js',
   '/collections/',
@@ -57,6 +57,17 @@ self.addEventListener('fetch', e => {
   // Firebase and fonts go to the network: only own files go through here.
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // book covers: too many to precache, kept once they've been seen
+  if (url.pathname.startsWith('/collections/images/')) {
+    e.respondWith(
+      caches.open(CACHE_NAME).then(cache => cache.match(request).then(cached => cached || fetch(request).then(response => {
+        if (response.ok) cache.put(request, response.clone());
+        return response;
+      })))
+    );
+    return;
+  }
 
   e.respondWith(
     caches.match(request).then(res => res || fetch(request))

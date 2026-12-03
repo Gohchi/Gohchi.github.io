@@ -94,6 +94,43 @@ async function loadSeed() {
   return (await response.json()).map(sanitizeCollection);
 }
 
+// Seed -> Firestore merge: adds collections / items that are missing and fills empty fields
+// of the ones that exist. Never changes a status or a field that already has a value.
+const isEmpty = value => value == null || value === '';
+let seedCopy = null;
+function mergeSeed(remote, seed) {
+  let added = 0;
+  let filled = 0;
+  const changed = new Set();
+  const list = remote.map(collection => ({ ...collection, items: [...collection.items] }));
+  for (const seedCollection of seed) {
+    const target = list.find(c => c.id === seedCollection.id);
+    if (!target) {
+      list.push(seedCollection);
+      added += seedCollection.items.length;
+      changed.add(seedCollection.id);
+      continue;
+    }
+    for (const seedItem of seedCollection.items) {
+      const index = target.items.findIndex(i => i.id === seedItem.id);
+      if (index < 0) {
+        target.items.push(seedItem);
+        added++;
+        changed.add(target.id);
+        continue;
+      }
+      const item = target.items[index];
+      const missing = Object.keys(seedItem).filter(key => key !== 'status' && isEmpty(item[key]) && !isEmpty(seedItem[key]));
+      if (missing.length) {
+        target.items[index] = { ...item, ...Object.fromEntries(missing.map(key => [key, seedItem[key]])) };
+        filled++;
+        changed.add(target.id);
+      }
+    }
+  }
+  return changed.size ? { list, added, filled, changed: [...changed] } : null;
+}
+
 export const collectionsStore = reactive({
   list: [],
   status: 'loading', // 'loading' | 'ready' | 'error'
@@ -101,6 +138,7 @@ export const collectionsStore = reactive({
   offline: false,    // Firestore could not be reached: showing cache / seed
   saving: false,
   error: '',
+  seedMerge: null,   // { list, added, filled, changed }: what data/seed.json would add to Firestore
 
   get(id) {
     return this.list.find(collection => collection.id === id) || null;
@@ -130,6 +168,7 @@ export const collectionsStore = reactive({
       if (remote.length) {
         this.show(remote, 'firestore');
         writeCache(this.list);
+        this.checkSeed();
       } else {
         await showSeed(); // nothing published yet
       }
@@ -180,6 +219,29 @@ export const collectionsStore = reactive({
 
   publishSeed() {
     return this.persist(this.list, async () => {});
+  },
+
+  // only the owner is offered the import (see StatusBanner)
+  async checkSeed() {
+    try {
+      seedCopy = await loadSeed();
+      this.seedMerge = mergeSeed(this.list, seedCopy);
+    } catch (error) {
+      console.warn('[collections] could not compare with the seed', error);
+    }
+  },
+
+  async importSeed() {
+    // against the current list: edits made since checkSeed() are kept
+    const merge = seedCopy && mergeSeed(this.list, seedCopy);
+    if (!merge) {
+      this.seedMerge = null;
+      return false;
+    }
+    const next = merge.list.map(sanitizeCollection);
+    const ok = await this.persist(next, () => saveCollections(next.filter(c => merge.changed.includes(c.id))));
+    if (ok) this.seedMerge = null;
+    return ok;
   },
 
   // collection without id = new one

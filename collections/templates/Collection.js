@@ -42,6 +42,7 @@ export default /*html*/`
             class="chip-button"
             :class="{ active: filter === f.key }"
             :aria-selected="filter === f.key"
+            :title="f.title"
             @click="filter = f.key"
           >{{ f.label }} <span class="count">{{ f.count }}</span></button>
         </div>
@@ -69,11 +70,11 @@ export default /*html*/`
             v-if="editable"
             type="button"
             class="status-badge status-toggle"
-            :title="'Mark as ' + (item.status === 'have' ? 'wanted' : 'owned')"
+            :title="STATUSES[item.status].long + ' · click: ' + STATUSES[nextStatus(item.status)].label"
             :disabled="collectionsStore.saving"
             @click="toggle(item)"
           >{{ STATUSES[item.status].icon }}</button>
-          <span v-else class="status-badge" :title="STATUSES[item.status].label">{{ STATUSES[item.status].icon }}</span>
+          <span v-else-if="item.status !== 'none'" class="status-badge" :title="STATUSES[item.status].long">{{ STATUSES[item.status].icon }}</span>
         </li>
       </ul>
 

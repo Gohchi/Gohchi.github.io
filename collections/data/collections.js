@@ -3,12 +3,18 @@
 //
 // collection: { id, name, subtitle, kind, publisher, country, description, url, image,
 //               color, order, items }
-// item:       { id, number, status, title, originalTitle, author, year, synopsis, notes }
+// item:       { id, number, status, title, originalTitle, author, editors, year, editionYear,
+//               cover, synopsis, notes, format, isbn, translator, coverArtist, source }
+//   year: first published (original), editionYear: this edition
 
+// 'none': part of the collection, but I neither have it nor want it
 export const STATUSES = {
-  have: { label: 'Have', icon: '✓' },
-  want: { label: 'Want', icon: '☆' },
+  have: { label: 'Have', icon: '✓', long: 'In my collection' },
+  want: { label: 'Want', icon: '☆', long: 'Still looking for it' },
+  none: { label: 'Others', icon: '–', long: 'Not on my lists' },
 };
+const STATUS_CYCLE = { have: 'want', want: 'none', none: 'have' };
+export const nextStatus = status => STATUS_CYCLE[status] || 'have';
 
 export const SORTS = {
   number: 'Number',
@@ -36,13 +42,21 @@ export function sanitizeItem(raw = {}) {
   return {
     id: text(raw.id) || newId(),
     number: int(raw.number),
-    status: raw.status === 'have' ? 'have' : 'want',
+    status: raw.status in STATUSES ? raw.status : 'none',
     title: text(raw.title) || 'Untitled',
     originalTitle: text(raw.originalTitle),
     author: text(raw.author),
+    editors: text(raw.editors),
     year: int(raw.year),
+    editionYear: int(raw.editionYear),
+    cover: text(raw.cover),
     synopsis: text(raw.synopsis),
     notes: text(raw.notes),
+    format: text(raw.format),
+    isbn: text(raw.isbn),
+    translator: text(raw.translator),
+    coverArtist: text(raw.coverArtist),
+    source: text(raw.source),
   };
 }
 
@@ -68,9 +82,10 @@ export const sortCollections = list =>
   [...list].sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 
 export function stats(collection) {
+  const count = status => collection.items.filter(item => item.status === status).length;
   const total = collection.items.length;
-  const have = collection.items.filter(item => item.status === 'have').length;
-  return { total, have, want: total - have, percent: total ? Math.round((have / total) * 100) : 0 };
+  const have = count('have');
+  return { total, have, want: count('want'), none: count('none'), percent: total ? Math.round((have / total) * 100) : 0 };
 }
 
 // accent- and case-insensitive
@@ -79,7 +94,7 @@ const fold = value => String(value ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '
 export function matches(item, query) {
   const q = fold(query).trim();
   if (!q) return true;
-  return fold([item.number, item.title, item.originalTitle, item.author, item.year].join(' ')).includes(q);
+  return fold([item.number, item.title, item.originalTitle, item.author, item.editors, item.year].join(' ')).includes(q);
 }
 
 const nullsLast = (a, b, compare) => (a == null) - (b == null) || (a == null ? 0 : compare(a, b));
@@ -90,7 +105,7 @@ export function sortItems(items, key) {
     number: byNumber,
     title: (a, b) => a.title.localeCompare(b.title),
     author: (a, b) => a.author.localeCompare(b.author) || byNumber(a, b),
-    year: (a, b) => nullsLast(a.year, b.year, (x, y) => x - y) || byNumber(a, b),
+    year: (a, b) => nullsLast(a.year ?? a.editionYear, b.year ?? b.editionYear, (x, y) => x - y) || byNumber(a, b),
   }[key] || byNumber;
   return [...items].sort(compare);
 }
@@ -100,10 +115,11 @@ export function lookupLinks(item) {
   const title = item.originalTitle || item.title;
   const q = encodeURIComponent([title, item.author].filter(Boolean).join(' '));
   return [
+    item.source && { label: 'Tercera Fundación', url: item.source },
     { label: 'Wikipedia', url: `https://en.wikipedia.org/w/index.php?search=${q}` },
     { label: 'Goodreads', url: `https://www.goodreads.com/search?q=${q}` },
     { label: 'Open Library', url: `https://openlibrary.org/search?q=${q}` },
-  ];
+  ].filter(Boolean);
 }
 
 // Plain-text list to take to a bookstore
