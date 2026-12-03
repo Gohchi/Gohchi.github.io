@@ -78,7 +78,7 @@ export default /*html*/`
               <QrShare :url="link('collection')" title="My collection" :filename="'optcg-collection-' + current.username" />
             </li>
             <li>
-              <router-link :to="'/wanted/' + current.username">Looking for</router-link>
+              <router-link :to="'/wanted/' + current.username">Wanted</router-link>
               <code>{{ link('wanted') }}</code>
               <QrShare :url="link('wanted')" title="Cards I’m looking for" :filename="'optcg-wanted-' + current.username" />
             </li>
@@ -88,7 +88,10 @@ export default /*html*/`
 
       <section v-if="authStore.status !== 'checking'" class="panel">
         <h2>Theme</h2>
-        <p class="muted small">Saved in this browser. “One Piece” turns the pages into manga panels and your “Looking for” lists into wanted posters.</p>
+        <p class="muted small">
+          Visitors of your public pages see them in this theme too (they can switch it).
+          “One Piece” turns the pages into manga panels and your “Wanted” lists into wanted posters.
+        </p>
         <ThemePicker />
       </section>
     </main>

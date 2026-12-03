@@ -3,6 +3,7 @@ import CardFilters from 'components/CardFilters.js';
 import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import QrShare from 'components/QrShare.js';
+import VisitTheme from 'components/VisitTheme.js';
 import template from 'templates/Collection.js';
 import publicPage from 'views/publicPage.js';
 
@@ -15,7 +16,7 @@ const PAGE = 60; // render in chunks: big collections stay smooth on phones
 // #/collection/:username — public, read-only. The owner can edit from the card dialog.
 export default {
   mixins: [publicPage('collection')],
-  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare },
+  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme },
   data() {
     return {
       collectionStore,

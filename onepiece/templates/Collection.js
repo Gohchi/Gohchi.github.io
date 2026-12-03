@@ -32,6 +32,7 @@ export default /*html*/`
                 :title="isMine ? 'My collection' : ownerName + '’s collection'"
                 :filename="'optcg-collection-' + owner.profile.username"
               />
+              <VisitTheme :owner-name="ownerName" />
             </div>
           </div>
           <div class="summary">

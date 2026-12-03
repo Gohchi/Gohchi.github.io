@@ -33,7 +33,7 @@ export default /*html*/`
         <div class="action-row start">
           <button type="submit" class="btn">Cards for sale</button>
           <button type="button" class="btn ghost" @click="go('collection')">Collection</button>
-          <button type="button" class="btn ghost" @click="go('wanted')">Looking for</button>
+          <button type="button" class="btn ghost" @click="go('wanted')">Wanted</button>
         </div>
       </form>
 
@@ -72,7 +72,7 @@ export default /*html*/`
               </span>
             </li>
             <li>
-              <router-link :to="'/wanted/' + username">Looking for</router-link>
+              <router-link :to="'/wanted/' + username">Wanted</router-link>
               <code>{{ link('wanted') }}</code>
               <span class="link-actions">
                 <button type="button" class="btn ghost small" @click="copy('wanted')">{{ copied === 'wanted' ? 'Copied!' : 'Copy link' }}</button>
@@ -87,7 +87,7 @@ export default /*html*/`
             <strong>Manage</strong><span class="muted small">Add cards and list them for sale</span>
           </router-link>
           <router-link v-if="username" :to="'/wanted/' + username" class="quick">
-            <strong>Looking for</strong><span class="muted small">{{ wantedCount ? wantedCount + ' cards on your lists' : 'Make a list of cards you want' }}</span>
+            <strong>Wanted</strong><span class="muted small">{{ wantedCount ? wantedCount + ' cards on your lists' : 'Make a list of cards you want' }}</span>
           </router-link>
           <router-link to="/market" class="quick">
             <strong>Market</strong><span class="muted small">Every card for sale</span>

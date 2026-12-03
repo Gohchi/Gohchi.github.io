@@ -9,6 +9,7 @@ import {
   getUsername,
   getProfile,
   saveProfile,
+  saveProfileTheme,
   createOrders,
   watchOrders,
   setOrderStatus,
@@ -21,7 +22,7 @@ import { WANTED_DOC, emptyWanted, sanitizeWanted, makeList, newListId, toWantedI
 import { loadMarket } from 'data/market.js';
 import { buildOrder, orderNotice } from 'data/orders.js';
 import { notifyStore, setAttention } from 'data/notify.js';
-import { sanitizeProfile } from 'data/profile.js';
+import { sanitizeProfile, THEME_KEYS } from 'data/profile.js';
 import { loadPublicDoc, forgetUser } from 'data/public.js';
 import { migrateLegacy } from 'data/migrate.js';
 import { isAdmin } from 'data/admin.js';
@@ -513,7 +514,7 @@ export const saveStatus = () =>
 // ---------------------------------------------------------------------------
 
 export const profileStore = reactive({
-  profile: null, // { username, displayName } or null when not set yet
+  profile: null, // { username, displayName, theme } or null when not set yet
   status: 'idle', // 'idle' | 'loading' | 'ready' | 'error'
 
   async load() {
@@ -529,6 +530,9 @@ export const profileStore = reactive({
       if (authStore.uid !== uid) return;
       this.profile = profile;
       this.status = 'ready';
+      // the theme follows the account: the saved one wins, or this browser's one is published
+      if (profile?.theme) displayStore.setTheme(profile.theme, { sync: false });
+      else if (profile) this.saveTheme(displayStore.theme);
     } catch (error) {
       console.warn('[profile] could not load', error);
       this.status = 'error';
@@ -545,10 +549,24 @@ export const profileStore = reactive({
     const uid = authStore.uid;
     if (!uid) throw new Error('Not signed in');
     const old = this.profile?.username || '';
-    await saveProfile(uid, { username, displayName }, old);
+    const theme = displayStore.theme;
+    await saveProfile(uid, { username, displayName, theme }, old);
     if (old) forgetUser(old);
     forgetUser(username);
-    this.profile = { username, displayName };
+    this.profile = { username, displayName, theme };
+  },
+
+  // my theme on my public pages (needs a profile: the rules check the username)
+  async saveTheme(theme) {
+    const uid = authStore.uid;
+    if (!uid || !this.profile || this.profile.theme === theme) return;
+    try {
+      await saveProfileTheme(uid, theme);
+      this.profile = { ...this.profile, theme };
+      forgetUser(this.profile.username); // my own cached public profile
+    } catch (error) {
+      console.warn('[profile] could not save the theme', error);
+    }
   },
 });
 
@@ -726,21 +744,44 @@ function loadQtyView() {
   }
 }
 
-// themes: 'dark' (default), 'light', 'op' (manga pages + wanted posters). index.html applies the
-// saved one before the page draws (same key), so there is no flash of the wrong theme.
+// Themes: 'dark' (default), 'light', 'op' (manga pages + wanted posters).
+//  - my theme: this browser + my profile, so visitors of my public pages see it
+//  - on someone else's public page (collection / sale / looking for): their theme by default;
+//    I can pick another one there, remembered per user in this browser
+// index.html applies the same choice before the page draws (same keys), so nothing flashes.
 const THEME_KEY = 'optcg-theme';
+const OWNER_THEMES_KEY = 'optcg-owner-themes'; // username -> their theme (last seen)
+const VISIT_THEMES_KEY = 'optcg-visit-themes'; // username -> the theme I picked on their pages
 export const THEMES = [
   { key: 'dark', label: 'Dark', color: '#0b1d3a' },
   { key: 'light', label: 'Light', color: '#0b1d3a' },
   { key: 'op', label: 'One Piece', color: '#d7141a' },
-];
+].filter(theme => THEME_KEYS.includes(theme.key));
+const isTheme = key => THEME_KEYS.includes(key);
 
 function loadTheme() {
   try {
     const value = localStorage.getItem(THEME_KEY);
-    return THEMES.some(theme => theme.key === value) ? value : 'dark';
+    return isTheme(value) ? value : 'dark';
   } catch {
     return 'dark';
+  }
+}
+
+function loadMap(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || '{}');
+    return value && typeof value === 'object' ? value : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveMap(key, map) {
+  try {
+    localStorage.setItem(key, JSON.stringify(map));
+  } catch {
+    // private mode: just for this visit
   }
 }
 
@@ -753,7 +794,20 @@ function applyTheme(key) {
 // how copies show on a tile: 'badge' (×3) or 'stack' (cards piled diagonally), and the theme
 export const displayStore = reactive({
   qtyView: loadQtyView(),
-  theme: loadTheme(),
+  theme: loadTheme(), // mine
+  visit: null, // { id, username, ownerTheme } while on someone else's public page
+  visitThemes: loadMap(VISIT_THEMES_KEY),
+
+  // the theme on screen
+  get activeTheme() {
+    if (!this.visit) return this.theme;
+    return this.visitThemes[this.visit.username] || this.visit.ownerTheme || this.theme;
+  },
+  // on someone else's page: 'owner' (their theme) or the one I picked
+  get visitChoice() {
+    return this.visit ? this.visitThemes[this.visit.username] || 'owner' : '';
+  },
+
   setQtyView(view) {
     if (!QTY_VIEWS.includes(view)) return;
     this.qtyView = view;
@@ -763,18 +817,46 @@ export const displayStore = reactive({
       // private mode: just for this visit
     }
   },
-  setTheme(key) {
-    if (!THEMES.some(theme => theme.key === key)) return;
+  // my theme (Profile); sync: also publish it on my profile
+  setTheme(key, { sync = true } = {}) {
+    if (!isTheme(key)) return;
     this.theme = key;
-    applyTheme(key);
     try {
       localStorage.setItem(THEME_KEY, key);
     } catch {
       // private mode: just for this visit
     }
+    if (sync) profileStore.saveTheme(key);
+  },
+
+  // public pages (views/publicPage.js): id = the page instance, so a page that is leaving
+  // can't clear the theme of the one that just opened
+  // ownerTheme: undefined = their profile isn't loaded yet (use the one seen last time),
+  // '' = they never chose one (mine applies)
+  startVisit(id, username, ownerTheme) {
+    const known = loadMap(OWNER_THEMES_KEY);
+    if (ownerTheme === undefined) ownerTheme = known[username] || '';
+    else if ((known[username] || '') !== ownerTheme) {
+      const next = { ...known, [username]: ownerTheme };
+      if (!ownerTheme) delete next[username];
+      saveMap(OWNER_THEMES_KEY, next);
+    }
+    this.visit = { id, username, ownerTheme: isTheme(ownerTheme) ? ownerTheme : '' };
+  },
+  endVisit(id) {
+    if (this.visit?.id === id) this.visit = null;
+  },
+  // 'owner' = back to their theme
+  setVisitTheme(key) {
+    if (!this.visit) return;
+    const visitThemes = { ...this.visitThemes };
+    if (isTheme(key)) visitThemes[this.visit.username] = key;
+    else delete visitThemes[this.visit.username];
+    this.visitThemes = visitThemes;
+    saveMap(VISIT_THEMES_KEY, visitThemes);
   },
 });
-applyTheme(displayStore.theme);
+watch(() => displayStore.activeTheme, applyTheme, { immediate: true });
 
 // ---------------------------------------------------------------------------
 

@@ -3,6 +3,7 @@ import CardFilters from 'components/CardFilters.js';
 import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import QrShare from 'components/QrShare.js';
+import VisitTheme from 'components/VisitTheme.js';
 import template from 'templates/Sale.js';
 import publicPage from 'views/publicPage.js';
 
@@ -21,7 +22,7 @@ const UNGROUPED = 'ungrouped';
 // #/sale/:username/:groupId shows one group of cards (each group has its own link + QR).
 export default {
   mixins: [publicPage('sale')],
-  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare },
+  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme },
   props: {
     groupId: String, // optional: a group id, or 'ungrouped'
   },

@@ -2,6 +2,7 @@ import MainHeader from 'components/MainHeader.js';
 import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import QrShare from 'components/QrShare.js';
+import VisitTheme from 'components/VisitTheme.js';
 import QtyViewSwitch from 'components/QtyViewSwitch.js';
 import template from 'templates/Wanted.js';
 import publicPage from 'views/publicPage.js';
@@ -16,7 +17,7 @@ import { publicLink } from 'data/profile.js';
 // (from the Market). On my own page I can manage the lists.
 export default {
   mixins: [publicPage('wanted')],
-  components: { MainHeader, CardTile, CardModal, QrShare, QtyViewSwitch },
+  components: { MainHeader, CardTile, CardModal, QrShare, VisitTheme, QtyViewSwitch },
   props: {
     listId: String, // optional: show only this list
   },

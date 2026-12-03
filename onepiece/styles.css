@@ -1576,3 +1576,7 @@ code {
 [data-theme="op"] .wanted-list a:not(.btn) { color: #8a1c0c; }
 [data-theme="op"] .wanted-list .wanted-list-head .list-link { color: inherit; }
 [data-theme="op"] .wanted-list > .card-grid:empty { display: none; }
+
+/* someone else's page: their theme, or the one I pick (components/VisitTheme.js) */
+.visit-theme { display: inline-flex; align-items: center; gap: 6px; }
+.visit-theme select { padding: 4px 8px; font-size: 0.85rem; }

@@ -47,6 +47,7 @@ export default /*html*/`
                 :title="(isMine ? 'I’m' : ownerName + ' is') + ' looking for (all lists)'"
                 :filename="'optcg-wanted-' + owner.profile.username"
               />
+              <VisitTheme :owner-name="ownerName" />
             </div>
           </div>
           <form v-if="isMine && !listId" class="new-list" @submit.prevent="addList">
