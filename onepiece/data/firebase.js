@@ -139,7 +139,7 @@ export async function getProfile(uid) {
 
 // One batch: release the old username, claim the new one, save the profile.
 // The rules check that profiles/{uid}.username points back to this uid.
-export async function saveProfile(uid, { username, displayName }, oldUsername) {
+export async function saveProfile(uid, { username, displayName, theme = '' }, oldUsername) {
   const { fs, db } = await loadFirebase();
   const batch = fs.writeBatch(db);
   if (oldUsername !== username) {
@@ -149,9 +149,16 @@ export async function saveProfile(uid, { username, displayName }, oldUsername) {
   batch.set(fs.doc(db, 'profiles', uid), {
     username,
     displayName,
+    theme,
     updatedAt: fs.serverTimestamp(),
   });
   await batch.commit();
+}
+
+// theme only: visitors of my public pages see it (the rules check the username stays the same)
+export async function saveProfileTheme(uid, theme) {
+  const { fs, db } = await loadFirebase();
+  await fs.updateDoc(fs.doc(db, 'profiles', uid), { theme, updatedAt: fs.serverTimestamp() });
 }
 
 // ---------------------------------------------------------------------------

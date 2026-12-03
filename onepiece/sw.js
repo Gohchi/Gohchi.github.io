@@ -21,6 +21,7 @@ const CACHE_ASSETS = [
   '/onepiece/components/SaleForm.js',
   '/onepiece/components/ThemePicker.js',
   '/onepiece/components/TradePicker.js',
+  '/onepiece/components/VisitTheme.js',
   '/onepiece/components/StatTable.js',
   '/onepiece/components/WantedBox.js',
   '/onepiece/data/admin.js',

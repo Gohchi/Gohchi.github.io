@@ -14,11 +14,17 @@
     <meta charset="UTF-8">
 
 		<title>One Piece TCG | Collection</title>
-    <!-- saved theme (Profile), set before the styles load so the page never flashes the wrong one -->
+    <!-- theme, set before the styles load so the page never flashes the wrong one (same rules
+         as displayStore in store.js): mine, or on someone's public page the one I picked there / theirs -->
     <script>
       try {
-        const theme = localStorage.getItem('optcg-theme');
-        document.documentElement.dataset.theme = ['dark', 'light', 'op'].includes(theme) ? theme : 'dark';
+        const themes = ['dark', 'light', 'op'];
+        const read = key => JSON.parse(localStorage.getItem(key) || '{}') || {};
+        const page = location.hash.match(/^#\/(?:collection|sale|wanted)\/([^/?]+)/);
+        const user = page ? decodeURIComponent(page[1]).toLowerCase() : '';
+        const choice = user ? read('optcg-visit-themes')[user] || read('optcg-owner-themes')[user] : '';
+        const theme = themes.includes(choice) ? choice : localStorage.getItem('optcg-theme');
+        document.documentElement.dataset.theme = themes.includes(theme) ? theme : 'dark';
       } catch {
         document.documentElement.dataset.theme = 'dark';
       }

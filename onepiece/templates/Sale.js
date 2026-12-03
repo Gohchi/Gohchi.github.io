@@ -45,6 +45,7 @@ export default /*html*/`
                 <button type="button" class="btn ghost small" @click="startEdit">Rename</button>
                 <button type="button" class="btn ghost small" @click="removeGroup">Delete group</button>
               </template>
+              <VisitTheme :owner-name="ownerName" />
             </div>
           </div>
           <div v-if="!missingGroup" class="summary two">

@@ -2,12 +2,12 @@
 // Resolves the username, then shows that user's doc. When it's my own page it uses
 // my reactive store instead, so my edits show up right away.
 
-import { authStore, collectionStore, saleStore, wantedStore } from 'store';
+import { authStore, collectionStore, saleStore, wantedStore, displayStore } from 'store';
 import { loadUser, loadPublicDoc } from 'data/public.js';
 import { sanitizeCollection } from 'data/collection.js';
 import { sanitizeSale } from 'data/sale.js';
 import { sanitizeWanted } from 'data/wanted.js';
-import { nameOf, publicLink } from 'data/profile.js';
+import { nameOf, publicLink, normalizeUsername } from 'data/profile.js';
 
 const DOCS = {
   collection: { store: collectionStore, sanitize: sanitizeCollection },
@@ -42,9 +42,27 @@ export default docName => ({
     pageLink() {
       return this.owner ? publicLink(docName, this.owner.profile.username) : '';
     },
+    // someone else's page shows their theme (undefined = not loaded yet: the last one seen)
+    themeVisit() {
+      if (this.isMine || !this.username) return null;
+      return {
+        username: normalizeUsername(this.username),
+        ownerTheme: this.owner ? this.owner.profile.theme : undefined,
+      };
+    },
   },
   watch: {
     username: { immediate: true, handler: 'loadPage' },
+    themeVisit: {
+      immediate: true,
+      handler(visit) {
+        if (visit) displayStore.startVisit(this.$.uid, visit.username, visit.ownerTheme);
+        else displayStore.endVisit(this.$.uid);
+      },
+    },
+  },
+  beforeUnmount() {
+    displayStore.endVisit(this.$.uid);
   },
   methods: {
     async loadPage() {

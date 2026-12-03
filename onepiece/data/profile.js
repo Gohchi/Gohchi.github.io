@@ -1,4 +1,4 @@
-// Public profile: { username, displayName }. The username is the public URL:
+// Public profile: { username, displayName, theme }. The username is the public URL:
 // #/collection/<username> and #/sale/<username>.
 
 export const USERNAME_PATTERN = /^[a-z0-9_-]{3,20}$/; // same as validName() in firestore.rules
@@ -17,6 +17,9 @@ export function usernameError(name) {
   return '';
 }
 
+// the site themes (Profile → Theme); visitors of my public pages see them in mine
+export const THEME_KEYS = ['dark', 'light', 'op'];
+
 export function sanitizeProfile(input) {
   if (!input || typeof input !== 'object') return null;
   const username = normalizeUsername(input.username);
@@ -24,6 +27,7 @@ export function sanitizeProfile(input) {
   return {
     username,
     displayName: String(input.displayName ?? '').trim().slice(0, DISPLAY_NAME_MAX),
+    theme: THEME_KEYS.includes(input.theme) ? input.theme : '', // '' = never chosen
   };
 }
 

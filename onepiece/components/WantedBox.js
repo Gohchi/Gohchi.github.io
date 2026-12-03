@@ -45,7 +45,7 @@ export default {
   },
   template: /*html*/`
     <section v-if="authStore.uid" class="wanted-box">
-      <p class="wanted-title"><strong>Looking for</strong></p>
+      <p class="wanted-title"><strong>Wanted</strong></p>
 
       <ul v-if="inLists.length" class="wanted-in">
         <li v-for="entry in inLists" :key="entry.listId">
