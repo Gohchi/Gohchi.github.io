@@ -85,6 +85,12 @@ export default /*html*/`
           </ul>
         </section>
       </template>
+
+      <section v-if="authStore.status !== 'checking'" class="panel">
+        <h2>Theme</h2>
+        <p class="muted small">Saved in this browser. “One Piece” turns the pages into manga panels and your “Looking for” lists into wanted posters.</p>
+        <ThemePicker />
+      </section>
     </main>
   </div>
 `;

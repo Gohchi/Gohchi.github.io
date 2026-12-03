@@ -1,5 +1,6 @@
 import MainHeader from 'components/MainHeader.js';
 import QrShare from 'components/QrShare.js';
+import ThemePicker from 'components/ThemePicker.js';
 import template from 'templates/Profile.js';
 
 import { authStore, profileStore } from 'store';
@@ -7,9 +8,9 @@ import { normalizeUsername, usernameError, DISPLAY_NAME_MAX, publicLink } from '
 
 const CHECK_DELAY = 400;
 
-// Username (public URL) + display name.
+// Username (public URL) + display name, and the theme.
 export default {
-  components: { MainHeader, QrShare },
+  components: { MainHeader, QrShare, ThemePicker },
   data() {
     return {
       authStore,

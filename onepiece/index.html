@@ -14,6 +14,15 @@
     <meta charset="UTF-8">
 
 		<title>One Piece TCG | Collection</title>
+    <!-- saved theme (Profile), set before the styles load so the page never flashes the wrong one -->
+    <script>
+      try {
+        const theme = localStorage.getItem('optcg-theme');
+        document.documentElement.dataset.theme = ['dark', 'light', 'op'].includes(theme) ? theme : 'dark';
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
 		<link rel="stylesheet" href="styles.css">
 
     <link rel="icon" type="image/svg+xml" href="/onepiece/images/icons/favicon.svg" />
