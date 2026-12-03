@@ -397,7 +397,20 @@ input[type="search"]:focus-visible, select:focus-visible, button:focus-visible, 
   padding: 20px;
   box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
 }
+.modal-side { display: flex; flex-direction: column; gap: 12px; align-self: start; min-width: 0; }
+/* tall enough to keep the picture + properties in view while the right side scrolls */
+@media (min-width: 641px) and (min-height: 760px) {
+  .modal-side { position: sticky; top: 0; }
+}
 .modal-image { width: 100%; border-radius: 10px; display: block; }
+.modal-side .stats {
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.modal-side .stats dd { overflow-wrap: anywhere; }
+.modal-side .subtypes { margin: 0; font-size: 0.9rem; }
 .modal-body h2 { margin: 0 0 8px; font-size: 1.4rem; }
 .modal-close {
   position: absolute;
@@ -449,6 +462,8 @@ input[type="search"]:focus-visible, select:focus-visible, button:focus-visible, 
 @media (max-width: 640px) {
   .modal { grid-template-columns: 1fr; padding: 16px; }
   .modal-image { max-width: 260px; margin: 0 auto; }
+  .modal-side { align-self: stretch; }
+  .modal-side .stats, .modal-side .subtypes { width: 100%; max-width: 320px; margin: 0 auto; }
 }
 
 /* ---------- footer ---------- */

@@ -114,7 +114,16 @@ export default {
     <div v-if="card" class="modal-backdrop" @click.self="close">
       <div class="modal" role="dialog" aria-modal="true" :aria-label="details.name">
         <button type="button" class="modal-close" @click="close" aria-label="Close">✕</button>
-        <img class="modal-image" :src="details.image" :alt="details.name" />
+        <!-- picture + properties; the rest (prices, text, actions) on the right -->
+        <aside class="modal-side">
+          <img class="modal-image" :src="details.image" :alt="details.name" />
+          <dl v-if="stats.length" class="stats">
+            <template v-for="[label, value] in stats" :key="label">
+              <dt>{{ label }}</dt><dd>{{ value }}</dd>
+            </template>
+          </dl>
+          <p v-if="details.subTypes" class="subtypes">{{ details.subTypes }}</p>
+        </aside>
         <div class="modal-body">
           <p class="eyebrow">{{ details.setId }} · {{ details.setName }}</p>
           <h2>{{ details.name }}</h2>
@@ -154,12 +163,6 @@ export default {
             <span class="muted">{{ demandNames }}</span>
           </p>
 
-          <dl class="stats">
-            <template v-for="[label, value] in stats" :key="label">
-              <dt>{{ label }}</dt><dd>{{ value }}</dd>
-            </template>
-          </dl>
-          <p v-if="details.subTypes" class="subtypes">{{ details.subTypes }}</p>
           <p v-if="details.text" class="card-text">{{ details.text }}</p>
           <p v-else-if="loadingDetails" class="muted small">Loading card text…</p>
 

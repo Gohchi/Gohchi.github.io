@@ -100,7 +100,7 @@ export default {
             <template v-if="username">
               <router-link :to="'/collection/' + username" class="nav-link" active-class="on">Collection</router-link>
               <router-link :to="'/sale/' + username" class="nav-link" active-class="on">Sale/Trade</router-link>
-              <router-link :to="'/wanted/' + username" class="nav-link" active-class="on">Looking for</router-link>
+              <router-link :to="'/wanted/' + username" class="nav-link" active-class="on">Wanted</router-link>
             </template>
             <router-link to="/manage" class="nav-link" active-class="on">Manage</router-link>
             <router-link to="/cart" class="nav-link" active-class="on">
