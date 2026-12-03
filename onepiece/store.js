@@ -726,9 +726,34 @@ function loadQtyView() {
   }
 }
 
-// how copies show on a tile: 'badge' (×3) or 'stack' (cards piled diagonally)
+// themes: 'dark' (default), 'light', 'op' (manga pages + wanted posters). index.html applies the
+// saved one before the page draws (same key), so there is no flash of the wrong theme.
+const THEME_KEY = 'optcg-theme';
+export const THEMES = [
+  { key: 'dark', label: 'Dark', color: '#0b1d3a' },
+  { key: 'light', label: 'Light', color: '#0b1d3a' },
+  { key: 'op', label: 'One Piece', color: '#d7141a' },
+];
+
+function loadTheme() {
+  try {
+    const value = localStorage.getItem(THEME_KEY);
+    return THEMES.some(theme => theme.key === value) ? value : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
+function applyTheme(key) {
+  const theme = THEMES.find(item => item.key === key) || THEMES[0];
+  document.documentElement.dataset.theme = theme.key;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.color);
+}
+
+// how copies show on a tile: 'badge' (×3) or 'stack' (cards piled diagonally), and the theme
 export const displayStore = reactive({
   qtyView: loadQtyView(),
+  theme: loadTheme(),
   setQtyView(view) {
     if (!QTY_VIEWS.includes(view)) return;
     this.qtyView = view;
@@ -738,7 +763,18 @@ export const displayStore = reactive({
       // private mode: just for this visit
     }
   },
+  setTheme(key) {
+    if (!THEMES.some(theme => theme.key === key)) return;
+    this.theme = key;
+    applyTheme(key);
+    try {
+      localStorage.setItem(THEME_KEY, key);
+    } catch {
+      // private mode: just for this visit
+    }
+  },
 });
+applyTheme(displayStore.theme);
 
 // ---------------------------------------------------------------------------
 

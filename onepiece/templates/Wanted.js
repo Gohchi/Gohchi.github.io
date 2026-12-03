@@ -78,6 +78,8 @@ export default /*html*/`
         </div>
 
         <section v-for="list in shownLists" :key="list.id" class="wanted-list">
+          <!-- wanted poster pieces: only the One Piece theme shows them (styles.css) -->
+          <p class="poster-top op-only" aria-hidden="true">WANTED</p>
           <header class="wanted-list-head">
             <form v-if="editing && editing.id === list.id" class="list-edit" @submit.prevent="saveEdit">
               <input v-model="editing.name" type="text" :maxlength="nameMax" aria-label="List name" required />
@@ -132,6 +134,11 @@ export default /*html*/`
               </div>
             </div>
           </div>
+          <p class="poster-dead op-only" aria-hidden="true">DEAD OR ALIVE</p>
+          <p class="poster-bounty op-only" :title="'Market value of the ' + list.copies + ' copies wanted'">
+            ฿ {{ bountyLabel(list.bounty) }}
+            <small>bounty · market value</small>
+          </p>
         </section>
       </template>
     </main>

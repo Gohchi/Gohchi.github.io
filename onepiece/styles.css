@@ -1,5 +1,7 @@
+/* Themes (Profile → Theme, html[data-theme]): dark is the default, light uses the light-dark()
+   light values, and "op" (One Piece) is a manga look at the end of this file. */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
   --navy: #0b1d3a;
   --sea: #13406b;
@@ -19,6 +21,7 @@
   --radius: 12px;
   --shadow: 0 6px 20px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.4));
 }
+:root[data-theme="light"], :root[data-theme="op"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
 
@@ -1352,3 +1355,224 @@ code {
   background: var(--accent);
   color: #fff;
 }
+
+/* ---------- theme picker (Profile) ---------- */
+.theme-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.theme-option.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.theme-swatch {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 64px;
+  padding: 22px 8px 8px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.swatch-bar { position: absolute; inset: 0 0 auto; height: 14px; }
+.swatch-card { flex: 1; height: 100%; border-radius: 3px; }
+.theme-swatch[data-swatch="dark"] { background: #070f1f; }
+.theme-swatch[data-swatch="dark"] .swatch-bar { background: #0b1d3a; border-bottom: 2px solid #e9b949; }
+.theme-swatch[data-swatch="dark"] .swatch-card { background: #16305a; }
+.theme-swatch[data-swatch="light"] { background: #f3efe6; }
+.theme-swatch[data-swatch="light"] .swatch-bar { background: #0b1d3a; border-bottom: 2px solid #e9b949; }
+.theme-swatch[data-swatch="light"] .swatch-card { background: #fff; border: 1px solid #d8cfbd; }
+.theme-swatch[data-swatch="op"] {
+  background: #f6efdc radial-gradient(rgb(0 0 0 / 0.18) 1px, transparent 1.3px) 0 0 / 5px 5px;
+  border: 2px solid #111;
+}
+.theme-swatch[data-swatch="op"] .swatch-bar { background: #d7141a; border-bottom: 2px solid #111; }
+.theme-swatch[data-swatch="op"] .swatch-card { background: #e9d5a8; border: 2px solid #111; box-shadow: 2px 2px 0 #111; }
+.theme-name { text-align: center; font-size: 0.9rem; }
+
+/* decorative bits only the One Piece theme shows (wanted posters) */
+.op-only { display: none; }
+
+/* ======================================================================
+   One Piece theme: black ink on manga paper, halftone, hard panel shadows
+   ====================================================================== */
+:root[data-theme="op"] {
+  --ink: #111;
+  --navy: #111;
+  --red: #d7141a;
+  --gold: #f6c02c;
+  --paper: #fff8e6;
+
+  --bg: #f6efdc;
+  --surface: #fffdf6;
+  --surface-2: #efe4c8;
+  --text: #111;
+  --muted: #4d4639;
+  --border: #111;
+  --accent: #d7141a;
+  --ok: #0a7a4e;
+
+  --radius: 6px;
+  --shadow: 4px 4px 0 var(--ink);
+}
+[data-theme="op"] body {
+  background-color: var(--bg);
+  background-image: radial-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+}
+
+/* header: red banner with an ink border, straw-hat yellow title */
+[data-theme="op"] .main-header { background: var(--red); border-bottom: 4px solid var(--ink); }
+[data-theme="op"] .brand-title { color: var(--gold); -webkit-text-stroke: 1px var(--ink); text-shadow: 2px 2px 0 var(--ink); }
+[data-theme="op"] .nav-link.on { background: var(--gold); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+[data-theme="op"] .main-header .btn.ghost { border-color: var(--paper); }
+
+/* manga headings */
+[data-theme="op"] .hero h1 { color: var(--ink); text-shadow: 3px 3px 0 var(--gold); letter-spacing: 0.05em; }
+[data-theme="op"] .eyebrow {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 10px;
+  color: #fff;
+  background: var(--ink);
+  transform: skewX(-8deg);
+}
+[data-theme="op"] .panel h2, [data-theme="op"] .section-title, [data-theme="op"] .modal-body h2 {
+  font-family: 'Bangers', cursive;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: 1.45rem;
+}
+
+/* panels: thick ink frames + hard shadows */
+[data-theme="op"] :is(.panel, .summary-tile, .set-chip, .order-card, .wanted-list, .modal, .qr-dialog,
+  .offers-box, .wanted-box, .sale-box, .trade-box, .sale-form, .theme-option, .banner, .notify) {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+[data-theme="op"] .order-card { border-left-width: 8px; }
+[data-theme="op"] .modal { box-shadow: 8px 8px 0 var(--ink); }
+[data-theme="op"] .card-image { border: 2px solid var(--ink); border-radius: 4px; box-shadow: 3px 3px 0 var(--ink); }
+[data-theme="op"] .card-image:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+
+/* buttons: comic stickers */
+[data-theme="op"] .btn { border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+[data-theme="op"] .btn:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+[data-theme="op"] .btn.ghost { background: var(--surface); }
+[data-theme="op"] .main-header .btn.ghost { background: transparent; box-shadow: none; }
+[data-theme="op"] :is(input, select, textarea, .qty-btn, .segmented, .tabs [role="tab"]) { border: 2px solid var(--ink); }
+[data-theme="op"] .qty-btn.add { background: var(--red); border-color: var(--ink); color: #fff; }
+[data-theme="op"] .segmented button.on,
+[data-theme="op"] .tabs [role="tab"].on,
+[data-theme="op"] .group-chip.active { background: var(--ink); color: var(--gold); border-color: var(--ink); }
+[data-theme="op"] .notify { background: var(--surface); color: var(--text); border-left: 8px solid var(--red); }
+[data-theme="op"] .notify-link { color: var(--accent); }
+[data-theme="op"] #loading { background: var(--red); color: var(--gold); }
+
+/* ---------- One Piece theme: "Looking for" lists as wanted posters ---------- */
+[data-theme="op"] .wanted-list {
+  --poster-ink: #3a2414;
+  --muted: #6b4a2c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 960px;
+  margin: 0 auto 32px;
+  padding: 18px clamp(14px, 4vw, 36px) 22px;
+  color: var(--poster-ink);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgb(255 255 255 / 0.35), transparent 45%),
+    radial-gradient(ellipse at 80% 90%, rgb(110 70 30 / 0.25), transparent 50%),
+    radial-gradient(rgb(90 55 20 / 0.12) 1px, transparent 1.5px) 0 0 / 7px 7px,
+    #e8d3a2;
+  border-radius: 2px;
+  box-shadow: inset 0 0 70px rgb(110 70 30 / 0.45), 6px 6px 0 var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+[data-theme="op"] .wanted-list .op-only { display: block; }
+/* poster order: WANTED · picture · DEAD OR ALIVE · name · bounty (the DOM keeps the readable order) */
+[data-theme="op"] .poster-top { order: 0; }
+[data-theme="op"] .wanted-list > .muted { order: 1; }
+[data-theme="op"] .wanted-list > .card-grid { order: 1; }
+[data-theme="op"] .poster-dead { order: 2; }
+[data-theme="op"] .wanted-list-head { order: 3; }
+[data-theme="op"] .poster-bounty { order: 4; }
+
+[data-theme="op"] .poster-top {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 12vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  transform: scaleY(1.25);
+  margin-block: 10px 14px;
+  color: var(--poster-ink);
+}
+/* the "photo": the cards, framed */
+[data-theme="op"] .wanted-list > .card-grid {
+  width: 100%;
+  padding: 14px;
+  background: rgb(255 248 230 / 0.55);
+  border: 4px solid var(--poster-ink);
+  outline: 2px solid var(--poster-ink);
+  outline-offset: 4px;
+  text-align: left;
+}
+[data-theme="op"] .wanted-list .card-image { border-color: var(--poster-ink); box-shadow: 3px 3px 0 var(--poster-ink); }
+[data-theme="op"] .poster-dead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 20px 0 4px;
+  font-weight: 900;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  letter-spacing: 0.08em;
+  transform: scaleY(1.2);
+}
+[data-theme="op"] .poster-dead::before, [data-theme="op"] .poster-dead::after {
+  content: '';
+  flex: 1;
+  border-top: 3px double var(--poster-ink);
+}
+[data-theme="op"] .wanted-list-head {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 6px 0 0;
+}
+[data-theme="op"] .wanted-list-head h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transform: scaleY(1.15);
+  overflow-wrap: anywhere;
+}
+[data-theme="op"] .wanted-list-head .list-link { color: inherit; text-decoration: none; }
+[data-theme="op"] .wanted-list-head .action-row { justify-content: center; }
+[data-theme="op"] .wanted-list-head .list-edit { width: 100%; }
+[data-theme="op"] .poster-bounty {
+  margin: 8px 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 7vw, 3rem);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="op"] .poster-bounty small { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; opacity: 0.75; }
+[data-theme="op"] .wanted-list a:not(.btn) { color: #8a1c0c; }
+[data-theme="op"] .wanted-list .wanted-list-head .list-link { color: inherit; }
+[data-theme="op"] .wanted-list > .card-grid:empty { display: none; }

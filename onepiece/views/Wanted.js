@@ -38,7 +38,14 @@ export default {
         const cards = Object.entries(list.items)
           .map(([id, item]) => fromWantedItem(id, item))
           .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
-        return { ...list, cards, available: cards.filter(card => this.offers(card.id).length).length };
+        return {
+          ...list,
+          cards,
+          available: cards.filter(card => this.offers(card.id).length).length,
+          copies: cards.reduce((sum, card) => sum + card.wanted, 0),
+          // wanted-poster bounty (One Piece theme): market value of every copy wanted
+          bounty: cards.reduce((sum, card) => sum + (Number(card.price) || 0) * card.wanted, 0),
+        };
       });
     },
     // #/wanted/:username/:listId: just that list (null = all lists)
@@ -80,6 +87,10 @@ export default {
     },
     open(card) {
       this.selected = card;
+    },
+    // "1,234.50" (no currency: the poster shows it in berries ฿)
+    bountyLabel(value) {
+      return value.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     },
     listPath(list) {
       return `/wanted/${this.owner.profile.username}/${list.id}`;
