@@ -2,7 +2,7 @@
   "id": "/onepiece/",
   "name": "One Piece TCG Collection",
   "short_name": "OPTCG",
-  "description": "My One Piece Card Game collection",
+  "description": "Track your One Piece Card Game collection, sell or trade cards, and find the ones you're looking for.",
   "lang": "en",
   "start_url": "/onepiece/index.html",
   "scope": "/onepiece/",
