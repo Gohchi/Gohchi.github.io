@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onepiece-store-v1.5';
+const CACHE_NAME = 'onepiece-store-v1.6';
 const CACHE_ASSETS = [
   '/common.js',
   '/onepiece/',
@@ -13,6 +13,7 @@ const CACHE_ASSETS = [
   '/onepiece/components/CardModal.js',
   '/onepiece/components/CardTile.js',
   '/onepiece/components/MainHeader.js',
+  '/onepiece/components/NotificationToasts.js',
   '/onepiece/components/OfferList.js',
   '/onepiece/components/OrderCard.js',
   '/onepiece/components/QrShare.js',
@@ -30,6 +31,7 @@ const CACHE_ASSETS = [
   '/onepiece/data/market.js',
   '/onepiece/data/migrate.js',
   '/onepiece/data/optcg-api.js',
+  '/onepiece/data/notify.js',
   '/onepiece/data/orders.js',
   '/onepiece/data/profile.js',
   '/onepiece/data/public.js',
@@ -64,7 +66,8 @@ const CACHE_ASSETS = [
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CACHE_ASSETS))
+    // cache: reload skips the browser HTTP cache, so a new version never stores old files
+    caches.open(CACHE_NAME).then(cache => cache.addAll(CACHE_ASSETS.map(url => new Request(url, { cache: 'reload' }))))
   );
   self.skipWaiting();
 });
@@ -94,4 +97,17 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(request).then(res => res || fetch(request))
   );
+});
+
+// order notifications (data/notify.js): open the app on the Orders page
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const hash = event.notification.data?.hash || '#/orders';
+  event.waitUntil((async () => {
+    const tabs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const tab = tabs.find(client => new URL(client.url).pathname.startsWith('/onepiece/'));
+    if (!tab) return self.clients.openWindow('/onepiece/' + hash);
+    tab.postMessage({ type: 'open', hash }); // register.js routes there
+    return tab.focus();
+  })());
 });

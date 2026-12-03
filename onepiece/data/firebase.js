@@ -184,6 +184,18 @@ export async function listOrders(field, uid) {
   return snap.docs.map(fromSnap).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 }
 
+// Live version of listOrders: onChange(orders) on every change (new orders, status updates).
+// Returns the unsubscribe function.
+export async function watchOrders(field, uid, onChange, onError) {
+  const { fs, db } = await loadFirebase();
+  const query = fs.query(fs.collection(db, 'orders'), fs.where(field, '==', uid));
+  return fs.onSnapshot(
+    query,
+    snap => onChange(snap.docs.map(fromSnap).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))),
+    onError,
+  );
+}
+
 export async function setOrderStatus(id, status) {
   const { fs, db } = await loadFirebase();
   await fs.updateDoc(fs.doc(db, 'orders', id), { status, updatedAt: fs.serverTimestamp() });
