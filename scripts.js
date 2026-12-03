@@ -62,6 +62,7 @@ const app = createApp({
         { id: 'project07', url: 'portrait', title: 'Test with Three.js with a model I created', text: 'ThreeJS - Portrait' },
         { id: 'project08', url: 'ygo', title: 'My collection of Yu-Gi-Oh! cards', text: 'Yu-Gi-Oh! collection' },
         { id: 'project14', url: 'onepiece', title: 'My collection of One Piece TCG cards', text: 'One Piece TCG collection' },
+        { id: 'project15', url: 'collections', title: 'The books I collect: what I have and what I\'m looking for', text: 'Book collections' },
         // { id: 'project09', url: '3DS', title: '3DS tools', text: '3DS tools' },
         { id: 'project10', url: 'gametracker', title: 'Game trackers (currently only for Disgaea)', text: 'Game Tracker' },
         { id: 'project11', url: 'PSVita', title: 'PS Vita tools', text: 'PS Vita tools' },

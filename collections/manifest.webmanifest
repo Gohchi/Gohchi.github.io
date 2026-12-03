@@ -1,0 +1,15 @@
+{
+  "id": "/collections/",
+  "name": "My collections",
+  "short_name": "Collections",
+  "description": "The books (and other things) I collect: what I have and what I'm still looking for.",
+  "lang": "en",
+  "start_url": "/collections/index.html",
+  "scope": "/collections/",
+  "display": "standalone",
+  "background_color": "#0d1220",
+  "theme_color": "#0d1220",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P1FG5RC4F7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-P1FG5RC4F7');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Collections</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="The books (and other things) I collect: what I have and what I'm still looking for.">
+
+    <meta property="og:url" content="https://www.fromprototype.com/collections/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="My collections" />
+    <meta property="og:description" content="The books (and other things) I collect: what I have and what I'm still looking for." />
+    <meta property="og:image" content="https://www.fromprototype.com/collections/images/scifi.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:domain" content="fromprototype.com">
+    <meta property="twitter:url" content="https://www.fromprototype.com/collections/">
+    <meta name="twitter:title" content="My collections">
+    <meta name="twitter:description" content="The books (and other things) I collect: what I have and what I'm still looking for.">
+    <meta name="twitter:image" content="https://www.fromprototype.com/collections/images/scifi.jpg">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0d1220">
+
+    <script defer src="../common.js"></script>
+    <script defer charset="utf-8" src="register.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "vue": "/cdn/vue.esm-browser.prod.js",
+          "vue-router": "/cdn/vue-router.esm-browser.prod.js",
+          "components/": "./components/",
+          "templates/": "./templates/",
+          "views/": "./views/",
+          "data/": "./data/",
+          "store": "./store.js"
+        }
+      }
+    </script>
+    <script type="module" src="scripts.js" defer></script>
+  </head>
+  <body id="app">
+    <div id="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="main hidden">
+      <router-view />
+    </div>
+  </body>
+  <script>
+    const intervalId = setInterval(() => {
+      const mountPoint = document.getElementById('app');
+      if (mountPoint && mountPoint.__vue_app__) {
+        document.getElementById('loading')?.classList.add('hidden');
+        document.querySelector('.main')?.classList.remove('hidden');
+        clearInterval(intervalId);
+      }
+    }, 100);
+  </script>
+</html>

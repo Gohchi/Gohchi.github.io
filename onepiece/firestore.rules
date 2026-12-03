@@ -76,6 +76,13 @@ service cloud.firestore {
       allow update: if canUpdateOrder();
     }
 
+    // Collections (/collections/): books and other things I collect.
+    // Everyone reads, only the site owner writes.
+    match /collections/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Admin: everyone's carts (owners keep their access above)
     match /{path=**}/private/{doc} {
       allow read: if isAdmin();
