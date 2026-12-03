@@ -29,7 +29,7 @@ My personal site. It's a collection of small apps and tools served by GitHub Pag
 | [portrait/](portrait/) | Three.js test with a model I made |
 | [my-links/](my-links/) | Links tool |
 | [ps202/](ps202/) | Gamelist editor |
-| [info/](info/) | Info page |
+| [collections/](collections/) | My collections (books I have / want), stored in Firestore |
 | [3DS/](3DS/), [PSVita/](PSVita/) | Pages and tools for the handheld browsers |
 | [devontrain/](devontrain/), [metro/](metro/) | Old projects, kept for history |
 

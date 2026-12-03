@@ -1,0 +1,185 @@
+[
+  {
+    "id": "ciencia-ficcion-hyspamerica",
+    "name": "Biblioteca de Ciencia Ficción",
+    "subtitle": "Serie azul y plata",
+    "kind": "books",
+    "publisher": "Hyspamérica",
+    "country": "Argentina",
+    "description": "Hyspamérica's \"blue and silver\" science fiction series, published in Argentina in the 1980s. These are the books I own and the ones I'm still looking for.",
+    "url": "https://tercerafundacion.net/biblioteca/ver/coleccion/3836",
+    "image": "images/scifi.jpg",
+    "color": "#1d3f8f",
+    "order": 1,
+    "items": [
+      {
+        "id": "1", "number": 1, "status": "have",
+        "title": "El fin de la Eternidad", "originalTitle": "The End of Eternity",
+        "author": "Isaac Asimov", "year": 1955,
+        "synopsis": "Andrew Harlan is a Technician of Eternity, an organization that lives outside of time and edits human history to minimize suffering. When he falls in love with Noÿs, a woman from one of the centuries he is about to alter, he starts to question the whole system.",
+        "notes": ""
+      },
+      {
+        "id": "2", "number": 2, "status": "have",
+        "title": "2001. Una odisea espacial", "originalTitle": "2001: A Space Odyssey",
+        "author": "Arthur C. Clarke", "year": 1968,
+        "synopsis": "A mysterious black monolith shapes human evolution from the dawn of mankind to a mission into deep space, where astronaut David Bowman and the computer HAL 9000 head toward the outer planets in search of its makers.",
+        "notes": ""
+      },
+      {
+        "id": "3", "number": 3, "status": "have",
+        "title": "Tropas del espacio", "originalTitle": "Starship Troopers",
+        "author": "Robert A. Heinlein", "year": 1959,
+        "synopsis": "Juan \"Johnny\" Rico joins the Mobile Infantry and goes from raw recruit to officer during an interstellar war against the Arachnids, in a society where only those who serve earn full citizenship.",
+        "notes": ""
+      },
+      {
+        "id": "4", "number": 4, "status": "have",
+        "title": "Estación de tránsito", "originalTitle": "Way Station",
+        "author": "Clifford D. Simak", "year": 1963,
+        "synopsis": "Enoch Wallace, a Civil War veteran who hasn't aged in a century, secretly keeps a galactic way station in his Wisconsin farmhouse, where alien travelers stop on their journeys across the stars.",
+        "notes": ""
+      },
+      {
+        "id": "5", "number": 5, "status": "have",
+        "title": "Mundo Anillo", "originalTitle": "Ringworld",
+        "author": "Larry Niven", "year": 1970,
+        "synopsis": "Louis Wu, a puppeteer, a kzin warrior and the lucky Teela Brown travel to explore the Ringworld: an artificial ring, millions of kilometers wide, built around a distant star.",
+        "notes": ""
+      },
+      {
+        "id": "6", "number": 6, "status": "have",
+        "title": "El planeta de los simios", "originalTitle": "La Planète des singes",
+        "author": "Pierre Boulle", "year": 1963,
+        "synopsis": "Journalist Ulysse Mérou travels to a planet orbiting Betelgeuse where intelligent apes rule a civilization and humans live like mute animals.",
+        "notes": ""
+      },
+      {
+        "id": "7", "number": 7, "status": "want",
+        "title": "El sol desnudo", "originalTitle": "The Naked Sun",
+        "author": "Isaac Asimov", "year": 1956,
+        "synopsis": "Detective Elijah Baley and the robot R. Daneel Olivaw investigate a murder on Solaria, a world where people live apart, attended by robots, and can hardly bear to be in each other's presence.",
+        "notes": ""
+      },
+      {
+        "id": "8", "number": 8, "status": "want",
+        "title": "Fahrenheit 451", "originalTitle": "Fahrenheit 451",
+        "author": "Ray Bradbury", "year": 1953,
+        "synopsis": "Guy Montag is a fireman whose job is to burn books in a society that has banned them, until he starts reading them himself.",
+        "notes": ""
+      },
+      {
+        "id": "13", "number": 13, "status": "want",
+        "title": "Bóvedas de acero", "originalTitle": "The Caves of Steel",
+        "author": "Isaac Asimov", "year": 1953,
+        "synopsis": "In an overcrowded future Earth where people live in huge domed cities, detective Elijah Baley must solve a murder with a partner he distrusts: the robot R. Daneel Olivaw.",
+        "notes": ""
+      },
+      {
+        "id": "14", "number": 14, "status": "have",
+        "title": "Un caso de conciencia", "originalTitle": "A Case of Conscience",
+        "author": "James Blish", "year": 1958,
+        "synopsis": "Jesuit priest and biologist Ramón Ruiz-Sánchez studies the planet Lithia, whose reptilian inhabitants live a perfectly moral life without any religion, a discovery that puts his faith to the test.",
+        "notes": ""
+      },
+      {
+        "id": "15", "number": 15, "status": "want",
+        "title": "Un mundo feliz", "originalTitle": "Brave New World",
+        "author": "Aldous Huxley", "year": 1932,
+        "synopsis": "In the World State, people are engineered and conditioned for their place in society and kept content with the drug soma. Bernard Marx and John \"the Savage\" challenge its idea of happiness.",
+        "notes": ""
+      },
+      {
+        "id": "16", "number": 16, "status": "have",
+        "title": "Empotrados", "originalTitle": "The Embedding",
+        "author": "Ian Watson", "year": 1973,
+        "synopsis": "A linguistics experiment with children raised in an artificial language, an Amazonian tribe with a drug-induced language and the arrival of aliens who trade for languages come together in a novel about how language shapes reality.",
+        "notes": ""
+      },
+      {
+        "id": "17", "number": 17, "status": "have",
+        "title": "Ubik", "originalTitle": "Ubik",
+        "author": "Philip K. Dick", "year": 1969,
+        "synopsis": "After an attack on the Moon, Joe Chip and his colleagues of an anti-psychic agency find that reality is decaying around them, and the only thing that seems to help is a product called Ubik.",
+        "notes": ""
+      },
+      {
+        "id": "20", "number": 20, "status": "have",
+        "title": "Los amantes", "originalTitle": "The Lovers",
+        "author": "Philip José Farmer", "year": 1961,
+        "synopsis": "Hal Yarrow, a linguist from a puritanical, theocratic Earth, joins an expedition to the planet Ozagen and falls in love with Jeannette, who is not the human woman she seems to be.",
+        "notes": ""
+      },
+      {
+        "id": "22", "number": 22, "status": "want",
+        "title": "Ojo en el cielo", "originalTitle": "Eye in the Sky",
+        "author": "Philip K. Dick", "year": 1957,
+        "synopsis": "After an accident at a particle accelerator, eight people find themselves trapped in a series of worlds shaped by the beliefs and obsessions of each one of them.",
+        "notes": ""
+      },
+      {
+        "id": "23", "number": 23, "status": "want",
+        "title": "Metrópolis", "originalTitle": "Metropolis",
+        "author": "Thea von Harbou", "year": 1925,
+        "synopsis": "In a city split between the rich above and the workers below, Freder, son of the city's master, joins Maria in her cause, while the inventor Rotwang creates a robot in her image. The novel behind Fritz Lang's film.",
+        "notes": ""
+      },
+      {
+        "id": "29", "number": 29, "status": "want",
+        "title": "El hombre del bicentenario", "originalTitle": "The Bicentennial Man and Other Stories",
+        "author": "Isaac Asimov", "year": 1976,
+        "synopsis": "Short stories whose title story follows Andrew, a household robot who spends two hundred years trying to become recognized as a human being.",
+        "notes": ""
+      },
+      {
+        "id": "35", "number": 35, "status": "have",
+        "title": "Computer connection", "originalTitle": "The Computer Connection",
+        "author": "Alfred Bester", "year": 1975,
+        "synopsis": "A small group of immortals tries to bring a brilliant scientist into their circle, only to face a supercomputer that has plans of its own.",
+        "notes": ""
+      },
+      {
+        "id": "48", "number": 48, "status": "have",
+        "title": "La edad de oro de la ciencia ficción I", "originalTitle": "",
+        "author": "Isaac Asimov", "year": null,
+        "synopsis": "Anthology of classic short stories from science fiction's golden age, presented by Isaac Asimov.",
+        "notes": ""
+      },
+      {
+        "id": "49", "number": 49, "status": "want",
+        "title": "La edad de oro de la ciencia ficción II", "originalTitle": "",
+        "author": "Isaac Asimov", "year": null,
+        "synopsis": "Anthology of classic short stories from science fiction's golden age, presented by Isaac Asimov.",
+        "notes": ""
+      },
+      {
+        "id": "50", "number": 50, "status": "have",
+        "title": "La edad de oro de la ciencia ficción III", "originalTitle": "",
+        "author": "Isaac Asimov", "year": null,
+        "synopsis": "Anthology of classic short stories from science fiction's golden age, presented by Isaac Asimov.",
+        "notes": ""
+      },
+      {
+        "id": "53", "number": 53, "status": "want",
+        "title": "Los robots", "originalTitle": "",
+        "author": "Isaac Asimov", "year": 1986,
+        "synopsis": "Stories about Asimov's positronic robots and the Three Laws of Robotics.",
+        "notes": ""
+      },
+      {
+        "id": "72", "number": 72, "status": "want",
+        "title": "¿Sueñan los androides con ovejas eléctricas?", "originalTitle": "Do Androids Dream of Electric Sheep?",
+        "author": "Philip K. Dick", "year": 1968,
+        "synopsis": "In a radioactive, half-empty San Francisco, bounty hunter Rick Deckard hunts down escaped androids while dreaming of owning a real animal. The novel behind Blade Runner.",
+        "notes": ""
+      },
+      {
+        "id": "91", "number": 91, "status": "want",
+        "title": "El hombre en el castillo", "originalTitle": "The Man in the High Castle",
+        "author": "Philip K. Dick", "year": 1962,
+        "synopsis": "In a world where the Axis won World War II and the United States is divided between Japan and Germany, several lives cross around a forbidden novel that imagines a different outcome of the war.",
+        "notes": ""
+      }
+    ]
+  }
+]
