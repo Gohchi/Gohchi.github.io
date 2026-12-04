@@ -64,7 +64,7 @@ const app = createApp({
         { id: 'project14', url: 'onepiece', title: 'My collection of One Piece TCG cards', text: 'One Piece TCG collection' },
         { id: 'project15', url: 'collections', title: 'The books I collect: what I have and what I\'m looking for', text: 'Book collections' },
         // { id: 'project09', url: '3DS', title: '3DS tools', text: '3DS tools' },
-        { id: 'project10', url: 'gametracker', title: 'Game trackers (currently only for Disgaea)', text: 'Game Tracker' },
+        { id: 'project10', url: 'gametracker', title: 'How to unlock things and what I already did: Disgaea DS to Disgaea 6', text: 'Game Tracker' },
         { id: 'project11', url: 'PSVita', title: 'PS Vita tools', text: 'PS Vita tools' },
         { id: 'project12', url: 'my-links', title: 'A tools for links', text: 'My links tool' },
       ]

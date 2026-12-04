@@ -1,38 +1,26 @@
-// import common.js
-registerServiceWorker('/gametracker/sw.js');
+import { createApp } from 'vue';
+import { createRouter, createWebHashHistory } from 'vue-router';
 
-const modules = {
-  'D-DS': './modules/disgaea-ds/main.js',
-  'D-3': './modules/disgaea-3/main.js',
-};
+import Home from 'views/Home.js';
+import Game from 'views/Game.js';
 
-let scripts;
+const app = createApp({});
 
-window.trackerChanged = function (e) {
-  const id = e.target.value;
-  
-  clear();
+const routes = [
+  { path: '/', component: Home, name: 'home' },
+  { path: '/:game/:section?', component: Game, name: 'game', props: true },
+];
 
-  import(modules[id])
-    .then((Module) => {
-      scripts = new Module.default();
-      scripts.start();
-    });
-};
-
-window.clearData = function () {
-  scripts.clearData();
-};
-
-// fire first time
-window.trackerChanged({
-  target: { value: document.getElementById('game-id').value }
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes,
+  // switching sections of the same game keeps the tabs in view
+  scrollBehavior(to, from, saved) {
+    if (saved) return saved;
+    if (to.name === 'game' && from.name === 'game' && to.params.game === from.params.game) return false;
+    return { top: 0 };
+  },
 });
 
-function clear() {
-  for (const id of ['game-body', 'game-actions']) {
-    const element = document.getElementById(id);
-    element.innerHTML = '';
-    element.className = '';
-  }
-};
+app.use(router);
+app.mount('#app');

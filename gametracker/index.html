@@ -1,79 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P1FG5RC4F7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="manifest.webmanifest">
-  <title>Disgaea - Game Tracker</title>
-  <link rel="shortcut icon" type="image/png" href="img/favicon-prinny.ico"/>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="../common.js"></script>
-  <script defer type="module" src="scripts.js"></script>
-</head>
+      gtag('config', 'G-P1FG5RC4F7');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<body>
-  <div id="actions">
-    <button onclick="clearData()">Clear Data</button>
-    <select
-      id="game-id"
-      onchange="trackerChanged(event)"
-    >
-      <option value="D-DS" selected>Disgaea DS</option>
-      <!--<option value="D-2">Disgaea 2</option> -->
-      <option value="D-3">Disgaea 3</option>
-    </select>
-    <div id="game-actions"></div>
-  </div>
-  <div id="game-body"></div>
-</body>
+    <title>Game Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon-prinny.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-<template id="disgaea-ds-body">
-  <div id="config">
-    <fieldset>
-      <legend>Sprite</legend>
-      <select id="sprite"></select>
-    </fieldset>
-    <fieldset>
-      <legend>Class/Title</legend>
-      <select id="classes"></select>
-    </fieldset>
-    <fieldset>
-      <legend>Portrait</legend>
-      <select id="portraits"></select>
-    </fieldset>
-  </div>
-  <textarea id="code" readonly>
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="How to unlock things in the games I play, and what I've already done. Disgaea DS to Disgaea 6.">
+    <meta property="og:url" content="https://www.fromprototype.com/gametracker/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Game Tracker" />
+    <meta property="og:description" content="How to unlock things in the games I play, and what I've already done. Disgaea DS to Disgaea 6." />
 
-  </textarea>
-  <div class="generator">
-    <input id="code-base" placeholder="base" value="221D10E" />
-    <input id="value" placeholder="value" value="0" />
-    <textarea id="codes" readonly></textarea>
-  </div>
-</template>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#14101c">
 
+    <script defer src="../common.js"></script>
+    <script defer charset="utf-8" src="register.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "vue": "/cdn/vue.esm-browser.prod.js",
+          "vue-router": "/cdn/vue-router.esm-browser.prod.js",
+          "components/": "./components/",
+          "templates/": "./templates/",
+          "views/": "./views/",
+          "data/": "./data/",
+          "store": "./store.js"
+        }
+      }
+    </script>
+    <script type="module" src="scripts.js" defer></script>
+  </head>
+  <body id="app">
+    <div id="loading">
+      <div class="spinner"></div>
+    </div>
 
-<template id="disgaea-3-body">
-  <div id="items">
-  </div>
-</template>
-<template id="disgaea-3-actions">
-  <div class="class-desc">
-    <span>Class: </span>
-    <span id="subclass"></span>
-  </div>
-  <button id="mark-button">Mark</button>
-</template>
-<template id="disgaea-3-class">
-  <div class="class">
-    <div class="subclass"></div>
-    <div class="subclass"></div>
-    <div class="subclass"></div>
-    <div class="subclass"></div>
-    <div class="subclass"></div>
-    <div class="subclass"></div>
-  </div>
-</template>
-
+    <div class="main hidden">
+      <router-view />
+    </div>
+  </body>
+  <script>
+    const intervalId = setInterval(() => {
+      const mountPoint = document.getElementById('app');
+      if (mountPoint && mountPoint.__vue_app__) {
+        document.getElementById('loading')?.classList.add('hidden');
+        document.querySelector('.main')?.classList.remove('hidden');
+        clearInterval(intervalId);
+      }
+    }, 100);
+  </script>
 </html>

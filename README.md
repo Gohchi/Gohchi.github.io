@@ -23,7 +23,7 @@ My personal site. It's a collection of small apps and tools served by GitHub Pag
 | [onepiece/](onepiece/) | One Piece TCG collection (PWA, Firebase) |
 | [ygo/](ygo/) | Yu-Gi-Oh! TCG collection (PWA) |
 | [hangeul/](hangeul/) | Practice numbers in Hangeul (PWA) |
-| [gametracker/](gametracker/) | Game trackers, currently for Disgaea (PWA) |
+| [gametracker/](gametracker/) | Game trackers: unlock guides and progress for Disgaea DS to Disgaea 6, plus a Disgaea DS Action Replay code builder (PWA) |
 | [tools/](tools/) | Mosaicos, a pattern generator that works from an image |
 | [gallery/](gallery/) | Movie and series stills gallery |
 | [portrait/](portrait/) | Three.js test with a model I made |
