@@ -22,7 +22,8 @@ import { WANTED_DOC, emptyWanted, sanitizeWanted, makeList, newListId, toWantedI
 import { loadMarket } from 'data/market.js';
 import { buildOrder, orderNotice } from 'data/orders.js';
 import { notifyStore, setAttention } from 'data/notify.js';
-import { sanitizeProfile, THEME_KEYS } from 'data/profile.js';
+import { sanitizeProfile } from 'data/profile.js';
+import { THEMES, THEME_KEYS, THEME_GROUPS } from 'data/themes.js';
 import { loadPublicDoc, forgetUser } from 'data/public.js';
 import { migrateLegacy } from 'data/migrate.js';
 import { isAdmin } from 'data/admin.js';
@@ -744,7 +745,7 @@ function loadQtyView() {
   }
 }
 
-// Themes: 'dark' (default), 'light', 'op' (manga pages + wanted posters).
+// Themes (data/themes.js): 'dark' is the default; all but dark / light are manga ones.
 //  - my theme: this browser + my profile, so visitors of my public pages see it
 //  - on someone else's public page (collection / sale / looking for): their theme by default;
 //    I can pick another one there, remembered per user in this browser
@@ -752,11 +753,7 @@ function loadQtyView() {
 const THEME_KEY = 'optcg-theme';
 const OWNER_THEMES_KEY = 'optcg-owner-themes'; // username -> their theme (last seen)
 const VISIT_THEMES_KEY = 'optcg-visit-themes'; // username -> the theme I picked on their pages
-export const THEMES = [
-  { key: 'dark', label: 'Dark', color: '#0b1d3a' },
-  { key: 'light', label: 'Light', color: '#0b1d3a' },
-  { key: 'op', label: 'One Piece', color: '#d7141a' },
-].filter(theme => THEME_KEYS.includes(theme.key));
+export { THEMES, THEME_GROUPS };
 const isTheme = key => THEME_KEYS.includes(key);
 
 function loadTheme() {
@@ -788,6 +785,7 @@ function saveMap(key, map) {
 function applyTheme(key) {
   const theme = THEMES.find(item => item.key === key) || THEMES[0];
   document.documentElement.dataset.theme = theme.key;
+  document.documentElement.dataset.family = theme.family;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.color);
 }
 

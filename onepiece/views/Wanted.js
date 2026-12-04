@@ -2,6 +2,7 @@ import MainHeader from 'components/MainHeader.js';
 import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import QrShare from 'components/QrShare.js';
+import StackImage from 'components/StackImage.js';
 import VisitTheme from 'components/VisitTheme.js';
 import QtyViewSwitch from 'components/QtyViewSwitch.js';
 import template from 'templates/Wanted.js';
@@ -17,7 +18,7 @@ import { publicLink } from 'data/profile.js';
 // (from the Market). On my own page I can manage the lists.
 export default {
   mixins: [publicPage('wanted')],
-  components: { MainHeader, CardTile, CardModal, QrShare, VisitTheme, QtyViewSwitch },
+  components: { MainHeader, CardTile, CardModal, QrShare, StackImage, VisitTheme, QtyViewSwitch },
   props: {
     listId: String, // optional: show only this list
   },
@@ -95,6 +96,10 @@ export default {
     },
     listPath(list) {
       return `/wanted/${this.owner.profile.username}/${list.id}`;
+    },
+    // what StackImage draws: the cards piled by copies wanted
+    stackCards(list) {
+      return list.cards.map(card => ({ image: card.image, name: card.name, qty: card.wanted }));
     },
     listLink(list) {
       return publicLink('wanted', this.owner.profile.username, list.id);

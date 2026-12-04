@@ -68,6 +68,7 @@ export default {
   template: /*html*/`
     <button ref="button" type="button" class="btn ghost small" @click="show" :aria-label="'QR code: ' + title">QR code</button>
 
+    <Teleport to="body">
     <div v-if="open" class="modal-backdrop" @click.self="close">
       <div class="qr-dialog" role="dialog" aria-modal="true" :aria-label="title">
         <button type="button" class="modal-close" @click="close" aria-label="Close">✕</button>
@@ -84,5 +85,6 @@ export default {
         </div>
       </div>
     </div>
+    </Teleport>
   `,
 };

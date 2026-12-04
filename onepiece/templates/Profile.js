@@ -90,7 +90,7 @@ export default /*html*/`
         <h2>Theme</h2>
         <p class="muted small">
           Visitors of your public pages see them in this theme too (they can switch it).
-          “One Piece” turns the pages into manga panels and your “Wanted” lists into wanted posters.
+          Every theme except Dark and Light turns the pages into manga panels and your “Wanted” lists into wanted posters.
         </p>
         <ThemePicker />
       </section>

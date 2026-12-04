@@ -1,6 +1,9 @@
-/* Themes (Profile → Theme, html[data-theme]): dark is the default, light uses the light-dark()
-   light values, and "op" (One Piece) is a manga look at the end of this file. */
-:root {
+/* Themes (Profile → Theme, data/themes.js): html[data-theme] picks the palette and html[data-family]
+   the look. Dark is the default and light uses the light-dark() light values ("plain" family);
+   the rest are "manga" themes: a shared manga look plus one palette each, at the end of this file.
+   The palettes also match the theme picker's previews ([data-theme] on the swatch), so they use
+   [data-theme="…"] without :root. */
+:root, [data-theme="dark"], [data-theme="light"] {
   color-scheme: dark;
 
   --navy: #0b1d3a;
@@ -20,8 +23,14 @@
 
   --radius: 12px;
   --shadow: 0 6px 20px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.4));
+
+  /* the header (the manga palettes change these) */
+  --header-bg: var(--navy);
+  --header-fg: var(--paper);
+  --header-line: var(--gold);
+  --title: var(--gold);
 }
-:root[data-theme="light"], :root[data-theme="op"] { color-scheme: light; }
+[data-theme="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
 
@@ -48,8 +57,8 @@ a { color: var(--accent); }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--navy);
-  color: var(--paper);
+  background: var(--header-bg);
+  color: var(--header-fg);
   font-family: 'Bangers', cursive;
   font-size: 1.8rem;
   letter-spacing: 0.05em;
@@ -77,9 +86,9 @@ a { color: var(--accent); }
   align-items: center;
   gap: 12px 20px;
   padding: 10px 16px;
-  background: var(--navy);
-  color: var(--paper);
-  border-bottom: 3px solid var(--gold);
+  background: var(--header-bg);
+  color: var(--header-fg);
+  border-bottom: 3px solid var(--header-line);
 }
 
 .brand {
@@ -90,12 +99,12 @@ a { color: var(--accent); }
   text-decoration: none;
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
-.brand-title { font-family: 'Bangers', cursive; font-size: 1.5rem; letter-spacing: 0.04em; color: var(--gold); }
+.brand-title { font-family: 'Bangers', cursive; font-size: 1.5rem; letter-spacing: 0.04em; color: var(--title); }
 .brand-subtitle { font-size: 0.75rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.08em; }
 
 .header-nav { display: flex; gap: 4px; }
 .nav-link {
-  color: var(--paper);
+  color: var(--header-fg);
   text-decoration: none;
   padding: 6px 12px;
   border-radius: 999px;
@@ -117,7 +126,7 @@ a { color: var(--accent); }
 .save-status.error, .save-status.denied { color: #ffb3bd; }
 .auth-error { flex-basis: 100%; margin: 0; color: #ffb3bd; font-size: 0.85rem; }
 
-.main-header .btn.ghost { color: var(--paper); border-color: rgb(255 255 255 / 0.4); }
+.main-header .btn.ghost { color: var(--header-fg); border-color: color-mix(in srgb, var(--header-fg) 40%, transparent); }
 
 /* ---------- buttons & inputs ---------- */
 .btn {
@@ -302,7 +311,7 @@ input[type="search"]:focus-visible, select:focus-visible, button:focus-visible, 
   overflow: hidden;
   aspect-ratio: 300 / 419;
   cursor: pointer;
-  box-shadow: var(--shadow);
+  /*box-shadow: var(--shadow);*/
   transition: transform 0.15s ease;
 }
 .card-image:hover { transform: translateY(-3px); }
@@ -660,7 +669,7 @@ code {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--paper);
+  color: var(--header-fg);
   text-decoration: none;
   font-size: 0.85rem;
   font-weight: 600;
@@ -804,9 +813,9 @@ code {
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    border: 1px solid rgb(255 255 255 / 0.3);
+    border: 1px solid color-mix(in srgb, var(--header-fg) 30%, transparent);
     background: transparent;
-    color: var(--paper);
+    color: var(--header-fg);
     cursor: pointer;
   }
   .menu-icon { display: flex; flex-direction: column; gap: 5px; width: 20px; }
@@ -841,8 +850,8 @@ code {
     flex-direction: column;
     gap: 4px;
     padding: 8px 12px 14px;
-    background: var(--navy);
-    border-bottom: 3px solid var(--gold);
+    background: var(--header-bg);
+    border-bottom: 3px solid var(--header-line);
     box-shadow: 0 12px 24px rgb(0 0 0 / 0.35);
     max-height: calc(100dvh - 70px);
     overflow-y: auto;
@@ -909,6 +918,11 @@ code {
 }
 .qr-frame img { width: 100%; height: auto; max-width: 240px; image-rendering: pixelated; }
 .qr-url { font-size: 0.75rem; max-width: 100%; }
+
+/* "Image" of a list's cards (components/StackImage.js) */
+.stack-image-dialog { width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.stack-image-frame { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 160px; }
+.stack-image-frame img { display: block; max-width: 100%; max-height: 60vh; object-fit: contain; border-radius: 8px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
 
 /* ---------- market + looking for ---------- */
 .wanted-box input[type="text"], .wanted-box input[type="number"],
@@ -1357,7 +1371,16 @@ code {
 }
 
 /* ---------- theme picker (Profile) ---------- */
-.theme-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.theme-picker { display: flex; flex-direction: column; gap: 14px; }
+.theme-group-name {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.theme-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
 .theme-option {
   display: flex;
   flex-direction: column;
@@ -1372,6 +1395,7 @@ code {
   cursor: pointer;
 }
 .theme-option.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+/* the preview carries data-theme / data-family, so it gets that theme's palette (below) */
 .theme-swatch {
   position: relative;
   display: flex;
@@ -1381,30 +1405,108 @@ code {
   padding: 22px 8px 8px;
   border-radius: 8px;
   overflow: hidden;
+  background: var(--bg);
 }
-.swatch-bar { position: absolute; inset: 0 0 auto; height: 14px; }
-.swatch-card { flex: 1; height: 100%; border-radius: 3px; }
-.theme-swatch[data-swatch="dark"] { background: #070f1f; }
-.theme-swatch[data-swatch="dark"] .swatch-bar { background: #0b1d3a; border-bottom: 2px solid #e9b949; }
-.theme-swatch[data-swatch="dark"] .swatch-card { background: #16305a; }
-.theme-swatch[data-swatch="light"] { background: #f3efe6; }
-.theme-swatch[data-swatch="light"] .swatch-bar { background: #0b1d3a; border-bottom: 2px solid #e9b949; }
-.theme-swatch[data-swatch="light"] .swatch-card { background: #fff; border: 1px solid #d8cfbd; }
-.theme-swatch[data-swatch="op"] {
-  background: #f6efdc radial-gradient(rgb(0 0 0 / 0.18) 1px, transparent 1.3px) 0 0 / 5px 5px;
-  border: 2px solid #111;
+.swatch-bar { position: absolute; inset: 0 0 auto; height: 14px; background: var(--header-bg); border-bottom: 2px solid var(--header-line); }
+.swatch-card { flex: 1; height: 100%; border-radius: 3px; background: var(--surface); border: 1px solid var(--border); }
+.theme-swatch[data-family="manga"] {
+  background-image: radial-gradient(var(--dots) 1px, transparent 1.3px);
+  background-size: 5px 5px;
+  border: 2px solid var(--ink);
 }
-.theme-swatch[data-swatch="op"] .swatch-bar { background: #d7141a; border-bottom: 2px solid #111; }
-.theme-swatch[data-swatch="op"] .swatch-card { background: #e9d5a8; border: 2px solid #111; box-shadow: 2px 2px 0 #111; }
+.theme-swatch[data-family="manga"] .swatch-card { background: var(--surface-2); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.theme-swatch[data-family="manga"] .swatch-card:last-child { background: var(--accent); }
 .theme-name { text-align: center; font-size: 0.9rem; }
 
-/* decorative bits only the One Piece theme shows (wanted posters) */
+/* decorative bits only the manga themes show (wanted posters) */
 .op-only { display: none; }
 
 /* ======================================================================
-   One Piece theme: black ink on manga paper, halftone, hard panel shadows
+   Manga themes (every theme but dark / light): ink frames on paper,
+   halftone, hard panel shadows. The palettes below set the colors.
    ====================================================================== */
-:root[data-theme="op"] {
+[data-family="manga"] {
+  --dots: rgb(0 0 0 / 0.07);       /* halftone */
+  --header-line: var(--ink);
+  --title-stroke: var(--ink);
+  --h1: var(--text);
+  --h1-shadow: var(--gold);
+  --tag-bg: var(--ink);             /* eyebrow label */
+  --tag-fg: var(--bg);
+  --chip-on-bg: var(--ink);         /* selected tab / chip */
+  --chip-on-fg: var(--gold);
+  --nav-on-bg: var(--gold);         /* current page in the header */
+  --nav-on-fg: var(--ink);
+  --on-accent: #fff;                /* text on accent buttons */
+
+  --border: var(--ink);
+  --radius: 6px;
+  --shadow: 4px 4px 0 var(--ink);
+}
+[data-family="manga"] body {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dots) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+}
+
+/* header: a colored banner with an ink border */
+[data-family="manga"] .main-header { border-bottom-width: 4px; }
+[data-family="manga"] .brand-title { -webkit-text-stroke: 1px var(--title-stroke); text-shadow: 2px 2px 0 var(--title-stroke); }
+[data-family="manga"] .nav-link:hover { background: color-mix(in srgb, var(--header-fg) 12%, transparent); }
+[data-family="manga"] .nav-link.on,
+[data-family="manga"] .profile-link.on { background: var(--nav-on-bg); color: var(--nav-on-fg); box-shadow: 2px 2px 0 var(--ink); }
+[data-family="manga"] .main-header .btn.ghost { background: transparent; border-color: var(--header-fg); box-shadow: none; }
+[data-family="manga"] #loading { color: var(--title); }
+
+/* manga headings */
+[data-family="manga"] .hero h1 { color: var(--h1); text-shadow: 3px 3px 0 var(--h1-shadow); letter-spacing: 0.05em; }
+[data-family="manga"] .eyebrow {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 10px;
+  color: var(--tag-fg);
+  background: var(--tag-bg);
+  transform: skewX(-8deg);
+}
+[data-family="manga"] .panel h2, [data-family="manga"] .section-title, [data-family="manga"] .modal-body h2 {
+  font-family: 'Bangers', cursive;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: 1.45rem;
+}
+
+/* panels: thick ink frames + hard shadows */
+[data-family="manga"] :is(.panel, .summary-tile, .set-chip, .order-card, .wanted-list, .modal, .qr-dialog,
+  .offers-box, .wanted-box, .sale-box, .trade-box, .sale-form, .theme-option, .banner, .notify) {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+[data-family="manga"] .theme-option.on { border-color: var(--accent); box-shadow: 4px 4px 0 var(--accent); }
+[data-family="manga"] .order-card { border-left-width: 8px; }
+[data-family="manga"] .modal { box-shadow: 8px 8px 0 var(--ink); }
+[data-family="manga"] .card-image { /*border: 2px solid var(--ink);*/ border-radius: 4px; /*box-shadow: 3px 3px 0 var(--ink);*/ }
+[data-family="manga"] .card-image:hover { transform: translate(-2px, -2px); /*box-shadow: 5px 5px 0 var(--ink);*/ }
+
+/* buttons: comic stickers */
+[data-family="manga"] .btn { border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+[data-family="manga"] .btn:not(.ghost) { color: var(--on-accent); }
+[data-family="manga"] .btn:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+[data-family="manga"] .btn.ghost { background: var(--surface); }
+[data-family="manga"] :is(input, select, textarea, .qty-btn, .segmented, .tabs [role="tab"]) { border: 2px solid var(--ink); }
+[data-family="manga"] .qty-btn.add { background: var(--accent); border-color: var(--ink); color: var(--on-accent); }
+[data-family="manga"] .segmented button.on,
+[data-family="manga"] .tabs [role="tab"].on,
+[data-family="manga"] .group-chip.active { background: var(--chip-on-bg); color: var(--chip-on-fg); border-color: var(--ink); }
+[data-family="manga"] .notify { background: var(--surface); color: var(--text); border-left: 8px solid var(--accent); }
+[data-family="manga"] .notify-link { color: var(--accent); }
+[data-family="manga"] .toast { background: var(--surface); color: var(--text); border: 2px solid var(--ink); }
+[data-family="manga"] .toast a { color: var(--accent); }
+
+/* ---------- the palettes ---------- */
+
+/* One Piece: black ink on manga paper, a red banner, straw-hat yellow */
+[data-theme="op"] {
+  color-scheme: light;
   --ink: #111;
   --navy: #111;
   --red: #d7141a;
@@ -1416,71 +1518,255 @@ code {
   --surface-2: #efe4c8;
   --text: #111;
   --muted: #4d4639;
-  --border: #111;
   --accent: #d7141a;
   --ok: #0a7a4e;
 
-  --radius: 6px;
-  --shadow: 4px 4px 0 var(--ink);
-}
-[data-theme="op"] body {
-  background-color: var(--bg);
-  background-image: radial-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1.4px);
-  background-size: 6px 6px;
+  --header-bg: #d7141a;
+  --header-fg: #fff8e6;
+  --title: #f6c02c;
 }
 
-/* header: red banner with an ink border, straw-hat yellow title */
-[data-theme="op"] .main-header { background: var(--red); border-bottom: 4px solid var(--ink); }
-[data-theme="op"] .brand-title { color: var(--gold); -webkit-text-stroke: 1px var(--ink); text-shadow: 2px 2px 0 var(--ink); }
-[data-theme="op"] .nav-link.on { background: var(--gold); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
-[data-theme="op"] .main-header .btn.ghost { border-color: var(--paper); }
+/* Luffy: the straw hat (yellow with a red band), red vest, blue shorts */
+[data-theme="luffy"] {
+  color-scheme: light;
+  --ink: #1a1a1a;
+  --navy: #1f3f7a;
+  --red: #d7141a;
+  --gold: #f6c02c;
+  --paper: #fffaf0;
 
-/* manga headings */
-[data-theme="op"] .hero h1 { color: var(--ink); text-shadow: 3px 3px 0 var(--gold); letter-spacing: 0.05em; }
-[data-theme="op"] .eyebrow {
-  display: inline-block;
-  width: fit-content;
-  padding: 2px 10px;
-  color: #fff;
-  background: var(--ink);
-  transform: skewX(-8deg);
+  --bg: #fdf3d7;
+  --surface: #fffdf5;
+  --surface-2: #f6e3b0;
+  --text: #1a1a1a;
+  --muted: #5a4a2a;
+  --accent: #d7141a;
+  --ok: #0a7a4e;
+
+  --header-bg: linear-gradient(#f6c02c 0 calc(100% - 8px), #d7141a calc(100% - 8px));
+  --header-fg: #1a1a1a;
+  --title: #d7141a;
+  --nav-on-bg: #d7141a;
+  --nav-on-fg: #fff;
+  --tag-bg: #1f3f7a;
+  --tag-fg: #fff;
 }
-[data-theme="op"] .panel h2, [data-theme="op"] .section-title, [data-theme="op"] .modal-body h2 {
-  font-family: 'Bangers', cursive;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  font-size: 1.45rem;
+
+/* Zoro: dark green, three swords of steel */
+[data-theme="zoro"] {
+  color-scheme: dark;
+  --ink: #c9d4cc;
+  --navy: #0d1712;
+  --red: #e5484d;
+  --gold: #8ee6b0;
+  --paper: #e8f1ea;
+
+  --bg: #0d1712;
+  --surface: #13231a;
+  --surface-2: #1b3125;
+  --text: #e8f1ea;
+  --muted: #9db8a6;
+  --accent: #3fb36b;
+  --ok: #6fe0a0;
+  --on-accent: #06110b;
+  --dots: rgb(255 255 255 / 0.04);
+
+  --header-bg: #1f4d33;
+  --header-fg: #e8f1ea;
+  --title: #8ee6b0;
+  --title-stroke: #06110b;
+  --h1-shadow: #2e7d4f;
+  --tag-bg: #3fb36b;
+  --tag-fg: #06110b;
+  --chip-on-bg: #3fb36b;
+  --chip-on-fg: #06110b;
+  --nav-on-bg: #c9d4cc;
+  --nav-on-fg: #06110b;
 }
 
-/* panels: thick ink frames + hard shadows */
-[data-theme="op"] :is(.panel, .summary-tile, .set-chip, .order-card, .wanted-list, .modal, .qr-dialog,
-  .offers-box, .wanted-box, .sale-box, .trade-box, .sale-form, .theme-option, .banner, .notify) {
-  border: 2px solid var(--ink);
-  box-shadow: var(--shadow);
+/* Chopper: pink hat with a blue band, a brown little reindeer */
+[data-theme="chopper"] {
+  color-scheme: light;
+  --ink: #2a1a12;
+  --navy: #2e6fd1;
+  --red: #d61f5b;
+  --gold: #ffd166;
+  --paper: #fff6f9;
+
+  --bg: #fff0f5;
+  --surface: #fffafc;
+  --surface-2: #fbdbe7;
+  --text: #2a1a12;
+  --muted: #6e4a5a;
+  --accent: #c92a6a;
+  --ok: #0a7a4e;
+  --dots: rgb(200 40 100 / 0.08);
+
+  --header-bg: linear-gradient(#f490b6 0 calc(100% - 8px), #2e6fd1 calc(100% - 8px));
+  --header-fg: #2a1a12;
+  --title: #fff;
+  --h1-shadow: #f490b6;
+  --nav-on-bg: #2e6fd1;
+  --nav-on-fg: #fff;
+  --tag-bg: #8a5a3b;
+  --tag-fg: #fff;
+  --chip-on-bg: #8a5a3b;
+  --chip-on-fg: #fff;
 }
-[data-theme="op"] .order-card { border-left-width: 8px; }
-[data-theme="op"] .modal { box-shadow: 8px 8px 0 var(--ink); }
-[data-theme="op"] .card-image { border: 2px solid var(--ink); border-radius: 4px; box-shadow: 3px 3px 0 var(--ink); }
-[data-theme="op"] .card-image:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
 
-/* buttons: comic stickers */
-[data-theme="op"] .btn { border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
-[data-theme="op"] .btn:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-[data-theme="op"] .btn.ghost { background: var(--surface); }
-[data-theme="op"] .main-header .btn.ghost { background: transparent; box-shadow: none; }
-[data-theme="op"] :is(input, select, textarea, .qty-btn, .segmented, .tabs [role="tab"]) { border: 2px solid var(--ink); }
-[data-theme="op"] .qty-btn.add { background: var(--red); border-color: var(--ink); color: #fff; }
-[data-theme="op"] .segmented button.on,
-[data-theme="op"] .tabs [role="tab"].on,
-[data-theme="op"] .group-chip.active { background: var(--ink); color: var(--gold); border-color: var(--ink); }
-[data-theme="op"] .notify { background: var(--surface); color: var(--text); border-left: 8px solid var(--red); }
-[data-theme="op"] .notify-link { color: var(--accent); }
-[data-theme="op"] #loading { background: var(--red); color: var(--gold); }
+/* Gol D. Roger: the Pirate King, black and gold, a crimson coat */
+[data-theme="roger"] {
+  color-scheme: dark;
+  --ink: #d4af37;
+  --navy: #0b0b0d;
+  --red: #e0384f;
+  --gold: #d4af37;
+  --paper: #f3e9d2;
 
-/* ---------- One Piece theme: "Looking for" lists as wanted posters ---------- */
-[data-theme="op"] .wanted-list {
+  --bg: #0b0b0d;
+  --surface: #17151a;
+  --surface-2: #221f26;
+  --text: #f3e9d2;
+  --muted: #b9ad92;
+  --accent: #e0384f;
+  --on-accent: #0b0b0d;
+  --ok: #4fd39a;
+  --dots: rgb(212 175 55 / 0.07);
+
+  --header-bg: #000;
+  --header-fg: #f3e9d2;
+  --title: #d4af37;
+  --title-stroke: #000;
+  --h1-shadow: #c8102e;
+  --tag-bg: #c8102e;
+  --tag-fg: #fff;
+  --chip-on-fg: #0b0b0d;
+  --nav-on-fg: #0b0b0d;
+}
+
+/* Whitebeard: white coat, navy, the golden moustache */
+[data-theme="whitebeard"] {
+  color-scheme: light;
+  --ink: #1d2b5a;
+  --navy: #1d2b5a;
+  --red: #b3121f;
+  --gold: #c9a227;
+  --paper: #f7f7f2;
+
+  --bg: #f1f2ee;
+  --surface: #ffffff;
+  --surface-2: #e2e6ef;
+  --text: #1d2b5a;
+  --muted: #4e5878;
+  --accent: #24357a;
+  --ok: #0a7a4e;
+  --dots: rgb(29 43 90 / 0.07);
+
+  --header-bg: #1d2b5a;
+  --header-fg: #f7f7f2;
+  --header-line: #c9a227;
+  --title: #f7f7f2;
+  --title-stroke: #0e1633;
+  --nav-on-fg: #1d2b5a;
+}
+
+/* Wano: a night of cherry blossoms, crimson and gold */
+[data-theme="wano"] {
+  color-scheme: dark;
+  --ink: #e6b422;
+  --navy: #120d1f;
+  --red: #ff5a7a;
+  --gold: #e6b422;
+  --paper: #fff4e0;
+
+  --bg: #120d1f;
+  --surface: #1c1430;
+  --surface-2: #281c42;
+  --text: #f8eef2;
+  --muted: #c4b2c8;
+  --accent: #e0457b;
+  --on-accent: #1a0a12;
+  --ok: #5fd3a0;
+  --dots: rgb(255 180 210 / 0.06);
+
+  --header-bg: #a3141f;
+  --header-fg: #fff4e0;
+  --title: #e6b422;
+  --title-stroke: #120d1f;
+  --h1-shadow: #a3141f;
+  --tag-bg: #c92f68;
+  --tag-fg: #fff;
+  --chip-on-fg: #120d1f;
+  --nav-on-fg: #120d1f;
+}
+
+/* Egghead: the island of the future, neon cyan and pink */
+[data-theme="egghead"] {
+  color-scheme: light;
+  --ink: #13233a;
+  --navy: #13233a;
+  --red: #e0245e;
+  --gold: #ffd93b;
+  --paper: #ffffff;
+
+  --bg: #f3fbff;
+  --surface: #ffffff;
+  --surface-2: #dff3fd;
+  --text: #13233a;
+  --muted: #4b5d75;
+  --accent: #d81b78;
+  --ok: #0a7a4e;
+  --dots: rgb(41 197 246 / 0.14);
+  --radius: 12px;
+
+  --header-bg: linear-gradient(90deg, #29c5f6, #ff5fa2);
+  --header-fg: #13233a;
+  --title: #ffd93b;
+  --h1-shadow: #29c5f6;
+  --nav-on-bg: #13233a;
+  --nav-on-fg: #ffd93b;
+  --tag-bg: #ff5fa2;
+  --tag-fg: #13233a;
+}
+
+/* Elbaph: the land of giants, the great tree, wood and forest */
+[data-theme="elbaph"] {
+  color-scheme: light;
+  --ink: #2b1d10;
+  --navy: #5b3a1e;
+  --red: #b3261e;
+  --gold: #e0a83a;
+  --paper: #fff4e0;
+
+  --bg: #f4ecdc;
+  --surface: #fffaf0;
+  --surface-2: #e8dcc0;
+  --text: #2b1d10;
+  --muted: #5e4a33;
+  --accent: #a8481a;
+  --ok: #2e7d5b;
+
+  --header-bg: linear-gradient(#5b3a1e 0 calc(100% - 6px), #2e7d5b calc(100% - 6px));
+  --header-fg: #fff4e0;
+  --title: #e0a83a;
+  --h1-shadow: #6bb6e0;
+  --nav-on-bg: #6bb6e0;
+  --tag-bg: #2e7d5b;
+  --tag-fg: #fff;
+  --chip-on-bg: #2e7d5b;
+  --chip-on-fg: #fff4e0;
+}
+
+/* ---------- manga themes: "Looking for" lists as wanted posters ---------- */
+[data-family="manga"] .wanted-list {
+  /* always old paper, also in the dark themes */
+  color-scheme: light;
   --poster-ink: #3a2414;
+  --text: #3a2414;
   --muted: #6b4a2c;
+  --surface: #fff8e6;
+  --surface-2: #efe0bc;
+  --border: #3a2414;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1498,16 +1784,16 @@ code {
   box-shadow: inset 0 0 70px rgb(110 70 30 / 0.45), 6px 6px 0 var(--ink);
   font-family: Georgia, 'Times New Roman', serif;
 }
-[data-theme="op"] .wanted-list .op-only { display: block; }
+[data-family="manga"] .wanted-list .op-only { display: block; }
 /* poster order: WANTED · picture · DEAD OR ALIVE · name · bounty (the DOM keeps the readable order) */
-[data-theme="op"] .poster-top { order: 0; }
-[data-theme="op"] .wanted-list > .muted { order: 1; }
-[data-theme="op"] .wanted-list > .card-grid { order: 1; }
-[data-theme="op"] .poster-dead { order: 2; }
-[data-theme="op"] .wanted-list-head { order: 3; }
-[data-theme="op"] .poster-bounty { order: 4; }
+[data-family="manga"] .poster-top { order: 0; }
+[data-family="manga"] .wanted-list > .muted { order: 1; }
+[data-family="manga"] .wanted-list > .card-grid { order: 1; }
+[data-family="manga"] .poster-dead { order: 2; }
+[data-family="manga"] .wanted-list-head { order: 3; }
+[data-family="manga"] .poster-bounty { order: 4; }
 
-[data-theme="op"] .poster-top {
+[data-family="manga"] .poster-top {
   margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 900;
@@ -1519,7 +1805,7 @@ code {
   color: var(--poster-ink);
 }
 /* the "photo": the cards, framed */
-[data-theme="op"] .wanted-list > .card-grid {
+[data-family="manga"] .wanted-list > .card-grid {
   width: 100%;
   padding: 14px;
   background: rgb(255 248 230 / 0.55);
@@ -1528,8 +1814,8 @@ code {
   outline-offset: 4px;
   text-align: left;
 }
-[data-theme="op"] .wanted-list .card-image { border-color: var(--poster-ink); box-shadow: 3px 3px 0 var(--poster-ink); }
-[data-theme="op"] .poster-dead {
+[data-family="manga"] .wanted-list .card-image { border-color: var(--poster-ink); box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); }
+[data-family="manga"] .poster-dead {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1540,19 +1826,19 @@ code {
   letter-spacing: 0.08em;
   transform: scaleY(1.2);
 }
-[data-theme="op"] .poster-dead::before, [data-theme="op"] .poster-dead::after {
+[data-family="manga"] .poster-dead::before, [data-family="manga"] .poster-dead::after {
   content: '';
   flex: 1;
   border-top: 3px double var(--poster-ink);
 }
-[data-theme="op"] .wanted-list-head {
+[data-family="manga"] .wanted-list-head {
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
   margin: 6px 0 0;
 }
-[data-theme="op"] .wanted-list-head h2 {
+[data-family="manga"] .wanted-list-head h2 {
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 900;
   font-size: clamp(1.6rem, 6vw, 2.6rem);
@@ -1561,10 +1847,10 @@ code {
   transform: scaleY(1.15);
   overflow-wrap: anywhere;
 }
-[data-theme="op"] .wanted-list-head .list-link { color: inherit; text-decoration: none; }
-[data-theme="op"] .wanted-list-head .action-row { justify-content: center; }
-[data-theme="op"] .wanted-list-head .list-edit { width: 100%; }
-[data-theme="op"] .poster-bounty {
+[data-family="manga"] .wanted-list-head .list-link { color: inherit; text-decoration: none; }
+[data-family="manga"] .wanted-list-head .action-row { justify-content: center; }
+[data-family="manga"] .wanted-list-head .list-edit { width: 100%; }
+[data-family="manga"] .poster-bounty {
   margin: 8px 0 0;
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 900;
@@ -1572,10 +1858,10 @@ code {
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
 }
-[data-theme="op"] .poster-bounty small { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; opacity: 0.75; }
-[data-theme="op"] .wanted-list a:not(.btn) { color: #8a1c0c; }
-[data-theme="op"] .wanted-list .wanted-list-head .list-link { color: inherit; }
-[data-theme="op"] .wanted-list > .card-grid:empty { display: none; }
+[data-family="manga"] .poster-bounty small { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; opacity: 0.75; }
+[data-family="manga"] .wanted-list a:not(.btn) { color: #8a1c0c; }
+[data-family="manga"] .wanted-list .wanted-list-head .list-link { color: inherit; }
+[data-family="manga"] .wanted-list > .card-grid:empty { display: none; }
 
 /* someone else's page: their theme, or the one I pick (components/VisitTheme.js) */
 .visit-theme { display: inline-flex; align-items: center; gap: 6px; }

@@ -17,8 +17,10 @@ export function usernameError(name) {
   return '';
 }
 
-// the site themes (Profile → Theme); visitors of my public pages see them in mine
-export const THEME_KEYS = ['dark', 'light', 'op'];
+import { THEME_KEYS } from './themes.js';
+
+// the site themes (Profile → Theme) are in data/themes.js
+export { THEME_KEYS };
 
 export function sanitizeProfile(input) {
   if (!input || typeof input !== 'object') return null;
