@@ -2,7 +2,7 @@
 //
 // A game:    { id, title, subtitle, platform, year, color, sections: [...] }
 // A section: { id, title, type, intro?, sources?, items? }
-//   type 'checklist': items = [{ id, name, how, tags?, alt? }]   progress: { [itemId]: true }
+//   type 'checklist': items = [{ id, name, how, effect?, tags?, alt?, quest?, when? }]   progress: { [itemId]: true }
 //   type 'tiers':     items = [{ id, name, tiers: [names], sprite? }] progress: { [itemId]: unlockedCount }
 //   type 'tool':      component = name of a component in components/tools/
 // sources: [{ label, url }] where the requirements come from (community guides).

@@ -30,7 +30,7 @@ export default {
         const done = this.isDone(item);
         if (this.filter === 'todo' && done) return false;
         if (this.filter === 'done' && !done) return false;
-        return !q || fold([item.name, item.how, item.quest, item.when, ...(item.tags || [])].join(' ')).includes(q);
+        return !q || fold([item.name, item.how, item.effect, item.quest, item.when, ...(item.tags || [])].join(' ')).includes(q);
       });
     },
   },
@@ -86,6 +86,7 @@ export default {
                 <span v-for="tag in item.tags || []" :key="tag" class="tag" :class="tagClass(tag)">{{ tag }}</span>
               </span>
               <span class="entry-how">{{ item.how }}</span>
+              <span v-if="item.effect" class="entry-meta">Effect: {{ item.effect }}</span>
               <span v-if="item.quest" class="entry-meta">Quest: “{{ item.quest }}”<template v-if="item.when"> · {{ item.when }}</template></span>
               <span v-if="item.alt" class="entry-alt">⚠ {{ item.alt }}</span>
             </span>
