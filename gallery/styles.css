@@ -9,21 +9,8 @@ body {
   background: #09090b;
   margin: 0;
 }
-@media (prefers-color-scheme: dark) {
-  body {
-    header {
-      background-color: #303030 !important;
-    }
-
-    .active {
-      background-color: #919191 !important;
-      color: #bababa;
-    }
-
-    footer {
-      background-color: #5d5d5d !important;
-    }
-  }
+body {
+  color-scheme: dark;
 }
 
 .hidden {

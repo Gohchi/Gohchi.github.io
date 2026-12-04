@@ -25,7 +25,7 @@ My personal site. It's a collection of small apps and tools served by GitHub Pag
 | [hangeul/](hangeul/) | Practice numbers in Hangeul (PWA) |
 | [gametracker/](gametracker/) | Game trackers: unlock guides and progress for Disgaea DS to Disgaea 6, plus a Disgaea DS Action Replay code builder (PWA) |
 | [tools/](tools/) | Mosaicos, a pattern generator that works from an image |
-| [gallery/](gallery/) | Movie and series stills gallery |
+| [gallery/](gallery/) | DatSin: movie and series stills that people pick and order as stickers (PWA, Firebase) |
 | [portrait/](portrait/) | Three.js test with a model I made |
 | [my-links/](my-links/) | Links tool |
 | [ps202/](ps202/) | Gamelist editor |

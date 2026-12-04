@@ -1,103 +1,78 @@
-
-import { createApp, ref } from 'vue';
-import { createRouter, createWebHashHistory, useRouter } from 'vue-router';
+import { createApp } from 'vue';
+import { createRouter, createWebHashHistory } from 'vue-router';
 
 import Home from 'views/Home.js';
+import Scene from 'views/Scene.js';
+import Cart from 'views/Cart.js';
+import Orders from 'views/Orders.js';
+import Admin from 'views/Admin.js';
 
-const app = createApp({});
+import AppHeader from 'components/AppHeader.js';
+import AppFooter from 'components/AppFooter.js';
+import MobileCartBar from 'components/MobileCartBar.js';
+import Notifications from 'components/Notifications.js';
 
+import { authStore, cartStore, toastStore } from 'store';
+import { parseSelection } from 'data/scenes.js';
+
+// Old links had no slash: #bb001:2 -> #/bb001:2
 const currentHash = window.location.hash;
 if (currentHash && !currentHash.startsWith('#/') && currentHash !== '#') {
   window.location.replace('#/' + currentHash.slice(1));
 }
 
-// Pages (components)
-const SelectUser = {
-  template: /*html*/`
-    <div class="box">
-      <h2>Select user</h2>
-      <p>Type a user id and jump:</p>
-      <input v-model="id" placeholder="e.g. 7" @keyup.enter="go" />
-      <button @click="go">Go to /user/:id</button>
-    </div>
-  `,
-  setup(_, { attrs }) {
-    const id = ref("");
-    const router = useRouter();
-    const go = () => {
-      if (!id.value) return;
-      router.push({ name: 'user', params: { id: id.value }});
-    };
-    return { id, go };
-  }
-};
-
-const About = {
-  template: /*html*/`
-    <div class="box">
-      <h2>About</h2>
-      <p>This route demonstrates a normal static page.</p>
-    </div>
-  `
-};
-
-const User = {
-  // `props: ['id']` via route props (see route def)
-  props: ['id'],
-  template: /*html*/`
-    <div class="box">
-      <h2>User {{ id }}</h2>
-      <p>Param comes in as a prop thanks to <code>props: true</code>.</p>
-      <router-link :to="{ name: 'user', params: { id: Number(id)+1 } }">
-        Next user →
-      </router-link>
-    </div>
-  `
-};
-
 const NotFound = {
-  template: /*html*/`<div class="box"><h2>404</h2><p>That route doesn’t exist.</p></div>`
+  template: /*html*/`
+    <main class="max-w-7xl mx-auto px-6 py-16 text-center">
+      <h2 class="text-3xl font-semibold">404</h2>
+      <p class="text-zinc-400 mt-2">That page doesn't exist.</p>
+      <router-link :to="{ name: 'home' }" class="inline-block mt-5 rounded-xl bg-white text-black px-4 py-2 text-sm font-medium">
+        Browse scenes
+      </router-link>
+    </main>
+  `,
 };
 
-// Routes
 const routes = [
+  { path: '/', name: 'home', component: Home },
+  { path: '/scene/:id', name: 'scene', component: Scene, props: true },
+  { path: '/cart', name: 'cart', component: Cart },
+  { path: '/orders', name: 'orders', component: Orders },
+  { path: '/admin', name: 'admin', component: Admin },
   {
-    path: '/',
-    component: Home, name: 'home',
-    props: true // passes route params as props
+    // Shared selections: #/bb001:2,oldboy001:1 -> added to the cart
+    path: '/:items([^/]*:\\d+.*)',
+    name: 'shared',
+    component: NotFound,
+    beforeEnter(to) {
+      const selection = parseSelection(to.params.items);
+      if (!Object.keys(selection).length) return { name: 'home' };
+      const added = cartStore.merge(selection);
+      toastStore.show('Selection added', `${added} scene${added === 1 ? '' : 's'} from the shared link are in your cart.`);
+      return { name: 'cart' };
+    },
   },
-  { path: '/about', component: About, name: 'about' },
-  {
-    path: '/:items(.*)',
-    component: Home,
-    name: 'home-data',
-    props: true // passes route params as props
-  },
-  {
-    path: '/user/:id(\\d+)',
-    component: User,
-    name: 'user',
-    props: true // passes route params as props
-  },
-  { path: '/:pathMatch(.*)*', name: '404', component: NotFound }
+  { path: '/:pathMatch(.*)*', name: '404', component: NotFound },
 ];
 
-// Router
 const router = createRouter({
-  history: createWebHashHistory(), // switch to createWebHistory() if you have server rewrite support
+  history: createWebHashHistory(),
   routes,
-  scrollBehavior() { return { top: 0 }; }
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    if (to.path === from.path) return false; // typing a search / toggling a filter
+    return { top: 0 };
+  },
 });
 
-// Global guard (example)
-router.beforeEach((to, from, next) => {
-  // Example: block negative user ids
-  if (to.name === 'user' && Number(to.params.id) < 0) {
-    return next({ name: 'select-user' });
-  }
-  next();
-});
+const app = createApp({});
+
+app.component('AppHeader', AppHeader);
+app.component('AppFooter', AppFooter);
+app.component('MobileCartBar', MobileCartBar);
+app.component('Notifications', Notifications);
 
 app.use(router);
-
 app.mount('#app');
+
+authStore.init();
