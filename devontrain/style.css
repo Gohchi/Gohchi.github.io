@@ -124,3 +124,23 @@ section[min-width~="500px"]  {
   border-bottom: solid 2px #eaeaea;
   border-right: solid 2px #eaeaea;
 }
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 0.8em;
+  color: #0b3954;
+}
+
+.duolingo {
+  clear: both;
+  padding: 30px 0 10px;
+}
+.duolingo h2 {
+  font-size: 1em;
+  margin-bottom: 12px;
+}
+.duolingo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
