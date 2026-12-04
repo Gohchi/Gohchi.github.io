@@ -1,15 +1,15 @@
 {
-  "background_color": "white",
-  "description": "Game tracker - currently only for Disgaea 3",
-  "display": "fullscreen",
-  "icons": [
-    {
-      "src": "img/favicon-prinny.ico",
-      "sizes": "64x64",
-      "type": "image/x-icon"
-    }
-  ],
-  "name": "Disgaea - Game Tracker",
+  "id": "/gametracker/",
+  "name": "Game Tracker",
   "short_name": "GameTracker",
-  "start_url": "/gametracker/index.html"
+  "description": "How to unlock things in the games I play, and what I've already done.",
+  "lang": "en",
+  "start_url": "/gametracker/index.html",
+  "scope": "/gametracker/",
+  "display": "standalone",
+  "background_color": "#14101c",
+  "theme_color": "#14101c",
+  "icons": [
+    { "src": "images/favicon-prinny.ico", "sizes": "64x64", "type": "image/x-icon" }
+  ]
 }

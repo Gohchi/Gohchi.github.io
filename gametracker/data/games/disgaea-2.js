@@ -1,0 +1,87 @@
+import { item, source } from '../helpers.js';
+
+const VGB = source('Video Games Blogger', 'https://www.videogamesblogger.com/2009/09/09/disgaea-2-dark-hero-days-cheats-and-tips-psp.htm');
+const ABSOLUT = source('AbsolutCheats', 'https://m.absolutcheats.com/psp/disgaea-2-dark-hero-days-cheats/amp');
+
+export default {
+  id: 'disgaea-2',
+  title: 'Disgaea 2',
+  subtitle: 'Dark Hero Days',
+  platform: 'PSP',
+  year: 2009,
+  color: '#8e44ad',
+  sections: [
+    {
+      id: 'classes',
+      title: 'Extra classes',
+      type: 'checklist',
+      intro: 'Meeting the requirement is not enough: the class bill still has to pass in the Dark Assembly.',
+      sources: [VGB, ABSOLUT],
+      items: [
+        item('Heavy Knight', 'Level 3 Spear mastery.'),
+        item('Magic Knight', 'Level 3 Sword and Staff mastery.'),
+        item('Archer', 'Level 5 Bow mastery.'),
+        item('Gunner', 'Level 5 Gun mastery.'),
+        item('Samurai', 'Level 5 Sword mastery.'),
+        item('Male Ninja', 'Level 5 Fist and Sword mastery.'),
+        item('Female Ninja', 'Level 5 Fist and Staff mastery.'),
+        item('Beast Tamer', 'Capture a monster.'),
+        item('Druid', 'Perform a Geo Combo of 500 or more.'),
+        item('Sinner', 'A party member becomes a criminal.'),
+        item('Chaos Soldier', 'Finish the game once.'),
+        item('Mass Produced Kurtis', 'Beat Extra Stage 4.', { tags: ['Prinny'] }),
+        item('Entei', 'Beat Axel Mode 2-3.', { tags: ['Monster', 'Axel Mode'] }),
+        item('Celestial Host', 'Clear Axel Mode 3-3.', { tags: ['Monster', 'Axel Mode'] }),
+      ],
+    },
+    {
+      id: 'characters',
+      title: 'Secret characters',
+      type: 'checklist',
+      intro: '"Pass the bill" means passing it in the Dark Assembly, usually as a Senator.',
+      sources: [VGB, ABSOLUT],
+      items: [
+        item('Midboss (Vyers)', 'Unlock ES5 with 20 hours played and 400 mana, during Episodes 1-9. Beat the stage; on the next playthrough, get the stage again and pass his bill.'),
+        item('Priere', 'Unlock ES6 with 66 felonies and 100 mana, during Episodes 1-9. Defeat her, then pass her bill.'),
+        item('Marjoly', 'Unlock ES7 with 99 felonies and 1500 mana, at any time. Defeat her, then pass her bill.'),
+        item('Flonne', 'Unlock ES8 with 40 hours played, during Episodes 12-13. Defeat her and she joins.'),
+        item('Laharl', 'After getting Flonne, pass Flonne\'s bill as a Senator and beat ES9.'),
+        item('Gordon', 'Unlock Extra Stage 4, then pass his bill after clearing it.'),
+        item('Asagi', 'Unlock her map with 33 felonies and 100 mana, after the first playthrough. Defeat her and pass her bill as a Senator.'),
+        item('Asagi (Humanoid)', 'Raise Asagi to level 2000 and pass her bill as a Senator.'),
+        item('Zetta', 'Unlock ES11 with 10 Dark Sun maps cleared and 3000 mana. Clear the map, then pass his bill.'),
+        item('Mr. Champloo', 'Unlock his stage with 50 hours played and an Axel Mode clear.', { tags: ['Axel Mode'] }),
+        item('Raspberyl', 'Unlock her stage after clearing 30 Dark Sun stages and getting Mr. Champloo.'),
+        item('Mao', 'Unlock his stage after getting Mr. Champloo and Raspberyl.'),
+        item('Sabre Kitties', 'Clear Axel Mode 1-2.', { tags: ['Axel Mode'] }),
+        item('Disgaea Ronin', 'Have a Disgaea 1 save file from the same region.'),
+      ],
+    },
+    {
+      id: 'endings',
+      title: 'Endings',
+      type: 'checklist',
+      sources: [VGB, ABSOLUT],
+      items: [
+        item('Etna Ending', 'Defeat Etna in Chapter 3.', { tags: ['Missable'] }),
+        item('Middle Boss Ending', 'Defeat the Mid-Boss before Chapter 4.', { tags: ['Missable'] }),
+        item('Laharl Ending', 'Defeat Laharl in Chapter 11.', { tags: ['Missable'] }),
+        item('Axel Ending', 'Get defeated by Axel.'),
+        item('Tink Ending', 'Defeat the final boss with a level 1000 Tink.'),
+        item('Bad Ending', 'Adell commits 10+ felonies and kills allies 50+ times, then finish the game.'),
+        item('Worst Ending', 'Adell has 99+ felonies, kills allies 99+ times, and kills Rozalin.'),
+      ],
+    },
+    {
+      id: 'extras',
+      title: 'Modes & extras',
+      type: 'checklist',
+      sources: [VGB, ABSOLUT],
+      items: [
+        item('Axel Mode', 'On the title screen, put the cursor on "New Game" and press △, □, ○, △, □, ○, ✕.'),
+        item('Land of Carnage', 'Collect all 16 treasure maps.', { alt: 'Only one of the two sources lists this.' }),
+        item('Magichange', 'Beat Axel Mode, then start a new cycle in Adell Mode.', { alt: 'Only one of the two sources lists this.' }),
+      ],
+    },
+  ],
+};

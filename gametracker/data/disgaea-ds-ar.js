@@ -1097,10 +1097,10 @@ export const BASE_CHARACTER = {
   'Axe experience':         '021D1054 05F5E0FF',
   'Staff experience':       '021D1058 05F5E0FF',
   'Mana':                   '021D1060 0098967F',
-  'Level':                  '021D1094 0000270f',  // 9999
+  'Level (32-bit)':         '021D1094 0000270f',  // 9999
   'Sprite':                 '121D1098 00000',  // sprite
   'Class':                  '121D109C 00000',  // class
-  'Level':                  '121D1094 000000',
+  'Level (16-bit)':         '121D1094 000000',
   'Skill 1 level':          '221D0F98 00000063',
   'Skill 2 level':          '221D0F99 00000063',
   'Skill 3 level':          '221D0F9A 00000063',
@@ -1145,7 +1145,7 @@ export const BASE_CHARACTER = {
   'Gun proficiency rank':   '221D1088 000000FF',
   'Axe proficiency rank':   '221D1089 000000FF',
   'Staff proficiency rank': '221D108A 000000FF',
-  'Level':                  '221D1094 000000FF',  // 255
+  'Level (8-bit)':          '221D1094 000000FF',  // 255
   'Reincarnation?':         '221D1099 00000000',  // 0 - none | 4 - Humanoid | 8 - Monster (broken) | 9-F - Prinny
   'Fire resistance':        '221D10A9 0000007F',
   'Wind resistance':        '221D10AA 0000007F',
