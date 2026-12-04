@@ -18,15 +18,21 @@
          as displayStore in store.js): mine, or on someone's public page the one I picked there / theirs -->
     <script>
       try {
-        const themes = ['dark', 'light', 'op'];
+        // the keys of data/themes.js (keep in sync); dark and light are "plain", the rest "manga"
+        const themes = ['dark', 'light', 'op', 'luffy', 'zoro', 'chopper', 'roger', 'whitebeard', 'wano', 'egghead', 'elbaph'];
+        const setTheme = key => {
+          document.documentElement.dataset.theme = key;
+          document.documentElement.dataset.family = key === 'dark' || key === 'light' ? 'plain' : 'manga';
+        };
         const read = key => JSON.parse(localStorage.getItem(key) || '{}') || {};
         const page = location.hash.match(/^#\/(?:collection|sale|wanted)\/([^/?]+)/);
         const user = page ? decodeURIComponent(page[1]).toLowerCase() : '';
         const choice = user ? read('optcg-visit-themes')[user] || read('optcg-owner-themes')[user] : '';
         const theme = themes.includes(choice) ? choice : localStorage.getItem('optcg-theme');
-        document.documentElement.dataset.theme = themes.includes(theme) ? theme : 'dark';
+        setTheme(themes.includes(theme) ? theme : 'dark');
       } catch {
         document.documentElement.dataset.theme = 'dark';
+        document.documentElement.dataset.family = 'plain';
       }
     </script>
 		<link rel="stylesheet" href="styles.css">
