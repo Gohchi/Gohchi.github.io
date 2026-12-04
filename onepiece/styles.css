@@ -919,6 +919,11 @@ code {
 .qr-frame img { width: 100%; height: auto; max-width: 240px; image-rendering: pixelated; }
 .qr-url { font-size: 0.75rem; max-width: 100%; }
 
+/* "Image" of a list's cards (components/StackImage.js) */
+.stack-image-dialog { width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.stack-image-frame { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 160px; }
+.stack-image-frame img { display: block; max-width: 100%; max-height: 60vh; object-fit: contain; border-radius: 8px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
+
 /* ---------- market + looking for ---------- */
 .wanted-box input[type="text"], .wanted-box input[type="number"],
 .new-list input, .list-edit input, .inline-search input {

@@ -41,6 +41,12 @@ export default /*html*/`
                 :title="single.name"
                 :filename="'optcg-wanted-' + owner.profile.username + '-' + single.id"
               />
+              <StackImage
+                v-if="single && single.cards.length"
+                :cards="stackCards(single)"
+                :title="single.name"
+                :filename="'optcg-wanted-' + owner.profile.username + '-' + single.id"
+              />
               <QrShare
                 v-else-if="!listId"
                 :url="pageLink"
@@ -104,6 +110,12 @@ export default /*html*/`
                 <QrShare
                   v-if="!listId"
                   :url="listLink(list)"
+                  :title="list.name"
+                  :filename="'optcg-wanted-' + owner.profile.username + '-' + list.id"
+                />
+                <StackImage
+                  v-if="!listId && list.cards.length"
+                  :cards="stackCards(list)"
                   :title="list.name"
                   :filename="'optcg-wanted-' + owner.profile.username + '-' + list.id"
                 />
