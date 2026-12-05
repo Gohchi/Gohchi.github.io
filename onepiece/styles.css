@@ -2194,3 +2194,30 @@ code {
 .got-it-others { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
 .got-it-others input { margin-top: 2px; }
 [data-family="manga"] .got-it-image { border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+
+/* ---------- sale page: select to edit many listings ---------- */
+.result-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.result-row .result-count { margin: 0; }
+.bulk-bar {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+.bulk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bulk-row select { padding: 4px 8px; font-size: 0.85rem; }
+.bulk-done { margin-left: auto; }
+.bulk-bar p { margin: 0; }
+.pick-card { display: flex; flex-direction: column; gap: 4px; min-width: 0; border-radius: 12px; }
+.card-grid.selecting .pick-card .card-image { cursor: pointer; }
+.pick-card.picked .card-image { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick-check { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
+[data-family="manga"] .bulk-bar { border: 2px solid var(--ink); box-shadow: var(--shadow); }
