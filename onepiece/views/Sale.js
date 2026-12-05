@@ -4,6 +4,7 @@ import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import QrShare from 'components/QrShare.js';
 import VisitTheme from 'components/VisitTheme.js';
+import SaleBulkEdit from 'components/SaleBulkEdit.js';
 import template from 'templates/Sale.js';
 import publicPage from 'views/publicPage.js';
 
@@ -22,7 +23,7 @@ const UNGROUPED = 'ungrouped';
 // #/sale/:username/:groupId shows one group of cards (each group has its own link + QR).
 export default {
   mixins: [publicPage('sale')],
-  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme },
+  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme, SaleBulkEdit },
   props: {
     groupId: String, // optional: a group id, or 'ungrouped'
   },
@@ -44,6 +45,8 @@ export default {
       limit: PAGE,
       selectedId: null,
       added: '', // short confirmation after "Add to cart"
+      selecting: false, // owner: "Select" mode, to edit many listings at once
+      picked: [], // card ids
     };
   },
   computed: {
@@ -98,6 +101,9 @@ export default {
     shown() {
       return this.visible.slice(0, this.limit);
     },
+    visibleIds() {
+      return this.visible.map(card => card.id);
+    },
     totals() {
       const copies = this.cards.reduce((sum, card) => sum + card.forSale, 0);
       return { listings: this.cards.length, copies };
@@ -119,6 +125,16 @@ export default {
     groupId() {
       this.limit = PAGE;
       this.editing = null;
+      this.picked = [];
+    },
+    // unlisted / moved out of the open group: no longer selected
+    cards(list) {
+      if (!this.picked.length) return;
+      const ids = new Set(list.map(card => card.id));
+      if (this.picked.some(id => !ids.has(id))) this.picked = this.picked.filter(id => ids.has(id));
+    },
+    isMine(mine) {
+      if (!mine) this.stopSelecting();
     },
   },
   created() {
@@ -164,6 +180,20 @@ export default {
       this.added = `${card.name} added to your cart.`;
       clearTimeout(this.addedTimer);
       this.addedTimer = setTimeout(() => { this.added = ''; }, 3000);
+    },
+    // tile click: open the dialog, or (in "Select" mode) select the card
+    onTile(card) {
+      if (!this.selecting) {
+        this.selectedId = card.id;
+        return;
+      }
+      this.picked = this.picked.includes(card.id)
+        ? this.picked.filter(id => id !== card.id)
+        : [...this.picked, card.id];
+    },
+    stopSelecting() {
+      this.selecting = false;
+      this.picked = [];
     },
     onChange(card, qty) {
       if (this.isMine) this.collectionStore.setQty(card, qty);

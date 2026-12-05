@@ -104,18 +104,37 @@ export default /*html*/`
             v-model:sort="sort"
           />
 
-          <p class="result-count muted small">{{ visible.length }} of {{ totals.listings }} cards</p>
+          <div class="result-row">
+            <p class="result-count muted small">{{ visible.length }} of {{ totals.listings }} cards</p>
+            <button v-if="isMine && !selecting" type="button" class="btn ghost small" @click="selecting = true">☑ Select to edit</button>
+          </div>
 
-          <section class="card-grid">
-            <CardTile
+          <SaleBulkEdit
+            v-if="isMine && selecting"
+            v-model:selected="picked"
+            :shown-ids="visibleIds"
+            @close="stopSelecting"
+          />
+
+          <section class="card-grid" :class="{ selecting }">
+            <div
               v-for="card in shown" :key="card.id"
-              :card="card"
-              :qty="card.forSale"
-              :price-tag="priceTag(card)"
-              :demand="isMine ? marketStore.demandFromOthers(card.id).length : 0"
-              :wanted="!isMine && wantedStore.wantedQty(card.id) > 0"
-              @open="selectedId = $event.id"
-            />
+              class="pick-card"
+              :class="{ picked: selecting && picked.includes(card.id) }"
+            >
+              <CardTile
+                :card="card"
+                :qty="card.forSale"
+                :price-tag="priceTag(card)"
+                :demand="isMine ? marketStore.demandFromOthers(card.id).length : 0"
+                :wanted="!isMine && wantedStore.wantedQty(card.id) > 0"
+                @open="onTile"
+              />
+              <label v-if="selecting" class="pick-check small">
+                <input type="checkbox" :checked="picked.includes(card.id)" @change="onTile(card)" />
+                Select
+              </label>
+            </div>
           </section>
 
           <div v-if="shown.length < visible.length" class="more">

@@ -20,7 +20,7 @@ import {
   COLLECTION_DOC, emptyCollection, sanitizeCollection, toEntry, withGroups, qtyIn,
   makeGroup as makeCollectionGroup, NO_GROUP, DEFAULT_IMPORT_NAME,
 } from 'data/collection.js';
-import { SALE_DOC, emptySale, sanitizeSale, toItem, makeGroup, forMoney } from 'data/sale.js';
+import { SALE_DOC, emptySale, sanitizeSale, toItem, sanitizeItem, makeGroup, forMoney } from 'data/sale.js';
 import { CART_DOC, emptyCart, sanitizeCart, offerOf, toPrice } from 'data/cart.js';
 import { WANTED_DOC, emptyWanted, sanitizeWanted, makeList, newListId, toWantedItem } from 'data/wanted.js';
 import { loadMarket } from 'data/market.js';
@@ -365,11 +365,33 @@ export const saleStore = syncedDoc({ ...SALE_DOC, onSaved: () => marketStore.mar
     this.changed();
   },
   unlist(id) {
-    if (!this.data.items[id]) return;
+    this.unlistMany([id]);
+  },
+  unlistMany(ids) {
     const items = { ...this.data.items };
-    delete items[id];
+    const gone = ids.filter(id => items[id]);
+    if (!gone.length) return 0;
+    for (const id of gone) delete items[id];
     this.data = { ...this.data, items };
     this.changed();
+    return gone.length;
+  },
+  // bulk edit (Sale page selection): patch { mode?, group?, cond? } on many listings, one save.
+  // Returns how many changed. Trade only drops the price (sanitizeItem).
+  updateMany(ids, patch) {
+    const items = { ...this.data.items };
+    let changed = 0;
+    for (const id of ids) {
+      if (!items[id]) continue;
+      const next = sanitizeItem({ ...items[id], ...patch }, this.groups);
+      if (!next || JSON.stringify(next) === JSON.stringify(items[id])) continue;
+      items[id] = next;
+      changed++;
+    }
+    if (!changed) return 0;
+    this.data = { ...this.data, items };
+    this.changed();
+    return changed;
   },
   // --- groups (optional, each has its own page #/sale/:username/:groupId + QR) ---
   get groups() {
