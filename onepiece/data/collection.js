@@ -44,6 +44,15 @@ export const sortedGroups = doc =>
     .map(([id, group]) => ({ id, ...group }))
     .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)) || a.id.localeCompare(b.id));
 
+// where the copies are, for the card dialog: "Zoro deck ×2 · No group ×1" ('' when all in No group)
+export function groupsLabel(entry, doc) {
+  if (!entry?.g) return '';
+  return [
+    ...sortedGroups(doc).map(group => [group.name, qtyIn(entry, group.id)]),
+    [NO_GROUP_NAME, qtyIn(entry, NO_GROUP)],
+  ].filter(([, n]) => n > 0).map(([name, n]) => `${name} ×${n}`).join(' · ');
+}
+
 // g for a new quantity: fewer copies leave "No group" first, then the newest groups
 export function trimGroups(g, q, groups = {}) {
   const next = { ...(g || {}) };

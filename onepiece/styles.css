@@ -2165,3 +2165,32 @@ code {
 [data-family="manga"] .import-field textarea { border: 2px solid var(--ink); box-shadow: var(--shadow); }
 [data-family="manga"] .folder-card-image { border: 2px solid var(--ink); }
 [data-family="manga"] .folder.on { box-shadow: 2px 2px 0 var(--ink); }
+
+/* ---------- "Adding to" group picker (Manage, Wanted → Got it) ---------- */
+.group-picker label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; flex-wrap: wrap; }
+.group-picker select { padding: 4px 8px; font-size: 0.85rem; max-width: 220px; }
+.group-picker-new { display: flex; gap: 6px; flex-wrap: wrap; }
+.group-picker-new input {
+  flex: 1 1 160px;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 5px 8px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.hero-actions .group-picker { align-self: flex-end; }
+
+/* ---------- Wanted → "Got it" ---------- */
+.wanted-card .got-it { width: 100%; margin-top: 6px; }
+.qr-dialog.got-it-dialog { width: min(400px, 100%); align-items: stretch; text-align: left; }
+.got-it-dialog h2, .got-it-dialog > p.muted { text-align: center; }
+.got-it-dialog p { margin: 0; }
+.got-it-dialog .field { margin: 0; }
+.got-it-dialog .field input { font: inherit; padding: 8px 10px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+.got-it-image { align-self: center; width: 120px; height: auto; border-radius: 8px; }
+.got-it-others { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.got-it-others input { margin-top: 2px; }
+[data-family="manga"] .got-it-image { border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }

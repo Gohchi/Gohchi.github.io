@@ -88,6 +88,10 @@ export default /*html*/`
           <p v-else>{{ ownerName }} isn’t looking for anything right now.</p>
         </div>
 
+        <p v-if="gotNotice" class="banner ok small" role="status">
+          {{ gotNotice }} <router-link :to="'/collection/' + owner.profile.username">See the collection →</router-link>
+        </p>
+
         <div v-if="totals.cards" class="list-toolbar">
           <QtyViewSwitch />
         </div>
@@ -153,6 +157,7 @@ export default /*html*/`
                 <span class="qty-value">{{ card.wanted }}</span>
                 <button type="button" class="qty-btn add" @click="setQty(list, card, card.wanted + 1)" :aria-label="'One more ' + card.name">+</button>
               </div>
+              <button v-if="isMine" type="button" class="btn ghost small got-it" @click="gotIt(list, card)" :aria-label="'Got ' + card.name + ': add it to my collection'">✓ Got it</button>
             </div>
           </div>
           <p class="poster-dead op-only" aria-hidden="true">DEAD OR ALIVE</p>
@@ -170,6 +175,8 @@ export default /*html*/`
       :offers="selected ? offers(selected.id) : null"
       @close="selected = null"
     />
+
+    <GotItDialog v-if="isMine" ref="gotIt" @done="onGot" />
 
     <footer class="page-footer">
       Card data and images from <a href="https://optcgapi.com/" target="_blank" rel="noopener">OPTCG API</a>.
