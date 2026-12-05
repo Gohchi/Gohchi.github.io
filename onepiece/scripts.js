@@ -11,6 +11,8 @@ import Orders from 'views/Orders.js';
 import Market from 'views/Market.js';
 import Wanted from 'views/Wanted.js';
 import Admin from 'views/Admin.js';
+import Chats from 'views/Chats.js';
+import Friends from 'views/Friends.js';
 import { authStore, profileStore } from 'store';
 
 const app = createApp({});
@@ -55,6 +57,8 @@ const routes = [
   { path: '/profile', component: Profile, name: 'profile' },
   { path: '/cart', component: Cart, name: 'cart' },
   { path: '/orders', component: Orders, name: 'orders' },
+  { path: '/chats/:username?', component: Chats, name: 'chats', props: true },
+  { path: '/friends', component: Friends, name: 'friends' },
   { path: '/admin', component: Admin, name: 'admin' },
   { path: '/:pathMatch(.*)*', name: '404', component: NotFound },
 ];

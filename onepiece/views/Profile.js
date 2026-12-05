@@ -21,6 +21,9 @@ export default {
       saving: false,
       message: '',
       error: '',
+      savingChat: false,
+      chatMessage: '',
+      chatOk: false,
     };
   },
   computed: {
@@ -90,6 +93,21 @@ export default {
           : 'Could not save right now. Are you offline?';
       } finally {
         this.saving = false;
+      }
+    },
+    async saveChatFrom(value) {
+      this.savingChat = true;
+      this.chatMessage = '';
+      try {
+        await this.profileStore.saveChatFrom(value);
+        this.chatOk = true;
+        this.chatMessage = value === 'friends' ? 'Only your friends can message you now.' : 'Anyone can message you now.';
+      } catch (error) {
+        console.warn('[profile] could not save the message setting', error);
+        this.chatOk = false;
+        this.chatMessage = 'Could not save right now. Are you offline?';
+      } finally {
+        this.savingChat = false;
       }
     },
     link(kind) {

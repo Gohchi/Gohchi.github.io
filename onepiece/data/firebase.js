@@ -139,7 +139,7 @@ export async function getProfile(uid) {
 
 // One batch: release the old username, claim the new one, save the profile.
 // The rules check that profiles/{uid}.username points back to this uid.
-export async function saveProfile(uid, { username, displayName, theme = '' }, oldUsername) {
+export async function saveProfile(uid, { username, displayName, theme = '', chatFrom = 'everyone' }, oldUsername) {
   const { fs, db } = await loadFirebase();
   const batch = fs.writeBatch(db);
   if (oldUsername !== username) {
@@ -150,6 +150,7 @@ export async function saveProfile(uid, { username, displayName, theme = '' }, ol
     username,
     displayName,
     theme,
+    chatFrom,
     updatedAt: fs.serverTimestamp(),
   });
   await batch.commit();
@@ -159,6 +160,171 @@ export async function saveProfile(uid, { username, displayName, theme = '' }, ol
 export async function saveProfileTheme(uid, theme) {
   const { fs, db } = await loadFirebase();
   await fs.updateDoc(fs.doc(db, 'profiles', uid), { theme, updatedAt: fs.serverTimestamp() });
+}
+
+// who can message me: 'everyone' | 'friends' (the chat rules read it)
+export async function saveProfileChatFrom(uid, chatFrom) {
+  const { fs, db } = await loadFirebase();
+  await fs.updateDoc(fs.doc(db, 'profiles', uid), { chatFrom, updatedAt: fs.serverTimestamp() });
+}
+
+// ---------------------------------------------------------------------------
+// Friends, blocks and chats between users (rules: /onepiece/firestore.rules)
+//   friendships/{lo_hi}  { members: [lo, hi], requestedBy, status: 'pending' | 'accepted', createdAt, updatedAt }
+//   blocks/{by_uid}      { by, uid, createdAt }   "by" blocked "uid"; both can read it
+//   chats/{lo_hi}        { members, createdAt, count: {uid: n}, lastAt: {uid: ts}, readAt: {uid: ts},
+//                          lastMessageAt, lastFrom, lastText }   last…: list preview + unread
+//   chats/{lo_hi}/messages/{uid}_{n}  { from, text, createdAt }   n = the sender's count; never edited
+// lo_hi: the two uids sorted and joined with "_" (one doc per pair of users).
+// ---------------------------------------------------------------------------
+
+export const CHAT_LIMITS = {
+  TEXT: 1000, // characters per message
+  PREVIEW: 80, // lastText
+  COOLDOWN_MS: 2000, // between two messages of the same sender
+  PAGE: 30, // messages read at a time
+};
+
+export const pairId = (a, b) => (a < b ? `${a}_${b}` : `${b}_${a}`);
+const pairMembers = (a, b) => (a < b ? [a, b] : [b, a]);
+const preview = text => text.replace(/\s+/g, ' ').trim().slice(0, CHAT_LIMITS.PREVIEW);
+const toMillisMap = map => Object.fromEntries(Object.entries(map || {}).map(([key, value]) => [key, toDate(value)]));
+
+const friendshipFromSnap = snap => {
+  const data = snap.data();
+  return { ...data, id: snap.id, createdAt: toDate(data.createdAt), updatedAt: toDate(data.updatedAt) };
+};
+const blockFromSnap = snap => ({ ...snap.data(), id: snap.id, createdAt: toDate(snap.data().createdAt) });
+const chatFromSnap = snap => {
+  const data = snap.data({ serverTimestamps: 'estimate' }); // my pending writes count as now
+  return {
+    id: snap.id,
+    members: data.members || [],
+    count: data.count || {},
+    lastAt: toMillisMap(data.lastAt),
+    readAt: toMillisMap(data.readAt),
+    lastMessageAt: toDate(data.lastMessageAt),
+    lastFrom: data.lastFrom || '',
+    lastText: data.lastText || '',
+  };
+};
+const messageFromSnap = snap => {
+  const data = snap.data({ serverTimestamps: 'estimate' });
+  return { ...data, id: snap.id, createdAt: toDate(data.createdAt) };
+};
+
+// onChange([friendship]) for every friendship / request I'm part of
+export async function watchFriendships(uid, onChange, onError) {
+  const { fs, db } = await loadFirebase();
+  const query = fs.query(fs.collection(db, 'friendships'), fs.where('members', 'array-contains', uid));
+  return fs.onSnapshot(query, snap => onChange(snap.docs.map(friendshipFromSnap)), onError);
+}
+
+export async function requestFriend(me, other) {
+  const { fs, db } = await loadFirebase();
+  await fs.setDoc(fs.doc(db, 'friendships', pairId(me, other)), {
+    members: pairMembers(me, other),
+    requestedBy: me,
+    status: 'pending',
+    createdAt: fs.serverTimestamp(),
+    updatedAt: fs.serverTimestamp(),
+  });
+}
+
+export async function acceptFriend(me, other) {
+  const { fs, db } = await loadFirebase();
+  await fs.updateDoc(fs.doc(db, 'friendships', pairId(me, other)), { status: 'accepted', updatedAt: fs.serverTimestamp() });
+}
+
+// decline, cancel or unfriend
+export async function removeFriendship(me, other) {
+  const { fs, db } = await loadFirebase();
+  await fs.deleteDoc(fs.doc(db, 'friendships', pairId(me, other)));
+}
+
+// field: 'by' (people I blocked) | 'uid' (people who blocked me)
+export async function watchBlocks(field, uid, onChange, onError) {
+  const { fs, db } = await loadFirebase();
+  const query = fs.query(fs.collection(db, 'blocks'), fs.where(field, '==', uid));
+  return fs.onSnapshot(query, snap => onChange(snap.docs.map(blockFromSnap)), onError);
+}
+
+// One batch: the block, no more friendship, and our chat's preview cleared.
+// hasFriendship / hasChat: what my listeners know, so the batch only touches existing docs.
+export async function blockUser(me, other, { hasFriendship = false, hasChat = false } = {}) {
+  const { fs, db } = await loadFirebase();
+  const batch = fs.writeBatch(db);
+  batch.set(fs.doc(db, 'blocks', `${me}_${other}`), { by: me, uid: other, createdAt: fs.serverTimestamp() });
+  if (hasFriendship) batch.delete(fs.doc(db, 'friendships', pairId(me, other)));
+  if (hasChat) batch.update(fs.doc(db, 'chats', pairId(me, other)), { lastText: '' });
+  await batch.commit();
+}
+
+export async function unblockUser(me, other) {
+  const { fs, db } = await loadFirebase();
+  await fs.deleteDoc(fs.doc(db, 'blocks', `${me}_${other}`));
+}
+
+// onChange([chat]) for every chat I'm in, newest first (sorted here: no composite index)
+export async function watchChats(uid, onChange, onError) {
+  const { fs, db } = await loadFirebase();
+  const query = fs.query(fs.collection(db, 'chats'), fs.where('members', 'array-contains', uid));
+  return fs.onSnapshot(
+    query,
+    snap => onChange(snap.docs.map(chatFromSnap).sort((a, b) => (b.lastMessageAt || 0) - (a.lastMessageAt || 0))),
+    onError,
+  );
+}
+
+// the last `limit` messages of a chat, live, oldest first
+export async function watchMessages(chatId, limit, onChange, onError) {
+  const { fs, db } = await loadFirebase();
+  const query = fs.query(
+    fs.collection(db, 'chats', chatId, 'messages'),
+    fs.orderBy('createdAt', 'desc'),
+    fs.limit(limit),
+  );
+  return fs.onSnapshot(query, snap => onChange(snap.docs.map(messageFromSnap).reverse(), snap.size), onError);
+}
+
+// One transaction: the counted chat update (created with the first message) + the message.
+export async function sendChatMessage(me, other, text) {
+  const { fs, db } = await loadFirebase();
+  const id = pairId(me, other);
+  const chatRef = fs.doc(db, 'chats', id);
+  await fs.runTransaction(db, async tx => {
+    const snap = await tx.get(chatRef);
+    const now = fs.serverTimestamp();
+    const n = ((snap.exists() && snap.data().count?.[me]) || 0) + 1;
+    const fields = {
+      [`count.${me}`]: n,
+      [`lastAt.${me}`]: now,
+      [`readAt.${me}`]: now,
+      lastMessageAt: now,
+      lastFrom: me,
+      lastText: preview(text),
+    };
+    if (snap.exists()) {
+      tx.update(chatRef, fields);
+    } else {
+      tx.set(chatRef, {
+        members: pairMembers(me, other),
+        createdAt: now,
+        count: { [me]: n },
+        lastAt: { [me]: now },
+        readAt: { [me]: now },
+        lastMessageAt: now,
+        lastFrom: me,
+        lastText: preview(text),
+      });
+    }
+    tx.set(fs.doc(db, 'chats', id, 'messages', `${me}_${n}`), { from: me, text, createdAt: now });
+  });
+}
+
+export async function markChatRead(me, chatId) {
+  const { fs, db } = await loadFirebase();
+  await fs.updateDoc(fs.doc(db, 'chats', chatId), { [`readAt.${me}`]: fs.serverTimestamp() });
 }
 
 // ---------------------------------------------------------------------------

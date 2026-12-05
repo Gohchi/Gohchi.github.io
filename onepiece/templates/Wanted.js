@@ -19,6 +19,11 @@ export default /*html*/`
         <button type="button" class="btn" @click="loadPage">Try again</button>
       </div>
 
+      <div v-else-if="blockedByOwner" class="empty">
+        <h2>This page isn’t available</h2>
+        <router-link to="/" class="btn ghost">Go home</router-link>
+      </div>
+
       <template v-else>
         <section class="hero">
           <div>
@@ -54,6 +59,7 @@ export default /*html*/`
                 :filename="'optcg-wanted-' + owner.profile.username"
               />
               <VisitTheme :owner-name="ownerName" />
+              <PersonActions v-if="owner && !isMine" :uid="owner.uid" :profile="owner.profile" />
             </div>
           </div>
           <form v-if="isMine && !listId" class="new-list" @submit.prevent="addList">
@@ -61,6 +67,8 @@ export default /*html*/`
             <button type="submit" class="btn small">Add list</button>
           </form>
         </section>
+
+        <p v-if="blockingOwner" class="banner small">You blocked {{ ownerName }}: they don’t see your pages in the app and can’t reach you.</p>
 
         <p v-if="marketStore.status === 'error'" class="banner small">
           Couldn’t check who sells these cards: {{ marketStore.error }}

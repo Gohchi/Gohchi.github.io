@@ -10,18 +10,25 @@ import {
   getProfile,
   saveProfile,
   saveProfileTheme,
+  saveProfileChatFrom,
   createOrders,
   watchOrders,
   setOrderStatus,
 } from 'data/firebase.js';
 import { loadLocal, saveLocal, hasPending, setPending, newId } from 'data/storage.js';
-import { COLLECTION_DOC, emptyCollection, sanitizeCollection, toEntry } from 'data/collection.js';
+import {
+  COLLECTION_DOC, emptyCollection, sanitizeCollection, toEntry, withGroups, qtyIn,
+  makeGroup as makeCollectionGroup, NO_GROUP, DEFAULT_IMPORT_NAME,
+} from 'data/collection.js';
 import { SALE_DOC, emptySale, sanitizeSale, toItem, makeGroup, forMoney } from 'data/sale.js';
 import { CART_DOC, emptyCart, sanitizeCart, offerOf, toPrice } from 'data/cart.js';
 import { WANTED_DOC, emptyWanted, sanitizeWanted, makeList, newListId, toWantedItem } from 'data/wanted.js';
 import { loadMarket } from 'data/market.js';
 import { buildOrder, orderNotice } from 'data/orders.js';
 import { notifyStore, setAttention } from 'data/notify.js';
+import { socialStore } from 'data/social.js';
+
+export { socialStore };
 import { sanitizeProfile } from 'data/profile.js';
 import { THEMES, THEME_KEYS, THEME_GROUPS } from 'data/themes.js';
 import { loadPublicDoc, forgetUser } from 'data/public.js';
@@ -213,10 +220,85 @@ export const collectionStore = syncedDoc(COLLECTION_DOC, emptyCollection, saniti
     const q = Math.max(0, Math.min(999, Math.round(Number(qty) || 0)));
     const cards = { ...this.data.cards };
     if (q === 0) delete cards[card.id];
-    else cards[card.id] = toEntry(card, q, cards[card.id]?.a);
+    else cards[card.id] = this.entryWith(card, q, cards[card.id]);
     this.data = { ...this.data, cards };
     this.rememberSet(card.setId, card.setName);
     this.changed();
+  },
+  // a fresh entry for the card that keeps its groups (fewer copies leave "No group" first)
+  entryWith(card, q, before, g = before?.g) {
+    return withGroups({ ...toEntry(card, q, before?.a), g }, this.groups);
+  },
+
+  // --- groups (folders). "No group" (NO_GROUP) is every copy not in a named group ---
+  get groups() {
+    return this.data.groups || {};
+  },
+  addGroup(name) {
+    const id = newId();
+    this.data = { ...this.data, groups: { ...this.groups, [id]: makeCollectionGroup(name) } };
+    this.changed();
+    return id;
+  },
+  renameGroup(id, name) {
+    const group = this.groups[id];
+    if (!group) return;
+    const next = makeCollectionGroup(name, group.createdAt);
+    if (next.name === group.name) return;
+    this.data = { ...this.data, groups: { ...this.groups, [id]: next } };
+    this.changed();
+  },
+  // its copies go back to "No group": no card is lost
+  deleteGroup(id) {
+    if (!this.groups[id]) return;
+    const groups = { ...this.groups };
+    delete groups[id];
+    const cards = {};
+    for (const [cardId, entry] of Object.entries(this.data.cards)) {
+      if (!entry.g?.[id]) {
+        cards[cardId] = entry;
+        continue;
+      }
+      const g = { ...entry.g };
+      delete g[id];
+      cards[cardId] = withGroups({ ...entry, g }, groups);
+    }
+    this.data = { ...this.data, groups, cards };
+    this.changed();
+  },
+  // n copies of a card from one group to another (group ids or NO_GROUP); returns how many moved
+  moveCopies(cardId, from, to, n = Infinity) {
+    const entry = this.data.cards[cardId];
+    if (!entry || from === to) return 0;
+    if ((from !== NO_GROUP && !this.groups[from]) || (to !== NO_GROUP && !this.groups[to])) return 0;
+    const count = Math.min(qtyIn(entry, from), Math.max(0, Math.floor(n)));
+    if (!count) return 0;
+    const g = { ...(entry.g || {}) };
+    if (from !== NO_GROUP) g[from] -= count;
+    if (to !== NO_GROUP) g[to] = (g[to] || 0) + count;
+    this.data = { ...this.data, cards: { ...this.data.cards, [cardId]: withGroups({ ...entry, g }, this.groups) } };
+    this.changed();
+    return count;
+  },
+  // items: [{ card, qty }] (full cards). Adds the copies, all in a new group. One save. Returns its id.
+  importCards(items, groupName, sets = []) {
+    const id = newId();
+    const groups = { ...this.groups, [id]: makeCollectionGroup(groupName || DEFAULT_IMPORT_NAME) };
+    const cards = { ...this.data.cards };
+    for (const { card, qty } of items) {
+      const add = Math.max(0, Math.round(Number(qty) || 0));
+      if (!add) continue;
+      const before = cards[card.id];
+      const q = Math.min(999, (before?.q || 0) + add);
+      const g = { ...(before?.g || {}), [id]: Math.min(q, add) };
+      cards[card.id] = withGroups({ ...toEntry(card, q, before?.a), g }, groups);
+    }
+    this.data = { ...this.data, groups, cards };
+    // set names (+ sizes when the importer knows them) for the set chips
+    for (const set of sets) this.rememberSet(set.id, set.name, set.size);
+    for (const { card } of items) this.rememberSet(card.setId, card.setName);
+    this.changed();
+    return id;
   },
   // Keeps set name + size in the doc, so the public page can show completion without the API.
   rememberSet(id, name, size) {
@@ -551,10 +633,20 @@ export const profileStore = reactive({
     if (!uid) throw new Error('Not signed in');
     const old = this.profile?.username || '';
     const theme = displayStore.theme;
-    await saveProfile(uid, { username, displayName, theme }, old);
+    const chatFrom = this.profile?.chatFrom || 'everyone';
+    await saveProfile(uid, { username, displayName, theme, chatFrom }, old);
     if (old) forgetUser(old);
     forgetUser(username);
-    this.profile = { username, displayName, theme };
+    this.profile = { username, displayName, theme, chatFrom };
+  },
+
+  // Profile → Messages: 'everyone' | 'friends' (needs a profile: the rules check the username)
+  async saveChatFrom(chatFrom) {
+    const uid = authStore.uid;
+    if (!uid || !this.profile || this.profile.chatFrom === chatFrom) return;
+    await saveProfileChatFrom(uid, chatFrom);
+    this.profile = { ...this.profile, chatFrom };
+    forgetUser(this.profile.username);
   },
 
   // my theme on my public pages (needs a profile: the rules check the username)
@@ -685,10 +777,10 @@ export const marketStore = reactive({
   stale: false,
 
   offers(cardId) {
-    return this.index[cardId]?.offers || [];
+    return (this.index[cardId]?.offers || []).filter(offer => !socialStore.hides(offer.uid)); // not people blocked either way
   },
   demand(cardId) {
-    return this.index[cardId]?.wantedBy || [];
+    return (this.index[cardId]?.wantedBy || []).filter(person => !socialStore.hides(person.uid));
   },
   // others looking for it (not me)
   demandFromOthers(cardId) {
@@ -862,10 +954,15 @@ function bindUser(uid) {
   STORES.forEach(store => store.bind(uid));
   profileStore.load();
   ordersStore.watch();
+  socialStore.bind(uid);
 }
 
-// pending orders to review: on the tab title and the installed app's icon
-watch(() => ordersStore.pendingReceived, count => setAttention(count), { immediate: true });
+// pending orders, unread chats and friend requests: on the tab title and the installed app's icon
+watch(
+  () => ordersStore.pendingReceived + socialStore.unreadCount + socialStore.requestCount,
+  count => setAttention(count),
+  { immediate: true },
+);
 
 window.addEventListener('online', flushAll);
 window.addEventListener('beforeunload', event => {

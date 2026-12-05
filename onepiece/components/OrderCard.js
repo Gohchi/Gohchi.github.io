@@ -64,6 +64,7 @@ export default {
             <strong>{{ other.display }}</strong>
             <router-link v-if="other.username && role === 'buyer'" :to="'/sale/' + other.username" class="small">{{ other.name ? '@' + other.username : 'see their cards' }}</router-link>
             <span v-else-if="other.username && other.name" class="muted small">@{{ other.username }}</span>
+            <router-link v-if="other.username" :to="'/chats/' + other.username" class="small">💬 Message</router-link>
           </p>
           <p class="muted small">{{ date }}</p>
         </div>

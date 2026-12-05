@@ -1,5 +1,5 @@
 import NotificationToasts from 'components/NotificationToasts.js';
-import { authStore, profileStore, cartStore, ordersStore, saveStatus } from 'store';
+import { authStore, profileStore, cartStore, ordersStore, socialStore, saveStatus } from 'store';
 
 const SAVE_LABELS = {
   pending: 'Unsaved changes…',
@@ -17,7 +17,7 @@ export default {
     subtitle: String,
   },
   data() {
-    return { authStore, profileStore, cartStore, ordersStore, menuOpen: false };
+    return { authStore, profileStore, cartStore, ordersStore, socialStore, menuOpen: false };
   },
   computed: {
     saveStatus,
@@ -30,7 +30,7 @@ export default {
     },
     // dot on the menu button when something needs attention
     menuAlert() {
-      return this.ordersStore.pendingReceived > 0;
+      return this.ordersStore.pendingReceived + this.socialStore.unreadCount + this.socialStore.requestCount > 0;
     },
   },
   watch: {
@@ -108,6 +108,12 @@ export default {
             </router-link>
             <router-link to="/orders" class="nav-link" active-class="on">
               Orders<span v-if="ordersStore.pendingReceived" class="nav-badge alert" :title="ordersStore.pendingReceived + ' new'">{{ ordersStore.pendingReceived }}</span>
+            </router-link>
+            <router-link to="/chats" class="nav-link" active-class="on">
+              Chats<span v-if="socialStore.unreadCount" class="nav-badge alert" :title="socialStore.unreadCount + ' unread'">{{ socialStore.unreadCount }}</span>
+            </router-link>
+            <router-link to="/friends" class="nav-link" active-class="on">
+              Friends<span v-if="socialStore.requestCount" class="nav-badge alert" :title="socialStore.requestCount + ' requests'">{{ socialStore.requestCount }}</span>
             </router-link>
             <router-link v-if="authStore.isAdmin" to="/admin" class="nav-link" active-class="on">Admin</router-link>
           </template>
