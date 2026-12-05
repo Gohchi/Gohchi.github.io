@@ -4,11 +4,13 @@ import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import QrShare from 'components/QrShare.js';
 import VisitTheme from 'components/VisitTheme.js';
+import CollectionImport from 'components/CollectionImport.js';
+import FolderBoard from 'components/FolderBoard.js';
 import template from 'templates/Collection.js';
 import publicPage from 'views/publicPage.js';
 
 import { collectionStore, saleStore } from 'store';
-import { fromEntry } from 'data/collection.js';
+import { fromEntry, qtyIn, sortedGroups, NO_GROUP, NO_GROUP_NAME } from 'data/collection.js';
 import { emptyFilters, filterCards, sortCards, formatPrice } from 'data/cards.js';
 
 const PAGE = 60; // render in chunks: big collections stay smooth on phones
@@ -16,7 +18,7 @@ const PAGE = 60; // render in chunks: big collections stay smooth on phones
 // #/collection/:username — public, read-only. The owner can edit from the card dialog.
 export default {
   mixins: [publicPage('collection')],
-  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme },
+  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme, CollectionImport, FolderBoard },
   data() {
     return {
       collectionStore,
@@ -25,6 +27,9 @@ export default {
       sort: 'code',
       limit: PAGE,
       selected: null,
+      group: '', // '' = all the cards, NO_GROUP or a group id
+      view: 'grid', // 'grid' | 'folders' (owner only)
+      folder: NO_GROUP, // open folder of the folder view
     };
   },
   computed: {
@@ -32,8 +37,33 @@ export default {
       const { cards, sets } = this.pageData;
       return Object.entries(cards).map(([id, entry]) => fromEntry(id, entry, sets));
     },
-    visible() {
+    // filters + sort, every group
+    filtered() {
       return sortCards(filterCards(this.cards, this.filters), this.sort);
+    },
+    visible() {
+      return this.group ? this.filtered.filter(card => this.qty(card.id) > 0) : this.filtered;
+    },
+    // All · No group · my groups, with copy counts (the chips only show up when there are groups)
+    groupChips() {
+      const groups = sortedGroups(this.pageData);
+      if (!groups.length) return [];
+      const entries = Object.values(this.pageData.cards);
+      const copies = id => entries.reduce((sum, entry) => sum + qtyIn(entry, id), 0);
+      return [
+        { id: '', name: 'All', copies: this.totals.copies },
+        { id: NO_GROUP, name: NO_GROUP_NAME, copies: copies(NO_GROUP) },
+        ...groups.map(group => ({ id: group.id, name: group.name, copies: copies(group.id) })),
+      ];
+    },
+    // card dialog: "In: Zoro deck ×2 · No group ×2"
+    selectedGroups() {
+      const entry = this.selected && this.pageData.cards[this.selected.id];
+      if (!entry?.g) return '';
+      return [
+        ...sortedGroups(this.pageData).map(group => [group.name, qtyIn(entry, group.id)]),
+        [NO_GROUP_NAME, qtyIn(entry, NO_GROUP)],
+      ].filter(([, n]) => n > 0).map(([name, n]) => `${name} ×${n}`).join(' · ');
     },
     shown() {
       return this.visible.slice(0, this.limit);
@@ -42,7 +72,7 @@ export default {
       let copies = 0;
       let value = 0;
       for (const card of this.cards) {
-        const q = this.qty(card.id);
+        const q = this.total(card.id);
         copies += q;
         value += q * (Number(card.price) || 0);
       }
@@ -69,10 +99,23 @@ export default {
   watch: {
     filters: { deep: true, handler() { this.limit = PAGE; } },
     sort() { this.limit = PAGE; },
+    group() { this.limit = PAGE; },
+    // a deleted group: back to every card
+    groupChips(chips) {
+      if (this.group && !chips.some(chip => chip.id === this.group)) this.group = '';
+    },
   },
   methods: {
+    // copies in the picked group (all of them with no group picked)
     qty(id) {
+      return this.group ? qtyIn(this.pageData.cards[id], this.group) : this.total(id);
+    },
+    total(id) {
       return this.pageData.cards[id]?.q || 0;
+    },
+    onImported(groupId) {
+      this.folder = groupId;
+      this.view = 'folders';
     },
     // price tags only on my own page (visitors see prices in the sale page)
     priceTag(card) {

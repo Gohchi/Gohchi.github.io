@@ -38,6 +38,7 @@ export default /*html*/`
                 :filename="'optcg-collection-' + owner.profile.username"
               />
               <VisitTheme :owner-name="ownerName" />
+              <CollectionImport v-if="isMine" @imported="onImported" />
               <PersonActions v-if="owner && !isMine" :uid="owner.uid" :profile="owner.profile" />
             </div>
           </div>
@@ -75,6 +76,30 @@ export default /*html*/`
 
           <CardFilters :filters="filters" :sets="setOptions" v-model:sort="sort" />
 
+          <div v-if="isMine" class="view-switch" role="group" aria-label="View">
+            <button type="button" class="btn small" :class="{ ghost: view !== 'grid' }" :aria-pressed="view === 'grid'" @click="view = 'grid'">▦ Grid</button>
+            <button type="button" class="btn small" :class="{ ghost: view !== 'folders' }" :aria-pressed="view === 'folders'" @click="view = 'folders'">📁 Folders</button>
+          </div>
+
+          <FolderBoard
+            v-if="isMine && view === 'folders'"
+            :cards="filtered"
+            v-model:folder="folder"
+            @open="selected = $event"
+          />
+
+          <template v-else>
+          <nav v-if="groupChips.length" class="group-chips" aria-label="Groups">
+            <button
+              v-for="chip in groupChips" :key="chip.id"
+              type="button"
+              class="group-chip"
+              :class="{ active: group === chip.id }"
+              :aria-pressed="group === chip.id"
+              @click="group = chip.id"
+            >{{ chip.name }} <span class="muted">{{ chip.copies }}</span></button>
+          </nav>
+
           <p class="result-count muted small">{{ visible.length }} of {{ totals.unique }} cards</p>
 
           <section class="card-grid">
@@ -90,15 +115,17 @@ export default /*html*/`
           <div v-if="shown.length < visible.length" class="more">
             <button type="button" class="btn" @click="limit += 60">Show more ({{ visible.length - shown.length }} left)</button>
           </div>
-          <p v-if="!visible.length" class="empty">No cards match these filters.</p>
+          <p v-if="!visible.length" class="empty">{{ group ? 'No cards in this group match these filters.' : 'No cards match these filters.' }}</p>
+          </template>
         </template>
       </template>
     </main>
 
     <CardModal
       :card="selected"
-      :qty="selected ? qty(selected.id) : 0"
+      :qty="selected ? total(selected.id) : 0"
       :editable="isMine"
+      :in-groups="selectedGroups"
       @close="selected = null"
       @change="onChange"
     />

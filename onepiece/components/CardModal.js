@@ -23,6 +23,7 @@ export default {
     canBuy: Boolean,
     cartQty: { type: Number, default: 0 },
     offers: Array,
+    inGroups: { type: String, default: '' }, // collection groups: "Zoro deck ×2 · No group ×2"
   },
   emits: ['close', 'change', 'add-to-cart'],
   data() {
@@ -175,6 +176,7 @@ export default {
             </template>
             <span v-else-if="qty" class="owned-pill" :data-qty="qtyLevel(qty)">Owned ×{{ qty }}</span>
           </div>
+          <p v-if="inGroups && qty" class="muted small modal-groups">In: {{ inGroups }}</p>
 
           <SaleForm
             v-if="editable"
