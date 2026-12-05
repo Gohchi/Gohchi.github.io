@@ -1,3 +1,5 @@
+import ChatButton from 'components/ChatButton.js';
+
 import { ordersStore, ORDER_STATUSES } from 'store';
 import { byId } from 'data/scenes.js';
 
@@ -11,6 +13,7 @@ const STATUS_STYLES = {
 
 // One order, for the customer ("My orders") or the owner (admin: buyer details + status).
 export default {
+  components: { ChatButton },
   props: {
     order: { type: Object, required: true },
     admin: { type: Boolean, default: false },
@@ -34,7 +37,7 @@ export default {
       if (status === this.order.status) return;
       if (status === 'cancelled' && !this.admin && !confirm('Cancel this order?')) return;
       this.busy = true;
-      await ordersStore.setStatus(this.order.id, status);
+      await ordersStore.setStatus(this.order, status);
       this.busy = false;
     },
   },
@@ -68,16 +71,18 @@ export default {
         </li>
       </ul>
 
-      <footer v-if="admin" class="mt-4 flex flex-wrap gap-2">
+      <footer v-if="admin" class="mt-4 flex flex-wrap items-center gap-2">
         <button v-for="status in statuses" :key="status" type="button"
           class="rounded-full border px-3 py-1 text-xs capitalize transition cursor-pointer disabled:opacity-50"
           :class="status === order.status ? 'bg-white text-black border-white' : 'border-zinc-700 text-zinc-300 hover:border-zinc-500'"
           :disabled="busy"
           @click="setStatus(status)"
         >{{ status }}</button>
+        <ChatButton class="ml-auto" :uid="order.buyerUid" role="admin" :orderId="order.id" />
       </footer>
-      <footer v-else-if="order.status === 'pending'" class="mt-4">
-        <button type="button"
+      <footer v-else class="mt-4 flex flex-wrap items-center gap-4">
+        <ChatButton :uid="order.buyerUid" role="buyer" :orderId="order.id" label="Ask about this order" variant="link" />
+        <button v-if="order.status === 'pending'" type="button"
           class="text-sm text-zinc-400 hover:text-red-400 underline underline-offset-4 cursor-pointer disabled:opacity-50"
           :disabled="busy"
           @click="setStatus('cancelled')"

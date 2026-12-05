@@ -14,9 +14,57 @@ export default /*html*/`
     </div>
 
     <template v-else>
+      <div class="inline-flex rounded-2xl border border-zinc-800 bg-zinc-900 p-1 mb-6" role="tablist">
+        <button type="button" role="tab" :aria-selected="view === 'orders'"
+          class="rounded-xl px-4 py-1.5 text-sm cursor-pointer"
+          :class="view === 'orders' ? 'bg-white text-black' : 'text-zinc-300'"
+          @click="view = 'orders'"
+        >Orders</button>
+        <button type="button" role="tab" :aria-selected="view === 'chats'"
+          class="rounded-xl px-4 py-1.5 text-sm cursor-pointer flex items-center gap-2"
+          :class="view === 'chats' ? 'bg-white text-black' : 'text-zinc-300'"
+          @click="view = 'chats'"
+        >
+          Chats
+          <span v-if="chatStore.unreadCount" class="rounded-full bg-emerald-500 text-black text-xs font-semibold min-w-5 h-5 px-1 flex items-center justify-center">{{ chatStore.unreadCount }}</span>
+        </button>
+      </div>
+
+      <section v-if="view === 'chats'">
+        <p v-if="chatStore.listStatus === 'loading'" class="text-zinc-400">Loading chats…</p>
+        <p v-else-if="chatStore.listStatus === 'error'" class="text-red-400">Could not load the chats.</p>
+        <p v-else-if="!chatStore.list.length" class="rounded-3xl border border-dashed border-zinc-800 p-8 text-center text-zinc-400">
+          No chats yet. They start when a customer places an order.
+        </p>
+        <ul v-else class="divide-y divide-zinc-800 rounded-3xl border border-zinc-800 bg-zinc-900 overflow-hidden">
+          <li v-for="chat in chatStore.list" :key="chat.id">
+            <button type="button"
+              class="w-full text-left flex items-center gap-3 px-4 py-3 hover:bg-zinc-800/60 transition cursor-pointer"
+              @click="chatStore.open(chat.id, 'admin')"
+            >
+              <span class="h-2.5 w-2.5 rounded-full shrink-0" :class="chatStore.unread(chat, 'admin') ? 'bg-emerald-400' : 'bg-transparent'"></span>
+              <span class="flex-1 min-w-0">
+                <span class="flex items-center gap-2">
+                  <span class="font-medium truncate">{{ chat.buyerName || chat.buyerEmail }}</span>
+                  <span class="text-xs rounded-full border px-2 shrink-0"
+                    :class="chatStore.isOpen(chat) ? 'border-emerald-500/40 text-emerald-300' : 'border-zinc-700 text-zinc-500'"
+                  >{{ chatStore.isOpen(chat) ? 'open' : 'closed' }}</span>
+                </span>
+                <span class="block text-sm text-zinc-400 truncate">
+                  <template v-if="chat.lastMessageFrom === 'admin'">You: </template>{{ chat.lastMessageText || 'No messages yet' }}
+                </span>
+              </span>
+              <span class="text-xs text-zinc-500 shrink-0">{{ when(chat.lastMessageAt) }}</span>
+            </button>
+          </li>
+        </ul>
+        <p class="text-xs text-zinc-500 mt-3">Showing the 50 most recent chats.</p>
+      </section>
+
+      <template v-else>
       <p v-if="ordersStore.allStatus === 'loading'" class="text-zinc-400">Loading orders…</p>
       <p v-else-if="ordersStore.allStatus === 'error'" class="text-red-400">
-        Could not load the orders. Are the Firestore rules for datsinOrders deployed?
+        Could not load the orders. Are gallery/firestore.rules deployed to the DatSin Firebase project?
       </p>
 
       <div v-else class="grid lg:grid-cols-[1fr_20rem] gap-6 items-start">
@@ -53,6 +101,7 @@ export default /*html*/`
           </ul>
         </aside>
       </div>
+      </template>
     </template>
   </main>
 `;

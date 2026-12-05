@@ -33,10 +33,10 @@ export default {
   methods: {
     async submit() {
       if (!this.canSend) return;
-      const id = await this.ordersStore.placeOrder({ name: this.name, contact: this.contact, note: this.note });
-      if (id) {
+      const result = await this.ordersStore.placeOrder({ name: this.name, contact: this.contact, note: this.note });
+      if (result) {
         this.note = '';
-        this.$emit('placed', id);
+        this.$emit('placed', result); // { id, chatted }
       }
     },
   },
@@ -74,9 +74,13 @@ export default {
         </label>
 
         <label class="block">
-          <span class="text-sm text-zinc-300">Note <span class="text-zinc-500">(optional)</span></span>
-          <textarea v-model="note" maxlength="500" rows="3" placeholder="Size, finish, delivery…"
+          <span class="text-sm text-zinc-300">Message <span class="text-zinc-500">(optional)</span></span>
+          <textarea v-model="note" maxlength="500" rows="3" placeholder="Size, finish, delivery, questions…"
             class="mt-1 w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm outline-none focus:border-zinc-500 resize-y"></textarea>
+          <span class="flex justify-between text-xs text-zinc-500 mt-1">
+            <span>💬 Starts a chat with me. You can keep talking in "My orders".</span>
+            <span class="tabular-nums shrink-0 ml-2">{{ note.length }}/500</span>
+          </span>
         </label>
 
         <p v-if="ordersStore.error" class="text-sm text-red-400" role="alert">{{ ordersStore.error }}</p>

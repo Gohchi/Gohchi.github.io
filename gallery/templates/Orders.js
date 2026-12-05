@@ -1,6 +1,9 @@
 export default /*html*/`
   <main class="max-w-5xl mx-auto px-4 md:px-6 py-6 md:py-8">
-    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-6">My orders</h2>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">My orders</h2>
+      <ChatButton v-if="authStore.user && chatStore.mine" :uid="authStore.user.uid" label="Chat with DatSin" />
+    </div>
 
     <p v-if="authStore.status === 'checking'" class="text-zinc-400">Checking your session…</p>
 

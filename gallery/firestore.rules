@@ -1,0 +1,166 @@
+rules_version = '2';
+// DatSin (/gallery/) has its own Firebase project: deploy this file there.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // the site owner (data/admin.js): manages every order on #/admin
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'martin.akg1991@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Sticker orders. The buyer creates them (signed in), buyer + admin read;
+    // the admin sets any status, the buyer can only cancel while pending.
+    match /datsinOrders/{orderId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.buyerUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['buyerUid', 'buyerEmail', 'buyerName', 'contact', 'note',
+                                                  'items', 'totalItems', 'status', 'createdAt', 'updatedAt'])
+        && request.resource.data.buyerUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 100
+        && request.resource.data.totalItems is int
+        && request.resource.data.contact is string
+        && request.resource.data.contact.size() <= 120
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 500
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && ((isAdmin()
+              && request.resource.data.status in ['pending', 'accepted', 'printed', 'delivered', 'cancelled'])
+          || (resource.data.buyerUid == request.auth.uid
+              && resource.data.status == 'pending'
+              && request.resource.data.status == 'cancelled'));
+    }
+
+    // -----------------------------------------------------------------------
+    // Chats: one per customer (doc id = their uid). Limits, to keep Firestore usage low:
+    //   - writable while the customer has an open order, and 7 days after the last one closes
+    //   - the customer can send 50 messages per order placed, one every 20 seconds
+    //   - plain text, 1-500 characters; messages are never edited or deleted
+    // The same numbers are in data/firebase.js (CHAT_LIMITS).
+    // -----------------------------------------------------------------------
+    function isUser(uid) { return signedIn() && request.auth.uid == uid; }
+
+    function orderPath(id) { return /databases/$(database)/documents/datsinOrders/$(id); }
+    function chatPath(uid) { return /databases/$(database)/documents/datsinChats/$(uid); }
+
+    // the order was created by this customer in this same transaction
+    function orderPlacedNow(uid, id) {
+      return id is string
+        && getAfter(orderPath(id)).data.buyerUid == uid
+        && getAfter(orderPath(id)).data.createdAt == request.time;
+    }
+    // the customer cancelled this pending order in this same transaction
+    function orderCancelledNow(uid, id) {
+      return id is string
+        && get(orderPath(id)).data.buyerUid == uid
+        && get(orderPath(id)).data.status == 'pending'
+        && getAfter(orderPath(id)).data.status == 'cancelled';
+    }
+
+    function chatOpen(chat) {
+      return chat.openOrders > 0
+        || (chat.closedAt != null && request.time < chat.closedAt + duration.value(7, 'd'));
+    }
+
+    function validProfile(chat) {
+      return chat.buyerEmail is string && chat.buyerEmail.size() <= 200
+        && chat.buyerName is string && chat.buyerName.size() <= 80;
+    }
+
+    // a customer message in this write: counted, within the allowance, after the cooldown
+    function buyerMessage(before, after) {
+      return after.buyerMessages == before.buyerMessages + 1
+        && after.buyerMessages <= after.orderCount * 50
+        && (chatOpen(before) || after.openOrders > 0)
+        && (before.lastBuyerMessageAt == null
+            || request.time > before.lastBuyerMessageAt + duration.value(20, 's'))
+        && after.lastBuyerMessageAt == request.time
+        && after.lastMessageAt == request.time
+        && after.lastMessageFrom == 'buyer'
+        && after.lastMessageText is string
+        && after.lastMessageText.size() <= 80;
+    }
+
+    // closedAt follows openOrders: null while open, the time of the change when it hits 0
+    function validClose(before, after) {
+      return (after.openOrders > 0 && after.closedAt == null)
+        || (after.openOrders == 0 && before.openOrders > 0 && after.closedAt == request.time)
+        || (after.openOrders == 0 && before.openOrders == 0 && after.closedAt == before.closedAt);
+    }
+
+    match /datsinChats/{uid} {
+      allow read: if isAdmin() || isUser(uid);
+
+      // first order: the chat starts with it (and maybe its first message)
+      allow create: if isAdmin() || (isUser(uid)
+        && request.resource.data.keys().hasOnly(['buyerUid', 'buyerEmail', 'buyerName',
+              'orderCount', 'openOrders', 'closedAt', 'lastOrderId',
+              'buyerMessages', 'lastBuyerMessageAt', 'lastMessageAt', 'lastMessageFrom', 'lastMessageText'])
+        && request.resource.data.keys().hasAll(['buyerUid', 'buyerEmail', 'buyerName',
+              'orderCount', 'openOrders', 'closedAt', 'lastOrderId',
+              'buyerMessages', 'lastBuyerMessageAt', 'lastMessageAt', 'lastMessageFrom', 'lastMessageText'])
+        && request.resource.data.buyerUid == uid
+        && validProfile(request.resource.data)
+        && request.resource.data.orderCount == 1
+        && request.resource.data.openOrders == 1
+        && request.resource.data.closedAt == null
+        && orderPlacedNow(uid, request.resource.data.lastOrderId)
+        && ((request.resource.data.buyerMessages == 0
+              && request.resource.data.lastBuyerMessageAt == null
+              && request.resource.data.lastMessageAt == null
+              && request.resource.data.lastMessageFrom == null
+              && request.resource.data.lastMessageText == '')
+          || buyerMessage({ 'buyerMessages': 0, 'lastBuyerMessageAt': null, 'openOrders': 0, 'closedAt': null },
+                          request.resource.data)));
+
+      // the customer: a new order, a cancelled order and/or a message; nothing else
+      allow update: if isAdmin() || (isUser(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['buyerEmail', 'buyerName',
+              'orderCount', 'openOrders', 'closedAt', 'lastOrderId',
+              'buyerMessages', 'lastBuyerMessageAt', 'lastMessageAt', 'lastMessageFrom', 'lastMessageText'])
+        && validProfile(request.resource.data)
+        // orders
+        && ((request.resource.data.orderCount == resource.data.orderCount
+              && request.resource.data.openOrders == resource.data.openOrders)
+          || (request.resource.data.orderCount == resource.data.orderCount + 1
+              && request.resource.data.openOrders == resource.data.openOrders + 1
+              && orderPlacedNow(uid, request.resource.data.lastOrderId))
+          || (request.resource.data.orderCount == resource.data.orderCount
+              && request.resource.data.openOrders == resource.data.openOrders - 1
+              && orderCancelledNow(uid, request.resource.data.lastOrderId)))
+        && validClose(resource.data, request.resource.data)
+        // messages
+        && ((request.resource.data.buyerMessages == resource.data.buyerMessages
+              && !request.resource.data.diff(resource.data).affectedKeys()
+                    .hasAny(['lastBuyerMessageAt', 'lastMessageAt', 'lastMessageFrom', 'lastMessageText']))
+          || buyerMessage(resource.data, request.resource.data)));
+
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow read: if isAdmin() || isUser(uid);
+        allow create: if request.resource.data.keys().hasOnly(['from', 'text', 'orderId', 'createdAt'])
+          && request.resource.data.keys().hasAll(['from', 'text', 'orderId', 'createdAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.orderId is string
+          && request.resource.data.orderId.size() <= 40
+          && request.resource.data.createdAt == request.time
+          && ((isUser(uid)
+                && request.resource.data.from == 'buyer'
+                // tied to the counted chat update of this same write (see buyerMessage)
+                && getAfter(chatPath(uid)).data.lastBuyerMessageAt == request.time
+                && messageId == 'b' + string(getAfter(chatPath(uid)).data.buyerMessages))
+            || (isAdmin() && request.resource.data.from == 'admin'));
+        allow update, delete: if false;
+      }
+    }
+  }
+}

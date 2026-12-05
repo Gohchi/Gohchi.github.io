@@ -12,6 +12,8 @@ const CACHE_ASSETS = [
   '/gallery/images/more.png',
   '/gallery/components/AppFooter.js',
   '/gallery/components/AppHeader.js',
+  '/gallery/components/ChatButton.js',
+  '/gallery/components/ChatPanel.js',
   '/gallery/components/CheckoutForm.js',
   '/gallery/components/ExploreSection.js',
   '/gallery/components/FilterBar.js',

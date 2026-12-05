@@ -1,5 +1,5 @@
 // Only the site owner manages the orders. This only hides the UI: access is
-// protected by isAdmin() in /onepiece/firestore.rules, which checks the same
+// protected by isAdmin() in /gallery/firestore.rules, which checks the same
 // verified Google email on the server.
 
 export const OWNER_EMAIL = 'martin.akg1991@gmail.com';

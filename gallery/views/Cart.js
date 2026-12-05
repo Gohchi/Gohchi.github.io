@@ -28,8 +28,10 @@ export default {
     clear() {
       if (confirm('Remove every scene from the cart?')) this.cartStore.clear();
     },
-    placed(id) {
-      toastStore.show('Order sent!', "Thanks! I'll contact you soon. Order #" + id.slice(0, 6));
+    placed({ id, chatted }) {
+      toastStore.show('Order sent!', chatted
+        ? `Order #${id.slice(0, 6)}. Your message started a chat: find it in "My orders".`
+        : `Thanks! I'll contact you soon. Order #${id.slice(0, 6)}.`);
       this.$router.push({ name: 'orders' });
     },
   },

@@ -2,16 +2,24 @@ import OrderCard from 'components/OrderCard.js';
 
 import template from 'templates/Admin.js';
 
-import { authStore, ordersStore, ORDER_STATUSES } from 'store';
+import { authStore, ordersStore, chatStore, ORDER_STATUSES } from 'store';
 import { byId } from 'data/scenes.js';
 
 // Orders that still need stickers printed.
 const TO_PRINT = ['pending', 'accepted'];
 
-// #/admin (owner only): every order, live; status changes; what to print.
+// #/admin (owner only): every order, live; status changes; what to print; the chats.
 export default {
   components: { OrderCard },
-  data: () => ({ authStore, ordersStore, tab: 'open', statuses: ORDER_STATUSES }),
+  data: () => ({ authStore, ordersStore, chatStore, tab: 'open', view: 'orders', statuses: ORDER_STATUSES }),
+  methods: {
+    when(date) {
+      if (!date) return '';
+      return new Date().toDateString() === date.toDateString()
+        ? date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
+        : date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    },
+  },
   computed: {
     tabs() {
       const count = status => this.ordersStore.all.filter(o => o.status === status).length;
@@ -47,12 +55,16 @@ export default {
     'authStore.isOwner': {
       immediate: true,
       handler(owner) {
-        if (owner) this.ordersStore.watchAll();
+        if (owner) {
+          this.ordersStore.watchAll();
+          this.chatStore.watchList(); // one listener on the 50 latest chats: badges + list
+        }
       },
     },
   },
   unmounted() {
     this.ordersStore.stopAll();
+    this.chatStore.stopList();
   },
   template,
 };

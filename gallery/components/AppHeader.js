@@ -1,10 +1,14 @@
-import { authStore, cartStore } from 'store';
+import { authStore, cartStore, chatStore } from 'store';
 
 // Sticky header: logo, search (on every screen size), cart and account menu.
 // The search lives in the Home route's query (?q=), so a search is a shareable link.
 export default {
-  data: () => ({ authStore, cartStore, menuOpen: false, searchOpen: false }),
+  data: () => ({ authStore, cartStore, chatStore, menuOpen: false, searchOpen: false }),
   computed: {
+    // a reply the customer hasn't seen (from their chat doc, already watched)
+    unreadChat() {
+      return this.chatStore.unread(this.chatStore.mine, 'buyer');
+    },
     query() {
       return this.$route.name === 'home' ? String(this.$route.query.q || '') : '';
     },
@@ -90,13 +94,14 @@ export default {
             {{ authStore.status === 'signing-in' ? 'Signing in…' : 'Sign in' }}
           </button>
           <button v-else type="button"
-            class="rounded-full h-10 w-10 overflow-hidden border border-zinc-700 bg-zinc-800 flex items-center justify-center cursor-pointer"
+            class="relative rounded-full h-10 w-10 border border-zinc-700 bg-zinc-800 flex items-center justify-center cursor-pointer"
             :aria-expanded="menuOpen"
             @click="menuOpen = !menuOpen"
           >
-            <span class="sr-only">Account menu</span>
-            <img v-if="user.photoURL" :src="user.photoURL" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            <span class="sr-only">Account menu<template v-if="unreadChat"> (new message)</template></span>
+            <img v-if="user.photoURL" :src="user.photoURL" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-full" />
             <span v-else class="font-semibold">{{ initial }}</span>
+            <span v-if="unreadChat" class="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 border-2 border-zinc-950"></span>
           </button>
 
           <div v-if="menuOpen && user"
@@ -104,6 +109,13 @@ export default {
           >
             <p class="px-3 py-2 text-zinc-400 truncate">{{ user.email }}</p>
             <router-link :to="{ name: 'orders' }" class="block rounded-xl px-3 py-2 hover:bg-zinc-800">My orders</router-link>
+            <button v-if="chatStore.mine" type="button"
+              class="w-full text-left rounded-xl px-3 py-2 hover:bg-zinc-800 flex items-center justify-between cursor-pointer"
+              @click="menuOpen = false; chatStore.open(user.uid, 'buyer')"
+            >
+              Chat with DatSin
+              <span v-if="unreadChat" class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+            </button>
             <router-link v-if="authStore.isOwner" :to="{ name: 'admin' }" class="block rounded-xl px-3 py-2 hover:bg-zinc-800">Admin</router-link>
             <button type="button" class="w-full text-left rounded-xl px-3 py-2 hover:bg-zinc-800 text-zinc-300 cursor-pointer" @click="signOut">
               Sign out

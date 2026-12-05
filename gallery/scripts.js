@@ -11,6 +11,7 @@ import AppHeader from 'components/AppHeader.js';
 import AppFooter from 'components/AppFooter.js';
 import MobileCartBar from 'components/MobileCartBar.js';
 import Notifications from 'components/Notifications.js';
+import ChatPanel from 'components/ChatPanel.js';
 
 import { authStore, cartStore, toastStore } from 'store';
 import { parseSelection } from 'data/scenes.js';
@@ -71,6 +72,7 @@ app.component('AppHeader', AppHeader);
 app.component('AppFooter', AppFooter);
 app.component('MobileCartBar', MobileCartBar);
 app.component('Notifications', Notifications);
+app.component('ChatPanel', ChatPanel);
 
 app.use(router);
 app.mount('#app');
