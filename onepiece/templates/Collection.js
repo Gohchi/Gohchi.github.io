@@ -19,6 +19,11 @@ export default /*html*/`
         <button type="button" class="btn" @click="loadPage">Try again</button>
       </div>
 
+      <div v-else-if="blockedByOwner" class="empty">
+        <h2>This page isn’t available</h2>
+        <router-link to="/" class="btn ghost">Go home</router-link>
+      </div>
+
       <template v-else>
         <section class="hero">
           <div>
@@ -33,6 +38,7 @@ export default /*html*/`
                 :filename="'optcg-collection-' + owner.profile.username"
               />
               <VisitTheme :owner-name="ownerName" />
+              <PersonActions v-if="owner && !isMine" :uid="owner.uid" :profile="owner.profile" />
             </div>
           </div>
           <div class="summary">
@@ -42,6 +48,8 @@ export default /*html*/`
             <div class="summary-tile"><span class="summary-value">{{ totals.value }}</span><span class="summary-label">est. market value</span></div>
           </div>
         </section>
+
+        <p v-if="blockingOwner" class="banner small">You blocked {{ ownerName }}: they don’t see your pages in the app and can’t reach you.</p>
 
         <div v-if="!totals.unique" class="empty">
           <p>No cards here yet.</p>

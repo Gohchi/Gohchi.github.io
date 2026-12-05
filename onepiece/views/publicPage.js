@@ -2,7 +2,8 @@
 // Resolves the username, then shows that user's doc. When it's my own page it uses
 // my reactive store instead, so my edits show up right away.
 
-import { authStore, collectionStore, saleStore, wantedStore, displayStore } from 'store';
+import { authStore, collectionStore, saleStore, wantedStore, displayStore, socialStore } from 'store';
+import PersonActions from 'components/PersonActions.js';
 import { loadUser, loadPublicDoc } from 'data/public.js';
 import { sanitizeCollection } from 'data/collection.js';
 import { sanitizeSale } from 'data/sale.js';
@@ -16,6 +17,7 @@ const DOCS = {
 };
 
 export default docName => ({
+  components: { PersonActions },
   props: {
     username: String,
   },
@@ -42,9 +44,16 @@ export default docName => ({
     pageLink() {
       return this.owner ? publicLink(docName, this.owner.profile.username) : '';
     },
+    // blocks (in the app only: the data stays public): they blocked me → the page isn't shown
+    blockedByOwner() {
+      return !!this.owner && !this.isMine && socialStore.isBlockedBy(this.owner.uid);
+    },
+    blockingOwner() {
+      return !!this.owner && !this.isMine && socialStore.isBlocking(this.owner.uid);
+    },
     // someone else's page shows their theme (undefined = not loaded yet: the last one seen)
     themeVisit() {
-      if (this.isMine || !this.username) return null;
+      if (this.isMine || !this.username || this.blockedByOwner) return null;
       return {
         username: normalizeUsername(this.username),
         ownerTheme: this.owner ? this.owner.profile.theme : undefined,

@@ -1,4 +1,4 @@
-// Public profile: { username, displayName, theme }. The username is the public URL:
+// Public profile: { username, displayName, theme, chatFrom }. The username is the public URL:
 // #/collection/<username> and #/sale/<username>.
 
 export const USERNAME_PATTERN = /^[a-z0-9_-]{3,20}$/; // same as validName() in firestore.rules
@@ -22,6 +22,9 @@ import { THEME_KEYS } from './themes.js';
 // the site themes (Profile → Theme) are in data/themes.js
 export { THEME_KEYS };
 
+// Profile → Messages: who can start or continue a chat with me (firestore.rules checks it too)
+export const CHAT_FROM = ['everyone', 'friends'];
+
 export function sanitizeProfile(input) {
   if (!input || typeof input !== 'object') return null;
   const username = normalizeUsername(input.username);
@@ -30,6 +33,7 @@ export function sanitizeProfile(input) {
     username,
     displayName: String(input.displayName ?? '').trim().slice(0, DISPLAY_NAME_MAX),
     theme: THEME_KEYS.includes(input.theme) ? input.theme : '', // '' = never chosen
+    chatFrom: CHAT_FROM.includes(input.chatFrom) ? input.chatFrom : 'everyone', // who can message me
   };
 }
 

@@ -86,6 +86,23 @@ export default /*html*/`
         </section>
       </template>
 
+      <section v-if="authStore.uid && current" class="panel">
+        <h2>Messages</h2>
+        <fieldset class="chat-from">
+          <legend class="muted small">Who can message me</legend>
+          <label class="radio-row">
+            <input type="radio" name="chat-from" value="everyone" :checked="current.chatFrom !== 'friends'" :disabled="savingChat" @change="saveChatFrom('everyone')" />
+            <span><strong>Everyone</strong> <span class="muted small">Any signed-in collector, except people you blocked.</span></span>
+          </label>
+          <label class="radio-row">
+            <input type="radio" name="chat-from" value="friends" :checked="current.chatFrom === 'friends'" :disabled="savingChat" @change="saveChatFrom('friends')" />
+            <span><strong>Friends only</strong> <span class="muted small">Chats with others stay readable, but they can’t write anymore.</span></span>
+          </label>
+        </fieldset>
+        <p v-if="chatMessage" class="small" :class="chatOk ? 'ok' : 'error'" role="status">{{ chatMessage }}</p>
+        <p class="small"><router-link to="/friends">Friends and blocked people →</router-link></p>
+      </section>
+
       <section v-if="authStore.status !== 'checking'" class="panel">
         <h2>Theme</h2>
         <p class="muted small">

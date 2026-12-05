@@ -19,7 +19,140 @@ service cloud.firestore {
       return signedIn()
         && request.resource.data.buyerUid == request.auth.uid
         && request.resource.data.sellerUid != request.auth.uid
-        && request.resource.data.status == 'pending';
+        && request.resource.data.status == 'pending'
+        && !blockedEitherWay(request.auth.uid, request.resource.data.sellerUid);
+    }
+
+    // -----------------------------------------------------------------------
+    // Friends, blocks and chats between users (One Piece: data/firebase.js, data/social.js).
+    //   friendships/{lo_hi}  { members: [lo, hi], requestedBy, status: pending | accepted, … }
+    //   blocks/{by_uid}      { by, uid, createdAt }  "by" blocked "uid"
+    //   chats/{lo_hi}        { members, count{uid}, lastAt{uid}, readAt{uid}, last… }
+    //   chats/{lo_hi}/messages/{uid_n}  { from, text, createdAt }  never edited
+    // lo_hi: the two uids sorted, joined with "_".
+    // -----------------------------------------------------------------------
+    function pairOf(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    function isPair(id, members) {
+      return members is list && members.size() == 2
+        && members[0] < members[1]
+        && id == members[0] + '_' + members[1];
+    }
+    function otherOf(members) { return members[0] == request.auth.uid ? members[1] : members[0]; }
+    function blocked(by, uid) { return exists(/databases/$(database)/documents/blocks/$(by + '_' + uid)); }
+    function blockedEitherWay(a, b) { return blocked(a, b) || blocked(b, a); }
+    function areFriends(a, b) {
+      let path = /databases/$(database)/documents/friendships/$(pairOf(a, b));
+      return exists(path) && get(path).data.status == 'accepted';
+    }
+    // the other person's profile setting lets me write to them (Profile → Messages)
+    function mayMessage(other) {
+      let profile = /databases/$(database)/documents/profiles/$(other);
+      return !blockedEitherWay(request.auth.uid, other)
+        && (!exists(profile)
+          || get(profile).data.get('chatFrom', 'everyone') != 'friends'
+          || areFriends(request.auth.uid, other));
+    }
+
+    match /friendships/{id} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && isPair(id, request.resource.data.members)
+        && request.auth.uid in request.resource.data.members
+        && request.resource.data.keys().hasOnly(['members', 'requestedBy', 'status', 'createdAt', 'updatedAt'])
+        && request.resource.data.requestedBy == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && !blockedEitherWay(request.auth.uid, otherOf(request.resource.data.members));
+      // only the one who was asked accepts
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.members
+        && resource.data.requestedBy != request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status == 'accepted'
+        && request.resource.data.updatedAt == request.time;
+      // decline, cancel or unfriend
+      allow delete: if signedIn() && request.auth.uid in resource.data.members;
+    }
+
+    match /blocks/{id} {
+      // the blocked person reads it too, so their app hides the one who blocked them
+      allow read: if signedIn() && (resource.data.by == request.auth.uid || resource.data.uid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['by', 'uid', 'createdAt'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.uid is string
+        && request.resource.data.uid != request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.uid
+        && request.resource.data.createdAt == request.time;
+      allow delete: if signedIn() && resource.data.by == request.auth.uid;
+    }
+
+    // a message I send in this write: counted (message id {me}_{n}), after a 2 s cooldown
+    function sendsMessage(before, after) {
+      let me = request.auth.uid;
+      return after.count[me] == before.count.get(me, 0) + 1
+        && (before.lastAt.get(me, null) == null || request.time > before.lastAt[me] + duration.value(2, 's'))
+        && after.lastAt[me] == request.time
+        && after.lastMessageAt == request.time
+        && after.lastFrom == me
+        && after.lastText is string && after.lastText.size() <= 80
+        && after.readAt[me] == request.time
+        && after.count.diff(before.count).affectedKeys().hasOnly([me])
+        && after.lastAt.diff(before.lastAt).affectedKeys().hasOnly([me])
+        && after.readAt.diff(before.readAt).affectedKeys().hasOnly([me])
+        && mayMessage(otherOf(after.members));
+    }
+
+    match /chats/{id} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      // the first message opens the chat
+      allow create: if signedIn()
+        && isPair(id, request.resource.data.members)
+        && request.auth.uid in request.resource.data.members
+        && request.resource.data.keys().hasOnly(['members', 'createdAt', 'count', 'lastAt', 'readAt',
+              'lastMessageAt', 'lastFrom', 'lastText'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.count.size() == 1
+        && request.resource.data.lastAt.size() == 1
+        && request.resource.data.readAt.size() == 1
+        && sendsMessage({ 'count': {}, 'lastAt': {}, 'readAt': {} }, request.resource.data);
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.members
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'lastAt', 'readAt',
+              'lastMessageAt', 'lastFrom', 'lastText'])
+        && (
+          // a message
+          sendsMessage(resource.data, request.resource.data)
+          // read up to now: my readAt only
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])
+              && request.resource.data.readAt.diff(resource.data.readAt).affectedKeys().hasOnly([request.auth.uid])
+              && request.resource.data.readAt[request.auth.uid] == request.time)
+          // blocking: I clear the preview, in the same batch as my block
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastText'])
+              && request.resource.data.lastText == ''
+              && existsAfter(/databases/$(database)/documents/blocks/$(request.auth.uid + '_' + otherOf(resource.data.members))))
+        );
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        // not when the other member blocked me
+        allow read: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/chats/$(id)).data.members
+          && !blocked(otherOf(get(/databases/$(database)/documents/chats/$(id)).data.members), request.auth.uid);
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['from', 'text', 'createdAt'])
+          && request.resource.data.from == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.createdAt == request.time
+          // tied to the counted chat write of this same batch (sendsMessage)
+          && messageId == request.auth.uid + '_' + string(getAfter(/databases/$(database)/documents/chats/$(id)).data.count[request.auth.uid])
+          && getAfter(/databases/$(database)/documents/chats/$(id)).data.lastAt[request.auth.uid] == request.time;
+        allow update, delete: if false;
+      }
     }
     function canUpdateOrder() {
       return signedIn()

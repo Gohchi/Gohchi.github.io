@@ -151,11 +151,12 @@ export async function saveProfile(uid, { username, displayName }, oldUsername) {
     if (oldUsername) batch.delete(fs.doc(db, 'usernames', oldUsername));
     batch.set(fs.doc(db, 'usernames', username), { uid });
   }
+  // merge: keeps the fields the One Piece app adds (theme, chatFrom)
   batch.set(fs.doc(db, 'profiles', uid), {
     username,
     displayName,
     updatedAt: fs.serverTimestamp(),
-  });
+  }, { merge: true });
   await batch.commit();
 }
 

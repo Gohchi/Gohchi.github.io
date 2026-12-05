@@ -10,6 +10,7 @@ import {
   getProfile,
   saveProfile,
   saveProfileTheme,
+  saveProfileChatFrom,
   createOrders,
   watchOrders,
   setOrderStatus,
@@ -22,6 +23,9 @@ import { WANTED_DOC, emptyWanted, sanitizeWanted, makeList, newListId, toWantedI
 import { loadMarket } from 'data/market.js';
 import { buildOrder, orderNotice } from 'data/orders.js';
 import { notifyStore, setAttention } from 'data/notify.js';
+import { socialStore } from 'data/social.js';
+
+export { socialStore };
 import { sanitizeProfile } from 'data/profile.js';
 import { THEMES, THEME_KEYS, THEME_GROUPS } from 'data/themes.js';
 import { loadPublicDoc, forgetUser } from 'data/public.js';
@@ -551,10 +555,20 @@ export const profileStore = reactive({
     if (!uid) throw new Error('Not signed in');
     const old = this.profile?.username || '';
     const theme = displayStore.theme;
-    await saveProfile(uid, { username, displayName, theme }, old);
+    const chatFrom = this.profile?.chatFrom || 'everyone';
+    await saveProfile(uid, { username, displayName, theme, chatFrom }, old);
     if (old) forgetUser(old);
     forgetUser(username);
-    this.profile = { username, displayName, theme };
+    this.profile = { username, displayName, theme, chatFrom };
+  },
+
+  // Profile → Messages: 'everyone' | 'friends' (needs a profile: the rules check the username)
+  async saveChatFrom(chatFrom) {
+    const uid = authStore.uid;
+    if (!uid || !this.profile || this.profile.chatFrom === chatFrom) return;
+    await saveProfileChatFrom(uid, chatFrom);
+    this.profile = { ...this.profile, chatFrom };
+    forgetUser(this.profile.username);
   },
 
   // my theme on my public pages (needs a profile: the rules check the username)
@@ -685,10 +699,10 @@ export const marketStore = reactive({
   stale: false,
 
   offers(cardId) {
-    return this.index[cardId]?.offers || [];
+    return (this.index[cardId]?.offers || []).filter(offer => !socialStore.hides(offer.uid)); // not people blocked either way
   },
   demand(cardId) {
-    return this.index[cardId]?.wantedBy || [];
+    return (this.index[cardId]?.wantedBy || []).filter(person => !socialStore.hides(person.uid));
   },
   // others looking for it (not me)
   demandFromOthers(cardId) {
@@ -862,10 +876,15 @@ function bindUser(uid) {
   STORES.forEach(store => store.bind(uid));
   profileStore.load();
   ordersStore.watch();
+  socialStore.bind(uid);
 }
 
-// pending orders to review: on the tab title and the installed app's icon
-watch(() => ordersStore.pendingReceived, count => setAttention(count), { immediate: true });
+// pending orders, unread chats and friend requests: on the tab title and the installed app's icon
+watch(
+  () => ordersStore.pendingReceived + socialStore.unreadCount + socialStore.requestCount,
+  count => setAttention(count),
+  { immediate: true },
+);
 
 window.addEventListener('online', flushAll);
 window.addEventListener('beforeunload', event => {
