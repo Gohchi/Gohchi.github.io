@@ -24,6 +24,7 @@ export default [
     projects: [
       { id: 'ygo', url: 'ygo', icon: '🃏', title: 'Yu-Gi-Oh!', description: 'My collection of Yu-Gi-Oh! cards.' },
       { id: 'onepiece', url: 'onepiece', icon: '🏴‍☠️', title: 'One Piece TCG', description: 'My collection of One Piece TCG cards.' },
+      { id: 'mtg-avatar', url: 'mtg-avatar', icon: '🌊', title: 'MTG: Avatar', description: 'My Magic: The Gathering collection of Avatar: The Last Airbender cards.' },
       { id: 'books', url: 'collections', icon: '📚', title: 'Books', description: 'The books I collect: what I have and what I\'m looking for.' },
     ],
   },

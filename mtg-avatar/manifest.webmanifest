@@ -1,0 +1,15 @@
+{
+  "id": "/mtg-avatar/",
+  "name": "MTG: Avatar Collection",
+  "short_name": "MTG Avatar",
+  "description": "My Magic: The Gathering collection of Avatar: The Last Airbender cards.",
+  "lang": "en",
+  "start_url": "/mtg-avatar/index.html",
+  "scope": "/mtg-avatar/",
+  "display": "standalone",
+  "background_color": "#10202f",
+  "theme_color": "#10202f",
+  "icons": [
+    { "src": "images/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

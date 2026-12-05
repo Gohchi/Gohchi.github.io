@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- four elements: air (center), water, earth, fire -->
+  <circle cx="32" cy="32" r="30" fill="#10202f"/>
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#e2b54a" stroke-width="2.5"/>
+  <circle cx="32" cy="15" r="7.5" fill="#2f86d6"/>
+  <rect x="42" y="25" width="14" height="14" rx="2" fill="#3f9a55" transform="rotate(45 49 32)"/>
+  <path d="M32 41c5 4 6 10 0 16-6-6-5-12 0-16z" fill="#e0482f"/>
+  <path d="M8 32c4-6 10-6 14 0-4 6-10 6-14 0z" fill="#e9d8a6"/>
+  <path d="M32 24a8 8 0 1 1-7.7 10.2 5 5 0 1 0 4.7-6.7" fill="none" stroke="#e9d8a6" stroke-width="3" stroke-linecap="round"/>
+</svg>

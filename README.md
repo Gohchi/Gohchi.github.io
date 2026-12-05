@@ -22,6 +22,7 @@ My personal site. It's a collection of small apps and tools served by GitHub Pag
 | [japanese/](japanese/) | Notes and practice for learning Japanese (PWA, Firebase) |
 | [onepiece/](onepiece/) | One Piece TCG collection (PWA, Firebase) |
 | [ygo/](ygo/) | Yu-Gi-Oh! TCG collection (PWA) |
+| [mtg-avatar/](mtg-avatar/) | My Magic: The Gathering Avatar: The Last Airbender collection, regular and foil copies (PWA, Firebase; only the owner edits) |
 | [hangeul/](hangeul/) | Practice numbers in Hangeul (PWA) |
 | [gametracker/](gametracker/) | Game trackers: unlock guides and progress for Disgaea DS to Disgaea 6, plus a Disgaea DS Action Replay code builder (PWA) |
 | [tools/](tools/) | Mosaicos, a pattern generator that works from an image |
@@ -77,12 +78,14 @@ The TCG sections keep card data in the repo. Two manual GitHub Actions refresh i
 | --- | --- | --- |
 | [optcg-sync.yml](.github/workflows/optcg-sync.yml) | optcgapi.com | `onepiece/data/db/` |
 | [ygo-sync.yml](.github/workflows/ygo-sync.yml) | db.ygoprodeck.com | `ygo/data/db/` |
+| [mtg-avatar-sync.yml](.github/workflows/mtg-avatar-sync.yml) | api.scryfall.com | `mtg-avatar/data/db/` |
 
-Run them from the Actions tab, or from the link on each section's `#/admin` page. They commit the new data. To run one locally (Node 20+):
+Run them from the Actions tab, or from the link on each section's `#/admin` page. They commit the new data. Rerun the MTG one to refresh its prices; until it has run once, `mtg-avatar/` loads the cards live from Scryfall. To run one locally (Node 20+):
 
 ```
 node onepiece/tools/sync-cards.mjs
 node ygo/tools/sync-cards.mjs
+node mtg-avatar/tools/sync-cards.mjs
 ```
 
 ## VS Code
