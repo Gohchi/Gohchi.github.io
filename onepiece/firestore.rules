@@ -216,6 +216,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // MTG Avatar collection (/mtg-avatar/): one doc, mtg/avatar. Everyone reads, only the site owner writes.
+    match /mtg/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Admin: everyone's carts (owners keep their access above)
     match /{path=**}/private/{doc} {
       allow read: if isAdmin();

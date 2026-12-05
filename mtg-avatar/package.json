@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Lets Node (tools/sync-cards.mjs) import the app's ES modules in data/.",
+  "type": "module"
+}
