@@ -5,6 +5,7 @@ import QrShare from 'components/QrShare.js';
 import StackImage from 'components/StackImage.js';
 import VisitTheme from 'components/VisitTheme.js';
 import QtyViewSwitch from 'components/QtyViewSwitch.js';
+import GotItDialog from 'components/GotItDialog.js';
 import template from 'templates/Wanted.js';
 import publicPage from 'views/publicPage.js';
 
@@ -18,7 +19,7 @@ import { publicLink } from 'data/profile.js';
 // (from the Market). On my own page I can manage the lists.
 export default {
   mixins: [publicPage('wanted')],
-  components: { MainHeader, CardTile, CardModal, QrShare, StackImage, VisitTheme, QtyViewSwitch },
+  components: { MainHeader, CardTile, CardModal, QrShare, StackImage, VisitTheme, QtyViewSwitch, GotItDialog },
   props: {
     listId: String, // optional: show only this list
   },
@@ -32,6 +33,7 @@ export default {
       newList: '',
       editing: null, // { id, name, note }
       selected: null,
+      gotNotice: '', // after "Got it"
     };
   },
   computed: {
@@ -126,6 +128,14 @@ export default {
     },
     setQty(list, card, q) {
       this.wantedStore.setItem(list.id, card, q);
+    },
+    gotIt(list, card) {
+      if (this.isMine) this.$refs.gotIt.show(list.id, card);
+    },
+    onGot(message) {
+      this.gotNotice = message;
+      clearTimeout(this.gotTimer);
+      this.gotTimer = setTimeout(() => { this.gotNotice = ''; }, 6000);
     },
   },
   template,

@@ -10,7 +10,7 @@ import template from 'templates/Collection.js';
 import publicPage from 'views/publicPage.js';
 
 import { collectionStore, saleStore } from 'store';
-import { fromEntry, qtyIn, sortedGroups, NO_GROUP, NO_GROUP_NAME } from 'data/collection.js';
+import { fromEntry, qtyIn, sortedGroups, groupsLabel, NO_GROUP, NO_GROUP_NAME } from 'data/collection.js';
 import { emptyFilters, filterCards, sortCards, formatPrice } from 'data/cards.js';
 
 const PAGE = 60; // render in chunks: big collections stay smooth on phones
@@ -58,12 +58,7 @@ export default {
     },
     // card dialog: "In: Zoro deck ×2 · No group ×2"
     selectedGroups() {
-      const entry = this.selected && this.pageData.cards[this.selected.id];
-      if (!entry?.g) return '';
-      return [
-        ...sortedGroups(this.pageData).map(group => [group.name, qtyIn(entry, group.id)]),
-        [NO_GROUP_NAME, qtyIn(entry, NO_GROUP)],
-      ].filter(([, n]) => n > 0).map(([name, n]) => `${name} ×${n}`).join(' · ');
+      return this.selected ? groupsLabel(this.pageData.cards[this.selected.id], this.pageData) : '';
     },
     shown() {
       return this.visible.slice(0, this.limit);

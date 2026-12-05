@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onepiece-store-v1.12';
+const CACHE_NAME = 'onepiece-store-v1.13';
 const CACHE_ASSETS = [
   '/common.js',
   '/onepiece/',
@@ -15,6 +15,8 @@ const CACHE_ASSETS = [
   '/onepiece/components/CardTile.js',
   '/onepiece/components/CollectionImport.js',
   '/onepiece/components/FolderBoard.js',
+  '/onepiece/components/GotItDialog.js',
+  '/onepiece/components/GroupPicker.js',
   '/onepiece/components/MainHeader.js',
   '/onepiece/components/NotificationToasts.js',
   '/onepiece/components/OfferList.js',

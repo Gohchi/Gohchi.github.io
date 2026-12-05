@@ -23,10 +23,13 @@ export default /*html*/`
           <div>
             <p class="eyebrow">Manage</p>
             <h1>{{ current ? current.name : 'Choose a set' }}</h1>
-            <p v-if="current" class="muted">
-              {{ progress.owned }} / {{ progress.size }} cards owned ({{ progress.percent }}%)
-            </p>
-            <span v-if="current" class="bar wide"><span :style="{ width: progress.percent + '%' }"></span></span>
+            <p v-if="isAll" class="muted">Search any card of every set and starter deck.</p>
+            <template v-else-if="current">
+              <p class="muted">
+                {{ progress.owned }} / {{ progress.size }} cards owned ({{ progress.percent }}%)
+              </p>
+              <span class="bar wide"><span :style="{ width: progress.percent + '%' }"></span></span>
+            </template>
           </div>
           <div class="hero-actions">
             <select
@@ -35,6 +38,7 @@ export default /*html*/`
               @change="selectSource($event.target.value)"
               aria-label="Set or starter deck"
             >
+              <option :value="all">🔎 All sets (search)</option>
               <optgroup label="Booster sets">
                 <option v-for="item in boosters" :key="item.id" :value="item.id">
                   {{ item.id }} · {{ item.name }}{{ ownedBySource[item.id] ? ' (' + ownedBySource[item.id] + ')' : '' }}
@@ -46,6 +50,7 @@ export default /*html*/`
                 </option>
               </optgroup>
             </select>
+            <GroupPicker v-model="addTo" />
             <div class="action-row">
               <button type="button" class="btn ghost small" :disabled="loading || !visible.length" @click="addMissing">+1 to all missing shown</button>
               <button type="button" class="btn ghost small" @click="exportJson">Export JSON</button>
@@ -55,7 +60,10 @@ export default /*html*/`
 
         <p v-if="sourcesError" class="error" role="alert">{{ sourcesError }}</p>
 
-        <CardFilters :filters="filters" show-owned v-model:sort="sort" />
+        <p v-if="partial" class="banner small">{{ partial }} {{ partial === 1 ? 'set' : 'sets' }} could not be loaded: some cards may be missing.</p>
+
+        <CardFilters :filters="filters" :sets="setOptions" show-owned v-model:sort="sort" />
+        <p v-if="isAll && !filters.query && !loading" class="muted small">Type a name or number above (e.g. Zoro or OP12-020) to search every set.</p>
 
         <div v-if="loading" class="empty">
           <div class="spinner"></div>
@@ -69,10 +77,11 @@ export default /*html*/`
           <p class="result-count muted small">{{ visible.length }} of {{ cards.length }} cards</p>
           <section class="card-grid">
             <CardTile
-              v-for="card in visible" :key="card.id"
+              v-for="card in shown" :key="card.id"
               :card="card"
               :qty="collectionStore.qty(card.id)"
               :price-tag="priceTag(card)"
+              :caption="caption(card)"
               :demand="marketStore.demandFromOthers(card.id).length"
               :wanted="wantedStore.wantedQty(card.id) > 0"
               editable
@@ -80,6 +89,9 @@ export default /*html*/`
               @change="onChange"
             />
           </section>
+          <div v-if="shown.length < visible.length" class="more">
+            <button type="button" class="btn" @click="limit += 60">Show more ({{ visible.length - shown.length }} left)</button>
+          </div>
           <p v-if="!visible.length" class="empty">No cards match these filters.</p>
         </template>
       </template>
@@ -89,6 +101,7 @@ export default /*html*/`
       :card="selected"
       :qty="selected ? collectionStore.qty(selected.id) : 0"
       :editable="!!authStore.uid"
+      :in-groups="selectedGroups"
       @close="selected = null"
       @change="onChange"
     />

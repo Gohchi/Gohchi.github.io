@@ -205,8 +205,17 @@ function syncedDoc({ path, cacheKey, pendingKey, onSaved }, empty, sanitize, ext
   return reactive(base);
 }
 
+const ADD_TO_KEY = 'optcg-add-to-group';
+function readAddTo() {
+  try {
+    return localStorage.getItem(ADD_TO_KEY) || NO_GROUP;
+  } catch {
+    return NO_GROUP;
+  }
+}
+
 // my collection
-export const collectionStore = syncedDoc(COLLECTION_DOC, emptyCollection, sanitizeCollection, {
+export const collectionStore =syncedDoc(COLLECTION_DOC, emptyCollection, sanitizeCollection, {
   get cards() {
     return this.data.cards;
   },
@@ -216,14 +225,41 @@ export const collectionStore = syncedDoc(COLLECTION_DOC, emptyCollection, saniti
   qty(id) {
     return this.data.cards[id]?.q || 0;
   },
-  setQty(card, qty) {
+  // groupId (optional): added copies go to that group, removed ones leave it first.
+  // NO_GROUP / none: added copies are in "No group", removed ones leave "No group" first.
+  setQty(card, qty, groupId = NO_GROUP) {
     const q = Math.max(0, Math.min(999, Math.round(Number(qty) || 0)));
     const cards = { ...this.data.cards };
+    const before = cards[card.id];
     if (q === 0) delete cards[card.id];
-    else cards[card.id] = this.entryWith(card, q, cards[card.id]);
+    else if (groupId !== NO_GROUP && this.groups[groupId]) {
+      const g = { ...(before?.g || {}) };
+      const delta = q - (before?.q || 0);
+      if (delta > 0) g[groupId] = (g[groupId] || 0) + delta;
+      else g[groupId] = (g[groupId] || 0) - Math.min(g[groupId] || 0, -delta);
+      cards[card.id] = this.entryWith(card, q, before, g);
+    } else cards[card.id] = this.entryWith(card, q, before);
     this.data = { ...this.data, cards };
     this.rememberSet(card.setId, card.setName);
     this.changed();
+  },
+  // n more copies of the card, in that group (Wanted → "Got it")
+  addCopies(card, n, groupId = NO_GROUP) {
+    const add = Math.max(0, Math.round(Number(n) || 0));
+    if (add) this.setQty(card, this.qty(card.id) + add, groupId);
+  },
+  // "Adding to" group (Manage, Wanted → "Got it"), remembered on this device
+  addTo: readAddTo(),
+  get addToGroup() {
+    return this.groups[this.addTo] ? this.addTo : NO_GROUP;
+  },
+  setAddTo(groupId) {
+    this.addTo = groupId || NO_GROUP;
+    try {
+      localStorage.setItem(ADD_TO_KEY, this.addTo);
+    } catch {
+      // private mode: just for this visit
+    }
   },
   // a fresh entry for the card that keeps its groups (fewer copies leave "No group" first)
   entryWith(card, q, before, g = before?.g) {
