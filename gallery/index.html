@@ -38,10 +38,10 @@
   
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="apple-touch-icon" href="favicon.svg">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#09090b">
     <script defer src="../common.js"></script>
-    <!-- <link rel="manifest" href="manifest.webmanifest"> -->
-    <!-- <script defer charset="utf-8" src="register.js"></script> -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <script defer charset="utf-8" src="register.js"></script>
     <script type="importmap">
       {
         "imports": {
@@ -51,8 +51,8 @@
           "views/": "./views/",
           "templates/": "./templates/",
           "data/": "./data/",
-          "tools": "./tools.js"
-        } 
+          "store": "./store.js"
+        }
       }
     </script>
     <script type="module" src="scripts.js" defer></script>
@@ -66,8 +66,13 @@
       </div>
     </div>
 
-    <div class="main hidden">
-      <router-view />
+    <div class="main hidden min-h-screen bg-zinc-950 text-zinc-100 pb-20 md:pb-0">
+      <app-header></app-header>
+      <router-view></router-view>
+      <app-footer></app-footer>
+      <mobile-cart-bar></mobile-cart-bar>
+      <notifications></notifications>
+      <chat-panel></chat-panel>
     </div>
 	</body>
   <script>
