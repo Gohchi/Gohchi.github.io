@@ -1,4 +1,4 @@
-const CACHE_NAME = 'japanese-store-v1.31';
+const CACHE_NAME = 'japanese-store-v1.32';
 const CACHE_ASSETS = [
   '/common.js',
   '/japanese/',
