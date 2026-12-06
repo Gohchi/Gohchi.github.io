@@ -19,9 +19,9 @@ export default /*html*/`
             :excluded="excludedKana"
             @update:excluded="setExcluded"
           />
-          <router-link v-if="siblingTo" :to="siblingTo" class="icon-button" :class="siblingIcon" :title="siblingTitle"></router-link>
-          <div v-if="listen" class="icon-button words-toggle" :class="{ on: wordMode }" :title="wordMode ? 'Practicing words: back to single kana' : 'Practice words, kana by kana'" role="button" :aria-pressed="wordMode" @click="toggleUnit()">{{ wordMode ? 'Kana' : 'Words' }}</div>
-          <div v-if="listen" class="icon-button" :class="{ 'check-icon': mode === 'type', 'keyboard-icon': mode === 'choice' }" :title="mode === 'type' ? 'Options mode (meaning)' : 'Type mode (reading)'" @click="toggleMode()"></div>
+          <router-link v-if="siblingTo" :to="siblingTo" class="icon-button" :class="siblingIcon" :title="siblingTitle" :aria-label="siblingTitle"></router-link>
+          <button type="button" v-if="listen" class="icon-button words-toggle" :class="{ on: wordMode }" :title="wordMode ? 'Practicing words: back to single kana' : 'Practice words, kana by kana'" :aria-label="wordMode ? 'Practicing words: back to single kana' : 'Practice words, kana by kana'" :aria-pressed="wordMode" @click="toggleUnit()">{{ wordMode ? 'Kana' : 'Words' }}</button>
+          <button type="button" v-if="listen" class="icon-button" :class="{ 'check-icon': mode === 'type', 'keyboard-icon': mode === 'choice' }" :title="mode === 'type' ? 'Options mode (meaning)' : 'Type mode (reading)'" :aria-label="mode === 'type' ? 'Options mode (meaning)' : 'Type mode (reading)'" @click="toggleMode()"></button>
         </div>
       </div>
     </MainHeader>

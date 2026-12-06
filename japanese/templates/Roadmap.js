@@ -34,7 +34,7 @@ export default /*html*/`
               :class="{ done: isDone(step.id) }"
             >
               <label class="step-check">
-                <input type="checkbox" :checked="isDone(step.id)" @change="toggleStep(step.id)" />
+                <input type="checkbox" :checked="isDone(step.id)" :aria-label="'Mark done: ' + step.title" @change="toggleStep(step.id)" />
                 <span></span>
               </label>
               <div class="step-body">

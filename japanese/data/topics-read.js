@@ -30,6 +30,12 @@ export function markRead(id) {
   return list;
 }
 
+export function unmarkRead(id) {
+  const list = load().filter(item => item !== id);
+  save(list);
+  return list;
+}
+
 export function clearRead() {
   save([]);
   return [];

@@ -27,14 +27,11 @@ import Settings from 'views/Settings.js';
 import Donate from 'views/Donate.js';
 import Gachamon from 'views/Gachamon.js';
 import Admin from 'views/Admin.js';
+import NotFound from 'views/NotFound.js';
 import { isRouteUnlocked } from 'data/progression.js';
 import 'data/keyboard-open.js'; // <html class="keyboard-open"> while a phone keyboard is up
 
 const app = createApp({});
-
-const NotFound = {
-  template: /*html*/`<div class="box"><h2>404</h2><p>That route doesn’t exist.</p></div>`
-};
 
 // Routes
 const routes = [
