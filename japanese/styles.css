@@ -2751,7 +2751,8 @@ body {
     align-items: center;
   }
 
-  button {
+  /* round icon toggles (.icon-button) keep their own look, same as the router-link ones */
+  button:not(.icon-button) {
     padding: 4px 10px;
     font-size: 12px;
     border-radius: 6px;
