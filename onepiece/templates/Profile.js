@@ -23,20 +23,16 @@ export default /*html*/`
         <form class="panel" @submit.prevent="save" novalidate>
           <label class="field">
             <span>Username</span>
-            <div class="prefixed">
-              <span class="prefix">/sale/</span>
-              <input
-                v-model="form.username"
-                type="text"
-                maxlength="20"
-                autocomplete="off"
-                autocapitalize="none"
-                spellcheck="false"
-                placeholder="mando"
-                aria-describedby="username-help"
-                required
-              />
-            </div>
+            <input
+              v-model="form.username"
+              type="text"
+              maxlength="20"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              aria-describedby="username-help"
+              required
+            />
             <span id="username-help" class="help" :class="{ error: formatError || availability === 'taken', ok: availability === 'free' }" aria-live="polite">
               <template v-if="formatError">{{ formatError }}</template>
               <template v-else-if="availability === 'checking'">Checking…</template>
@@ -49,7 +45,7 @@ export default /*html*/`
 
           <label class="field">
             <span>Display name</span>
-            <input v-model="form.displayName" type="text" :maxlength="displayNameMax" placeholder="e.g. Mando" />
+            <input v-model="form.displayName" type="text" :maxlength="displayNameMax" />
             <span class="help">Shown on your pages and to the people you trade with.</span>
           </label>
 
