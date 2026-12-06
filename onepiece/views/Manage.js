@@ -7,6 +7,7 @@ import template from 'templates/Manage.js';
 
 import { authStore, collectionStore, saleStore, profileStore, wantedStore, marketStore } from 'store';
 import { getSources, getSourceCards } from 'data/optcg-api.js';
+import { loadAllCards } from 'data/related.js';
 import { fromApi, emptyFilters, filterCards, sortCards, formatPrice } from 'data/cards.js';
 import { NO_GROUP, qtyIn, groupsLabel } from 'data/collection.js';
 
@@ -141,23 +142,13 @@ export default {
         this.loading = false;
       }
     },
-    // every set and starter deck (cached by data/optcg-api.js), one copy of each card
+    // every set and starter deck, one copy of each card (shared with "Related cards")
     async loadAll() {
       try {
-        const sources = await getSources();
-        const results = await Promise.allSettled(sources.map(item => getSourceCards(item.id)));
+        const { cards, failed } = await loadAllCards();
         if (this.currentId !== ALL) return;
-        const byId = new Map();
-        for (const result of results) {
-          if (result.status !== 'fulfilled') continue;
-          for (const raw of result.value) {
-            const card = fromApi(raw);
-            if (!byId.has(card.id)) byId.set(card.id, card);
-          }
-        }
-        this.partial = results.filter(result => result.status !== 'fulfilled').length;
-        if (!byId.size) throw new Error('No cards');
-        this.cards = [...byId.values()];
+        this.partial = failed;
+        this.cards = cards;
       } catch {
         if (this.currentId === ALL) this.error = 'Could not load the sets. Are you offline?';
       } finally {
