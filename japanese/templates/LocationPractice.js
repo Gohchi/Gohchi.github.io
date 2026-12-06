@@ -21,15 +21,15 @@ export default /*html*/`
             :excluded="excludedWords"
             @update:excluded="setExcluded"
           />
-          <div
+          <button type="button"
             v-if="inputMode === 'choice'"
             class="icon-button words-toggle"
-            role="button"
+            :aria-pressed="script === 'kanji'"
             :title="script === 'kanji' ? 'Options in kanji (click for hiragana)' : 'Options in hiragana (click for kanji)'"
             @click.stop="toggleScript"
-          >{{ script === 'kanji' ? '漢字' : 'かな' }}</div>
-          <div class="icon-button keyboard-icon" title="Type mode" v-if="inputMode === 'choice'" @click.stop="setInputMode('type')"></div>
-          <div class="icon-button check-icon" title="Options mode" v-if="inputMode === 'type'" @click.stop="setInputMode('choice')"></div>
+          >{{ script === 'kanji' ? '漢字' : 'かな' }}</button>
+          <button type="button" class="icon-button keyboard-icon" title="Type mode" aria-label="Type mode" v-if="inputMode === 'choice'" @click.stop="setInputMode('type')"></button>
+          <button type="button" class="icon-button check-icon" title="Options mode" aria-label="Options mode" v-if="inputMode === 'type'" @click.stop="setInputMode('choice')"></button>
         </div>
       </div>
     </MainHeader>

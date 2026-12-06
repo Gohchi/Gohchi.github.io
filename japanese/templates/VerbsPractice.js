@@ -35,8 +35,8 @@ export default /*html*/`
             :excluded="excludedVerbs"
             @update:excluded="setExcluded"
           />
-          <div class="icon-button keyboard-icon" title="Type mode" v-if="inputMode === 'choice'" @click="setInputMode('type')"></div>
-          <div class="icon-button check-icon" title="Options mode" v-if="inputMode === 'type'" @click="setInputMode('choice')"></div>
+          <button type="button" class="icon-button keyboard-icon" title="Type mode" aria-label="Type mode" v-if="inputMode === 'choice'" @click="setInputMode('type')"></button>
+          <button type="button" class="icon-button check-icon" title="Options mode" aria-label="Options mode" v-if="inputMode === 'type'" @click="setInputMode('choice')"></button>
         </div>
       </div>
     </MainHeader>

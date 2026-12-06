@@ -6,7 +6,7 @@ export default /*html*/`
     >
       <div class="header-content">
         <PhraseToRuby zoom :text="'翻訳'" />
-        <div class="icon-button books-icon" title="select book" @click.prevent="backToBookList()"></div>
+        <button type="button" class="icon-button books-icon" title="select book" aria-label="select book" @click.prevent="backToBookList()"></button>
         <div class="page-info" v-if="book && hasContent">
           <span class="chapter" v-if="chapter">{{ chapter }}</span>
           <div class="page-number" v-if="showPageNumber">{{ pageNumber }}</div>

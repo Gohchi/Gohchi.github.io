@@ -27,7 +27,7 @@ export default /*html*/`
             <h3>{{ c.label }}</h3>
             <span class="xp-level">Lv {{ c.level }}<template v-if="c.maxed"> MAX</template></span>
           </div>
-          <div class="progress-bar" :title="formatXp(c.xp) + ' / ' + formatXp(c.cap) + ' XP'">
+          <div class="progress-bar" :title="formatXp(c.xp) + ' / ' + formatXp(c.cap) + ' XP'" role="progressbar" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="Math.round(c.progress * 100)" :aria-label="c.label + ' level progress'">
             <span class="progress-bar-fill" :style="{ width: (c.progress * 100) + '%' }"></span>
           </div>
           <p class="xp-caption" v-if="!c.maxed">{{ formatXp(c.xp) }} / {{ formatXp(c.next) }} XP to Lv {{ c.level + 1 }}</p>
@@ -39,7 +39,7 @@ export default /*html*/`
             <h3>Total</h3>
             <span class="xp-caption">{{ formatXp(xpTotal.xp) }} / {{ formatXp(xpTotal.cap) }} XP</span>
           </div>
-          <div class="progress-bar">
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="xpTotal.cap ? Math.round(xpTotal.xp / xpTotal.cap * 100) : 0" aria-label="Total XP">
             <span class="progress-bar-fill" :style="{ width: (xpTotal.cap ? xpTotal.xp / xpTotal.cap * 100 : 0) + '%' }"></span>
           </div>
         </article>
@@ -161,7 +161,7 @@ export default /*html*/`
             <router-link :to="item.route" class="step-link">Practice →</router-link>
           </div>
 
-          <div class="progress-bar" :title="item.practiced + ' practiced of ' + item.total">
+          <div class="progress-bar" :title="item.practiced + ' practiced of ' + item.total" role="progressbar" aria-valuemin="0" :aria-valuemax="item.total" :aria-valuenow="item.practiced" :aria-label="item.label + ': ' + item.practiced + ' practiced of ' + item.total">
             <span class="progress-bar-fill" :style="{ width: (item.total ? item.practiced / item.total * 100 : 0) + '%' }"></span>
           </div>
 
@@ -220,7 +220,7 @@ export default /*html*/`
             <h3>Roadmap</h3>
             <router-link to="/roadmap" class="step-link">Open →</router-link>
           </div>
-          <div class="progress-bar">
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" :aria-valuemax="roadmapTotal" :aria-valuenow="roadmapDone" aria-label="Roadmap steps done">
             <span class="progress-bar-fill" :style="{ width: (roadmapTotal ? roadmapDone / roadmapTotal * 100 : 0) + '%' }"></span>
           </div>
           <dl class="progress-facts">

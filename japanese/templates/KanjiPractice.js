@@ -21,8 +21,8 @@ export default /*html*/`
             :excluded="excludedWords"
             @update:excluded="setExcluded"
           />
-          <router-link v-if="inputMode === 'type'" to="/kanji-meaning" class="icon-button check-icon" title="Options mode (meaning)"></router-link>
-          <router-link v-else to="/kanji-reading" class="icon-button keyboard-icon" title="Type mode (reading)"></router-link>
+          <router-link v-if="inputMode === 'type'" to="/kanji-meaning" class="icon-button check-icon" title="Options mode (meaning)" aria-label="Options mode (meaning)"></router-link>
+          <router-link v-else to="/kanji-reading" class="icon-button keyboard-icon" title="Type mode (reading)" aria-label="Type mode (reading)"></router-link>
         </div>
       </div>
     </MainHeader>

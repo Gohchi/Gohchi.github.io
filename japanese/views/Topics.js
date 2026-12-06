@@ -5,10 +5,11 @@ import MainHeader from 'components/MainHeader.js';
 import ListOfItems from 'components/ListOfItems.js';
 import Sources from 'components/Sources.js';
 import FilterMenu, { loadSelection, saveSelection } from 'components/FilterMenu.js';
+import TopicRecommendations from 'components/TopicRecommendations.js';
 import template from 'templates/Topics.js';
 
-import { topics } from 'data/topics.js';
-import { getRead, markRead, clearRead } from 'data/topics-read.js';
+import { topics, LEVELS, levelOf } from 'data/topics.js';
+import { getRead, markRead, unmarkRead, clearRead } from 'data/topics-read.js';
 
 import {
   zoomStore,
@@ -16,8 +17,14 @@ import {
 
 import { speak } from 'tools';
 
-const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
-const LEVEL_RE = /^N[1-5]$/;
+const LEVEL_NAMES = {
+  N5: 'Beginner',
+  N4: 'Elementary',
+  N3: 'Intermediate',
+  N2: 'Upper intermediate',
+  N1: 'Advanced',
+  '': 'Resources',
+};
 const SCOPES = [
   { key: 'title', label: 'Title' },
   { key: 'content', label: 'Content' },
@@ -27,7 +34,7 @@ const SCOPE_KEYS = SCOPES.map(({ key }) => key);
 const LEVELS_KEY = 'topics-levels';
 const SCOPE_KEY = 'topics-search-scope';
 
-// The first tag of every topic (see TOPIC_META) is its category.
+// The first tag of every topic is its category.
 const CATEGORIES = [
   { key: 'all', label: 'All' },
   { key: 'grammar', label: 'Grammar' },
@@ -50,7 +57,10 @@ const TYPES = {
   resource: { icon: '🔗', label: 'Resource' },
 };
 
+const RECOMMENDED_TOPICS = 3;
+
 const normalize = text => String(text ?? '').toLowerCase();
+const categoryOf = topic => (topic.tags || [])[0] || 'other';
 
 // "Time — 時間" -> { main: 'Time', alt: '時間' }
 function splitDash(text) {
@@ -83,8 +93,7 @@ function parseExamples(example) {
 // View model of a topic for the cards / the detail header
 function describe(topic, read) {
   const tags = topic.tags || [];
-  const category = tags.find(tag => CATEGORY_KEYS.includes(tag)) || 'other';
-  const level = topic.JLPT_level || tags.find(tag => LEVEL_RE.test(tag)) || '';
+  const category = CATEGORY_KEYS.includes(categoryOf(topic)) ? categoryOf(topic) : 'other';
   const type = TYPES[topic.type] || TYPES.standard;
   const { main, alt } = splitDash(topic.title);
 
@@ -93,24 +102,27 @@ function describe(topic, read) {
     id: topic.id,
     category,
     categoryName: CATEGORY_NAMES[category],
-    level,
+    level: levelOf(topic),
     icon: type.icon,
     typeLabel: type.label,
     main,
     alt,
-    extraTags: tags.filter(tag => tag !== category && !LEVEL_RE.test(tag) && tag !== 'list').slice(0, 3),
+    extraTags: tags.slice(1).filter(tag => tag !== 'list').slice(0, 3),
     read: read.includes(topic.id),
   };
 }
 
 // Everything readable inside a topic besides its title
 function contentText(topic) {
-  const parts = [topic.subtitle];
+  const parts = [topic.subtitle, topic.summary];
 
   if (typeof topic.content === 'string') {
     parts.push(topic.content);
   } else if (Array.isArray(topic.content)) {
-    topic.content.forEach(({ heading, text, example, notes }) => parts.push(heading, text, example, notes));
+    topic.content.forEach(({ heading, text, pattern, example, notes, mistakes }) => {
+      parts.push(heading, text, pattern, example, notes);
+      (mistakes || []).forEach(({ wrong, right, why }) => parts.push(wrong, right, why));
+    });
   }
 
   if (Array.isArray(topic.items)) {
@@ -127,6 +139,7 @@ export default {
     ListOfItems,
     Sources,
     FilterMenu,
+    TopicRecommendations,
   },
   props: {
     topic: String, // route param slug; undefined = show the preview list
@@ -158,11 +171,26 @@ export default {
       if (!confirm('Clear the list of topics you have read?')) return;
       this.read = clearRead();
     },
+    toggleRead() {
+      if (!this.currentTopic) return;
+      this.read = this.currentMeta.read ? unmarkRead(this.currentTopic.id) : markRead(this.currentTopic.id);
+    },
 
     // --- filters ---
     setLevels(levels) {
       this.selectedLevels = levels;
       saveSelection(LEVELS_KEY, levels);
+    },
+    // level chips: "All" or a single level; clicking the selected level again shows all of them
+    pickLevel(level) {
+      if (level === 'all' || (this.selectedLevels.length === 1 && this.selectedLevels[0] === level)) {
+        this.setLevels([...LEVELS]);
+      } else {
+        this.setLevels([level]);
+      }
+    },
+    isLevelOn(level) {
+      return level === 'all' ? !this.levelsFiltered : this.levelsFiltered && this.selectedLevels.includes(level);
     },
     setScope(scope) {
       this.searchScope = scope;
@@ -212,7 +240,8 @@ export default {
   data() {
     return {
       topics,
-      hideDisclaimer: true,
+      levels: LEVELS,
+      levelNames: LEVEL_NAMES,
 
       read: getRead(),
       listScroll: 0,
@@ -221,7 +250,6 @@ export default {
       searchOpen: false, // mobile only: panel under the header
       category: 'all',
       categoryOptions: CATEGORIES,
-      levelOptions: LEVELS.map(level => ({ key: level, label: level })),
       scopeOptions: SCOPES,
       selectedLevels: loadSelection(LEVELS_KEY, LEVELS).filter(l => LEVELS.includes(l)),
       searchScope: loadSelection(SCOPE_KEY, SCOPE_KEYS).filter(s => SCOPE_KEYS.includes(s)),
@@ -242,7 +270,7 @@ export default {
       }));
     },
     levelsFiltered() {
-      return this.selectedLevels.length !== LEVELS.length;
+      return this.selectedLevels.length > 0 && this.selectedLevels.length !== LEVELS.length;
     },
     activeFilterCount() {
       return (this.query.trim() ? 1 : 0)
@@ -257,7 +285,7 @@ export default {
 
       return this.searchIndex
         .filter(({ topic, title, content }) => {
-          if (this.levelsFiltered && !(topic.tags || []).some(tag => this.selectedLevels.includes(tag))) {
+          if (this.levelsFiltered && !this.selectedLevels.includes(levelOf(topic))) {
             return false;
           }
           if (!terms.length) return true;
@@ -274,19 +302,49 @@ export default {
     categoryCounts() {
       const counts = { all: this.matchedTopics.length };
       CATEGORY_KEYS.forEach(key => {
-        counts[key] = this.matchedTopics.filter(topic => (topic.tags || [])[0] === key).length;
+        counts[key] = this.matchedTopics.filter(topic => categoryOf(topic) === key).length;
       });
       return counts;
     },
     filteredTopics() {
       if (this.category === 'all') return this.matchedTopics;
-      return this.matchedTopics.filter(topic => (topic.tags || [])[0] === this.category);
+      return this.matchedTopics.filter(topic => categoryOf(topic) === this.category);
     },
-    cards() {
-      return this.filteredTopics.map(topic => describe(topic, this.read));
+    // read / total per level, over every topic (not only the filtered ones)
+    levelStats() {
+      const stats = {};
+      [...LEVELS, ''].forEach(level => {
+        const all = this.topics.filter(topic => levelOf(topic) === level);
+        const read = all.filter(topic => this.read.includes(topic.id));
+        stats[level] = {
+          total: all.length,
+          read: read.length,
+          percent: all.length ? Math.round(read.length / all.length * 100) : 0,
+          nextUnread: all.find(topic => !this.read.includes(topic.id)) || null,
+        };
+      });
+      return stats;
+    },
+    // filtered cards, grouped by JLPT level (topics without a level go last)
+    groups() {
+      return [...LEVELS, '']
+        .map(level => ({
+          level,
+          name: LEVEL_NAMES[level],
+          stats: this.levelStats[level],
+          cards: this.filteredTopics
+            .filter(topic => levelOf(topic) === level)
+            .map(topic => describe(topic, this.read)),
+        }))
+        .filter(group => group.cards.length);
     },
     readCount() {
       return this.topics.filter(topic => this.read.includes(topic.id)).length;
+    },
+    // first visit: point at the first N5 topic
+    startHere() {
+      if (this.readCount || this.activeFilterCount) return null;
+      return this.topics.find(topic => levelOf(topic) === LEVELS[0]) || null;
     },
 
     // --- detail ---
@@ -315,11 +373,13 @@ export default {
       if (!query) return items;
       return items.filter(item => normalize(Object.values(item).join(' ')).includes(query));
     },
-    // previous / next follow the current filter (or every topic if this one is filtered out)
+    // previous / next stay within the topic's level (and the current filter, when it includes the topic)
     navList() {
-      return this.filteredTopics.some(item => item.id === this.topic)
+      const level = levelOf(this.currentTopic);
+      const base = this.filteredTopics.some(item => item.id === this.topic)
         ? this.filteredTopics
         : this.topics;
+      return base.filter(item => levelOf(item) === level);
     },
     topicIndex() {
       return this.navList.findIndex(item => item.id === this.topic);
@@ -332,23 +392,34 @@ export default {
         ? this.navList[this.topicIndex + 1]
         : null;
     },
-    relatedTopics() {
-      if (!this.currentTopic) return [];
-      const currentTags = this.currentTopic.tags || [];
-      if (!currentTags.length) return [];
 
-      return this.topics
-        .filter(item => item.id !== this.currentTopic.id)
-        .map(item => ({
-          ...item,
-          sharedTagCount: (item.tags || []).filter(tag => currentTags.includes(tag)).length,
-        }))
-        .filter(item => item.sharedTagCount > 0)
-        .sort((a, b) => b.sharedTagCount - a.sharedTagCount)
-        .slice(0, 4);
+    // --- recommendations ---
+    currentLevel() {
+      return levelOf(this.currentTopic) || LEVELS[0];
     },
-    relatedCards() {
-      return this.relatedTopics.map(topic => describe(topic, this.read));
+    nextLevel() {
+      return LEVELS[LEVELS.indexOf(this.currentLevel) + 1] || '';
+    },
+    levelDone() {
+      const stats = this.levelStats[this.currentLevel];
+      return Boolean(stats && stats.total && stats.read === stats.total);
+    },
+    // unread topics: same level first (most shared tags first), then the next level
+    recommendedTopics() {
+      if (!this.currentTopic) return [];
+      const currentTags = (this.currentTopic.tags || []).slice(1);
+      const rank = topic => (topic.tags || []).filter(tag => currentTags.includes(tag)).length;
+      const unread = level => this.topics
+        .filter(topic => topic.id !== this.currentTopic.id
+          && levelOf(topic) === level
+          && !this.read.includes(topic.id))
+        .map((topic, order) => ({ topic, order, score: rank(topic) }))
+        .sort((a, b) => b.score - a.score || a.order - b.order)
+        .map(({ topic }) => topic);
+
+      return [...unread(this.currentLevel), ...(this.nextLevel ? unread(this.nextLevel) : [])]
+        .slice(0, RECOMMENDED_TOPICS)
+        .map(topic => describe(topic, this.read));
     },
   },
   watch: {

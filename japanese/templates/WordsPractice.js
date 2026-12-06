@@ -14,8 +14,8 @@ export default /*html*/`
             :modelValue="selectedLevels"
             @update:modelValue="setLevels"
           />
-          <div class="icon-button check-icon" title="Options mode (meaning)" v-if="inputMode === 'type'" @click.stop="setInputMode('choice')"></div>
-          <div class="icon-button keyboard-icon" title="Type mode (reading)" v-if="inputMode === 'choice'" @click.stop="setInputMode('type')"></div>
+          <button type="button" class="icon-button check-icon" title="Options mode (meaning)" aria-label="Options mode (meaning)" v-if="inputMode === 'type'" @click.stop="setInputMode('choice')"></button>
+          <button type="button" class="icon-button keyboard-icon" title="Type mode (reading)" aria-label="Type mode (reading)" v-if="inputMode === 'choice'" @click.stop="setInputMode('type')"></button>
         </div>
       </div>
     </MainHeader>

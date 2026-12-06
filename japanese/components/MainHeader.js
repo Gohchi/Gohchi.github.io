@@ -56,6 +56,7 @@ export default {
       "voices": [],
       "wordBuilder": '', // word being assembled by clicking kana in the dialog
       zoomStore,
+      voiceStore,
       profileStore,
       notificationStore,
       showNotifications: false,
@@ -228,8 +229,14 @@ export default {
         </div>
       </div>
       
-      <div class="icon-menu" @click="showMenu=!showMenu">
-      </div>
+      <button
+        type="button"
+        class="icon-menu"
+        :aria-label="showMenu ? 'Close menu' : 'Open menu'"
+        :aria-expanded="showMenu"
+        title="Menu"
+        @click="showMenu=!showMenu"
+      ></button>
     </header>
 
     <LevelNotifier />
@@ -332,12 +339,14 @@ export default {
     <dialog id="dialog-voices">
       <button class="close-btn" @click="closeDialog('dialog-voices')" aria-label="Close">&times;</button>
       <h2>Select Voice</h2>
-      <h4>Example: {{ selectedArticle }}</h4>
+      <p>Pick a voice to hear "これはテストです" (This is a test).</p>
       <div class="content">
         <ul class="voice-list">
           <li v-for="(voice, idx) in voices" :key="voice.voiceURI">
             <button
-              :class="{ selected: selectedVoice && selectedVoice.voiceURI === voice.voiceURI }"
+              type="button"
+              :class="{ selected: voiceStore.selectedVoice && voiceStore.selectedVoice.voiceURI === voice.voiceURI }"
+              :aria-pressed="Boolean(voiceStore.selectedVoice && voiceStore.selectedVoice.voiceURI === voice.voiceURI)"
               @click="selectVoice(voice)"
             >
               {{ voice.name }} <span v-if="voice.lang">({{ voice.lang }})</span>
