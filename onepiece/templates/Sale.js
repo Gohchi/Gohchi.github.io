@@ -14,6 +14,12 @@ export default /*html*/`
         <router-link to="/" class="btn ghost">Search again</router-link>
       </div>
 
+      <div v-else-if="pageStatus === 'private'" class="empty">
+        <h2>🔒 {{ ownerName }}’s cards for sale & trade are private</h2>
+        <p>Only {{ ownerName }} can see it.</p>
+        <router-link :to="profilePath" class="btn ghost">See their profile</router-link>
+      </div>
+
       <div v-else-if="pageStatus === 'error'" class="empty" role="alert">
         <p>{{ pageError }}</p>
         <button type="button" class="btn" @click="loadPage">Try again</button>
@@ -27,7 +33,7 @@ export default /*html*/`
       <template v-else>
         <section class="hero">
           <div>
-            <p class="eyebrow">For sale & trade · @{{ owner.profile.username }}</p>
+            <p class="eyebrow">For sale & trade · <router-link :to="profilePath" class="eyebrow-link" title="Their profile">@{{ owner.profile.username }}</router-link></p>
             <form v-if="editing" class="list-edit" @submit.prevent="saveEdit">
               <input v-model="editing.name" type="text" :maxlength="nameMax" aria-label="Group name" required />
               <input v-model="editing.note" type="text" :maxlength="noteMax" placeholder="Note (optional)" aria-label="Group note" />

@@ -97,11 +97,12 @@ export async function readDocMeta(path) {
   return { exists: true, value: parse(data.json), kind: data.kind ?? null };
 }
 
-export async function writeDoc(path, value) {
+// kind: what the doc is (the Market queries it); 'private' hides it from everyone but me (rules)
+export async function writeDoc(path, value, kind = path[path.length - 1]) {
   const { fs, db } = await loadFirebase();
   await fs.setDoc(fs.doc(db, ...path), {
     json: JSON.stringify(value),
-    kind: path[path.length - 1],
+    kind,
     updatedAt: fs.serverTimestamp(),
   });
 }
@@ -139,7 +140,7 @@ export async function getProfile(uid) {
 
 // One batch: release the old username, claim the new one, save the profile.
 // The rules check that profiles/{uid}.username points back to this uid.
-export async function saveProfile(uid, { username, displayName, theme = '', chatFrom = 'everyone' }, oldUsername) {
+export async function saveProfile(uid, { username, displayName, theme = '', chatFrom = 'everyone', visibility }, oldUsername) {
   const { fs, db } = await loadFirebase();
   const batch = fs.writeBatch(db);
   if (oldUsername !== username) {
@@ -151,6 +152,7 @@ export async function saveProfile(uid, { username, displayName, theme = '', chat
     displayName,
     theme,
     chatFrom,
+    ...(visibility ? { visibility } : {}),
     updatedAt: fs.serverTimestamp(),
   });
   await batch.commit();
@@ -166,6 +168,12 @@ export async function saveProfileTheme(uid, theme) {
 export async function saveProfileChatFrom(uid, chatFrom) {
   const { fs, db } = await loadFirebase();
   await fs.updateDoc(fs.doc(db, 'profiles', uid), { chatFrom, updatedAt: fs.serverTimestamp() });
+}
+
+// #/profile/:username: which sections are private ({ collection, sale, wanted, friends })
+export async function saveProfileVisibility(uid, visibility) {
+  const { fs, db } = await loadFirebase();
+  await fs.updateDoc(fs.doc(db, 'profiles', uid), { visibility, updatedAt: fs.serverTimestamp() });
 }
 
 // ---------------------------------------------------------------------------

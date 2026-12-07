@@ -1,16 +1,15 @@
 import MainHeader from 'components/MainHeader.js';
-import QrShare from 'components/QrShare.js';
 import ThemePicker from 'components/ThemePicker.js';
 import template from 'templates/Profile.js';
 
 import { authStore, profileStore } from 'store';
-import { normalizeUsername, usernameError, DISPLAY_NAME_MAX, publicLink } from 'data/profile.js';
+import { normalizeUsername, usernameError, DISPLAY_NAME_MAX } from 'data/profile.js';
 
 const CHECK_DELAY = 400;
 
 // Username (public URL) + display name, and the theme.
 export default {
-  components: { MainHeader, QrShare, ThemePicker },
+  components: { MainHeader, ThemePicker },
   data() {
     return {
       authStore,
@@ -109,9 +108,6 @@ export default {
       } finally {
         this.savingChat = false;
       }
-    },
-    link(kind) {
-      return publicLink(kind, this.current.username);
     },
   },
   template,
