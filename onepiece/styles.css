@@ -2195,8 +2195,8 @@ code {
 [data-family="manga"] .got-it-image { border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 
 /* ---------- sale page: select to edit many listings ---------- */
-.result-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.result-row .result-count { margin: 0; }
+.result-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+.result-row .result-count { margin: 0 auto 0 0; }
 .bulk-bar {
   position: sticky;
   top: 8px;
