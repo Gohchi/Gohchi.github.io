@@ -16,7 +16,7 @@ const PersonLink = {
   },
   template: /*html*/`
     <span class="person-link">
-      <router-link v-if="profile" :to="'/sale/' + profile.username">{{ socialStore.nameOf(uid) }}</router-link>
+      <router-link v-if="profile" :to="'/profile/' + profile.username">{{ socialStore.nameOf(uid) }}</router-link>
       <span v-else>{{ socialStore.nameOf(uid) }}</span>
       <span v-if="profile && profile.displayName" class="muted small">@{{ profile.username }}</span>
     </span>

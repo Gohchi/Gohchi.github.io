@@ -1,5 +1,6 @@
 import MainHeader from 'components/MainHeader.js';
 import OrderCard from 'components/OrderCard.js';
+import ShopTabs from 'components/ShopTabs.js';
 import template from 'templates/Orders.js';
 
 import { authStore, ordersStore } from 'store';
@@ -7,7 +8,7 @@ import { notifyStore } from 'data/notify.js';
 
 // Received (I'm the seller) and My purchases (I'm the buyer). The lists update live (store.js).
 export default {
-  components: { MainHeader, OrderCard },
+  components: { MainHeader, OrderCard, ShopTabs },
   data() {
     return {
       authStore,

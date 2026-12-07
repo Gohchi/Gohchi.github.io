@@ -18,6 +18,7 @@ export default /*html*/`
           <p class="eyebrow">Profile</p>
           <h1>{{ current ? (current.displayName || '@' + current.username) : 'Set up your profile' }}</h1>
           <p class="muted small">Signed in as {{ authStore.user.email }}</p>
+          <router-link v-if="current" :to="'/profile/' + current.username" class="btn ghost small">👤 See my public profile</router-link>
         </section>
 
         <form class="panel" @submit.prevent="save" novalidate>
@@ -59,27 +60,6 @@ export default /*html*/`
           </div>
           <p v-if="error" class="error small" role="alert">{{ error }}</p>
         </form>
-
-        <section v-if="current" class="panel">
-          <h2>Your public pages</h2>
-          <ul class="link-list">
-            <li>
-              <router-link :to="'/sale/' + current.username">Cards for sale</router-link>
-              <code>{{ link('sale') }}</code>
-              <QrShare :url="link('sale')" title="My cards for sale" :filename="'optcg-sale-' + current.username" />
-            </li>
-            <li>
-              <router-link :to="'/collection/' + current.username">Collection</router-link>
-              <code>{{ link('collection') }}</code>
-              <QrShare :url="link('collection')" title="My collection" :filename="'optcg-collection-' + current.username" />
-            </li>
-            <li>
-              <router-link :to="'/wanted/' + current.username">Wanted</router-link>
-              <code>{{ link('wanted') }}</code>
-              <QrShare :url="link('wanted')" title="Cards I’m looking for" :filename="'optcg-wanted-' + current.username" />
-            </li>
-          </ul>
-        </section>
       </template>
 
       <section v-if="authStore.uid && current" class="panel">

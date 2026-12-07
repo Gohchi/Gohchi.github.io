@@ -28,6 +28,20 @@ export default {
     username() {
       return this.profileStore.profile?.username || '';
     },
+    // the 🛒 icon: on for both tabs of the cart & orders screen
+    shopOn() {
+      return ['/cart', '/orders'].includes(this.$route.path);
+    },
+    shopLabel() {
+      const parts = ['Cart & orders'];
+      if (this.cartStore.count) parts.push(`${this.cartStore.count} in the cart`);
+      if (this.ordersStore.pendingReceived) parts.push(`${this.ordersStore.pendingReceived} new ${this.ordersStore.pendingReceived === 1 ? 'order' : 'orders'}`);
+      return parts.join(' · ');
+    },
+    chatLabel() {
+      const unread = this.socialStore.unreadCount;
+      return unread ? `Chats · ${unread} unread` : 'Chats';
+    },
     // dot on the menu button when something needs attention
     menuAlert() {
       return this.ordersStore.pendingReceived + this.socialStore.unreadCount + this.socialStore.requestCount > 0;
@@ -103,15 +117,6 @@ export default {
               <router-link :to="'/wanted/' + username" class="nav-link" active-class="on">Wanted</router-link>
             </template>
             <router-link to="/manage" class="nav-link" active-class="on">Manage</router-link>
-            <router-link to="/cart" class="nav-link" active-class="on">
-              Cart<span v-if="cartStore.count" class="nav-badge">{{ cartStore.count }}</span>
-            </router-link>
-            <router-link to="/orders" class="nav-link" active-class="on">
-              Orders<span v-if="ordersStore.pendingReceived" class="nav-badge alert" :title="ordersStore.pendingReceived + ' new'">{{ ordersStore.pendingReceived }}</span>
-            </router-link>
-            <router-link to="/chats" class="nav-link" active-class="on">
-              Chats<span v-if="socialStore.unreadCount" class="nav-badge alert" :title="socialStore.unreadCount + ' unread'">{{ socialStore.unreadCount }}</span>
-            </router-link>
             <router-link to="/friends" class="nav-link" active-class="on">
               Friends<span v-if="socialStore.requestCount" class="nav-badge alert" :title="socialStore.requestCount + ' requests'">{{ socialStore.requestCount }}</span>
             </router-link>
@@ -123,11 +128,23 @@ export default {
           <span v-if="saveLabel" class="save-status" :class="saveStatus" role="status">{{ saveLabel }}</span>
           <span v-if="authStore.status === 'checking'" class="muted small">…</span>
           <template v-else-if="authStore.user">
-            <router-link to="/profile" class="profile-link" active-class="on" :title="username ? '@' + username : 'Set up your profile'">
-              <img v-if="authStore.user.photoURL" :src="authStore.user.photoURL" class="avatar" alt="" referrerpolicy="no-referrer" />
-              <span v-else class="avatar avatar-empty" aria-hidden="true">👤</span>
-              <span class="profile-name">{{ username ? '@' + username : 'Profile' }}</span>
-            </router-link>
+            <div class="header-me">
+              <!-- cart & orders (one screen) and chats, left of my picture -->
+              <router-link to="/cart" class="header-icon" :class="{ on: shopOn }" :aria-label="shopLabel" :title="shopLabel">
+                <span aria-hidden="true">🛒</span>
+                <span v-if="ordersStore.pendingReceived" class="icon-badge alert">{{ ordersStore.pendingReceived }}</span>
+                <span v-else-if="cartStore.count" class="icon-badge">{{ cartStore.count }}</span>
+              </router-link>
+              <router-link to="/chats" class="header-icon" active-class="on" :aria-label="chatLabel" :title="chatLabel">
+                <span aria-hidden="true">💬</span>
+                <span v-if="socialStore.unreadCount" class="icon-badge alert">{{ socialStore.unreadCount }}</span>
+              </router-link>
+              <router-link to="/profile" class="profile-link" exact-active-class="on" :title="username ? 'My profile settings (@' + username + ')' : 'Set up your profile'">
+                <img v-if="authStore.user.photoURL" :src="authStore.user.photoURL" class="avatar" alt="" referrerpolicy="no-referrer" />
+                <span v-else class="avatar avatar-empty" aria-hidden="true">👤</span>
+                <span class="profile-name">{{ username ? '@' + username : 'Profile' }}</span>
+              </router-link>
+            </div>
             <button type="button" class="btn ghost small sign-out" :disabled="authStore.status !== ''" @click="signOut">Sign out</button>
           </template>
           <button v-else type="button" class="btn ghost small" :disabled="authStore.status !== ''" @click="authStore.signIn()">

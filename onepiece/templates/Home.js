@@ -23,17 +23,16 @@ export default /*html*/`
         <span class="small">See who sells {{ matches === 1 ? 'it' : 'them' }} →</span>
       </router-link>
 
-      <form class="panel" @submit.prevent="go('sale')">
+      <form class="panel" @submit.prevent="go('profile')">
         <h2>Find a collector</h2>
+        <p class="muted small">Their profile shows their collection, cards for sale & trade, wanted lists and friends.</p>
         <label class="field">
           <span>Username</span>
           <input v-model="search" type="search" placeholder="e.g. mando" autocomplete="off" autocapitalize="none" spellcheck="false" />
         </label>
         <p v-if="searchError" class="error small" role="alert">{{ searchError }}</p>
         <div class="action-row start">
-          <button type="submit" class="btn">Cards for sale</button>
-          <button type="button" class="btn ghost" @click="go('collection')">Collection</button>
-          <button type="button" class="btn ghost" @click="go('wanted')">Wanted</button>
+          <button type="submit" class="btn">Open profile</button>
         </div>
       </form>
 
@@ -55,6 +54,14 @@ export default /*html*/`
         <section v-else-if="username" class="panel">
           <h2>Your public pages</h2>
           <ul class="link-list">
+            <li>
+              <router-link :to="'/profile/' + username">Public profile</router-link>
+              <code>{{ link('profile') }}</code>
+              <span class="link-actions">
+                <button type="button" class="btn ghost small" @click="copy('profile')">{{ copied === 'profile' ? 'Copied!' : 'Copy link' }}</button>
+                <QrShare :url="link('profile')" title="My profile" :filename="'optcg-profile-' + username" />
+              </span>
+            </li>
             <li>
               <router-link :to="'/sale/' + username">Cards for sale</router-link>
               <code>{{ link('sale') }}</code>

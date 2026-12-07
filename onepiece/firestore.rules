@@ -4,6 +4,8 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isUser(uid) { return signedIn() && request.auth.uid == uid; }
     function validName(name) { return name is string && name.matches('^[a-z0-9_-]{3,20}$'); }
+    // a private section of someone's profile ("resource == null": a doc that doesn't exist yet)
+    function notPrivate() { return resource == null || resource.data.get('kind', '') != 'private'; }
     // the site owner (data/admin.js): reads everything on the admin page #/admin
     function isAdmin() {
       return signedIn()
@@ -180,10 +182,11 @@ service cloud.firestore {
         && validName(request.resource.data.username)
         && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == uid;
 
-      // collection, sale, wanted: everyone reads, only the owner writes
+      // collection, sale, wanted, friends: everyone reads them, unless the owner made the section
+      // private (#/profile/:username → kind 'private'); only the owner writes
       // (optcg: One Piece, ygo: Yu-Gi-Oh! /ygo/)
       match /optcg/{doc} {
-        allow read: if true;
+        allow read: if isUser(uid) || isAdmin() || notPrivate();
         allow write: if isUser(uid);
       }
       match /ygo/{doc} {
@@ -229,7 +232,7 @@ service cloud.firestore {
 
     // Market: read everyone's sale / wanted docs in one collection-group query
     match /{path=**}/optcg/{doc} {
-      allow read: if true;
+      allow read: if isAdmin() || notPrivate(); // the Market asks for kind 'sale' / 'wanted' only
     }
     match /{path=**}/ygo/{doc} {
       allow read: if true;

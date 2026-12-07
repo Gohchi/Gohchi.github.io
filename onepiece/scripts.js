@@ -6,6 +6,7 @@ import Collection from 'views/Collection.js';
 import Sale from 'views/Sale.js';
 import Manage from 'views/Manage.js';
 import Profile from 'views/Profile.js';
+import Person from 'views/Person.js';
 import Cart from 'views/Cart.js';
 import Orders from 'views/Orders.js';
 import Market from 'views/Market.js';
@@ -54,6 +55,7 @@ const routes = [
   { path: '/wanted', component: MyPage('wanted') },
   { path: '/market', component: Market, name: 'market' },
   { path: '/manage/:source?', component: Manage, name: 'manage', props: true },
+  { path: '/profile/:username', component: Person, name: 'person', props: true },
   { path: '/profile', component: Profile, name: 'profile' },
   { path: '/cart', component: Cart, name: 'cart' },
   { path: '/orders', component: Orders, name: 'orders' },

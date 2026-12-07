@@ -14,6 +14,12 @@ export default /*html*/`
         <router-link to="/" class="btn ghost">Search again</router-link>
       </div>
 
+      <div v-else-if="pageStatus === 'private'" class="empty">
+        <h2>🔒 {{ ownerName }}’s collection is private</h2>
+        <p>Only {{ ownerName }} can see it.</p>
+        <router-link :to="profilePath" class="btn ghost">See their profile</router-link>
+      </div>
+
       <div v-else-if="pageStatus === 'error'" class="empty" role="alert">
         <p>{{ pageError }}</p>
         <button type="button" class="btn" @click="loadPage">Try again</button>
@@ -27,7 +33,7 @@ export default /*html*/`
       <template v-else>
         <section class="hero">
           <div>
-            <p class="eyebrow">Collection · @{{ owner.profile.username }}</p>
+            <p class="eyebrow">Collection · <router-link :to="profilePath" class="eyebrow-link" title="Their profile">@{{ owner.profile.username }}</router-link></p>
             <h1>{{ isMine ? 'My collection' : ownerName + '’s collection' }}</h1>
             <p v-if="isMine && collectionStore.fromCache" class="muted small">Offline: showing the last saved copy.</p>
             <div class="action-row start">

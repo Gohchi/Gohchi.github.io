@@ -1,5 +1,6 @@
 import MainHeader from 'components/MainHeader.js';
 import TradePicker from 'components/TradePicker.js';
+import ShopTabs from 'components/ShopTabs.js';
 import template from 'templates/Cart.js';
 
 import { authStore, profileStore, cartStore } from 'store';
@@ -9,7 +10,7 @@ import { formatPrice, imageUrl } from 'data/cards.js';
 // My cart, grouped by seller: one offer per seller. A plain purchase, or a trade where I
 // add cards from my collection (and optionally cash). Confirming creates one order per seller.
 export default {
-  components: { MainHeader, TradePicker },
+  components: { MainHeader, TradePicker, ShopTabs },
   data() {
     return {
       authStore,

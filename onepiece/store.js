@@ -11,6 +11,7 @@ import {
   saveProfile,
   saveProfileTheme,
   saveProfileChatFrom,
+  saveProfileVisibility,
   createOrders,
   watchOrders,
   setOrderStatus,
@@ -29,7 +30,7 @@ import { notifyStore, setAttention } from 'data/notify.js';
 import { socialStore } from 'data/social.js';
 
 export { socialStore };
-import { sanitizeProfile } from 'data/profile.js';
+import { sanitizeProfile, isPrivate, defaultVisibility } from 'data/profile.js';
 import { THEMES, THEME_KEYS, THEME_GROUPS } from 'data/themes.js';
 import { loadPublicDoc, forgetUser } from 'data/public.js';
 import { migrateLegacy } from 'data/migrate.js';
@@ -118,13 +119,24 @@ const PUSH_DELAY = 1500;
 
 // Shared load / save logic. `extra` adds the doc's own getters and methods.
 // `onSaved` runs after every successful push.
-function syncedDoc({ path, cacheKey, pendingKey, onSaved }, empty, sanitize, extra) {
+// `privacy`: the profile section it belongs to (#/profile/:username can make it private).
+function syncedDoc({ path, cacheKey, pendingKey, onSaved, privacy }, empty, sanitize, extra) {
   let uid = null;
   let pushTimer = null;
   const cache = () => `${cacheKey}:${uid}`;
   const pending = () => `${pendingKey}:${uid}`;
+  let remoteKind = null; // the saved doc's kind (null: not saved yet)
+  // 'private' when the owner made this section private; while the profile is loading, whatever
+  // the saved doc says (so a private doc never turns public by accident)
+  const kindFor = forUid => {
+    const name = path(forUid).at(-1);
+    if (!privacy) return name;
+    const priv = profileStore.status === 'ready' ? isPrivate(profileStore.profile, privacy) : remoteKind === 'private';
+    return priv ? 'private' : name;
+  };
 
   const base = {
+    privacy: privacy || null,
     data: empty(),
     status: 'idle', // 'idle' | 'loading' | 'ready' | 'error'
     error: '',
@@ -136,6 +148,7 @@ function syncedDoc({ path, cacheKey, pendingKey, onSaved }, empty, sanitize, ext
       if (nextUid === uid) return;
       clearTimeout(pushTimer);
       uid = nextUid;
+      remoteKind = null;
       this.data = (uid && loadLocal(cache(), sanitize)) || empty();
       this.saveStatus = uid && hasPending(pending()) ? 'pending' : '';
       this.status = 'idle';
@@ -151,15 +164,14 @@ function syncedDoc({ path, cacheKey, pendingKey, onSaved }, empty, sanitize, ext
       try {
         const remote = await readDocMeta(path(loadingUid));
         if (loadingUid !== uid) return; // signed out / switched meanwhile
+        remoteKind = remote.exists ? remote.kind || '' : null; // '': saved before the Market (no kind)
         if (hasPending(pending())) {
           this.flush(); // local edits made offline win
         } else {
           this.data = sanitize(remote.value);
           saveLocal(cache(), this.data);
-          // docs saved before the Market existed: add `kind` once so the Market finds them
-          if (remote.exists && !remote.kind) {
-            writeDoc(path(loadingUid), remote.value).catch(error => console.warn('[sync] kind backfill failed', error));
-          }
+          // docs saved before the Market existed (no `kind`), or a section made public / private
+          this.ensureKind();
         }
         this.fromCache = false;
         this.status = 'ready';
@@ -188,15 +200,26 @@ function syncedDoc({ path, cacheKey, pendingKey, onSaved }, empty, sanitize, ext
       const pushingUid = uid;
       this.saveStatus = 'saving';
       try {
-        await writeDoc(path(pushingUid), this.data);
+        const kind = kindFor(pushingUid);
+        await writeDoc(path(pushingUid), this.data, kind);
         if (pushingUid !== uid) return;
         setPending(pending(), false);
+        remoteKind = kind;
         this.saveStatus = 'saved';
         onSaved?.();
       } catch (error) {
         console.warn('[sync] push failed, will retry', error);
         this.saveStatus = error?.code === 'permission-denied' ? 'denied' : 'error';
       }
+    },
+
+    // the saved doc has the wrong kind (old doc, or the section was made public / private):
+    // save it again as it is
+    ensureKind() {
+      if (!uid || remoteKind === null || remoteKind === kindFor(uid)) return;
+      setPending(pending(), true);
+      this.saveStatus = 'pending';
+      this.flush();
     },
   };
 
@@ -215,7 +238,7 @@ function readAddTo() {
 }
 
 // my collection
-export const collectionStore =syncedDoc(COLLECTION_DOC, emptyCollection, sanitizeCollection, {
+export const collectionStore = syncedDoc({ ...COLLECTION_DOC, privacy: 'collection' }, emptyCollection, sanitizeCollection, {
   get cards() {
     return this.data.cards;
   },
@@ -348,7 +371,7 @@ export const collectionStore =syncedDoc(COLLECTION_DOC, emptyCollection, sanitiz
 });
 
 // my cards for sale
-export const saleStore = syncedDoc({ ...SALE_DOC, onSaved: () => marketStore.markStale() }, emptySale, sanitizeSale, {
+export const saleStore = syncedDoc({ ...SALE_DOC, privacy: 'sale', onSaved: () => marketStore.markStale() }, emptySale, sanitizeSale, {
   get items() {
     return this.data.items;
   },
@@ -593,7 +616,7 @@ export const cartStore = syncedDoc(CART_DOC, emptyCart, sanitizeCart, {
 });
 
 // my "looking for" lists
-export const wantedStore = syncedDoc({ ...WANTED_DOC, onSaved: () => marketStore.markStale() }, emptyWanted, sanitizeWanted, {
+export const wantedStore = syncedDoc({ ...WANTED_DOC, privacy: 'wanted', onSaved: () => marketStore.markStale() }, emptyWanted, sanitizeWanted, {
   get lists() {
     return this.data.lists;
   },
@@ -643,7 +666,49 @@ export const wantedStore = syncedDoc({ ...WANTED_DOC, onSaved: () => marketStore
 });
 
 const STORES = [collectionStore, saleStore, cartStore, wantedStore];
+const PRIVACY_STORES = [collectionStore, saleStore, wantedStore];
 const flushAll = () => Promise.all(STORES.map(store => store.flush()));
+
+// ---------------------------------------------------------------------------
+// My friends on my public profile (#/profile/:username). Friendships are only readable by their
+// two members, so my app publishes the list: profiles/{uid}/optcg/friends { list: [{ uid,
+// username, displayName }] }, kind 'private' when I hide it. Updated while the app is open.
+// ---------------------------------------------------------------------------
+
+const FRIENDS_PUBLISHED_KEY = 'optcg-friends-published';
+let friendsTimer = null;
+
+function publishFriends(now = false) {
+  clearTimeout(friendsTimer);
+  friendsTimer = setTimeout(writeFriends, now ? 0 : 2000);
+}
+
+async function writeFriends() {
+  const uid = authStore.uid;
+  if (!uid || socialStore.uid !== uid || socialStore.status !== 'ready') return;
+  if (profileStore.status !== 'ready' || !profileStore.profile) return;
+  const ids = socialStore.friends;
+  const people = ids.map(id => socialStore.person(id));
+  if (people.some(person => person === undefined)) return; // still loading: the watch below runs again
+  const list = ids
+    .map((id, i) => people[i] && { uid: id, username: people[i].username, displayName: people[i].displayName })
+    .filter(Boolean)
+    .sort((a, b) => a.username.localeCompare(b.username));
+  const kind = isPrivate(profileStore.profile, 'friends') ? 'private' : 'friends';
+  const stamp = JSON.stringify({ kind, list });
+  const key = `${FRIENDS_PUBLISHED_KEY}:${uid}`;
+  try {
+    if (localStorage.getItem(key) === stamp) return;
+  } catch {
+    // no storage: just write
+  }
+  try {
+    await writeDoc(['profiles', uid, 'optcg', 'friends'], { list }, kind);
+    try { localStorage.setItem(key, stamp); } catch { /* fine */ }
+  } catch (error) {
+    console.warn('[friends] could not publish the list', error);
+  }
+}
 
 // worst save status of all docs, for the header
 const SAVE_ORDER = ['denied', 'error', 'saving', 'pending', 'saved', ''];
@@ -671,6 +736,7 @@ export const profileStore = reactive({
       if (authStore.uid !== uid) return;
       this.profile = profile;
       this.status = 'ready';
+      PRIVACY_STORES.forEach(store => store.ensureKind()); // saved docs follow the profile's privacy
       // the theme follows the account: the saved one wins, or this browser's one is published
       if (profile?.theme) displayStore.setTheme(profile.theme, { sync: false });
       else if (profile) this.saveTheme(displayStore.theme);
@@ -692,10 +758,24 @@ export const profileStore = reactive({
     const old = this.profile?.username || '';
     const theme = displayStore.theme;
     const chatFrom = this.profile?.chatFrom || 'everyone';
-    await saveProfile(uid, { username, displayName, theme, chatFrom }, old);
+    const visibility = this.profile?.visibility || defaultVisibility();
+    await saveProfile(uid, { username, displayName, theme, chatFrom, visibility }, old);
     if (old) forgetUser(old);
     forgetUser(username);
-    this.profile = { username, displayName, theme, chatFrom };
+    this.profile = { username, displayName, theme, chatFrom, visibility };
+  },
+
+  // #/profile/:username: a section ('collection' | 'sale' | 'wanted' | 'friends') public or private.
+  // Its saved doc is written again with the matching kind (the rules hide private ones).
+  async setVisibility(section, value) {
+    const uid = authStore.uid;
+    if (!uid || !this.profile || this.profile.visibility?.[section] === value) return;
+    const visibility = { ...(this.profile.visibility || defaultVisibility()), [section]: value };
+    await saveProfileVisibility(uid, visibility);
+    this.profile = { ...this.profile, visibility };
+    forgetUser(this.profile.username);
+    if (section === 'friends') publishFriends(true);
+    else PRIVACY_STORES.find(store => store.privacy === section)?.ensureKind();
   },
 
   // Profile → Messages: 'everyone' | 'friends' (needs a profile: the rules check the username)
@@ -1014,6 +1094,15 @@ function bindUser(uid) {
   ordersStore.watch();
   socialStore.bind(uid);
 }
+
+// my friends on my public profile: publish the list when it (or its privacy) changes
+watch(
+  () => [
+    authStore.uid, socialStore.status, profileStore.status, profileStore.profile?.visibility?.friends,
+    socialStore.friends.map(id => id + ':' + (socialStore.people[id]?.username ?? '')).join(),
+  ].join('|'),
+  () => publishFriends(),
+);
 
 // pending orders, unread chats and friend requests: on the tab title and the installed app's icon
 watch(

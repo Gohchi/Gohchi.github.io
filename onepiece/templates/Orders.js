@@ -1,8 +1,9 @@
 export default /*html*/`
   <div class="orders">
-    <MainHeader subtitle="Orders" />
+    <MainHeader subtitle="Cart & orders" />
 
     <main class="page narrow">
+      <ShopTabs />
       <section class="hero stacked">
         <p class="eyebrow">Orders</p>
         <h1>Orders</h1>

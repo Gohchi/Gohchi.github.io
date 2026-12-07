@@ -42,7 +42,7 @@ export default /*html*/`
               <router-link to="/chats" class="chat-back btn ghost small" aria-label="Back to the chats">←</router-link>
               <div class="chat-head-name">
                 <h2>{{ openName || '@' + username }}</h2>
-                <router-link v-if="openProfile" :to="'/sale/' + openProfile.username" class="small">@{{ openProfile.username }} · cards for sale →</router-link>
+                <router-link v-if="openProfile" :to="'/profile/' + openProfile.username" class="small">@{{ openProfile.username }} · profile →</router-link>
               </div>
               <PersonActions v-if="openUid" :uid="openUid" :profile="openProfile" in-chat />
             </header>
