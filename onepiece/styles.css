@@ -2356,3 +2356,113 @@ code {
 /* cart & orders: one screen, two tabs */
 .shop-tabs { margin: 4px 0 8px; }
 .shop-tabs [role="tab"] { text-decoration: none; font-size: 1rem; padding: 8px 18px; }
+
+/* ---------- sale: two-pane board to move cards between groups ---------- */
+.group-board { display: flex; flex-direction: column; gap: 12px; }
+.group-board-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.group-board-head h2 { margin: 0; font-size: 1.2rem; }
+.group-board-head p { margin: 2px 0 0; }
+.group-board > .banner { margin: 0; }
+.group-board-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "left actions right";
+  gap: 12px;
+  align-items: start;
+}
+.board-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  border: 2px dashed transparent;
+  outline: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.board-pane.pane-left { grid-area: left; }
+.board-pane.pane-right { grid-area: right; }
+.board-pane.drop { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.board-pane-head { display: flex; flex-direction: column; gap: 8px; }
+.board-pane-head select, .board-search, .board-new-group input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: 6px 8px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.board-pane-head select { font-weight: 700; }
+.board-new-group { display: flex; gap: 6px; }
+.board-new-group input { flex: 1; width: auto; }
+.board-pane-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.board-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px;
+  min-height: 120px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 4px;
+  align-content: start;
+}
+.board-empty { grid-column: 1 / -1; margin: 24px 0; text-align: center; }
+.board-card { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; cursor: grab; font-size: 0.78rem; }
+.board-card.dragging { opacity: 0.4; }
+.board-card-image {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+  aspect-ratio: 300 / 419;
+  cursor: pointer;
+}
+.board-card-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.board-card-image .qty-badge { top: 4px; right: 4px; font-size: 0.7rem; padding: 1px 6px; }
+.board-card.picked .board-card-image { outline: 3px solid var(--accent); outline-offset: 2px; }
+.board-card-info {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 24px;
+  cursor: pointer;
+}
+.board-card-info:hover { background: var(--accent); color: var(--on-accent, #fff); }
+.board-card-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-card-tag { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-actions {
+  grid-area: actions;
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 60px;
+}
+.board-actions .btn { white-space: nowrap; }
+.arrow-narrow { display: none; }
+[data-family="manga"] .board-pane { outline: 0; border: 2px solid var(--ink); box-shadow: var(--shadow); }
+[data-family="manga"] .board-pane.drop { border-style: dashed; border-color: var(--accent); }
+[data-family="manga"] .board-card-image { border: 2px solid var(--ink); }
+
+@media (max-width: 800px) {
+  .group-board-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "left" "actions" "right"; }
+  .board-actions { position: static; flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 0; }
+  .board-cards { max-height: 50vh; }
+  .arrow-wide { display: none; }
+  .arrow-narrow { display: inline; }
+}
