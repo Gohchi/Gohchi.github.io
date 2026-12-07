@@ -5,6 +5,7 @@ import CardModal from 'components/CardModal.js';
 import QrShare from 'components/QrShare.js';
 import VisitTheme from 'components/VisitTheme.js';
 import SaleBulkEdit from 'components/SaleBulkEdit.js';
+import SaleGroupBoard from 'components/SaleGroupBoard.js';
 import template from 'templates/Sale.js';
 import publicPage from 'views/publicPage.js';
 
@@ -23,7 +24,7 @@ const UNGROUPED = 'ungrouped';
 // #/sale/:username/:groupId shows one group of cards (each group has its own link + QR).
 export default {
   mixins: [publicPage('sale')],
-  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme, SaleBulkEdit },
+  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme, SaleBulkEdit, SaleGroupBoard },
   props: {
     groupId: String, // optional: a group id, or 'ungrouped'
   },
@@ -47,6 +48,7 @@ export default {
       added: '', // short confirmation after "Add to cart"
       selecting: false, // owner: "Select" mode, to edit many listings at once
       picked: [], // card ids
+      arranging: false, // owner: two-pane board to move cards between groups
     };
   },
   computed: {
@@ -93,7 +95,7 @@ export default {
     },
     // reselect from the live list, so the dialog follows edits
     selected() {
-      return this.cards.find(card => card.id === this.selectedId) || null;
+      return (this.arranging ? this.allCards : this.cards).find(card => card.id === this.selectedId) || null;
     },
     visible() {
       return sortCards(filterCards(this.cards, this.filters), this.sort);
@@ -134,7 +136,10 @@ export default {
       if (this.picked.some(id => !ids.has(id))) this.picked = this.picked.filter(id => ids.has(id));
     },
     isMine(mine) {
-      if (!mine) this.stopSelecting();
+      if (!mine) {
+        this.stopSelecting();
+        this.arranging = false;
+      }
     },
   },
   created() {
@@ -190,6 +195,10 @@ export default {
       this.picked = this.picked.includes(card.id)
         ? this.picked.filter(id => id !== card.id)
         : [...this.picked, card.id];
+    },
+    startArranging() {
+      this.stopSelecting();
+      this.arranging = true;
     },
     stopSelecting() {
       this.selecting = false;

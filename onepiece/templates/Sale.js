@@ -88,7 +88,16 @@ export default /*html*/`
           </form>
         </nav>
 
-        <div v-if="missingGroup" class="empty">
+        <SaleGroupBoard
+          v-if="isMine && arranging"
+          :cards="allCards"
+          :groups="groups"
+          :start-group="single ? single.id : ''"
+          @open="selectedId = $event.id"
+          @close="arranging = false"
+        />
+
+        <div v-else-if="missingGroup" class="empty">
           <h2>Group not found</h2>
           <p>{{ isMine ? 'This group was deleted.' : 'This group doesn’t exist anymore.' }}</p>
           <router-link :to="basePath" class="btn ghost">See all the cards</router-link>
@@ -113,6 +122,7 @@ export default /*html*/`
           <div class="result-row">
             <p class="result-count muted small">{{ visible.length }} of {{ totals.listings }} cards</p>
             <button v-if="isMine && !selecting" type="button" class="btn ghost small" @click="selecting = true">☑ Select to edit</button>
+            <button v-if="isMine && !selecting" type="button" class="btn ghost small" @click="startArranging">⇄ Arrange groups</button>
           </div>
 
           <SaleBulkEdit
