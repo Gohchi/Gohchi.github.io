@@ -2257,3 +2257,17 @@ code {
 [data-family="manga"] .related { border-top: 2px solid var(--ink); }
 [data-family="manga"] .trait-chip { border: 2px solid var(--ink); }
 [data-family="manga"] .trait-chip.active { box-shadow: 2px 2px 0 var(--ink); }
+
+/* ---------- collection: the set list as one scrolling row ---------- */
+.sets-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.set-progress.compact {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding: 2px 4px 6px 2px;
+  mask-image: linear-gradient(90deg, #000 92%, transparent);
+}
+.set-progress.compact .set-chip { flex: none; min-width: 108px; padding: 6px 8px; scroll-snap-align: start; }
+.set-progress.compact .set-name { display: none; }

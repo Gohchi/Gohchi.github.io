@@ -14,6 +14,7 @@ import { fromEntry, qtyIn, sortedGroups, groupsLabel, NO_GROUP, NO_GROUP_NAME } 
 import { emptyFilters, filterCards, sortCards, formatPrice } from 'data/cards.js';
 
 const PAGE = 60; // render in chunks: big collections stay smooth on phones
+const SETS_OPEN_KEY = 'optcg-sets-open'; // the set list: one scrolling row, or every set
 
 // #/collection/:username — public, read-only. The owner can edit from the card dialog.
 export default {
@@ -30,6 +31,7 @@ export default {
       group: '', // '' = all the cards, NO_GROUP or a group id
       view: 'grid', // 'grid' | 'folders' (owner only)
       folder: NO_GROUP, // open folder of the folder view
+      setsOpen: localStorage.getItem(SETS_OPEN_KEY) === '1',
     };
   },
   computed: {
@@ -95,6 +97,14 @@ export default {
     filters: { deep: true, handler() { this.limit = PAGE; } },
     sort() { this.limit = PAGE; },
     group() { this.limit = PAGE; },
+    setsOpen(open) {
+      localStorage.setItem(SETS_OPEN_KEY, open ? '1' : '0');
+    },
+    // a set picked in the filters: keep its chip in view in the row
+    'filters.set'(id) {
+      if (!id || this.setsOpen) return;
+      this.$nextTick(() => this.$refs.sets?.querySelector('.set-chip.on')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }));
+    },
     // a deleted group: back to every card
     groupChips(chips) {
       if (this.group && !chips.some(chip => chip.id === this.group)) this.group = '';

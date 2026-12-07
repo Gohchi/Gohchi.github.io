@@ -58,11 +58,18 @@ export default /*html*/`
         </div>
 
         <template v-else>
-          <section class="set-progress" aria-label="Sets">
+          <div v-if="setProgress.length > 1" class="sets-head">
+            <span class="muted small">Sets ({{ setProgress.length }})</span>
+            <button type="button" class="link-btn small" :aria-expanded="setsOpen" @click="setsOpen = !setsOpen">
+              {{ setsOpen ? 'Show less ▴' : 'Show all ▾' }}
+            </button>
+          </div>
+          <section ref="sets" class="set-progress" :class="{ compact: !setsOpen && setProgress.length > 1 }" aria-label="Sets">
             <button
               v-for="set in setProgress" :key="set.id"
               type="button"
               class="set-chip"
+              :title="set.name"
               :class="{ on: filters.set === set.id }"
               :aria-pressed="filters.set === set.id"
               @click="toggleSet(set.id)"
