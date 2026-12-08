@@ -89,6 +89,13 @@ export async function getSetCards(code) {
   return (await fromDb(code)) || fromScryfall(code);
 }
 
+// the Jumpstart pack lists (data/jumpstart.js), [] when the file can't be loaded
+export async function getJumpstartDecks() {
+  const file = `${DB}jumpstart.json`;
+  const json = await cached(file, () => fetchJson(file)).catch(() => null);
+  return Array.isArray(json?.decks) ? json.decks : [];
+}
+
 // every card of every set: { cards: [...], failed: [code] }
 export async function getAllCards() {
   const failed = [];

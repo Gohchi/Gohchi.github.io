@@ -49,7 +49,8 @@ export default {
     },
     filtered() {
       const counts = card => this.counts[card.id] || NONE;
-      return sortCards(filterCards(this.cards, this.filters, counts), this.sort, card => this.addedOf(card));
+      const decks = card => this.cardsStore.decksOf(card.id);
+      return sortCards(filterCards(this.cards, this.filters, counts, decks), this.sort, card => this.addedOf(card));
     },
     visible() {
       return this.group ? this.filtered.filter(card => this.groupCounts(card).total > 0) : this.filtered;

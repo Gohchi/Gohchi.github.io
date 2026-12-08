@@ -3,7 +3,8 @@ import { reactive } from 'vue';
 import { watchAuth, signInWithGoogle, signOutUser, readCollection, writeCollection } from 'data/firebase.js';
 import { loadLocal, saveLocal, hasPending, setPending, newId } from 'data/storage.js';
 import { isOwner } from 'data/admin.js';
-import { getSets, getAllCards } from 'data/db.js';
+import { getSets, getAllCards, getJumpstartDecks } from 'data/db.js';
+import { sortDecks } from 'data/jumpstart.js';
 import { withSet } from 'data/cards.js';
 import {
   emptyCollection, sanitizeCollection, withGroups, qtyIn, makeGroup, entryKey, clampQty, countsByCard,
@@ -82,12 +83,29 @@ export const cardsStore = reactive({
   sets: [], // [{ code, name, kind, count, size }]
   updatedAt: null,
   failed: [],
+  decks: [], // Jumpstart packs (data/jumpstart.js), sorted by color
+  deckIndex: {}, // card id -> [deck id]: which packs a card comes in
+
+  deck(id) {
+    return this.decks.find(deck => deck.id === id) || null;
+  },
+  decksOf(cardId) {
+    return this.deckIndex[cardId] || [];
+  },
 
   async load() {
     if (this.status === 'loading' || this.status === 'ready') return;
     this.status = 'loading';
     try {
-      const [{ sets, updatedAt }, { cards, failed }] = await Promise.all([getSets(), getAllCards()]);
+      const [{ sets, updatedAt }, { cards, failed }, decks] = await Promise.all([getSets(), getAllCards(), getJumpstartDecks()]);
+      this.decks = sortDecks(decks);
+      const index = {};
+      for (const deck of this.decks) {
+        for (const id of [deck.front, ...deck.cards.map(item => item.id)]) {
+          if (id && !(index[id] ||= []).includes(deck.id)) index[id].push(deck.id);
+        }
+      }
+      this.deckIndex = index;
       const list = cards.map(withSet).sort((a, b) =>
         a.setOrder - b.setOrder || a.number.localeCompare(b.number, 'en', { numeric: true }));
       const size = {};

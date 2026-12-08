@@ -3,6 +3,8 @@ import {
   filtersActive, emptyFilters,
 } from 'data/cards.js';
 import QtyViewSwitch from 'components/QtyViewSwitch.js';
+import { cardsStore } from 'store';
+import { colorGroup } from 'data/jumpstart.js';
 
 // Search + filter bar. Mutates the `filters` object it receives (reactive in the parent).
 export default {
@@ -30,6 +32,16 @@ export default {
     },
     rangeFields() {
       return Object.keys(this.filters.ranges || {}).map(key => ({ key, ...RANGE_FIELDS[key] }));
+    },
+    // Jumpstart packs by theme color, for the Jumpstart select
+    deckGroups() {
+      const groups = new Map();
+      for (const deck of cardsStore.decks) {
+        const name = colorGroup(deck.colors);
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(deck);
+      }
+      return [...groups].map(([name, decks]) => ({ name, decks }));
     },
     moreCount() {
       const ranges = Object.values(this.filters.ranges || {}).filter(range => range.min !== '' || range.max !== '').length;
@@ -74,6 +86,14 @@ export default {
         <select v-model="filters.type" aria-label="Type">
           <option value="">All types</option>
           <option v-for="type in types" :key="type" :value="type">{{ type }}</option>
+        </select>
+        <select v-if="deckGroups.length" v-model="filters.jumpstart" aria-label="Jumpstart pack">
+          <option value="">Jumpstart: any card</option>
+          <option value="any">In a Jumpstart pack</option>
+          <option value="none">Not in Jumpstart</option>
+          <optgroup v-for="group in deckGroups" :key="group.name" :label="group.name">
+            <option v-for="deck in group.decks" :key="deck.id" :value="deck.id">{{ deck.name }}</option>
+          </optgroup>
         </select>
         <select v-if="sort !== undefined" :value="sort" @change="$emit('update:sort', $event.target.value)" aria-label="Sort by">
           <option v-for="option in sorts" :key="option.key" :value="option.key">Sort: {{ option.label }}</option>
