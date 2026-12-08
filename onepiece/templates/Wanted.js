@@ -179,7 +179,9 @@ export default /*html*/`
       :card="selected"
       :qty="selected && isMine ? collectionStore.qty(selected.id) : 0"
       :offers="selected ? offers(selected.id) : null"
-      @close="selected = null"
+      :share-link="cardShareLink"
+      @close="closeCard"
+      @shown="onShown"
     />
 
     <GotItDialog v-if="isMine" ref="gotIt" @done="onGot" />

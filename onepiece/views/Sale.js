@@ -8,6 +8,7 @@ import SaleBulkEdit from 'components/SaleBulkEdit.js';
 import SaleGroupBoard from 'components/SaleGroupBoard.js';
 import template from 'templates/Sale.js';
 import publicPage from 'views/publicPage.js';
+import cardLink from 'views/cardLink.js';
 
 import { collectionStore, saleStore, cartStore, wantedStore, marketStore } from 'store';
 import { fromItem, sortedGroups, listingTag, GROUP_NAME_MAX, NOTE_MAX, DEFAULT_GROUP_NAME } from 'data/sale.js';
@@ -23,7 +24,7 @@ const UNGROUPED = 'ungrouped';
 // card property. Visitors add cards to their cart; the owner edits listings in the dialog.
 // #/sale/:username/:groupId shows one group of cards (each group has its own link + QR).
 export default {
-  mixins: [publicPage('sale')],
+  mixins: [publicPage('sale'), cardLink],
   components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme, SaleBulkEdit, SaleGroupBoard },
   props: {
     groupId: String, // optional: a group id, or 'ungrouped'
@@ -44,7 +45,6 @@ export default {
       sort: 'added',
       sorts: SALE_SORTS,
       limit: PAGE,
-      selectedId: null,
       added: '', // short confirmation after "Add to cart"
       selecting: false, // owner: "Select" mode, to edit many listings at once
       picked: [], // card ids
@@ -93,9 +93,9 @@ export default {
     shareFile() {
       return 'optcg-sale-' + this.owner.profile.username + (this.groupId ? '-' + this.groupId : '');
     },
-    // reselect from the live list, so the dialog follows edits
-    selected() {
-      return (this.arranging ? this.allCards : this.cards).find(card => card.id === this.selectedId) || null;
+    // the card dialog (views/cardLink.js) looks the URL's card up here, so it follows edits
+    cardPool() {
+      return this.allCards;
     },
     visible() {
       return sortCards(filterCards(this.cards, this.filters), this.sort);
@@ -189,7 +189,7 @@ export default {
     // tile click: open the dialog, or (in "Select" mode) select the card
     onTile(card) {
       if (!this.selecting) {
-        this.selectedId = card.id;
+        this.openCard(card);
         return;
       }
       this.picked = this.picked.includes(card.id)

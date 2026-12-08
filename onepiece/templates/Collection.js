@@ -98,7 +98,7 @@ export default /*html*/`
             v-if="isMine && view === 'folders'"
             :cards="filtered"
             v-model:folder="folder"
-            @open="selected = $event"
+            @open="openCard"
           />
 
           <template v-else>
@@ -121,7 +121,7 @@ export default /*html*/`
               :card="card"
               :qty="qty(card.id)"
               :price-tag="priceTag(card)"
-              @open="selected = $event"
+              @open="openCard"
             />
           </section>
 
@@ -139,7 +139,9 @@ export default /*html*/`
       :qty="selected ? total(selected.id) : 0"
       :editable="isMine"
       :in-groups="selectedGroups"
-      @close="selected = null"
+      :share-link="cardShareLink"
+      @close="closeCard"
+      @shown="onShown"
       @change="onChange"
     />
 

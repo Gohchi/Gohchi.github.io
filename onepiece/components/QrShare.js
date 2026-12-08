@@ -3,7 +3,7 @@ import { loadQrLib } from 'data/qrcode.js';
 const SIZE = 240;
 
 // "QR code" button that opens a dialog with the QR of `url`, ready to scan,
-// download as PNG or print (e.g. to put on the table at a card event).
+// download as PNG, print (e.g. to put on the table at a card event) or copy the link.
 export default {
   props: {
     url: { type: String, required: true },
@@ -11,7 +11,7 @@ export default {
     filename: { type: String, default: 'qr-code' },
   },
   data() {
-    return { open: false, status: 'idle', dataUrl: '' }; // status: 'idle' | 'loading' | 'ready' | 'error'
+    return { open: false, status: 'idle', dataUrl: '', copied: false }; // status: 'idle' | 'loading' | 'ready' | 'error'
   },
   watch: {
     url() {
@@ -20,21 +20,25 @@ export default {
     },
   },
   unmounted() {
-    document.removeEventListener('keydown', this.onKey);
+    document.removeEventListener('keydown', this.onKey, true);
   },
   methods: {
     async show() {
       this.open = true;
-      document.addEventListener('keydown', this.onKey);
+      this.copied = false;
+      // capture: Escape closes this dialog only, not a card dialog under it
+      document.addEventListener('keydown', this.onKey, true);
       if (!this.dataUrl) await this.render();
     },
     close() {
       this.open = false;
-      document.removeEventListener('keydown', this.onKey);
+      document.removeEventListener('keydown', this.onKey, true);
       this.$refs.button?.focus();
     },
     onKey(event) {
-      if (event.key === 'Escape') this.close();
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      this.close();
     },
     async render() {
       this.status = 'loading';
@@ -56,6 +60,16 @@ export default {
       } catch (error) {
         console.warn('[qr] could not create the code', error);
         this.status = 'error';
+      }
+    },
+    async copyLink() {
+      try {
+        await navigator.clipboard.writeText(this.url);
+        this.copied = true;
+        clearTimeout(this.copiedTimer);
+        this.copiedTimer = setTimeout(() => { this.copied = false; }, 2000);
+      } catch {
+        prompt('Copy this link:', this.url); // no clipboard access (http, old browser)
       }
     },
     download() {
@@ -81,6 +95,7 @@ export default {
         <code class="qr-url">{{ url }}</code>
         <div class="action-row">
           <button type="button" class="btn small" :disabled="status !== 'ready'" @click="download">Download PNG</button>
+          <button type="button" class="btn ghost small" @click="copyLink">{{ copied ? '✓ Copied!' : '🔗 Copy link' }}</button>
           <button v-if="status === 'error'" type="button" class="btn ghost small" @click="render">Try again</button>
         </div>
       </div>
