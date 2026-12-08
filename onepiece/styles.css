@@ -2467,3 +2467,36 @@ code {
   .arrow-wide { display: none; }
   .arrow-narrow { display: inline; }
 }
+
+/* ---------- collection → Sets (SetBrowser, was the Manage page) ---------- */
+.view-switch { flex-wrap: wrap; }
+.view-switch a.btn { text-decoration: none; }
+.set-browser-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.set-browser-head h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.set-browser-head p { margin: 0; }
+.set-browser-tools { display: flex; flex-direction: column; gap: 8px; align-items: stretch; max-width: 100%; }
+.set-browser-tools .group-picker { align-self: flex-end; }
+@media (max-width: 640px) {
+  .set-browser-tools { width: 100%; }
+  .set-browser-tools .group-picker { align-self: stretch; }
+  .set-browser-tools .action-row { justify-content: flex-start; }
+}
+
+/* ---------- collection → Sets: add a whole starter deck ---------- */
+.set-browser-tools > .btn { align-self: flex-end; }
+.qr-dialog.deck-add-dialog { width: min(480px, 100%); align-items: stretch; text-align: left; }
+.deck-add-dialog h2, .deck-add-dialog > p.muted { text-align: center; margin: 0; }
+.deck-add-dialog .spinner { align-self: center; }
+.deck-add-dialog .field { margin: 0; }
+.deck-add-dialog .field input { font: inherit; padding: 8px 10px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+.deck-add-list { list-style: none; margin: 0; padding: 0 4px 0 0; max-height: 50vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.deck-add-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 64px; align-items: center; gap: 10px; }
+.deck-add-row img { width: 40px; height: auto; border-radius: 4px; display: block; }
+.deck-add-name { display: flex; flex-direction: column; min-width: 0; }
+.deck-add-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; }
+.deck-add-row input { width: 100%; font: inherit; padding: 6px 8px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; text-align: center; }
+.deck-add-dialog p.error { margin: 0; }
+@media (max-width: 640px) {
+  .set-browser-tools > .btn { align-self: stretch; }
+}
+[data-family="manga"] .deck-add-row img { border: 2px solid var(--ink); }

@@ -27,6 +27,7 @@ export default {
     offers: Array,
     inGroups: { type: String, default: '' }, // collection groups: "Zoro deck ×2 · No group ×2"
     shareLink: { type: String, default: '' }, // QR code + copy link of this card (public pages)
+    setBase: { type: String, default: '' }, // the set name links here + '/OP-01' (default: my collection's sets)
   },
   emits: ['close', 'change', 'add-to-cart', 'shown'],
   data() {
@@ -63,7 +64,7 @@ export default {
       return names.join(', ') + (more > 0 ? ` and ${more} more` : '');
     },
     setPath() {
-      return '/manage/' + encodeURIComponent(this.details.setId || '');
+      return (this.setBase || '/manage') + '/' + encodeURIComponent(this.details.setId || '');
     },
     details() {
       return { ...this.current, ...(this.full || {}) };
@@ -150,11 +151,11 @@ export default {
       this.trail = this.trail.slice(0, -1);
       this.toTop();
     },
-    // the set name: Manage with that set picked. Other pages unmount (and take the dialog with
-    // them); Manage stays, so close it there first.
+    // the set name: that set in the collection (Collection → Sets)
     openSet() {
-      if (this.$route.name === 'manage') this.close();
-      if (this.$route.path !== this.setPath) this.$router.push(this.setPath);
+      // the page unmounts, or (Collection) its URL loses the card and the dialog closes
+      if (this.$route.path === this.setPath) this.close();
+      else this.$router.push(this.setPath);
     },
     toTop() {
       this.$nextTick(() => this.$refs.modal?.scrollTo({ top: 0 }));
@@ -177,7 +178,7 @@ export default {
         </aside>
         <div class="modal-body">
           <p class="eyebrow">
-            <a v-if="details.setId" :href="'#' + setPath" class="eyebrow-link" :title="'See every card of this set in Manage'" @click.prevent="openSet">{{ details.setId }} · {{ details.setName }}</a>
+            <a v-if="details.setId" :href="'#' + setPath" class="eyebrow-link" :title="'See every card of this set'" @click.prevent="openSet">{{ details.setId }} · {{ details.setName }}</a>
             <template v-else>{{ details.setName }}</template>
           </p>
           <h2>{{ details.name }}</h2>

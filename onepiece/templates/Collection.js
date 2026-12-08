@@ -58,9 +58,27 @@ export default /*html*/`
 
         <p v-if="blockingOwner" class="banner small">You blocked {{ ownerName }}: they don’t see your pages in the app and can’t reach you.</p>
 
-        <div v-if="!totals.unique" class="empty">
+        <div class="view-switch" role="group" aria-label="View">
+          <button type="button" class="btn small" :class="{ ghost: isSets || view !== 'grid' }" :aria-pressed="!isSets && view === 'grid'" @click="showView('grid')">▦ Cards</button>
+          <button v-if="isMine" type="button" class="btn small" :class="{ ghost: isSets || view !== 'folders' }" :aria-pressed="!isSets && view === 'folders'" @click="showView('folders')">📁 Folders</button>
+          <router-link :to="setsPath" class="btn small" :class="{ ghost: !isSets }" :aria-pressed="isSets" :title="isMine ? 'Browse any set and add the cards you own' : 'Browse a set: what ' + ownerName + ' owns and what’s missing'">{{ isMine ? '➕ Sets' : '🗂 Sets' }}</router-link>
+        </div>
+
+        <SetBrowser
+          v-if="isSets"
+          :source="source"
+          :owned="pageData.cards"
+          :owner-name="ownerName"
+          :editable="isMine"
+          :base-path="setsPath"
+          @open="openCard"
+          @loaded="setCards = $event"
+          @resolve="onResolveSet"
+        />
+
+        <div v-else-if="!totals.unique" class="empty">
           <p>No cards here yet.</p>
-          <router-link v-if="isMine" to="/manage" class="btn">Start adding cards</router-link>
+          <router-link v-if="isMine" :to="setsPath" class="btn">Start adding cards</router-link>
         </div>
 
         <template v-else>
@@ -88,11 +106,6 @@ export default /*html*/`
           </section>
 
           <CardFilters :filters="filters" :sets="setOptions" v-model:sort="sort" />
-
-          <div v-if="isMine" class="view-switch" role="group" aria-label="View">
-            <button type="button" class="btn small" :class="{ ghost: view !== 'grid' }" :aria-pressed="view === 'grid'" @click="view = 'grid'">▦ Grid</button>
-            <button type="button" class="btn small" :class="{ ghost: view !== 'folders' }" :aria-pressed="view === 'folders'" @click="view = 'folders'">📁 Folders</button>
-          </div>
 
           <FolderBoard
             v-if="isMine && view === 'folders'"
@@ -140,6 +153,7 @@ export default /*html*/`
       :editable="isMine"
       :in-groups="selectedGroups"
       :share-link="cardShareLink"
+      :set-base="setsPath"
       @close="closeCard"
       @shown="onShown"
       @change="onChange"

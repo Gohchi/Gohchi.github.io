@@ -116,7 +116,6 @@ export default {
               <router-link :to="'/sale/' + username" class="nav-link" active-class="on">Sale/Trade</router-link>
               <router-link :to="'/wanted/' + username" class="nav-link" active-class="on">Wanted</router-link>
             </template>
-            <router-link to="/manage" class="nav-link" active-class="on">Manage</router-link>
             <router-link to="/friends" class="nav-link" active-class="on">
               Friends<span v-if="socialStore.requestCount" class="nav-badge alert" :title="socialStore.requestCount + ' requests'">{{ socialStore.requestCount }}</span>
             </router-link>

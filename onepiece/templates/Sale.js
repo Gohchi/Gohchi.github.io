@@ -107,7 +107,7 @@ export default /*html*/`
           <p v-if="single">No cards in this group yet.</p>
           <p v-else>Nothing for sale or trade right now. Check back soon!</p>
           <p v-if="isMine && single" class="small">Open any of your cards and pick this group in “List this card”.</p>
-          <p v-else-if="isMine" class="small">To list a card, open it in <router-link to="/manage">Manage</router-link> or in your collection and use “List this card”.</p>
+          <p v-else-if="isMine" class="small">To list a card, open it in <router-link to="/collection">your collection</router-link> (or its <router-link to="/manage">Sets</router-link>) and use “List this card”.</p>
         </div>
 
         <template v-else>
@@ -169,6 +169,7 @@ export default /*html*/`
       :can-buy="!isMine"
       :cart-qty="selected ? cartQty(selected) : 0"
       :share-link="cardShareLink"
+      :set-base="owner ? '/collection/' + owner.profile.username + '/sets' : ''"
       @close="closeCard"
       @shown="onShown"
       @change="onChange"

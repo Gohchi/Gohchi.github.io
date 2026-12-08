@@ -88,7 +88,7 @@ export default /*html*/`
 
         <div v-else-if="!lists.length" class="empty">
           <p v-if="isMine">
-            No lists yet. Create one above, then open any card (in <router-link to="/manage">Manage</router-link>
+            No lists yet. Create one above, then open any card (in <router-link to="/manage">your collection → Sets</router-link>
             or the <router-link to="/market">Market</router-link>) and use “I’m looking for it”.
           </p>
           <p v-else>{{ ownerName }} isn’t looking for anything right now.</p>
@@ -180,6 +180,7 @@ export default /*html*/`
       :qty="selected && isMine ? collectionStore.qty(selected.id) : 0"
       :offers="selected ? offers(selected.id) : null"
       :share-link="cardShareLink"
+      :set-base="owner ? '/collection/' + owner.profile.username + '/sets' : ''"
       @close="closeCard"
       @shown="onShown"
     />
