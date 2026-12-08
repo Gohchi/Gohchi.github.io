@@ -1,10 +1,10 @@
 import { collectionStore, cardsStore } from 'store';
 import { GROUP_NAME_MAX } from 'data/collection.js';
 import { FINISH_MARKS } from 'data/cards.js';
-import { colorGroup } from 'data/jumpstart.js';
+import { deckGroups, deckLabel, deckFolder } from 'data/jumpstart.js';
 
-// All cards → "📦 Add a Jumpstart pack" (owner): pick one of the Jumpstart half-decks
-// (data/jumpstart.js), check its 20 cards (+ the theme's front card), change the copies
+// All cards → "📦 Add a Jumpstart pack" (owner): pick one of the Jumpstart or Beginner Box
+// half-decks (data/jumpstart.js), check its 20 cards (+ the theme's front card), change the copies
 // if yours is different, and add them all to a new group named after the pack (one save).
 export default {
   props: {
@@ -29,13 +29,7 @@ export default {
       return this.cardsStore.deck(this.picked);
     },
     deckGroups() {
-      const groups = new Map();
-      for (const deck of this.cardsStore.decks) {
-        const name = colorGroup(deck.colors);
-        if (!groups.has(name)) groups.set(name, []);
-        groups.get(name).push(deck);
-      }
-      return [...groups].map(([name, decks]) => ({ name, decks }));
+      return deckGroups(this.cardsStore.decks);
     },
     front() {
       return this.deck?.front ? this.cardsStore.byId[this.deck.front] || null : null;
@@ -54,6 +48,7 @@ export default {
   },
   methods: {
     mark: finish => FINISH_MARKS[finish],
+    label: deckLabel,
     show() {
       this.open = true;
       document.addEventListener('keydown', this.onKey);
@@ -76,7 +71,7 @@ export default {
       this.rows = [];
       this.missing = [];
       if (!deck) return;
-      this.groupName = `Jumpstart · ${deck.name}`.slice(0, GROUP_NAME_MAX);
+      this.groupName = deckFolder(deck).slice(0, GROUP_NAME_MAX);
       for (const item of deck.cards) {
         const card = this.cardsStore.byId[item.id];
         if (!card) {
@@ -106,13 +101,13 @@ export default {
         <form class="dialog deck-add-dialog" role="dialog" aria-modal="true" aria-label="Add a Jumpstart pack" @submit.prevent="add">
           <button type="button" class="modal-close" @click="close" aria-label="Close">✕</button>
           <h2>Add a Jumpstart pack</h2>
-          <p class="muted small">The 20 cards of an Avatar Jumpstart pack. Change the copies if yours is different.</p>
+          <p class="muted small">The 20 cards of an Avatar Jumpstart pack or Beginner Box deck. Change the copies if yours is different.</p>
 
           <label class="field">
             <span>Pack</span>
             <select ref="select" v-model="picked">
               <optgroup v-for="group in deckGroups" :key="group.name" :label="group.name">
-                <option v-for="item in group.decks" :key="item.id" :value="item.id">{{ item.name }}</option>
+                <option v-for="item in group.decks" :key="item.id" :value="item.id">{{ label(item) }}</option>
               </optgroup>
             </select>
           </label>

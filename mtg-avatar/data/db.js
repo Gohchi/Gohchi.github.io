@@ -92,7 +92,11 @@ export async function getSetCards(code) {
 // the Jumpstart pack lists (data/jumpstart.js), [] when the file can't be loaded
 export async function getJumpstartDecks() {
   const file = `${DB}jumpstart.json`;
-  const json = await cached(file, () => fetchJson(file)).catch(() => null);
+  let json = await cached(file, () => fetchJson(file)).catch(() => null);
+  // a copy cached before the Beginner Box decks were added (no `product`): fetch it again now
+  if (json?.decks?.some(deck => !deck.product)) {
+    json = await fetchJson(file).then(fresh => toCache(file, fresh).then(() => fresh)).catch(() => json);
+  }
   return Array.isArray(json?.decks) ? json.decks : [];
 }
 

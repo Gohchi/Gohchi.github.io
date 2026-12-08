@@ -3,7 +3,7 @@
 //
 //   data/db/sets.json          the sets + summary of the last run
 //   data/db/cards/<code>.json  slim cards of one set (data/scryfall.js#slimCard)
-//   data/db/jumpstart.json     the Jumpstart pack lists, from MTGJSON (data/jumpstart.js#toDeck)
+//   data/db/jumpstart.json     the Jumpstart + Beginner Box pack lists, from MTGJSON (data/jumpstart.js#toDeck)
 //
 // Rerun it to refresh the prices. A set that fails keeps its previous file;
 // the run fails only if nothing worked.
@@ -12,7 +12,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SETS, fetchSetCards, fileName } from '../data/scryfall.js';
-import { MTGJSON, JUMPSTART_SETS, toDeck, sortDecks } from '../data/jumpstart.js';
+import { MTGJSON, PRODUCTS, productOf, toDeck, sortDecks } from '../data/jumpstart.js';
 
 const PAUSE = 150;
 const DB = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'db');
@@ -87,7 +87,7 @@ async function main() {
 
   if (changes.failed.length === SETS.length) throw new Error('Every set failed: nothing updated');
 
-  if (await syncJumpstart(bySet.jtla || [])) changed = true;
+  if (await syncJumpstart(bySet)) changed = true;
 
   const now = new Date().toISOString();
   const status = {
@@ -102,27 +102,30 @@ async function main() {
   console.log(`Done: ${status.totals.cards} cards, +${changes.added} −${changes.removed}, ${changes.priceChanges} price changes.`);
 }
 
-// Jumpstart pack lists from MTGJSON -> data/db/jumpstart.json. Returns true when the file changed.
-// A failure keeps the previous file (the lists don't change once the product is out).
-async function syncJumpstart(fronts) {
+// Pack lists (Jumpstart + Beginner Box) from MTGJSON -> data/db/jumpstart.json.
+// Returns true when the file changed. A failure keeps the previous file (the lists don't change).
+// bySet: set code -> slim cards, for the front cards (jtla, ftla)
+async function syncJumpstart(bySet) {
   const file = join(DB, 'jumpstart.json');
   const old = await readJson(file);
   try {
     const list = (await getJson(`${MTGJSON}/DeckList.json`)).data
-      .filter(deck => deck.type === 'Jumpstart' && JUMPSTART_SETS.includes(deck.code));
+      .map(deck => ({ ...deck, product: productOf(deck) }))
+      .filter(deck => deck.product);
     const decks = [];
     for (const entry of list) {
       await sleep(PAUSE);
-      decks.push(toDeck(entry.fileName, (await getJson(`${MTGJSON}/decks/${entry.fileName}.json`)).data, fronts));
+      const deck = (await getJson(`${MTGJSON}/decks/${entry.fileName}.json`)).data;
+      decks.push(toDeck(entry.fileName, deck, entry.product, bySet[PRODUCTS[entry.product].frontSet] || []));
     }
-    if (!decks.length) throw new Error('no Jumpstart decks found');
+    if (!decks.length) throw new Error('no packs found');
     const text = stableJson({ v: 1, source: 'mtgjson', decks: sortDecks(decks) });
     if (old && stableJson(old) === text) return false;
     await writeFile(file, text);
-    console.log(`jumpstart: ${decks.length} decks`);
+    console.log(`packs: ${decks.length} decks`);
     return true;
   } catch (error) {
-    console.warn(`jumpstart: failed (${error.message}), keeping the previous file`);
+    console.warn(`packs: failed (${error.message}), keeping the previous file`);
     return false;
   }
 }

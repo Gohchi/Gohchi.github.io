@@ -5,7 +5,7 @@ export default /*html*/`
     <main class="page">
       <section class="hero">
         <div>
-          <p class="eyebrow">{{ pack ? 'Jumpstart pack' : current ? current.code.toUpperCase() : 'Every set' }} · All cards</p>
+          <p class="eyebrow">{{ pack ? (pack.product === 'beginner' ? 'Beginner Box deck' : 'Jumpstart pack') : current ? current.code.toUpperCase() : 'Every set' }} · All cards</p>
           <h1>{{ pack ? pack.name : current ? current.name : 'Avatar: The Last Airbender' }}</h1>
           <p class="muted">{{ progress.owned }} / {{ progress.size }} cards owned ({{ progress.percent }}%)</p>
           <span class="bar wide"><span :style="{ width: progress.percent + '%' }"></span></span>
