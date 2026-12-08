@@ -15,7 +15,7 @@
   "attribute": "Special",
   "sub_types": "On-Air Pirates / Supernovas",
   "card_text": "[On Play] Rest up to 1 of your opponent's Characters with a cost of 2 or less.DISCLAIMER: This card is a reprint of the pre-existing card in the EB01 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.14,
+  "market_price": 0.17,
   "card_image": "https://optcgapi.com/media/static/Card_Images/EB01-015_p3.jpg"
  },
  {
@@ -34,7 +34,7 @@
   "attribute": "Special",
   "sub_types": "Bonney Pirates / Supernovas",
   "card_text": "[On Your Opponent's Attack] [Once Per Turn] (1) (You may rest the specified number of DON!! cards in your cost area.): Rest up to 1 of your opponent's Leader or Character cards.",
-  "market_price": 1.24,
+  "market_price": 0.92,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP07-019_p3.jpg"
  },
  {
@@ -72,7 +72,7 @@
   "attribute": "Special",
   "sub_types": "Caribou Pirates / Supernovas",
   "card_text": "If you have 6 or more rested DON!! cards, this Character gains +1000 power.[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)DISCLAIMER: This card is a reprint of the pre-existing card in the OP07 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.1,
+  "market_price": 0.05,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP07-023_r1.jpg"
  },
  {
@@ -91,7 +91,7 @@
   "attribute": "Strike",
   "sub_types": "Caribou Pirates / Supernovas",
   "card_text": "[On Play] Play up to 1 [Caribou] with a cost of 4 or less from your hand rested.DISCLAIMER: This card is a reprint of the pre-existing card in the OP07 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.02,
+  "market_price": 0.04,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP07-025_r1.jpg"
  },
  {
@@ -110,7 +110,7 @@
   "attribute": "Special",
   "sub_types": "Supernovas / Barto Club",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)[Your Turn] [Once Per Turn] If a Character is rested by your effect, draw 1 card and trash 1 card from your hand.DISCLAIMER: This card is a reprint of the pre-existing card in the OP07 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.09,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP07-031_r1.jpg"
  },
  {
@@ -129,7 +129,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew / Supernovas",
   "card_text": "If you have 3 or more Characters, your Characters with a cost of 3 or less other than [Monkey.D.Luffy] cannot be K.O.'d by your opponent's effects.DISCLAIMER: This card is a reprint of the pre-existing card in the OP07 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.11,
+  "market_price": 0.13,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP07-033_r1.jpg"
  },
  {
@@ -148,7 +148,7 @@
   "attribute": "Slash",
   "sub_types": "Straw Hat Crew / Supernovas",
   "card_text": "[When Attacking] If you have 3 or more Characters, this Character gains +2000 power during this turn.DISCLAIMER: This card is a reprint of the pre-existing card in the OP07 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.08,
+  "market_price": 0.09,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP07-034_r1.jpg"
  },
  {
@@ -167,7 +167,7 @@
   "attribute": null,
   "sub_types": "Supernovas / Straw Hat Crew",
   "card_text": "[Main] Up to 1 of your Leader or Character cards gains +3000 power during this turn. Then, you may rest 1 of your Characters with a cost of 3 or more. If you do, rest up to 1 of your opponent's Characters with a cost of 5 or less.[Trigger] Rest up to 1 of your opponent's Characters with a cost of 4 or less.DISCLAIMER: This card is a reprint of the pre-existing card in the OP07 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.14,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP07-036_p1.jpg"
  },
  {
@@ -186,7 +186,7 @@
   "attribute": null,
   "sub_types": "Supernovas / Bonney Pirates",
   "card_text": "[Main] Look at 5 cards from the top of your deck; reveal up to 1 [Supernovas] type card other than [More Pizza!!] and add it to your hand. Then, place the rest at the bottom of your deck in any order.[Trigger] Draw 1 card.DISCLAIMER: This card is a reprint of the pre-existing card in the OP07 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.09,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP07-037_r1.jpg"
  },
  {
@@ -224,7 +224,7 @@
   "attribute": "Slash Special",
   "sub_types": "Kid Pirates / Supernovas",
   "card_text": "[On Play] Look at 5 cards from the top of your deck; reveal up to 1 \"Supernovas\" type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.[On Your Opponent's Attack] You may trash this Character: Set up to 1 of your DON!! cards as active.",
-  "market_price": 1.09,
+  "market_price": 0.78,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST24-002.jpg"
  },
  {
@@ -243,7 +243,7 @@
   "attribute": "Slash",
   "sub_types": "Hawkins Pirates Supernovas",
   "card_text": "[End of Your Turn] Set up to 1 of your DON!! cards as active.",
-  "market_price": 0.11,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST24-003.jpg"
  },
  {
@@ -262,7 +262,7 @@
   "attribute": "Slash Strike",
   "sub_types": "Heart Pirates / Minks / Supernovas",
   "card_text": "[On Play] Rest up to 1 of your opponent's Characters and that Character will not become active in your opponent's next Refresh Phase. Then, if your opponent has 2 or more rested Characters, your Leader gains +2000 power until the end of your opponent's next End Phase.",
-  "market_price": 4.77,
+  "market_price": 1.09,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST24-004.jpg"
  },
  {
@@ -281,7 +281,7 @@
   "attribute": "Slash",
   "sub_types": "Drake Pirates / Navy / Supernovas",
   "card_text": "[On Play] If your Leader has the \"Supernovas\" type, rest up to 1 of your opponent's Characters with a cost of 5 or less. Then, set up to 1 of your DON!! cards as active at the end of this turn.",
-  "market_price": 0.14,
+  "market_price": 0.09,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST24-005.jpg"
  }
 ]

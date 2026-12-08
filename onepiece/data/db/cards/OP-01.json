@@ -15,7 +15,7 @@
   "attribute": "Slash",
   "sub_types": "Straw Hat Crew Supernovas",
   "card_text": "[DON!! x1] [Your Turn] All of your Characters gain +1000 power.",
-  "market_price": 1.69,
+  "market_price": 1.58,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-001.jpg"
  },
  {
@@ -53,7 +53,7 @@
   "attribute": "Slash",
   "sub_types": "Heart Pirates Supernovas",
   "card_text": "[Activate:Main] [Once Per Turn] (2) (You may rest the specified number of DON!! cards in your cost area.): If you have 5 Characters, return 1 of your Characters to your hand. Then, play up to 1 Character with a cost of 5 or less from your hand that is a different color than the returned Character.  This card has been officially errata'd.",
-  "market_price": 1.91,
+  "market_price": 2.05,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-002.jpg"
  },
  {
@@ -72,7 +72,7 @@
   "attribute": "Slash",
   "sub_types": "Heart Pirates Supernovas",
   "card_text": "[Activate:Main] [Once Per Turn] (2) (You may rest the specified number of DON!! cards in your cost area): If you have 5 Characters, return 1 of your Characters to your hand. Then, play up to 1 Character with a cost of 5 or less from your hand that is a different color than the returned character.  This card has been officially errata'd.",
-  "market_price": 468.51,
+  "market_price": 471.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-002_p1.jpg"
  },
  {
@@ -91,7 +91,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew Supernovas",
   "card_text": "[Activate:Main] [Once Per Turn] (4) (You may rest the specified number of DON!! cards in your cost area): Set up to 1 of your \"Supernova\" or \"Straw Hat Crew\" type Character cards with a cost of 5 or less as active. It gains +1000 power during this turn.  This card has been officially errata'd.",
-  "market_price": 4.47,
+  "market_price": 4.65,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-003.jpg"
  },
  {
@@ -129,7 +129,7 @@
   "attribute": "Ranged",
   "sub_types": "Straw Hat Crew",
   "card_text": "[DON!! x1] [Your Turn] [Once Per Turn] Draw 1 card when your opponent activates an Event.",
-  "market_price": 0.24,
+  "market_price": 0.23,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-004.jpg"
  },
  {
@@ -167,7 +167,7 @@
   "attribute": "Special",
   "sub_types": "Land of Wano",
   "card_text": "[On Play] Give up to 1 of your opponent's Characters -2000 power during this turn.  This card has been officially errata'd.",
-  "market_price": 0.23,
+  "market_price": 0.24,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-006.jpg"
  },
  {
@@ -186,7 +186,7 @@
   "attribute": "Special",
   "sub_types": "Caribou Pirates Supernovas",
   "card_text": "[On K.O.] K.O. up to 1 of your opponent's Characters with 4000 power or less.  This card has been officially errata'd.",
-  "market_price": 0.09,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-007.jpg"
  },
  {
@@ -205,7 +205,7 @@
   "attribute": "Slash",
   "sub_types": "Beautiful Pirates Supernovas",
   "card_text": "[On Play] You may add 1 card from your Life area to your hand: This Character gains [Rush] during this turn. (This card can attack on the turn in which it is played.)",
-  "market_price": 0.14,
+  "market_price": 0.15,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-008.jpg"
  },
  {
@@ -224,7 +224,7 @@
   "attribute": "Slash",
   "sub_types": "Beautiful Pirates Straw Hat Crew Supernovas",
   "card_text": "[On Play] You may add 1 card from your Life area to your hand: This Character gains [Rush] during this turn. (This card can attack on the turn in which it is played.)",
-  "market_price": 3.15,
+  "market_price": 3.09,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-008_p1.jpg"
  },
  {
@@ -319,7 +319,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew",
   "card_text": "[Activate:Main] [Once Per Turn] You may add 1 card from your Life area to your hand: This Character gains +2000 power during this turn. Then, give this Character up to 2 rested DON!! cards.",
-  "market_price": 0.5,
+  "market_price": 0.54,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-013.jpg"
  },
  {
@@ -338,7 +338,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew",
   "card_text": "[Activate:Main] [Once Per Turn] You may add 1 card from your Life area to your hand: This Character gains +2000 power during this turn. Then, give this Character up to 2 rested DON!! cards.",
-  "market_price": 44.96,
+  "market_price": 34.53,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-013_p1.jpg"
  },
  {
@@ -357,7 +357,7 @@
   "attribute": "Strike",
   "sub_types": "Fish-Man Straw Hat Crew",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [DON!! x1] [On Block] Play up to 1 red Character card with a cost of 2 or less from your hand.  This card has been officially errata'd.",
-  "market_price": 0.17,
+  "market_price": 0.18,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-014.jpg"
  },
  {
@@ -376,7 +376,7 @@
   "attribute": "Wisdom",
   "sub_types": "Animal Straw Hat Crew",
   "card_text": "[DON!! x1] [When Attacking] You may trash 1 card from your hand: Add up to 1 \"Straw Hat Crew\" type Character card other than [Tony Tony.Chopper] with a cost of 4 or less from your trash to your hand.  This card has been officially errata'd.",
-  "market_price": 1.85,
+  "market_price": 1.81,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-015.jpg"
  },
  {
@@ -395,7 +395,7 @@
   "attribute": "Special",
   "sub_types": "Straw Hat Crew",
   "card_text": "[On Play] Look at 5 cards from the top of your deck; reveal up to 1 \"Straw Hat Crew\" type Character card other than [Nami] and add it to your hand. Then, place the rest at the bottom of your deck in any order.  This card has been officially errata'd.",
-  "market_price": 2.59,
+  "market_price": 2.68,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-016.jpg"
  },
  {
@@ -414,7 +414,7 @@
   "attribute": "Special",
   "sub_types": "Straw Hat Crew",
   "card_text": "[On Play] Look at 5 cards from the top of your deck; reveal up to 1 \"Straw Hat Crew\" type Character card other than [Nami] and add it to your hand. Then, place the rest at the bottom of your deck in any order.  This card has been officially errata'd.",
-  "market_price": 473.44,
+  "market_price": 481.82,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-016_p1.jpg"
  },
  {
@@ -490,7 +490,7 @@
   "attribute": "Strike",
   "sub_types": "Land of Wano",
   "card_text": "[Activate:Main] You may rest this Character: Up to 1 of your Leader or Character cards gains +2000 power during this turn.  This card has been officially errata'd.",
-  "market_price": 0.11,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-020.jpg"
  },
  {
@@ -509,7 +509,7 @@
   "attribute": "Ranged",
   "sub_types": "Straw Hat Crew",
   "card_text": "[DON!! x1] This Character can also attack your opponent's active Characters.",
-  "market_price": 0.18,
+  "market_price": 0.17,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-021.jpg"
  },
  {
@@ -528,7 +528,7 @@
   "attribute": "Slash",
   "sub_types": "Straw Hat Crew",
   "card_text": "[DON!! x1] [When Attacking] Give up to 2 of your opponent's Characters -2000 power during this turn.",
-  "market_price": 0.22,
+  "market_price": 0.2,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-022.jpg"
  },
  {
@@ -566,7 +566,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew Supernovas",
   "card_text": "[DON!! x2] This Character cannot be K.O.'d in battle by \"Strike\" attribute Characters. [Activate:Main] [Once Per Turn] Give this Character up to 2 rested DON!! cards.",
-  "market_price": 1.29,
+  "market_price": 1.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-024.jpg"
  },
  {
@@ -585,7 +585,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew Supernovas",
   "card_text": "[DON!! x2] This Character cannot be K.O.'d in battle by \"Strike\" attribute Characters. [Activate:Main] [Once Per Turn] Give this Character up to 2 rested DON!! cards.",
-  "market_price": 219.32,
+  "market_price": 197.91,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-024_p1.jpg"
  },
  {
@@ -604,7 +604,7 @@
   "attribute": "Slash",
   "sub_types": "Straw Hat Crew Supernovas",
   "card_text": "[Rush] (This card can attack on the turn in which it is played.)",
-  "market_price": 2.39,
+  "market_price": 2.43,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-025.jpg"
  },
  {
@@ -623,7 +623,7 @@
   "attribute": "Slash",
   "sub_types": "Straw Hat Crew Supernovas",
   "card_text": "[Rush] (This card can attack on the turn in which it is played.)",
-  "market_price": 232.19,
+  "market_price": 223.07,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-025_p1.jpg"
  },
  {
@@ -642,7 +642,7 @@
   "attribute": null,
   "sub_types": "Straw Hat Crew Supernovas",
   "card_text": "[Counter] Up to 1 of your Leader or Character cards gains +4000 power during this battle. Then, K.O. up to 1 of your opponent's Characters with 4000 power or less. [Trigger] Give up to 1 of your opponent's Leader or Character cards -10000 power during this turn.  This card has been officially errata'd.",
-  "market_price": 0.41,
+  "market_price": 0.38,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-026.jpg"
  },
  {
@@ -661,7 +661,7 @@
   "attribute": null,
   "sub_types": "Beautiful Pirates Supernovas",
   "card_text": "[Main] Give up to 1 of your opponent's Characters -10000 power during this turn.  This card has been officially errata'd.",
-  "market_price": 0.33,
+  "market_price": 0.31,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-027.jpg"
  },
  {
@@ -699,7 +699,7 @@
   "attribute": null,
   "sub_types": "Straw Hat Crew",
   "card_text": "[Counter] Up to 1 of your Leader or Character cards gains +2000 power during this battle. Then, if you have 2 or less Life cards, that card gains an additional +2000 power.  This card has been officially errata'd.",
-  "market_price": 0.18,
+  "market_price": 0.19,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-029.jpg"
  },
  {
@@ -718,7 +718,7 @@
   "attribute": null,
   "sub_types": "Straw Hat Crew",
   "card_text": "[Main] Look at 5 cards from the top of your deck; reveal up to 1 \"Straw Hat Crew\" type Character card and add it to your hand. Then, place the rest at the bottom of your deck in any order. [Trigger] Activate this card's [Main] effect.  This card has been officially errata'd.",
-  "market_price": 0.56,
+  "market_price": 0.63,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-030.jpg"
  },
  {
@@ -737,7 +737,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano Kouzuki Clan",
   "card_text": "[Activate:Main] [Once Per Turn] You can trash 1 \"Land of Wano\" type card from your hand: Set up to 2 of your DON!! cards as active.",
-  "market_price": 0.31,
+  "market_price": 0.33,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-031.jpg"
  },
  {
@@ -756,7 +756,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano Kouzuki Clan",
   "card_text": "[Activate:Main] [Once Per Turn] You can trash 1 \"Land of Wano\" type card from your hand: Set up to 2 of your DON!! cards as active.",
-  "market_price": 63.13,
+  "market_price": 61.78,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-031_p1.jpg"
  },
  {
@@ -794,7 +794,7 @@
   "attribute": "Ranged",
   "sub_types": "Former Whitebeard Pirates Land of Wano",
   "card_text": "[On Play] Rest up to 1 of your opponent's Characters with a cost of 4 or less.  This card has been officially errata'd.",
-  "market_price": 0.19,
+  "market_price": 0.18,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-033.jpg"
  },
  {
@@ -813,7 +813,7 @@
   "attribute": "Slash",
   "sub_types": "Former Whitebeard Pirates Land of Wano Minks The Akazaya Nine",
   "card_text": "[DON!! x2] [When Attacking] Set up to 1 of your DON!! cards as active.  This card has been officially errata'd.",
-  "market_price": 0.11,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-034.jpg"
  },
  {
@@ -832,7 +832,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano Minks The Akazaya Nine",
   "card_text": "[DON!! x2] [When Attacking] Set up to 1 of your DON!! cards as active.  This card has been officially errata'd.",
-  "market_price": 3.1,
+  "market_price": 3.03,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-034_p1.jpg"
  },
  {
@@ -851,7 +851,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano The Akazaya Nine",
   "card_text": "[DON!! x1] [When Attacking] [Once Per Turn] Rest up to 1 of your opponent's Characters with a cost of 5 or less.  This card has been officially errata'd.",
-  "market_price": 0.23,
+  "market_price": 0.2,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-035.jpg"
  },
  {
@@ -908,7 +908,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano The Akazaya Nine",
   "card_text": "[DON!! x1] [When Attacking] K.O. up to 1 of your opponent's rested Characters with a cost of 2 or less. [On K.O.] Your opponent chooses 1 card from your hand; trash that card.  This card has been officially errata'd.",
-  "market_price": 0.09,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-038.jpg"
  },
  {
@@ -946,7 +946,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano The Akazaya Nine",
   "card_text": "[On Play] If your Leader is [Kouzuki Oden], play up to 1 \"The Akazaya Nine\" type Character card with a cost of 3 or less from your hand. [DON!! x1] [When Attacking] [Once Per Turn] Set up to 1 of your \"The Akazaya Nine\" type Character cards with a cost of 3 or less as active.  This card has been officially errata'd.",
-  "market_price": 0.61,
+  "market_price": 0.62,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-040.jpg"
  },
  {
@@ -965,7 +965,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano The Akazaya Nine",
   "card_text": "[On Play] If your Leader is [Kouzuki Oden], play up to 1 \"The Akazaya Nine\" type Character card with a cost of 3 or less from your hand. [DON!! x1] [When Attacking] [Once Per Turn] Set up to 1 of your \"The Akazaya Nine\" type Character cards with a cost of 3 or less as active.  This card has been officially errata'd.",
-  "market_price": 5.12,
+  "market_price": 5.07,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-040_p1.jpg"
  },
  {
@@ -984,7 +984,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano Kouzuki Clan",
   "card_text": "[Activate:Main] (1) (You may rest the specified number of DON!! cards in your cost area) You may rest this Character: Look at 5 cards from the top of your deck; reveal up to 1 \"Land of Wano\" type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.  This card has been officially errata'd.",
-  "market_price": 0.19,
+  "market_price": 0.18,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-041.jpg"
  },
  {
@@ -1003,7 +1003,7 @@
   "attribute": "Wisdom",
   "sub_types": "Land of Wano / Kouzuki Clan",
   "card_text": "[On Play] (3) (You may rest the specified number of DON!! cards in your cost area): If your Leader is [Kouzuki Oden], set up to 1 of your \"Land of Wano\" type Character cards with a cost of 3 or less as active.",
-  "market_price": 0.11,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-042.jpg"
  },
  {
@@ -1041,7 +1041,7 @@
   "attribute": "Strike",
   "sub_types": "Heart Pirates",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [On Play] If you don't have [Penguin], play up to 1 [Penguin] from your hand.  This card has been officially errata'd.",
-  "market_price": 0.1,
+  "market_price": 0.11,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-044.jpg"
  },
  {
@@ -1155,7 +1155,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano Minks The Akazaya Nine",
   "card_text": "[On Play] Rest up to 1 of your opponent's Characters with a cost of 3 or less.  This card has been officially errata'd.",
-  "market_price": 2.93,
+  "market_price": 3.01,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-048_p1.jpg"
  },
  {
@@ -1174,7 +1174,7 @@
   "attribute": "Strike",
   "sub_types": "Heart Pirates Minks",
   "card_text": "[DON!! x1] [When Attacking] Play up to 1 \"Heart Pirates\" type card other than [Bepo] with a cost of 4 or less from your hand.  This card has been officially errata'd.",
-  "market_price": 0.21,
+  "market_price": 0.22,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-049.jpg"
  },
  {
@@ -1193,7 +1193,7 @@
   "attribute": "Strike",
   "sub_types": "Heart Pirates",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [On Play] If you don't have [Shachi], play up to 1 [Shachi] from your hand.  This card has been officially errata'd.",
-  "market_price": 0.1,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-050.jpg"
  },
  {
@@ -1212,7 +1212,7 @@
   "attribute": "Special",
   "sub_types": "Kid Pirates Supernovas",
   "card_text": "[DON!! x1] [Opponent's Turn] If this Character is rested, your opponent cannot attack any card other than the Character [Eustass\"Captain\"Kid]. [Activate:Main] [Once Per Turn] You may rest this Character: Play up to 1 Character card with a cost of 3 or less from your hand.  This card has been officially errata'd.",
-  "market_price": 0.36,
+  "market_price": 0.47,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-051.jpg"
  },
  {
@@ -1250,7 +1250,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano The Akazaya Nine",
   "card_text": "[When Attacking] [Once Per Turn] If you have 2 or more rested Characters, draw 1 card.",
-  "market_price": 0.11,
+  "market_price": 0.13,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-052.jpg"
  },
  {
@@ -1288,7 +1288,7 @@
   "attribute": "Slash",
   "sub_types": "Drake Pirates Navy Supernovas",
   "card_text": "[On Play] K.O. up to 1 of your opponent's rested Characters with a cost of 4 or less.  This card has been officially errata'd.",
-  "market_price": 0.22,
+  "market_price": 0.2,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-054.jpg"
  },
  {
@@ -1326,7 +1326,7 @@
   "attribute": null,
   "sub_types": "Hawkins Pirates Supernovas",
   "card_text": "[Main] K.O. up to 2 of your opponent's rested Characters with a cost of 5 or less.  This card has been officially errata'd.",
-  "market_price": 0.15,
+  "market_price": 0.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-056.jpg"
  },
  {
@@ -1345,7 +1345,7 @@
   "attribute": null,
   "sub_types": "Land of Wano Kouzuki Clan",
   "card_text": "[Counter] Up to 1 of your Leader or Character cards gains +2000 power during this battle. Then, set up to 1 of your Characters as active. [Trigger] K.O. up to 1 of your opponent's rested Characters with a cost of 4 or less.  This card has been officially errata'd.",
-  "market_price": 0.62,
+  "market_price": 0.6,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-057.jpg"
  },
  {
@@ -1364,7 +1364,7 @@
   "attribute": null,
   "sub_types": "Kid Pirates Supernovas",
   "card_text": "[Counter] Up to 1 of your Leader or Character cards gains +4000 power during this battle. Then, rest up to 1 of your opponent's Characters with a cost of 4 or less. [Trigger] Rest up to 1 of your opponent's Characters.  This card has been officially errata'd.",
-  "market_price": 0.29,
+  "market_price": 0.26,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-058.jpg"
  },
  {
@@ -1402,7 +1402,7 @@
   "attribute": "Special",
   "sub_types": "Donquixote Pirates The Seven Warlords of the Sea",
   "card_text": "[DON!! x2] [When Attacking] (1) (You may rest the specified number of DON!! cards in your cost area.): Reveal 1 card from the top of your deck. If that card is a \"The Seven Warlords of the Sea\" type Character card with a cost of 4 or less, you may play that card rested.",
-  "market_price": 0.39,
+  "market_price": 0.37,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-060.jpg"
  },
  {
@@ -1421,7 +1421,7 @@
   "attribute": "Special",
   "sub_types": "Donquixote Pirates The Seven Warlords of the Sea",
   "card_text": "[DON!! x2] [When Attacking] (1) (You may rest the specified number of DON!! cards in your cost area.): Reveal 1 card from the top of your deck. If that card is a \"The Seven Warlords of the Sea\" type Character card with a cost of 4 or less, you may play that card rested.",
-  "market_price": 184.27,
+  "market_price": 189.83,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-060_p1.jpg"
  },
  {
@@ -1440,7 +1440,7 @@
   "attribute": "Strike",
   "sub_types": "Animal Kingdom Pirates The Four Emperors",
   "card_text": "[DON!! x1] [Your Turn] [Once Per Turn] When your opponent's Character is K.O.'d, add up to 1 DON!! card from your DON!! deck and set it as active.  This card has been officially errata'd.",
-  "market_price": 0.34,
+  "market_price": 0.37,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-061.jpg"
  },
  {
@@ -1478,7 +1478,7 @@
   "attribute": "Special",
   "sub_types": "Baroque Works / The Seven Warlords of the Sea",
   "card_text": "[DON!! x1] When you activate an Event, you may draw 1 card if you have 4 or less cards in your hand and haven't drawn a card using this Leader's effect during this turn.",
-  "market_price": 0.29,
+  "market_price": 0.33,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-062.jpg"
  },
  {
@@ -1497,7 +1497,7 @@
   "attribute": "Special",
   "sub_types": "Baroque Works The Seven Warlords of the Sea",
   "card_text": "[DON!! x1] When you activate an Event, you may draw 1 card if you have 4 or less cards in your hand and haven't drawn a card using this Leader's effect during this turn.",
-  "market_price": 115.45,
+  "market_price": 111.49,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-062_p1.jpg"
  },
  {
@@ -1516,7 +1516,7 @@
   "attribute": "Slash",
   "sub_types": "Fish-Man Arlong Pirates",
   "card_text": "[DON!! x1] [Activate:Main] You may rest this Character: Choose 1 card from your opponent's hand; your opponent reveals that card. If the revealed card is an Event, place up to 1 card from your opponent's Life area at the bottom of the owner's deck.  This card has been officially errata'd.",
-  "market_price": 0.14,
+  "market_price": 0.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-063.jpg"
  },
  {
@@ -1535,7 +1535,7 @@
   "attribute": "Strike",
   "sub_types": "Buggy Pirates",
   "card_text": "[DON!! x1] [When Attacking] You may trash 1 card from your hand: Return up to 1 of your opponent's Characters with a cost of 3 or less to the owner's hand.  This card has been officially errata'd.",
-  "market_price": 0.11,
+  "market_price": 0.13,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-064.jpg"
  },
  {
@@ -1554,7 +1554,7 @@
   "attribute": "Strike",
   "sub_types": "Buggy Pirates",
   "card_text": "[DON!! x1] [When Attacking] You may trash 1 card from your hand: Return up to 1 of your opponent's Characters with a cost of 3 or less to the owner's hand.  This card has been officially errata'd.",
-  "market_price": 4.78,
+  "market_price": 4.75,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-064_p1.jpg"
  },
  {
@@ -1611,7 +1611,7 @@
   "attribute": "Special",
   "sub_types": "Baroque Works The Seven Warlords of the Sea",
   "card_text": "[Banish] (When this card deals damage, the target card is trashed without activating its Trigger.) [DON!! x1] Give blue Events in your hand -1 cost.",
-  "market_price": 0.61,
+  "market_price": 0.67,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-067.jpg"
  },
  {
@@ -1630,7 +1630,7 @@
   "attribute": "Special",
   "sub_types": "Baroque Works The Seven Warlords of the Sea",
   "card_text": "[Banish] (When this card deals damage, the target card is trashed without activating its Trigger.) [DON!! x1] Give blue Events in your hand -1 cost.",
-  "market_price": 8.19,
+  "market_price": 8.14,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-067_p1.jpg"
  },
  {
@@ -1649,7 +1649,7 @@
   "attribute": "Special",
   "sub_types": "The Seven Warlords of the Sea Thriller Bark Pirates",
   "card_text": "[Your Turn] This Character gains [Double Attack] if you have 5 or more cards in your hand. (This card deals 2 damage.)",
-  "market_price": 0.2,
+  "market_price": 0.19,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-068.jpg"
  },
  {
@@ -1668,7 +1668,7 @@
   "attribute": "Special",
   "sub_types": "Punk Hazard Scientist",
   "card_text": "[On K.O.] Play up to 1 [Smiley] from your deck, then shuffle your deck.  This card has been officially errata'd.",
-  "market_price": 0.22,
+  "market_price": 0.21,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-069.jpg"
  },
  {
@@ -1687,7 +1687,7 @@
   "attribute": "Slash",
   "sub_types": "The Seven Warlords of the Sea",
   "card_text": "[On Play] Place up to 1 Character with a cost of 7 or less at the bottom of the owner's deck.  This card has been officially errata'd.",
-  "market_price": 0.91,
+  "market_price": 0.88,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-070.jpg"
  },
  {
@@ -1706,7 +1706,7 @@
   "attribute": "Slash",
   "sub_types": "The Seven Warlords of the Sea",
   "card_text": "[On Play] Place up to 1 Character with a cost of 7 or less at the bottom of the owner's deck.  This card has been officially errata'd.",
-  "market_price": 24.35,
+  "market_price": 23.55,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-070_p1.jpg"
  },
  {
@@ -1725,7 +1725,7 @@
   "attribute": "Strike",
   "sub_types": "Fish-Man Straw Hat Crew",
   "card_text": "[On Play] Place up to 1 Character with a cost of 3 or less at the bottom of the owner's deck. [Trigger] Play this card.  This card has been officially errata'd.",
-  "market_price": 0.24,
+  "market_price": 0.22,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-071.jpg"
  },
  {
@@ -1782,7 +1782,7 @@
   "attribute": "Special",
   "sub_types": "Donquixote Pirates The Seven Warlords of the Sea",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [On Play] Look at 5 cards from the top of your deck and place them at the top or bottom of the deck in any order.",
-  "market_price": 16.3,
+  "market_price": 16.32,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-073_p1.jpg"
  },
  {
@@ -1801,7 +1801,7 @@
   "attribute": "Strike",
   "sub_types": "Revolutionary Army The Seven Warlords of the Sea",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [On K.O.] Play up to 1 [Pacifista] with a cost of 4 or less from your hand.  This card has been officially errata'd.",
-  "market_price": 0.27,
+  "market_price": 0.23,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-074.jpg"
  },
  {
@@ -1820,7 +1820,7 @@
   "attribute": "Special",
   "sub_types": "Biological Weapon Navy",
   "card_text": "Under the rules of this game, you may have any number of this card in your deck. [Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
-  "market_price": 0.26,
+  "market_price": 0.25,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-075.jpg"
  },
  {
@@ -1858,7 +1858,7 @@
   "attribute": "Special",
   "sub_types": "Thriller Bark Pirates",
   "card_text": "[On Play] Look at 5 cards from the top of your deck and place them at the top or bottom of the deck in any order.",
-  "market_price": 0.62,
+  "market_price": 0.64,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-077.jpg"
  },
  {
@@ -1877,7 +1877,7 @@
   "attribute": "Special",
   "sub_types": "Thriller Bark Pirates",
   "card_text": "[On Play] Look at 5 cards from the top of your deck and place them at the top or bottom of the deck in any order.",
-  "market_price": 16.2,
+  "market_price": 16.03,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-077_p1.jpg"
  },
  {
@@ -1896,7 +1896,7 @@
   "attribute": "Special",
   "sub_types": "Kuja Pirates The Seven Warlords of the Sea",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [DON!! x1] [When Attacking]/[On Block] Draw 1 card if you have 5 or less cards in your hand.",
-  "market_price": 1.09,
+  "market_price": 1.04,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-078.jpg"
  },
  {
@@ -1915,7 +1915,7 @@
   "attribute": "Special",
   "sub_types": "Kuja Pirates The Seven Warlords of the Sea",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [DON!! x1] [When Attacking]/[On Block] Draw 1 card if you have 5 or less cards in your hand.",
-  "market_price": 85.85,
+  "market_price": 77.69,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-078_p1.jpg"
  },
  {
@@ -1934,7 +1934,7 @@
   "attribute": "Strike",
   "sub_types": "Baroque Works",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [On K.O.] If your Leader has the \"Baroque Works\" type, add up to 1 Event from your trash to your hand.  This card has been officially errata'd.",
-  "market_price": 0.65,
+  "market_price": 0.69,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-079.jpg"
  },
  {
@@ -1953,7 +1953,7 @@
   "attribute": "Slash",
   "sub_types": "Baroque Works",
   "card_text": "[On K.O.] Draw a card.",
-  "market_price": 0.11,
+  "market_price": 0.08,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-080.jpg"
  },
  {
@@ -1991,7 +1991,7 @@
   "attribute": "Special",
   "sub_types": "Donquixote Pirates Punk Hazard",
   "card_text": "[Trigger] Play this card.",
-  "market_price": 0.14,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-082.jpg"
  },
  {
@@ -2010,7 +2010,7 @@
   "attribute": "Slash",
   "sub_types": "Baroque Works",
   "card_text": "[DON!! x1] [Your Turn] If your Leader has the \"Baroque Works\" type, this Character gains +1000 power for every 2 Events in your trash.",
-  "market_price": 0.13,
+  "market_price": 0.14,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-083.jpg"
  },
  {
@@ -2029,7 +2029,7 @@
   "attribute": "Strike",
   "sub_types": "Baroque Works",
   "card_text": "[DON!! x1] [When Attacking] Look at 5 cards from the top of your deck; reveal up to 1 \"Baroque Works\" type Event card and add it to your hand. Then, place the rest at the bottom of your deck in any order.  This card has been officially errata'd.",
-  "market_price": 0.16,
+  "market_price": 0.15,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-084.jpg"
  },
  {
@@ -2048,7 +2048,7 @@
   "attribute": "Special",
   "sub_types": "Baroque Works",
   "card_text": "[On Play] If your Leader has the \"Baroque Works\" type, select up to 1 of your opponent's Characters with a cost of 4 or less. The selected Character cannot attack until the end of your opponent's next turn.  This card has been officially errata'd.",
-  "market_price": 0.13,
+  "market_price": 0.14,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-085.jpg"
  },
  {
@@ -2086,7 +2086,7 @@
   "attribute": null,
   "sub_types": "Baroque Works",
   "card_text": "[Counter] Play up to 1 \"Baroque Works\" type card with a cost of 3 or less from your hand.  This card has been officially errata'd.",
-  "market_price": 0.1,
+  "market_price": 0.08,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-087.jpg"
  },
  {
@@ -2105,7 +2105,7 @@
   "attribute": null,
   "sub_types": "Baroque Works The Seven Warlords of the Sea",
   "card_text": "[Counter] Up to 1 of your Leader or Character cards gains +2000 power during this battle. Then, look at 3 cards from the top of your deck and place them at the top or bottom of the deck in any order.  This card has been officially errata'd.",
-  "market_price": 0.31,
+  "market_price": 0.32,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-088.jpg"
  },
  {
@@ -2124,7 +2124,7 @@
   "attribute": null,
   "sub_types": "Baroque Works The Seven Warlords of the Sea",
   "card_text": "[Counter] If your Leader has the \"The Seven Warlords of the Sea\" type, return up to 1 Character with a cost of 5 or less to the owner's hand.  This card has been officially errata'd.",
-  "market_price": 0.09,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-089.jpg"
  },
  {
@@ -2143,7 +2143,7 @@
   "attribute": null,
   "sub_types": "Baroque Works",
   "card_text": "[Main] Look at 5 cards from the top of your deck; reveal up to 1 \"Baroque Works\" type card other than [Baroque Works] and add it to your hand. Then, place the rest at the bottom of your deck in any order.  This card has been officially errata'd.",
-  "market_price": 0.13,
+  "market_price": 0.14,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-090.jpg"
  },
  {
@@ -2162,7 +2162,7 @@
   "attribute": "Special",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[Your Turn] If you have 10 DON!! cards on your field, give all of your opponent's Characters -1000 power.",
-  "market_price": 0.3,
+  "market_price": 0.33,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-091.jpg"
  },
  {
@@ -2181,7 +2181,7 @@
   "attribute": "Special",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[Your Turn] If you have 10 DON!! cards on your field, give all of your opponent's Characters -1000 power.",
-  "market_price": 77.11,
+  "market_price": 76.02,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-091_p1.jpg"
  },
  {
@@ -2219,7 +2219,7 @@
   "attribute": "Strike",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[On Play] (1) (You may rest the specified number of DON!! cards in your cost area.): Add up to 1 DON!! card from your DON!! deck and rest it.  This card has been officially errata'd.",
-  "market_price": 0.26,
+  "market_price": 0.28,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-093.jpg"
  },
  {
@@ -2238,7 +2238,7 @@
   "attribute": "Strike",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[On Play] (1) (You may rest the specified number of DON!! cards in your cost area.): Add up to 1 DON!! card from your DON!! deck and rest it.  This card has been officially errata'd.",
-  "market_price": 11.64,
+  "market_price": 11.43,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-093_p1.jpg"
  },
  {
@@ -2257,7 +2257,7 @@
   "attribute": "Strike",
   "sub_types": "Animal Kingdom Pirates The Four Emperors",
   "card_text": "[On Play] DON!! -6 (You may return the specified number of DON!! cards from your field to your DON!! deck.): If your Leader has the \"Animal Kingdom Pirates\" type, K.O. all Characters other than this Character.",
-  "market_price": 2.35,
+  "market_price": 1.9,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-094.jpg"
  },
  {
@@ -2276,7 +2276,7 @@
   "attribute": "Strike",
   "sub_types": "Animal Kingdom Pirates The Four Emperors",
   "card_text": "[On Play] DON!! -6 (You may return the specified number of DON!! cards from your field to your DON!! deck.): If your Leader has the \"Animal Kingdom Pirates\" type, K.O. all Characters other than this Character.",
-  "market_price": 24.77,
+  "market_price": 24.08,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-094_p1.jpg"
  },
  {
@@ -2295,7 +2295,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano",
   "card_text": "[On Play] Draw 1 card if you have 8 or more DON!! cards on your field.",
-  "market_price": 0.14,
+  "market_price": 0.13,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-095.jpg"
  },
  {
@@ -2314,7 +2314,7 @@
   "attribute": "Special",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[On Play] DON!! -2 (You may return the specified number of DON!! cards from your field to your DON!! deck.): K.O. up to 1 of your opponent's Characters with a cost of 3 or less and up to 1 of your opponent's Characters with a cost of 2 or less.  This card has been officially errata'd.",
-  "market_price": 0.59,
+  "market_price": 0.57,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-096.jpg"
  },
  {
@@ -2333,7 +2333,7 @@
   "attribute": "Special",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[On Play] DON!! -2 (You may return the specified number of DON!! cards from your field to your DON!! deck.): K.O. up to 1 of your opponent's Characters with a cost of 3 or less and up to 1 of your opponent's Characters with a cost of 2 or less.  This card has been officially errata'd.",
-  "market_price": 9.69,
+  "market_price": 9.71,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-096_p1.jpg"
  },
  {
@@ -2352,7 +2352,7 @@
   "attribute": "Strike",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[On Play] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.): This Character gains [Rush] during this turn. Then, give up to 1 of your opponent's Characters -2000 power during this turn. (This card can attack on the turn in which it is played.)  This card has been officially errata'd.",
-  "market_price": 0.19,
+  "market_price": 0.17,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-097.jpg"
  },
  {
@@ -2371,7 +2371,7 @@
   "attribute": "Strike",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[On Play] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.): This Character gains [Rush] during this turn. Then, give up to 1 of your opponent's Characters -2000 power during this turn. (This card can attack on the turn in which it is played.)  This card has been officially errata'd.",
-  "market_price": 5.39,
+  "market_price": 5.31,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-097_p1.jpg"
  },
  {
@@ -2390,7 +2390,7 @@
   "attribute": "Wisdom",
   "sub_types": "Land of Wano Kurozumi Clan",
   "card_text": "[On Play] Reveal up to 1 [Artificial Devil Fruit SMILE] from your deck and add it to your hand. Then, shuffle your deck.  This card has been officially errata'd.",
-  "market_price": 0.16,
+  "market_price": 0.15,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-098.jpg"
  },
  {
@@ -2428,7 +2428,7 @@
   "attribute": "Special",
   "sub_types": "Land of Wano Kurozumi Clan",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
-  "market_price": 0.09,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-100.jpg"
  },
  {
@@ -2466,7 +2466,7 @@
   "attribute": "Strike",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[When Attacking] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.): Your opponent trashes 1 card from their hand.",
-  "market_price": 0.19,
+  "market_price": 0.18,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-102.jpg"
  },
  {
@@ -2523,7 +2523,7 @@
   "attribute": "Strike",
   "sub_types": "Animal Kingdom Pirates SMILE",
   "card_text": "[Trigger] Play this card.",
-  "market_price": 0.11,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-104.jpg"
  },
  {
@@ -2542,7 +2542,7 @@
   "attribute": "Wisdom",
   "sub_types": "Animal Kingdom Pirates SMILE",
   "card_text": "[On Play] Choose 2 cards from your opponent's hand; your opponent reveals those cards.",
-  "market_price": 0.09,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-105.jpg"
  },
  {
@@ -2580,7 +2580,7 @@
   "attribute": "Ranged",
   "sub_types": "Animal Kingdom Pirates SMILE",
   "card_text": "NULL",
-  "market_price": 0.09,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-107.jpg"
  },
  {
@@ -2637,7 +2637,7 @@
   "attribute": "Slash",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[DON!! x1] [Your Turn] If you have 8 or more DON!! cards on your field, this Character gains +1000 power.",
-  "market_price": 2.42,
+  "market_price": 2.29,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-109_p1.jpg"
  },
  {
@@ -2675,7 +2675,7 @@
   "attribute": "Special",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [On Block] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.): This Character gains +1000 power during this turn.",
-  "market_price": 0.21,
+  "market_price": 0.18,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-111.jpg"
  },
  {
@@ -2694,7 +2694,7 @@
   "attribute": "Strike",
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[Activate:Main] [Once Per Turn] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.): This Character can also attack your opponent's active Characters during this turn.",
-  "market_price": 0.21,
+  "market_price": 0.18,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-112.jpg"
  },
  {
@@ -2713,7 +2713,7 @@
   "attribute": "Special",
   "sub_types": "Animal Kingdom Pirates SMILE",
   "card_text": "[On K.O.] Add up to 1 DON!! card from your DON!! deck and rest it.  This card has been officially errata'd.",
-  "market_price": 0.09,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-113.jpg"
  },
  {
@@ -2751,7 +2751,7 @@
   "attribute": null,
   "sub_types": "Animal Kingdom Pirates SMILE",
   "card_text": "[Main] K.O. up to 1 of your opponent's Characters with a cost of 2 or less, then add up to 1 DON!! card from your DON!! deck and set it as active. [Trigger] Activate this card's [Main] effect.  This card has been officially errata'd.",
-  "market_price": 0.09,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-115.jpg"
  },
  {
@@ -2770,7 +2770,7 @@
   "attribute": null,
   "sub_types": "Animal Kingdom Pirates SMILE",
   "card_text": "[Main] Look at 5 cards from the top of your deck; play up to 1 \"SMILE\" type Character card with a cost of 3 or less. Then, place the rest at the bottom of your deck in any order.  This card has been officially errata'd.",
-  "market_price": 0.14,
+  "market_price": 0.15,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-116.jpg"
  },
  {
@@ -2808,7 +2808,7 @@
   "attribute": null,
   "sub_types": "Animal Kingdom Pirates",
   "card_text": "[Counter] DON!! -2 (You may return the specified number of DON!! cards from your field to your DON!! deck.): Up to 1 of your Leader or Character cards gains +2000 power during this battle. Then, draw 1 card. [Trigger] Add up to 1 DON!! card from your DON!! deck and set it as active.  This card has been officially errata'd.",
-  "market_price": 0.14,
+  "market_price": 0.13,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-118.jpg"
  },
  {
@@ -2846,7 +2846,7 @@
   "attribute": "Slash",
   "sub_types": "The Four Emperors Red-Haired Pirates",
   "card_text": "[Rush] (This card can attack on the turn in which it is played.) [When Attacking] Your opponent cannot activate a [Blocker] Character that has 2000 or less power during this battle.",
-  "market_price": 5.32,
+  "market_price": 5.04,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-120.jpg"
  },
  {
@@ -2865,7 +2865,7 @@
   "attribute": "Slash",
   "sub_types": "The Four Emperors Red-Haired Pirates",
   "card_text": "[Rush] (This card can attack on the turn in which it is played.) [When Attacking] Your opponent cannot activate a [Blocker] Character that has 2000 or less power during this battle.",
-  "market_price": 71.37,
+  "market_price": 70.7,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-120_p1.jpg"
  },
  {
@@ -2903,7 +2903,7 @@
   "attribute": "Strike",
   "sub_types": "Land of Wano",
   "card_text": "Also treat this card's name as [Kouzuki Oden] according to the rules. [Double Attack] (This card deals 2 damage.) [Banish] (When this card deals damage, the target card is trashed without activating its Trigger.)",
-  "market_price": 5.16,
+  "market_price": 4.8,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-121.jpg"
  },
  {
@@ -2922,7 +2922,7 @@
   "attribute": "Strike",
   "sub_types": "Land of Wano",
   "card_text": "Also treat this card's name as [Kouzuki Oden] according to the rules. [Double Attack] (This card deals 2 damage.) [Banish] (When this card deals damage, the target card is trashed without activating its Trigger.)",
-  "market_price": 103.07,
+  "market_price": 105.01,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP01-121_p1.jpg"
  }
 ]

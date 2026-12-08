@@ -15,7 +15,7 @@
   "attribute": "Special",
   "sub_types": "The Four Emperors Whitebeard Pirates",
   "card_text": "[End of Your Turn] Add 1 card from the top of your Life cards to your hand.",
-  "market_price": 1.35,
+  "market_price": 1.11,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP02-001_p2.jpg"
  },
  {
@@ -34,7 +34,7 @@
   "attribute": "Strike",
   "sub_types": "Whitebeard Pirates",
   "card_text": "[DON!! x1] If you have 2 or less Life cards and your Leader's type includes \"Whitebeard Pirates\", this Character gains [Rush].\n\n(This card can attack on the turn in which it is played.)",
-  "market_price": 0.28,
+  "market_price": 0.23,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP02-008_vOcQDYr.jpg"
  },
  {
@@ -53,7 +53,7 @@
   "attribute": "Special",
   "sub_types": "Whitebeard Pirates",
   "card_text": "(After your opponent declares an attack, you may rest this card to make it the new target of the attack.)[On K.O.] You may trash 1 card with a type including \"Whitebeard Pirates\" from your hand: If you have 2 or less Life cards, play this Character card from your trash rested.",
-  "market_price": 0.14,
+  "market_price": 0.11,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP02-018_3caX29L.jpg"
  },
  {
@@ -72,7 +72,7 @@
   "attribute": "Strike",
   "sub_types": "Whitebeard Pirates",
   "card_text": "[DON!! x1] [Your Turn] All of your Characters with a type including \"Whitebeard Pirates\" gain +1000 power.",
-  "market_price": 0.06,
+  "market_price": 0.05,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP02-019_kmlWQt0.jpg"
  },
  {
@@ -110,7 +110,7 @@
   "attribute": "Slash",
   "sub_types": "Whitebeard Pirates",
   "card_text": null,
-  "market_price": 0.03,
+  "market_price": 0.02,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP03-006_3yphD6n.jpg"
  },
  {
@@ -129,7 +129,7 @@
   "attribute": "Strike",
   "sub_types": "Fish-Man / Whitebeard Pirates",
   "card_text": null,
-  "market_price": 0.07,
+  "market_price": 0.04,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP03-007_MiElukV.jpg"
  },
  {
@@ -167,7 +167,7 @@
   "attribute": "Slash",
   "sub_types": "Whitebeard Pirates",
   "card_text": "[When Attacking] If your Leader is [Edward.Newgate], you cannot add Life cards to your hand using your own effects during this turn.",
-  "market_price": 0.07,
+  "market_price": 0.06,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST15-001.jpg"
  },
  {
@@ -186,7 +186,7 @@
   "attribute": "Special",
   "sub_types": "The Four Emperors / Whitebeard Pirates",
   "card_text": "[On Play] Give up to 1 rested DON!! card to your Leader or 1 of your Characters.[Activate: Main] You may rest this Character: K.O. up to 1 of your opponent's Characters with 5000 power or less.",
-  "market_price": 1.2,
+  "market_price": 0.76,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST15-002.jpg"
  },
  {
@@ -205,7 +205,7 @@
   "attribute": "Strike",
   "sub_types": "Whitebeard Pirates",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n\n[Opponent's Turn] When this Character is K.O.'d by an effect, up to 1 of your Leader gains +2000 power during this turn.",
-  "market_price": 0.13,
+  "market_price": 0.11,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST15-003.jpg"
  },
  {
@@ -224,7 +224,7 @@
   "attribute": "Slash",
   "sub_types": "Whitebeard Pirates",
   "card_text": "[On Play] If your Leader's type includes \"Whitebeard Pirates\", give up to 1 of your opponent's Characters 2000 power during this turn. Then, add 1 card from the top of your Life cards to your hand.",
-  "market_price": 1.05,
+  "market_price": 1.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST15-004.jpg"
  },
  {
@@ -243,7 +243,7 @@
   "attribute": "Special",
   "sub_types": "Whitebeard Pirates",
   "card_text": "If your Leader's type includes \"Whitebeard Pirates\", this Character gains [Rush].(This card can attack on the turn in which it is played.)[Once Per Turn] If this Character would be removed from the field by your opponent's effect, you may give this Character 2000 power during this turn instead.",
-  "market_price": 1.78,
+  "market_price": 0.86,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST15-005.jpg"
  }
 ]

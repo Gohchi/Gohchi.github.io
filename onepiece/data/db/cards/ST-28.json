@@ -15,7 +15,7 @@
   "attribute": "Strike",
   "sub_types": "Land of Wano",
   "card_text": "[Double Attack] (This card deals 2 damage.)\n[Activate:Main] [Once Per Turn] If your opponent has 3 or less Life cards, give up to 2 rested DON!! cards to 1 of your Characters.",
-  "market_price": 2.6,
+  "market_price": 2.04,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-022_p3.jpg"
  },
  {
@@ -34,7 +34,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano / Minks / The Akazaya Nine",
   "card_text": "[DON!! x2][When Attacking] You may trash 1 card from your hand: K.O. up to 1 of your opponent's Characters with a cost equal to or less than the number of your opponent's Life cards.[Trigger] If your opponent has 3 or less Life cards, play this card.DISCLAIMER: This card is a reprint of the pre-existing card in the OP06 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.03,
+  "market_price": 0.02,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-100_r2.jpg"
  },
  {
@@ -53,7 +53,7 @@
   "attribute": "Slash",
   "sub_types": "Fish-Man / Land of Wano / The Akazaya Nine",
   "card_text": "[When Attacking] You may trash 2 cards from your hand: Add up to 1 of your Characters with 0 power to the top or bottom of the owner's Life cards face-up.DISCLAIMER: This card is a reprint of the pre-existing card in the OP06 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.03,
+  "market_price": 0.02,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-103_r1.jpg"
  },
  {
@@ -72,7 +72,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano / The Akazaya Nine",
   "card_text": "[On K.O.] If your opponent has 3 or less Life cards, add up to 1 card from the top of your deck to the top of your Life cards.[Trigger] If your opponent has 3 or less Life cards, play this card.DISCLAIMER: This card is a reprint of the pre-existing card in the OP06 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.89,
+  "market_price": 0.41,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-104_r1.jpg"
  },
  {
@@ -91,7 +91,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano / The Akazaya Nine",
   "card_text": "[DON!! x2] If your opponent has 3 or less Life cards, this Character cannot be K.O.'d by effects.[Trigger] If your opponent has 3 or less Life cards, play this card.DISCLAIMER: This card is a reprint of the pre-existing card in the OP06 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.06,
+  "market_price": 0.05,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-109_r1.jpg"
  },
  {
@@ -110,7 +110,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano / Minks / The Akazaya Nine",
   "card_text": "[DON!! x2] This Character can also attack your opponent's active Characters.[Trigger] If your opponent has 3 or less Life cards, play this card.DISCLAIMER: This card is a reprint of the pre-existing card in the OP06 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.06,
+  "market_price": 0.08,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-110_r2.jpg"
  },
  {
@@ -129,7 +129,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano / The Akazaya Nine",
   "card_text": "[When Attacking] You may trash 1 card from your hand: Rest up to 1 of your opponent's DON!! cards.[Trigger] If your opponent has 3 or less Life cards, play this card.DISCLAIMER: This card is a reprint of the pre-existing card in the OP06 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.04,
+  "market_price": 0.03,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-112_r1.jpg"
  },
  {
@@ -148,7 +148,7 @@
   "attribute": null,
   "sub_types": "",
   "card_text": "[Main] / [Counter] Up to 1 of your Leader or Character cards gains +1000 power during this turn. Then, if your opponent has 2 or less Life cards, rest up to 1 of your opponent's Characters with a cost of 4 or less.\n[Trigger] Rest up to 1 of your opponent's Characters with a cost of 4 or less.\n\nDISCLAIMER: This card is a reprint of the pre-existing card in the OP07 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.14,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP07-116_p1.jpg"
  },
  {
@@ -167,7 +167,7 @@
   "attribute": "Special",
   "sub_types": "Whitebeard Pirates / ODYSSEY",
   "card_text": "[On Play] If you have 2 or more rested Characters, rest up to 1 of your opponent's Characters with a cost of 5 or less.DISCLAIMER: This card is a reprint of the pre-existing card in the OP09 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.13,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP09-035_r1.jpg"
  },
  {
@@ -186,7 +186,7 @@
   "attribute": "Strike",
   "sub_types": "Land of Wano",
   "card_text": "[Rush] (This card can attack on the turn in which it is played.)[On Play] Look at all your Life cards; place 1 at the top of your deck and place the rest back in your Life area in any order.DISCLAIMER: This card is a reprint of the pre-existing card in the ST13 set. The main difference between this card and the original print is the inclusion of \"EN\" on the right side, by the copyright information.",
-  "market_price": 0.14,
+  "market_price": 0.13,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST13-016_r1.jpg"
  },
  {
@@ -205,7 +205,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano / The Akazaya Nine",
   "card_text": "[On Play] If your Leader has the \"Land of Wano\" type and your opponent has 3 or more Life cards, K.O. up to 1 of your opponent's Characters with a base cost of 5 or less.",
-  "market_price": 0.18,
+  "market_price": 0.11,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST28-001.jpg"
  },
  {
@@ -243,7 +243,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano / The Akazaya Nine",
   "card_text": "[Trigger] If your Leader has the \"Land of Wano\" type and your opponent has 3 or less Life cards, play this card.",
-  "market_price": 0.46,
+  "market_price": 0.31,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST28-003.jpg"
  },
  {
@@ -262,7 +262,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano / Kouzuki Clan",
   "card_text": "[Your Turn] If you have 2 or less Life cards, your Leader gains +1000 power.[Activate: Main] [Once Per Turn] You may return 2 total of your currently given DON!! cards to your cost area rested: This Character gains [Rush] and +1000 power during this turn.(This card can attack on the turn in which it is played.)",
-  "market_price": 0.53,
+  "market_price": 0.38,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST28-004.jpg"
  },
  {
@@ -270,7 +270,7 @@
   "card_set_id": "ST28-005",
   "card_name": "Yamato",
   "set_id": "ST-28",
-  "set_name": "Extra Booster: One Piece Heroines Edition Vol. 2",
+  "set_name": "Starter Deck 28: GREEN/YELLOW Yamato",
   "rarity": "SR",
   "card_color": "Yellow",
   "card_type": "Character",
@@ -281,7 +281,7 @@
   "attribute": "Strike",
   "sub_types": "Land of Wano",
   "card_text": "[DON!! x2] [Your Turn] This Character gains +3000 power.\n[On Play] Look at 5 cards from the top of your deck; reveal up to 1 \"Land of Wano\" type card with a cost of 2 or more and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
-  "market_price": 7.74,
+  "market_price": 0.76,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST28-005.jpg"
  }
 ]

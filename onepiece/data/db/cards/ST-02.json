@@ -15,7 +15,7 @@
   "attribute": "Special",
   "sub_types": "Kid Pirates / Supernovas",
   "card_text": "[Activate: Main] [Once Per Turn] (3) (You may rest the specified number of DON!! cards in your cost area.) You may trash 1 card from your hand: Set this Leader as active.",
-  "market_price": 2.23,
+  "market_price": 2.06,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-001.jpg"
  },
  {
@@ -53,7 +53,7 @@
   "attribute": "Strike",
   "sub_types": "Fallen Monk Pirates / Supernovas",
   "card_text": "[DON!! x1] If you have 3 or more Characters, this card gains +2000 power.",
-  "market_price": 0.16,
+  "market_price": 0.18,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-003.jpg"
  },
  {
@@ -72,7 +72,7 @@
   "attribute": "Special",
   "sub_types": "Firetank Pirates / Supernovas",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
-  "market_price": 0.11,
+  "market_price": 0.09,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-004.jpg"
  },
  {
@@ -91,7 +91,7 @@
   "attribute": "Slash",
   "sub_types": "Kid Pirates / Supernovas",
   "card_text": "[On Play] K.O. up to 1 of your opponent's rested Characters with a cost of 3 or less. [Trigger] Play this card.",
-  "market_price": 0.16,
+  "market_price": 0.14,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-005.jpg"
  },
  {
@@ -118,7 +118,7 @@
   "card_set_id": "ST02-007",
   "card_name": "Jewelry Bonney",
   "set_id": "ST-02",
-  "set_name": "Extra Booster: One Piece Heroines Edition Vol. 2",
+  "set_name": "Starter Deck 2: Worst Generation",
   "rarity": "C",
   "card_color": "Green",
   "card_type": "Character",
@@ -129,7 +129,7 @@
   "attribute": "Special",
   "sub_types": "Bonney Pirates / Supernovas",
   "card_text": "[Activate: Main] (1) (You may rest the specified number of DON!! cards in your cost area.) You may rest this card: Look at 5 cards from the top of your deck; reveal up to 1 \"Supernovas\" type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
-  "market_price": 3.11,
+  "market_price": 0.96,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-007.jpg"
  },
  {
@@ -148,7 +148,7 @@
   "attribute": "Ranged",
   "sub_types": "On-Air Pirates / Supernovas",
   "card_text": "[DON!! x1] [When Attacking] Rest up to 1 of your opponent's DON!! cards.",
-  "market_price": 0.23,
+  "market_price": 0.21,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-008.jpg"
  },
  {
@@ -156,7 +156,7 @@
   "card_set_id": "ST02-009",
   "card_name": "Trafalgar Law",
   "set_id": "ST-02",
-  "set_name": "Carrying On His Will",
+  "set_name": "Starter Deck 2: Worst Generation",
   "rarity": "SR",
   "card_color": "Green",
   "card_type": "Character",
@@ -167,7 +167,7 @@
   "attribute": "Slash",
   "sub_types": "Heart Pirates / Supernovas",
   "card_text": "[On Play] Set up to 1 of your \"Supernovas\" or \"Heart Pirates\" type rested Characters with a cost of 5 or less as active.",
-  "market_price": 1.35,
+  "market_price": 1.87,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-009.jpg"
  },
  {
@@ -186,7 +186,7 @@
   "attribute": "Slash",
   "sub_types": "Hawkins \\ Pirates Supernovas",
   "card_text": "[DON!! x1] [Once Per Turn] [Your Turn] If this Character battles your opponent's Character, set this card as active.",
-  "market_price": 0.23,
+  "market_price": 0.22,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-010.jpg"
  },
  {
@@ -205,7 +205,7 @@
   "attribute": "Special",
   "sub_types": "Kid Pirates",
   "card_text": "NULL",
-  "market_price": 0.08,
+  "market_price": 0.09,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-011.jpg"
  },
  {
@@ -243,7 +243,7 @@
   "attribute": "Special",
   "sub_types": "Kid Pirates / Supernovas",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [DON!! x1] [End of Your Turn] Set this card as active.  This card has been officially errata'd.",
-  "market_price": 1.29,
+  "market_price": 0.97,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-013.jpg"
  },
  {
@@ -300,7 +300,7 @@
   "attribute": null,
   "sub_types": "Kid Pirates / Supernovas",
   "card_text": "[Counter] Up to 1 of your Leader or Character cards gains +4000 power during this battle. Then, set up to 1 of your DON!! cards as active.",
-  "market_price": 0.11,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-016.jpg"
  },
  {
@@ -319,7 +319,7 @@
   "attribute": null,
   "sub_types": "Hawkins Pirates / Supernovas",
   "card_text": "[Main] Rest up to 1 of your opponent's Characters.",
-  "market_price": 0.66,
+  "market_price": 0.62,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST02-017.jpg"
  }
 ]

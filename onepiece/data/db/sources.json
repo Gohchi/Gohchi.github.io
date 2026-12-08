@@ -1,10 +1,10 @@
 {
  "v": 1,
- "checkedAt": "2026-12-02T18:11:09.412Z",
- "updatedAt": "2026-12-02T18:11:09.412Z",
+ "checkedAt": "2026-12-08T18:45:57.365Z",
+ "updatedAt": "2026-12-08T18:45:57.365Z",
  "totals": {
-  "sources": 58,
-  "cards": 4297
+  "sources": 59,
+  "cards": 4441
  },
  "sources": [
   {
@@ -144,6 +144,12 @@
    "name": "Extra Booster: One Piece Heroines Edition Vol. 2",
    "kind": "set",
    "count": 87
+  },
+  {
+   "id": "OP-18",
+   "name": "The Dominance of God",
+   "kind": "set",
+   "count": 144
   },
   {
    "id": "ST-01",
@@ -357,12 +363,14 @@
   }
  ],
  "changes": {
-  "newSources": [],
+  "newSources": [
+   "OP-18"
+  ],
   "removedSources": [],
-  "added": 4297,
+  "added": 144,
   "removed": 0,
-  "priceChanges": 0,
-  "edited": 0,
+  "priceChanges": 2809,
+  "edited": 552,
   "failed": []
  }
 }

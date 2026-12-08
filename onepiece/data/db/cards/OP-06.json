@@ -15,7 +15,7 @@
   "attribute": "Slash",
   "sub_types": "Buggy Pirates",
   "card_text": "This Character cannot be K.O.'d in battle by \"Slash\" attribute cards.\n[On Play] Look at 5 cards from the top of your deck; reveal up to 1 red Event and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
-  "market_price": 133.04,
+  "market_price": 131.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP03-008_p1.jpg"
  },
  {
@@ -34,7 +34,7 @@
   "attribute": "Special",
   "sub_types": "The Four Emperors Big Mom Pirates",
   "card_text": "[On Play] If your Leader has the [Big Mom Pirates] type, add up to 1 card from the top of your deck to the top of your Life cards. Then, trash up to 1 card from the top of your opponent's Life cards.",
-  "market_price": 55.51,
+  "market_price": 55.62,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP03-114_p2.jpg"
  },
  {
@@ -53,7 +53,7 @@
   "attribute": "Special",
   "sub_types": "Donquixote Pirates",
   "card_text": "[Opponent's Turn][Once Per Turn] When your opponent plays a Character, if your Leader has the [Donquixote Pirates] type, rest up to 1 of your opponent's Characters. Then, rest this Character.\n[On Play] Rest up to 1 of your opponent's Characters with a cost of 4 or less.",
-  "market_price": 56.35,
+  "market_price": 56.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP04-024_p2.jpg"
  },
  {
@@ -72,7 +72,7 @@
   "attribute": "Wisdom",
   "sub_types": "Baroque Works",
   "card_text": "[On Play] Add up to 1 DON!! card from your DON!! deck and rest it. Then, if you have 6 or more DON!! cards on your field, draw 1 card.\n[Trigger] DON!! -2 (You may return the specified number of DON!! cards from your field to your DON!! deck.): Play this card.",
-  "market_price": 212.2,
+  "market_price": 206.33,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP04-064_p2.jpg"
  },
  {
@@ -91,7 +91,7 @@
   "attribute": "Special",
   "sub_types": "Navy",
   "card_text": "[On Play] Place up to 1 Character with a cost of 4 or less at the bottom of the owner's deck.",
-  "market_price": 38.79,
+  "market_price": 34.53,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP05-051_p2.jpg"
  },
  {
@@ -110,7 +110,7 @@
   "attribute": "Wisdom",
   "sub_types": "Dressrosa",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[On Play] Add up to 1 black Character card with a cost of 3 to 7 other than [Rebecca] from your trash to your hand. Then, play up to 1 black Character card with a cost of 3 or less from your hand rested.",
-  "market_price": 110.97,
+  "market_price": 105.41,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP05-091_p2.jpg"
  },
  {
@@ -129,7 +129,7 @@
   "attribute": "Special",
   "sub_types": "FILM",
   "card_text": "[When Attacking] You may trash 1 \"FILM\" type card from your hand: Give up to 1 of your opponent's Characters -2000 power during this turn. Then, add up to 1 DON!! card from your DON!! deck and rest it.",
-  "market_price": 0.19,
+  "market_price": 0.21,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-001.jpg"
  },
  {
@@ -148,7 +148,7 @@
   "attribute": "Special",
   "sub_types": "FILM",
   "card_text": "[When Attacking] You may trash 1 \"FILM\" type card from your hand: Give up to 1 of your opponent's Characters -2000 power during this turn. Then, add up to 1 DON!! card from your DON!! deck and rest it.",
-  "market_price": 33.46,
+  "market_price": 32.87,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-001_p1.jpg"
  },
  {
@@ -262,7 +262,7 @@
   "attribute": "Slash",
   "sub_types": "FILM The Four Emperors Red-Haired Pirates",
   "card_text": "[On play] K.O. up to 1 of your opponent's Characters with 10000 power or less.",
-  "market_price": 0.8,
+  "market_price": 0.76,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-007.jpg"
  },
  {
@@ -281,7 +281,7 @@
   "attribute": "Slash",
   "sub_types": "FILM The Four Emperors Red-Haired Pirates",
   "card_text": "[On play] K.O. up to 1 of your opponent's Characters with 10000 power or less.",
-  "market_price": 11.21,
+  "market_price": 11.63,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-007_p1.jpg"
  },
  {
@@ -319,7 +319,7 @@
   "attribute": "Strike",
   "sub_types": "FILM Shipbuilding Town",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[When Attacking] / [On Block] [Once Per Turn] This Character's base power becomes the same as your opponent's Leader until the start of your next turn.",
-  "market_price": 0.3,
+  "market_price": 0.27,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-009.jpg"
  },
  {
@@ -338,7 +338,7 @@
   "attribute": "Strike",
   "sub_types": "FILM Shipbuilding Town",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[When Attacking] / [On Block] [Once Per Turn] This Character's base power becomes the same as your opponent's Leader until the start of your next turn.",
-  "market_price": 1.53,
+  "market_price": 1.4,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-009_p1.jpg"
  },
  {
@@ -414,7 +414,7 @@
   "attribute": "Strike",
   "sub_types": "FILM Straw Hat Crew",
   "card_text": "[On Play] Look at 3 cards from the top of your deck; reveal up to 1 \"FILM\" type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.[Trigger] Activate this card's [On Play] effect.",
-  "market_price": 0.3,
+  "market_price": 0.31,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-013.jpg"
  },
  {
@@ -433,7 +433,7 @@
   "attribute": "Strike",
   "sub_types": "FILM Straw Hat Crew",
   "card_text": "[On Play] Look at 3 cards from the top of your deck; reveal up to 1 \"FILM\" type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.[Trigger] Activate this card's [On Play] effect.",
-  "market_price": 10.45,
+  "market_price": 9.14,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-013_p1.jpg"
  },
  {
@@ -528,7 +528,7 @@
   "attribute": null,
   "sub_types": "FILM Straw Hat Crew",
   "card_text": "[Main] Up to 1 of your Leader or Character cards gains +3000 power during this turn. Then, if your opponent has a Character with 7000 power or more, up to 1 of your Leader or Character cards gains +1000 power during this turn.\n[Trigger] K.O. up to 1 of your opponent's Characters with 5000 power or less.",
-  "market_price": 0.31,
+  "market_price": 0.3,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-018.jpg"
  },
  {
@@ -547,7 +547,7 @@
   "attribute": null,
   "sub_types": "FILM Straw Hat Crew",
   "card_text": "[Main] K.O. up to 1 of your opponent's Characters with 5000 power or less.\n[Trigger] K.O. up to 1 of your opponent's Characters with 4000 power or less.",
-  "market_price": 0.12,
+  "market_price": 0.11,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-019.jpg"
  },
  {
@@ -585,7 +585,7 @@
   "attribute": "Strike",
   "sub_types": "Fish-Man New Fish-Man Pirates",
   "card_text": "[Activate:Main] You may rest this Leader: Rest up to 1 of your opponent's DON!! cards or Characters with a cost of 3 or less. Then, you cannot add Life cards to your hand using your own effects during this turn.",
-  "market_price": 6.31,
+  "market_price": 6.04,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-020_p1.jpg"
  },
  {
@@ -604,7 +604,7 @@
   "attribute": "Special",
   "sub_types": "Thriller Bark Pirates",
   "card_text": "[Activate:Main] [Once Per Turn] Choose one:\n• Rest up to 1 of your opponent's Characters with a cost of 4 or less.\n• Give up to 1 of your opponent's Characters -1 cost tot your opponent's during this turn.",
-  "market_price": 0.19,
+  "market_price": 0.2,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-021.jpg"
  },
  {
@@ -623,7 +623,7 @@
   "attribute": "Special",
   "sub_types": "Thriller Bark Pirates",
   "card_text": "[Activate:Main] [Once Per Turn] Choose one:\n• Rest up to 1 of your opponent's Characters with a cost of 4 or less.\n• Give up to 1 of your opponent's Characters -1 cost tot your opponent's during this turn.",
-  "market_price": 64.9,
+  "market_price": 62.81,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-021_p1.jpg"
  },
  {
@@ -642,7 +642,7 @@
   "attribute": "Strike",
   "sub_types": "Land of Wano",
   "card_text": "[Double Attack] (This card deals 2 damage.)\n[Activate:Main] [Once Per Turn] If your opponent has 3 or less Life cards, give up to 2 rested DON!! cards to 1 of your Characters.",
-  "market_price": 0.17,
+  "market_price": 0.18,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-022.jpg"
  },
  {
@@ -661,7 +661,7 @@
   "attribute": "Strike",
   "sub_types": "Land of Wano",
   "card_text": "[Double Attack] (This card deals 2 damage.)\n[Activate:Main] [Once Per Turn] If your opponent has 3 or less Life cards, give up to 2 rested DON!! cards to 1 of your Characters.",
-  "market_price": 51.78,
+  "market_price": 46.05,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-022_p1.jpg"
  },
  {
@@ -737,7 +737,7 @@
   "attribute": "Wisdom",
   "sub_types": "Merfolk",
   "card_text": "[On Play] Look at 4 cards from the top of your deck; reveal up to 1 \"Fish-Man\" or \"Merfolk\" type card other than [Camie] and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
-  "market_price": 3.95,
+  "market_price": 4.02,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-025_p1.jpg"
  },
  {
@@ -889,7 +889,7 @@
   "attribute": "Ranged",
   "sub_types": "Fish-Man Flying Pirates",
   "card_text": "[On Play] You may trash 1 \"Fish-Man\" type card from your hand or 1 [The Ark Noah] from your hand or field: K.O. up to 1 of your opponent's rested Characters.",
-  "market_price": 1.18,
+  "market_price": 0.83,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-033.jpg"
  },
  {
@@ -946,7 +946,7 @@
   "attribute": "Strike",
   "sub_types": "Fish-Man New Fish-Man Pirates",
   "card_text": "[Rush] (This card can attack on the turn in which it is played.)\n[On Play] Rest up to a total of 2 of your opponent's Characters or DON!! cards. Then, add 1 card from the top of your Life cards to your hand.",
-  "market_price": 6.29,
+  "market_price": 5.55,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-035_p1.jpg"
  },
  {
@@ -1003,7 +1003,7 @@
   "attribute": null,
   "sub_types": "Straw Hat Crew Dressrosa",
   "card_text": "[Counter] Up to 1 of your Leader or Character cards gains +2000 power during this battle. Then, if you have 8 or more rested cards, that card gains an additional +2000 power during this battle.\n[Trigger] K.O. up to 1 of your opponent's rested Characters with a cost of 3 or less.",
-  "market_price": 0.23,
+  "market_price": 0.22,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-038.jpg"
  },
  {
@@ -1022,7 +1022,7 @@
   "attribute": null,
   "sub_types": "Straw Hat Crew",
   "card_text": "[Main] Choose one:\n• Rest up to 1 of your opponent's Characters with a cost of 6 or less.\n• K.O. up to 1 of your opponent's rested Characters with a cost of 6 or less.\n[Trigger] Activate this card's [Main] effect.",
-  "market_price": 0.22,
+  "market_price": 0.23,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-039.jpg"
  },
  {
@@ -1041,7 +1041,7 @@
   "attribute": null,
   "sub_types": "Fish-Man New Fish-Man Pirates",
   "card_text": "[Main] K.O. up to 2 of your opponent's rested Characters with a cost of 3 or less.\n[Trigger] Activate this card's [Main] effect.",
-  "market_price": 0.12,
+  "market_price": 0.11,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-040.jpg"
  },
  {
@@ -1060,7 +1060,7 @@
   "attribute": null,
   "sub_types": "Fish-Man Island",
   "card_text": "[On Play] Rest all of your opponent's Characters.\n[Trigger] Play this card.",
-  "market_price": 0.17,
+  "market_price": 0.15,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-041.jpg"
  },
  {
@@ -1098,7 +1098,7 @@
   "attribute": "Special",
   "sub_types": "The Vinsmoke Family GERMA 66",
   "card_text": "[Your Turn] [Once Per Turn] When a DON!! card on your field is returned to your DON!! deck, draw 1 card.",
-  "market_price": 34.08,
+  "market_price": 33.23,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-042_p1.jpg"
  },
  {
@@ -1117,7 +1117,7 @@
   "attribute": "Special",
   "sub_types": "Navy",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[Activate:Main] [Once Per Turn] You may trash 1 card from your hand and place 1 Character with a cost of 2 or less at the bottom of the owner's deck: This Character gains +3000 power during this turn.",
-  "market_price": 1.11,
+  "market_price": 0.8,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-043.jpg"
  },
  {
@@ -1136,7 +1136,7 @@
   "attribute": "Special",
   "sub_types": "Navy",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[Activate:Main] [Once Per Turn] You may trash 1 card from your hand and place 1 Character with a cost of 2 or less at the bottom of the owner's deck: This Character gains +3000 power during this turn.",
-  "market_price": 4.26,
+  "market_price": 4.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-043_p1.jpg"
  },
  {
@@ -1155,7 +1155,7 @@
   "attribute": "Slash",
   "sub_types": "Navy",
   "card_text": "[Your Turn][Once Per Turn] When your opponent activates an Event, your opponent must place 1 card from their hand at the bottom of their deck.",
-  "market_price": 0.17,
+  "market_price": 0.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-044.jpg"
  },
  {
@@ -1212,7 +1212,7 @@
   "attribute": "Wisdom",
   "sub_types": "Big Mom Pirates",
   "card_text": "[On Play] Your opponent returns all cards in their hand to their deck and shuffles their deck. Then, your opponent draws 5 cards.",
-  "market_price": 0.28,
+  "market_price": 0.25,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-047.jpg"
  },
  {
@@ -1231,7 +1231,7 @@
   "attribute": "Strike",
   "sub_types": "East Blue",
   "card_text": "[Your Turn] When your opponent activates [Blocker] or an Event, if your Leader has the [East Blue] type, you may trash 4 cards from the top of your deck.",
-  "market_price": 0.09,
+  "market_price": 0.08,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-048.jpg"
  },
  {
@@ -1269,7 +1269,7 @@
   "attribute": "Slash",
   "sub_types": "Navy",
   "card_text": "[On Play] Look at 5 cards from the top of your deck; reveal up to 1 \"Navy\" type card other than [Tashigi] and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
-  "market_price": 0.29,
+  "market_price": 0.34,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-050.jpg"
  },
  {
@@ -1288,7 +1288,7 @@
   "attribute": "Slash",
   "sub_types": "Navy",
   "card_text": "[On Play] Look at 5 cards from the top of your deck; reveal up to 1 \"Navy\" type card other than [Tashigi] and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
-  "market_price": 9.02,
+  "market_price": 7.72,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-050_p1.jpg"
  },
  {
@@ -1307,7 +1307,7 @@
   "attribute": "Special",
   "sub_types": "Navy",
   "card_text": "[On Play] You may trash 2 cards from your hand: Your opponent returns 1 of their Characters to the owner's hand.",
-  "market_price": 0.3,
+  "market_price": 0.28,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-051.jpg"
  },
  {
@@ -1364,7 +1364,7 @@
   "attribute": "Special",
   "sub_types": "Navy",
   "card_text": "If you have 4 or less cards in your hand, this Character gains [Blocker].\n(After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
-  "market_price": 0.13,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-054.jpg"
  },
  {
@@ -1440,7 +1440,7 @@
   "attribute": null,
   "sub_types": "Navy",
   "card_text": "[Main] Place up to 2 Characters with a cost of 6 or less at the bottom of the owner's deck in any order.\n[Trigger] Place up to 1 Character with a cost of 5 or less at the bottom of the owner's deck.",
-  "market_price": 3.85,
+  "market_price": 3.52,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-058.jpg"
  },
  {
@@ -1478,7 +1478,7 @@
   "attribute": "Strike",
   "sub_types": "The Vinsmoke Family GERMA 66",
   "card_text": "[Activate:Main] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.)You may trash this Character: If your Leader has the [GERMA 66] type, play up to 1 [Vinsmoke Ichiji] with a cost of 7 from your hand or trash.",
-  "market_price": 0.08,
+  "market_price": 0.07,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-060.jpg"
  },
  {
@@ -1497,7 +1497,7 @@
   "attribute": "Strike",
   "sub_types": "The Vinsmoke Family GERMA 66",
   "card_text": "[On Play] If the number of DON!! cards on your field is equal to or less than the number on your opponent's field, give up to 1 of your opponent's Characters -2000 power during this turn and this Character gains [Rush]. (This card can attack on the turn in which it is played.)",
-  "market_price": 0.15,
+  "market_price": 0.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-061.jpg"
  },
  {
@@ -1516,7 +1516,7 @@
   "attribute": "Strike",
   "sub_types": "The Vinsmoke Family GERMA 66",
   "card_text": "[On Play] If the number of DON!! cards on your field is equal to or less than the number on your opponent's field, give up to 1 of your opponent's Characters -2000 power during this turn and this Character gains [Rush]. (This card can attack on the turn in which it is played.)",
-  "market_price": 3.59,
+  "market_price": 3.55,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-061_p1.jpg"
  },
  {
@@ -1535,7 +1535,7 @@
   "attribute": "Slash",
   "sub_types": "The Vinsmoke Family GERMA 66",
   "card_text": "[On Play] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.) You may trash 2 cards from your hand: Play up to 4 \"GERMA 66\" type Character cards with different card names and 4000 power or less from your trash.\n[Activate:Main] [Once Per Turn] DON!! -1: Rest up to 1 of your opponent's DON!! cards.",
-  "market_price": 0.41,
+  "market_price": 0.37,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-062.jpg"
  },
  {
@@ -1554,7 +1554,7 @@
   "attribute": "Slash",
   "sub_types": "The Vinsmoke Family GERMA 66",
   "card_text": "[On Play] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.) You may trash 2 cards from your hand: Play up to 4 \"GERMA 66\" type Character cards with different card names and 4000 power or less from your trash.\n[Activate:Main] [Once Per Turn] DON!! -1: Rest up to 1 of your opponent's DON!! cards.",
-  "market_price": 2.79,
+  "market_price": 2.55,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-062_p1.jpg"
  },
  {
@@ -1630,7 +1630,7 @@
   "attribute": "Strike",
   "sub_types": "The Vinsmoke Family GERMA 66",
   "card_text": "[Activate:Main] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.)You may trash this Character: If your Leader has the [GERMA 66] type, play up to 1 [Vinsmoke Yonji] with a cost of 4 from your hand or trash.",
-  "market_price": 0.07,
+  "market_price": 0.08,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-066.jpg"
  },
  {
@@ -1687,7 +1687,7 @@
   "attribute": "Special",
   "sub_types": "The Vinsmoke Family GERMA 66",
   "card_text": "[On Play] If the number of DON!! cards on your field is equal to or less than the number on your opponent's field and you have 5 or less cards in your hand, draw 2 cards.",
-  "market_price": 0.53,
+  "market_price": 0.49,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-069.jpg"
  },
  {
@@ -1706,7 +1706,7 @@
   "attribute": "Special",
   "sub_types": "The Vinsmoke Family GERMA 66",
   "card_text": "[On Play] If the number of DON!! cards on your field is equal to or less than the number on your opponent's field and you have 5 or less cards in your hand, draw 2 cards.",
-  "market_price": 16.39,
+  "market_price": 15.83,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-069_p1.jpg"
  },
  {
@@ -1801,7 +1801,7 @@
   "attribute": "Strike",
   "sub_types": "FILM Navy",
   "card_text": "[On Play] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.): Negate the effect of up to 1 of your opponent's Characters during this turn. Then, if that Character has 5000 power or less, K.O. it.",
-  "market_price": 0.19,
+  "market_price": 0.18,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-074.jpg"
  },
  {
@@ -1820,7 +1820,7 @@
   "attribute": "Special",
   "sub_types": "FILM Crown Island",
   "card_text": "[On Play] DON!! -1 (You may return the specified number of DON!! cards from your field to your DON!! deck.): Rest up to 2 of your opponent's Characters with a cost of 2 or less.",
-  "market_price": 0.07,
+  "market_price": 0.05,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-075.jpg"
  },
  {
@@ -1915,7 +1915,7 @@
   "attribute": "Special",
   "sub_types": "The Seven Warlords of the Sea Thriller Bark Pirates",
   "card_text": "[DON!!×1] [When Attacking] 2 (You may rest the specified number of DON!! cards in your cost area.) You may trash 1 card from your hand: Trash 2 cards from the top of your deck and play up to 1 \"Thriller Bark Pirates\" type Character card with a cost of 4 or less from your trash.",
-  "market_price": 0.17,
+  "market_price": 0.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-080.jpg"
  },
  {
@@ -1934,7 +1934,7 @@
   "attribute": "Special",
   "sub_types": "The Seven Warlords of the Sea Thriller Bark Pirates",
   "card_text": "[DON!!×1] [When Attacking] 2 (You may rest the specified number of DON!! cards in your cost area.) You may trash 1 card from your hand: Trash 2 cards from the top of your deck and play up to 1 \"Thriller Bark Pirates\" type Character card with a cost of 4 or less from your trash.",
-  "market_price": 12.38,
+  "market_price": 12.26,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-080_p1.jpg"
  },
  {
@@ -1953,7 +1953,7 @@
   "attribute": "Ranged",
   "sub_types": "Thriller Bark Pirates",
   "card_text": "[On Play] You may return 2 cards from your trash to the bottom of your deck in any order: K.O. up to 1 Character with a cost of 2 or less.",
-  "market_price": 0.15,
+  "market_price": 0.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-081.jpg"
  },
  {
@@ -1972,7 +1972,7 @@
   "attribute": "Ranged",
   "sub_types": "Thriller Bark Pirates",
   "card_text": "[On Play] You may return 2 cards from your trash to the bottom of your deck in any order: K.O. up to 1 Character with a cost of 2 or less.",
-  "market_price": 1.47,
+  "market_price": 1.36,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-081_p1.jpg"
  },
  {
@@ -2067,7 +2067,7 @@
   "attribute": "Special",
   "sub_types": "The Seven Warlords of the Sea Thriller Bark Pirates",
   "card_text": "[On Play] Choose up to 1 Character card with a cost of 4 or less and up to 1 Character card with a cost of 2 or less from your trash. Play 1 card and play the other card rested.",
-  "market_price": 0.41,
+  "market_price": 0.42,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-086.jpg"
  },
  {
@@ -2086,7 +2086,7 @@
   "attribute": "Special",
   "sub_types": "The Seven Warlords of the Sea Thriller Bark Pirates",
   "card_text": "[On Play] Choose up to 1 Character card with a cost of 4 or less and up to 1 Character card with a cost of 2 or less from your trash. Play 1 card and play the other card rested.",
-  "market_price": 9.4,
+  "market_price": 8.99,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-086_p1.jpg"
  },
  {
@@ -2162,7 +2162,7 @@
   "attribute": "Wisdom",
   "sub_types": "Thriller Bark Pirates",
   "card_text": "[On Play] You may return 2 cards from your trash to the bottom of your deck in any order: Add up to 1 \"Thriller Bark Pirates\" type card other than [Dr. Hogback] from your trash to your hand.",
-  "market_price": 0.21,
+  "market_price": 0.2,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-090.jpg"
  },
  {
@@ -2200,7 +2200,7 @@
   "attribute": "Slash",
   "sub_types": "Former Rumbar Pirates",
   "card_text": "[On Play] Choose one:\n• Trash up to 1 of your opponent's Characters with a cost of 4 or less.\n• Your opponent places 3 cards from their trash at bottom of their deck in any order.",
-  "market_price": 0.18,
+  "market_price": 0.22,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-092.jpg"
  },
  {
@@ -2219,7 +2219,7 @@
   "attribute": "Special",
   "sub_types": "Thriller Bark Pirates",
   "card_text": "[On Play] If your opponent has 5 or more cards in their hand, choose one:\n• Your opponent trashes 1 card from their hand.\n• Give up to 1 of your opponent's Characters -3 cost during this turn.",
-  "market_price": 1.46,
+  "market_price": 1.23,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-093.jpg"
  },
  {
@@ -2238,7 +2238,7 @@
   "attribute": "Special",
   "sub_types": "Thriller Bark Pirates",
   "card_text": "[On Play] If your opponent has 5 or more cards in their hand, choose one:\n• Your opponent trashes 1 card from their hand.\n• Give up to 1 of your opponent's Characters -3 cost during this turn.",
-  "market_price": 31.91,
+  "market_price": 31.72,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-093_p1.jpg"
  },
  {
@@ -2257,7 +2257,7 @@
   "attribute": "Slash",
   "sub_types": "Thriller Bark Pirates",
   "card_text": null,
-  "market_price": 0.09,
+  "market_price": 0.08,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-094.jpg"
  },
  {
@@ -2352,7 +2352,7 @@
   "attribute": "Wisdom",
   "sub_types": "Sky Island",
   "card_text": "[On Play] Look at up to 1 card from the top of your or your opponent's Life cards and place it at the top or bottom of the Life cards.",
-  "market_price": 0.08,
+  "market_price": 0.09,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-099.jpg"
  },
  {
@@ -2390,7 +2390,7 @@
   "attribute": "Special",
   "sub_types": "Straw Hat Crew",
   "card_text": "[On Play] Up to 1 of your Leader or Character cards gains [Banish] during this turn.\n(When this card deals damage, the target card is trashed without activating its Trigger.)\n[Trigger] K.O. up to 1 of your opponent's Characters with a cost of 5 or less.",
-  "market_price": 0.55,
+  "market_price": 0.49,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-101.jpg"
  },
  {
@@ -2409,7 +2409,7 @@
   "attribute": "Special",
   "sub_types": "Straw Hat Crew",
   "card_text": "[On Play] Up to 1 of your Leader or Character cards gains [Banish] during this turn.\n(When this card deals damage, the target card is trashed without activating its Trigger.)\n[Trigger] K.O. up to 1 of your opponent's Characters with a cost of 5 or less.",
-  "market_price": 14.24,
+  "market_price": 13.09,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-101_p1.jpg"
  },
  {
@@ -2466,7 +2466,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano The Akazaya Nine",
   "card_text": "[On K.O.] If your opponent has 3 or less Life cards, add up to 1 card from the top of your deck to the top of your Life cards.\n[Trigger] If your opponent has 3 or less Life cards, play this card.",
-  "market_price": 0.44,
+  "market_price": 0.41,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-104.jpg"
  },
  {
@@ -2504,7 +2504,7 @@
   "attribute": "Wisdom",
   "sub_types": "Land of Wano Kouzuki Clan",
   "card_text": "[On Play] You may add 1 card from the top or bottom of your Life cards to your hand: Add up to 1 card from your hand to the top of your Life cards.",
-  "market_price": 1.85,
+  "market_price": 1.75,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-106.jpg"
  },
  {
@@ -2523,7 +2523,7 @@
   "attribute": "Wisdom",
   "sub_types": "Land of Wano Kouzuki Clan",
   "card_text": "[On Play] You may add 1 card from the top or bottom of your Life cards to your hand: Add up to 1 card from your hand to the top of your Life cards.",
-  "market_price": 13.89,
+  "market_price": 13.64,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-106_p1.jpg"
  },
  {
@@ -2542,7 +2542,7 @@
   "attribute": "Wisdom",
   "sub_types": "Land of Wano Kouzuki Clan",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[On Play] Add up to 1 of your \"Land of Wano\" type Characters other than [Kouzuki Momonosuke] to the top or bottom of the owner's Life cards face-up.",
-  "market_price": 0.36,
+  "market_price": 0.32,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-107.jpg"
  },
  {
@@ -2561,7 +2561,7 @@
   "attribute": "Wisdom",
   "sub_types": "Land of Wano Kouzuki Clan",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[On Play] Add up to 1 of your \"Land of Wano\" type Characters other than [Kouzuki Momonosuke] to the top or bottom of the owner's Life cards face-up.",
-  "market_price": 4.67,
+  "market_price": 4.59,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-107_p1.jpg"
  },
  {
@@ -2618,7 +2618,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano Minks The Akazaya Nine",
   "card_text": "[DON!! x2] This Character can also attack your opponent's active Characters.\n[Trigger] If your opponent has 3 or less Life cards, play this card.",
-  "market_price": 0.07,
+  "market_price": 0.08,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-110.jpg"
  },
  {
@@ -2637,7 +2637,7 @@
   "attribute": "Ranged",
   "sub_types": "Sky Island Shandian Warrior",
   "card_text": "[Activate:Main][Once Per Turn] You may place 1 Stage with a cost of 1 at the bottom of the owner's deck: Rest up to 1 of your opponent's Characters with a cost of 4 or less.\n[Trigger] If you have 2 or less Life cards, play this card.",
-  "market_price": 0.11,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-111.jpg"
  },
  {
@@ -2656,7 +2656,7 @@
   "attribute": "Slash",
   "sub_types": "Land of Wano The Akazaya Nine",
   "card_text": "[When Attacking] You may trash 1 card from your hand: Rest up to 1 of your opponent's DON!! cards.\n[Trigger] If your opponent has 3 or less Life cards, play this card.",
-  "market_price": 0.09,
+  "market_price": 0.08,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-112.jpg"
  },
  {
@@ -2713,7 +2713,7 @@
   "attribute": null,
   "sub_types": "Sky Island",
   "card_text": "[Counter] You may trash 1 card from your hand: Up to 1 of your Leader or Character cards gains +3000 power during this battle.\n[Trigger] If you have 0 Life cards, you may add up to 1 card from the top of your deck to the top of your Life cards. Then, trash 1 card from your hand.",
-  "market_price": 3.77,
+  "market_price": 3.53,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-115.jpg"
  },
  {
@@ -2751,7 +2751,7 @@
   "attribute": null,
   "sub_types": "Sky Island",
   "card_text": "[Activate:Main][Once Per Turn] You may rest this card and 1 of your [Enel] cards: K.O. all of your opponent's Characters with a cost of 2 or less.",
-  "market_price": 0.1,
+  "market_price": 0.09,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-117.jpg"
  },
  {
@@ -2770,7 +2770,7 @@
   "attribute": "Slash",
   "sub_types": "Straw Hat Crew",
   "card_text": "[When Attacking][Once Per Turn](1)(You may rest the specified number of DON!! cards in your cost area.): Set this Character as active.\n[Activate:Main][Once Per Turn](2)(You may rest the specified number of DON!! cards in your cost area.): Set this Character as active.",
-  "market_price": 5.16,
+  "market_price": 4.92,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-118.jpg"
  },
  {
@@ -2789,7 +2789,7 @@
   "attribute": "Slash",
   "sub_types": "Straw Hat Crew",
   "card_text": "[When Attacking][Once Per Turn](1)(You may rest the specified number of DON!! cards in your cost area.): Set this Character as active.\n[Activate:Main][Once Per Turn](2)(You may rest the specified number of DON!! cards in your cost area.): Set this Character as active.",
-  "market_price": 76.29,
+  "market_price": 66.81,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-118_p1.jpg"
  },
  {
@@ -2827,7 +2827,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew",
   "card_text": "[On Play] Reveal 1 card from the top of your deck and play up to 1 Character with a cost of 9 or less other than [Sanji]. Then, place the rest at the bottom of your deck.",
-  "market_price": 3.63,
+  "market_price": 3.54,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-119.jpg"
  },
  {
@@ -2846,7 +2846,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew",
   "card_text": "[On Play] Reveal 1 card from the top of your deck and play up to 1 Character with a cost of 9 or less other than [Sanji]. Then, place the rest at the bottom of your deck.",
-  "market_price": 20.62,
+  "market_price": 19.94,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP06-119_p1.jpg"
  },
  {
@@ -2865,7 +2865,7 @@
   "attribute": "Special",
   "sub_types": "Straw Hat Crew",
   "card_text": "[Activate:Main][Once Per Turn] Give up to 1 rested DON!! card to your Leader or 1 of your Characters.",
-  "market_price": 163.07,
+  "market_price": 162.25,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST01-007_p3.jpg"
  }
 ]

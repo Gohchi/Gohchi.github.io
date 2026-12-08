@@ -15,7 +15,7 @@
   "attribute": "Slash Strike",
   "sub_types": "Straw Hat Crew",
   "card_text": "[DON!! x1][When Attacking][Once Per Turn] You may return 1 of your Characters with a cost of 2 or more to the owner's hand: Set up to 1 of your Characters with 7000 power or less as active.",
-  "market_price": 12.53,
+  "market_price": 7.35,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-001.jpg"
  },
  {
@@ -34,7 +34,7 @@
   "attribute": "Slash",
   "sub_types": "Frost Moon Village",
   "card_text": "[Activate:Main] You may rest this Character: Rest up to 1 of your opponent's Characters with a cost of 4 or less. [Trigger] Play this card.",
-  "market_price": 0.11,
+  "market_price": 0.13,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-002.jpg"
  },
  {
@@ -53,7 +53,7 @@
   "attribute": "Slash",
   "sub_types": "The Seven Warlords of the Sea / Muggy Kingdom",
   "card_text": "[On Play] If you have 2 or less Characters, play up to 1 [Muggy Kingdom] type or \"Slash\" attribute Character card with a cost of 4 or less other than [Dracule Mihawk] from your hand rested.",
-  "market_price": 5.7,
+  "market_price": 3.21,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-003.jpg"
  },
  {
@@ -72,7 +72,7 @@
   "attribute": "Wisdom",
   "sub_types": "Animal / Muggy Kingdom",
   "card_text": "NULL",
-  "market_price": 0.12,
+  "market_price": 0.43,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-004.jpg"
  },
  {
@@ -91,7 +91,7 @@
   "attribute": "Special",
   "sub_types": "Thriller Bark Pirates / Muggy Kingdom",
   "card_text": "NULL",
-  "market_price": 0.19,
+  "market_price": 0.17,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-005.jpg"
  },
  {
@@ -110,7 +110,7 @@
   "attribute": "Slash",
   "sub_types": "East Blue",
   "card_text": "[DON!! x1][When Attacking] Choose one: • Rest up to 1 of your opponent's Characters with a cost of 2 or less. • K.O. up to 1 of your opponent's rested Characters with a cost of 2 or less.",
-  "market_price": 0.11,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-006.jpg"
  },
  {
@@ -129,7 +129,7 @@
   "attribute": "Wisdom",
   "sub_types": "East Blue",
   "card_text": "[On Play] (2) (You may rest the specified number of DON!! cards in your cost area.): If your opponent has 3 or more Life cards, set up to 1 of your \"Slash\" attribute Characters with a cost of 4 or less as active.",
-  "market_price": 0.43,
+  "market_price": 0.41,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-007.jpg"
  },
  {
@@ -186,7 +186,7 @@
   "attribute": "Special",
   "sub_types": "Revolutionary Army / Impel Down",
   "card_text": "[On Play] Reveal 1 card from the top of your deck and play up to 1 Character card with a cost of 2. Then, place the rest at the top or bottom of your deck. [When Attacking][Once Per Turn] Draw 1 card if you have 6 or less cards in your hand.",
-  "market_price": 3.19,
+  "market_price": 1.9,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-010.jpg"
  },
  {
@@ -205,7 +205,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew",
   "card_text": "[DON!! x1][When Attacking] If you have 5 or less cards in your hand, this Character gains +2000 power until the start of your next turn.",
-  "market_price": 0.33,
+  "market_price": 0.26,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-011.jpg"
  },
  {
@@ -213,7 +213,7 @@
   "card_set_id": "ST12-012",
   "card_name": "Charlotte Pudding",
   "set_id": "ST-12",
-  "set_name": "The World's Strongest Warriors",
+  "set_name": "Starter Deck 12: Zoro and Sanji",
   "rarity": "C",
   "card_color": "Blue",
   "card_type": "Character",
@@ -224,7 +224,7 @@
   "attribute": "Wisdom",
   "sub_types": "Big Mom Pirates",
   "card_text": "[Activate:Main] Return this Character to the owner's hand.",
-  "market_price": 2.64,
+  "market_price": 0.25,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-012.jpg"
  },
  {
@@ -243,7 +243,7 @@
   "attribute": "Strike",
   "sub_types": "East Blue",
   "card_text": "[On Play] Look at 3 cards from the top of your deck and place them at the top or bottom of the deck in any order. [When Attacking] Reveal 1 card from the top of your deck and play up to 1 Character card with a cost of 2 rested. Then, place the rest at the top or bottom of your deck.",
-  "market_price": 0.13,
+  "market_price": 0.11,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-013.jpg"
  },
  {
@@ -262,7 +262,7 @@
   "attribute": "Strike",
   "sub_types": "The Flying Fish Riders",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [On Play] Look at 3 cards from the top of your deck and place them at the top or bottom of the deck in any order.",
-  "market_price": 0.17,
+  "market_price": 0.13,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-014.jpg"
  },
  {
@@ -300,7 +300,7 @@
   "attribute": null,
   "sub_types": "Straw Hat Crew",
   "card_text": "[Main] / [Counter] Rest up to 1 of your opponent's Leader or Character cards with a cost of 4 or less. [Trigger] Activate this card's [Main] effect.",
-  "market_price": 0.28,
+  "market_price": 0.29,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-016.jpg"
  },
  {
@@ -319,7 +319,7 @@
   "attribute": null,
   "sub_types": "Straw Hat Crew",
   "card_text": "[Counter] Up to 1 of your Leader or Character cards gains +2000 power during this battle. Then, reveal 1 card from the top of your deck, play up to 1 Character card with a cost of 2, and place the rest at the top or bottom of your deck.",
-  "market_price": 0.17,
+  "market_price": 0.15,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST12-017.jpg"
  }
 ]

@@ -15,7 +15,7 @@
   "attribute": "Special",
   "sub_types": "Navy",
   "card_text": "[DON!! x1] [Activate: Main] [Once Per Turn] Give up to 1 of your opponent's Characters 1 cost during this turn. Then, if there is a Character with a cost of 0, this Leader gains +1000 power during this turn.",
-  "market_price": 1.73,
+  "market_price": 1.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP02-093_p2.jpg"
  },
  {
@@ -34,7 +34,7 @@
   "attribute": "Strike",
   "sub_types": "Navy",
   "card_text": "[On Play] You may trash 1 card from your hand: K.O. up to 1 of your opponent's Characters with a cost of 3 or less.",
-  "market_price": 0.22,
+  "market_price": 0.18,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP02-098_r1.jpg"
  },
  {
@@ -53,7 +53,7 @@
   "attribute": "Wisdom",
   "sub_types": "Navy",
   "card_text": "[On Play] Give up to 1 of your opponent's Characters 2 cost during this turn.",
-  "market_price": 0.14,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP02-106_r1.jpg"
  },
  {
@@ -80,7 +80,7 @@
   "card_set_id": "OP02-109",
   "card_name": "Jaguar.D.Saul",
   "set_id": "ST-19",
-  "set_name": "The World's Strongest Warriors",
+  "set_name": "Starter Deck 19: BLACK Smoker",
   "rarity": "C",
   "card_color": "Black",
   "card_type": "Character",
@@ -91,7 +91,7 @@
   "attribute": "Strike",
   "sub_types": "Giant / Navy",
   "card_text": null,
-  "market_price": 0.39,
+  "market_price": 0.05,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP02-109_r1.jpg"
  },
  {
@@ -110,7 +110,7 @@
   "attribute": "Slash",
   "sub_types": "Navy",
   "card_text": "[When Attacking] Give up to 1 of your opponent's Characters 2 cost during this turn. Then, if there is a Character with a cost of 0, this Character gains +2000 power during this battle.\n\n[Trigger] Play this card.",
-  "market_price": 0.09,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP02-113_r1.jpg"
  },
  {
@@ -129,7 +129,7 @@
   "attribute": "Slash",
   "sub_types": "Navy",
   "card_text": null,
-  "market_price": 0.04,
+  "market_price": 0.06,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP02-116_r1.jpg"
  },
  {
@@ -148,7 +148,7 @@
   "attribute": "Strike",
   "sub_types": "Donquixote Pirates / Navy",
   "card_text": "[DON!! x1] This Character cannot be K.O.'d in battle.",
-  "market_price": 0.05,
+  "market_price": 0.06,
   "card_image": "https://optcgapi.com/media/static/Card_Images/OP03-079_r1.jpg"
  },
  {
@@ -186,7 +186,7 @@
   "attribute": "Special",
   "sub_types": "Navy",
   "card_text": "[On Play] You may trash 1 black \"Navy\" type card from your hand: Up to 2 of your opponent's Characters with a cost of 4 or less cannot attack until the end of your opponent's next turn.",
-  "market_price": 0.2,
+  "market_price": 0.13,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST19-001.jpg"
  },
  {
@@ -205,7 +205,7 @@
   "attribute": "Wisdom",
   "sub_types": "Navy",
   "card_text": "[On Play] You may trash 2 black \"Navy\" type cards from your hand: If your Leader has the \"Navy\" type, draw 3 cards.",
-  "market_price": 0.51,
+  "market_price": 0.48,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST19-002.jpg"
  },
  {
@@ -224,7 +224,7 @@
   "attribute": "Slash",
   "sub_types": "Navy",
   "card_text": "[On Play] If your Leader is [Smoker], give up to 1 of your opponent's Characters 4 cost during this turn.\n\n[Activate: Main] [Once Per Turn] If this Character was played on this turn, trash up to 1 of your opponent's Characters with a cost of 0.",
-  "market_price": 0.82,
+  "market_price": 0.69,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST19-003.jpg"
  },
  {
@@ -243,7 +243,7 @@
   "attribute": "Special",
   "sub_types": "Navy",
   "card_text": "[DON!! x1] [Opponent's Turn] This Character gains +4 cost.\n\n[Activate: Main] [Once Per Turn] You may place 1 card from your trash at the bottom of your deck: Give up to 1 rested DON!! card to your Leader or 1 of your Characters.",
-  "market_price": 1,
+  "market_price": 0.65,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST19-004.jpg"
  },
  {
@@ -251,7 +251,7 @@
   "card_set_id": "ST19-005",
   "card_name": "Monkey.D.Garp",
   "set_id": "ST-19",
-  "set_name": "Carrying On His Will",
+  "set_name": "Starter Deck 19: BLACK Smoker",
   "rarity": "C",
   "card_color": "Black",
   "card_type": "Character",
@@ -262,7 +262,7 @@
   "attribute": "Strike",
   "sub_types": "Navy",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n\n[Activate: Main] [Once Per Turn] You may place 1 card from your trash at the bottom of your deck: Give up to 1 of your opponent's Characters 1 cost during this turn.",
-  "market_price": 0.72,
+  "market_price": 0.17,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST19-005.jpg"
  }
 ]

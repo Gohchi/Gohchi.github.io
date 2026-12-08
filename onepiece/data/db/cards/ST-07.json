@@ -15,7 +15,7 @@
   "attribute": "Special",
   "sub_types": "The Four Emperors / Big Mom Pirates",
   "card_text": "[DON!! x2] [When Attacking] You may add 1 card from the top or bottom of your Life cards to your hand: If you have 2 or less Life cards, add up to 1 card from your hand to the top of your Life cards.",
-  "market_price": 2.66,
+  "market_price": 1.35,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-001.jpg"
  },
  {
@@ -34,7 +34,7 @@
   "attribute": "Wisdom",
   "sub_types": "Big Mom Pirates",
   "card_text": "NULL",
-  "market_price": 0.08,
+  "market_price": 0.09,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-002.jpg"
  },
  {
@@ -53,7 +53,7 @@
   "attribute": "Strike",
   "sub_types": "Big Mom Pirates",
   "card_text": "[On Play] Look at up to 1 card from the top of your or your opponent's Life cards, and place it at the top or bottom of the Life cards. Then, if you have less Life cards than your opponent, this Character gains [Rush] during this turn. (This card can attack on the turn in which it is played.)",
-  "market_price": 0.69,
+  "market_price": 0.58,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-003.jpg"
  },
  {
@@ -72,7 +72,7 @@
   "attribute": "Slash",
   "sub_types": "Big Mom Pirates",
   "card_text": "[DON!! x1] [When Attacking] You may add 1 card from the top or bottom of your Life cards to your hand: This Character gains [Banish] and +1000 power during this battle. (When this card deals damage, the target card is trashed without activating its Trigger.)",
-  "market_price": 0.12,
+  "market_price": 0.13,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-004.jpg"
  },
  {
@@ -129,7 +129,7 @@
   "attribute": "Special",
   "sub_types": "Big Mom Pirates",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.) [Trigger] Play this card.",
-  "market_price": 0.22,
+  "market_price": 0.17,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-007.jpg"
  },
  {
@@ -137,7 +137,7 @@
   "card_set_id": "ST07-008",
   "card_name": "Charlotte Pudding",
   "set_id": "ST-07",
-  "set_name": "The World's Strongest Warriors",
+  "set_name": "Starter Deck 7: Big Mom Pirates",
   "rarity": "C",
   "card_color": "Yellow",
   "card_type": "Character",
@@ -148,7 +148,7 @@
   "attribute": "Wisdom",
   "sub_types": "Big Mom Pirates",
   "card_text": "[On Play] Look at up to 1 card from the top of your or your opponent's Life cards, and place it at the top or bottom of the Life cards.",
-  "market_price": 2.64,
+  "market_price": 0.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-008.jpg"
  },
  {
@@ -186,7 +186,7 @@
   "attribute": "Special",
   "sub_types": "The Four Emperors / Big Mom Pirates",
   "card_text": "[On Play] Your opponent chooses one: • Trash 1 card from the top of your opponent's Life cards. • Add 1 card from the top of your deck to the top of your Life cards.",
-  "market_price": 1.45,
+  "market_price": 0.93,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-010.jpg"
  },
  {
@@ -205,7 +205,7 @@
   "attribute": "Special",
   "sub_types": "Big Mom Pirates / Homies",
   "card_text": "[Activate:Main] You may rest this Character: Up to 1 of your [Charlotte Linlin] cards gains [Banish] during this turn. (When this card deals damage, the target card is trashed without activating its Trigger.) [Trigger] Play this card.",
-  "market_price": 0.18,
+  "market_price": 0.17,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-011.jpg"
  },
  {
@@ -224,7 +224,7 @@
   "attribute": "Strike",
   "sub_types": "Big Mom Pirates",
   "card_text": "NULL",
-  "market_price": 0.06,
+  "market_price": 0.07,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-012.jpg"
  },
  {
@@ -243,7 +243,7 @@
   "attribute": "Special",
   "sub_types": "Big Mom Pirates / Homies",
   "card_text": "[Activate:Main] You may rest this Character: Up to 1 of your [Charlotte Linlin] cards gains [Double Attack] during this turn. (This card deals 2 damage.) [Trigger] Play this card.",
-  "market_price": 0.17,
+  "market_price": 0.15,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-013.jpg"
  },
  {
@@ -319,7 +319,7 @@
   "attribute": "NULL",
   "sub_types": "Big Mom Pirates / Homies",
   "card_text": "[Activate:Main] You may rest this Stage and add 1 card from the top or bottom of your Life cards to your hand: Add up to 1 of your Characters with a cost of 3 to the top of the owner's Life cards face-up.",
-  "market_price": 0.32,
+  "market_price": 0.29,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST07-017.jpg"
  }
 ]

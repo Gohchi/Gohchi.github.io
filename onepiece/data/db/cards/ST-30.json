@@ -15,7 +15,7 @@
   "attribute": "Special Strike",
   "sub_types": "Straw Hat Crew / Whitebeard Pirates / Impel Down",
   "card_text": "If you have a Character with 7000 base power or more, give this Leader -2000 power.[Opponent's Turn] All of your [Portgas.D.Ace] and [Monkey.D.Luffy] cards gain +3000 power.",
-  "market_price": 3.15,
+  "market_price": 1.75,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-001_LM5IDx5.jpg"
  },
  {
@@ -34,7 +34,7 @@
   "attribute": "Special Strike",
   "sub_types": "Straw Hat Crew / Whitebeard Pirates / Impel Down",
   "card_text": "If you have a Character with 7000 base power or more, give this Leader -2000 power.[Opponent's Turn] All of your [Portgas.D.Ace] and [Monkey.D.Luffy] cards gain +3000 power.",
-  "market_price": 60.53,
+  "market_price": 27.85,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-001_p1_xVRPPSd.jpg"
  },
  {
@@ -72,7 +72,7 @@
   "attribute": "Slash",
   "sub_types": "Revolutionary Army / Impel Down",
   "card_text": "[On Play] Look at 5 cards from the top of your deck; reveal up to 1 Character card with 6000 power and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
-  "market_price": 1.63,
+  "market_price": 0.9,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-002_p1_lBotg4Q.jpg"
  },
  {
@@ -110,7 +110,7 @@
   "attribute": "Special",
   "sub_types": "The Four Emperors / Whitebeard Pirates",
   "card_text": "[Your Turn] All of your Characters with 6000 base power gain +1000 power.",
-  "market_price": 0.9,
+  "market_price": 0.86,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-003_p1_2nWz02m.jpg"
  },
  {
@@ -129,7 +129,7 @@
   "attribute": "Special",
   "sub_types": "Revolutionary Army / Impel Down",
   "card_text": "[On Play] You may reveal 2 Character cards with 6000 power from your hand: Draw 3 cards and trash 2 cards from your hand.",
-  "market_price": 1.04,
+  "market_price": 1.24,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-004_rJ0j3Nf.jpg"
  },
  {
@@ -148,7 +148,7 @@
   "attribute": "Special",
   "sub_types": "Revolutionary Army / Impel Down",
   "card_text": "[On Play] You may reveal 2 Character cards with 6000 power from your hand: Draw 3 cards and trash 2 cards from your hand.",
-  "market_price": 2.35,
+  "market_price": 3.33,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-004_p1_LktBmS3.jpg"
  },
  {
@@ -167,7 +167,7 @@
   "attribute": "Strike",
   "sub_types": "Whitebeard Pirates",
   "card_text": null,
-  "market_price": 0.15,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-005_dxz0nvH.jpg"
  },
  {
@@ -186,7 +186,7 @@
   "attribute": "Strike",
   "sub_types": "Whitebeard Pirates",
   "card_text": null,
-  "market_price": 1.61,
+  "market_price": 1.31,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-005_p1_mBmNlVu.jpg"
  },
  {
@@ -224,7 +224,7 @@
   "attribute": "Strike",
   "sub_types": "Fish-Man / The Sun Pirates / Impel Down",
   "card_text": "[On Play] You may trash 1 Character card with 6000 power from your hand: Draw 2 cards.",
-  "market_price": 1.15,
+  "market_price": 0.87,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-006_p1_Oph8EFG.jpg"
  },
  {
@@ -243,7 +243,7 @@
   "attribute": "Special",
   "sub_types": "Whitebeard Pirates",
   "card_text": "[On Play] You may rest 1 of your DON!! cards: This Character gains [Rush] during this turn.\n(This card can attack on the turn in which it is played.)\n[When Attacking] Give up to 1 of your opponent's Characters -1000 power during this turn.",
-  "market_price": 0.62,
+  "market_price": 0.46,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-007_jhTkfPf.jpg"
  },
  {
@@ -262,7 +262,7 @@
   "attribute": "Special",
   "sub_types": "Whitebeard Pirates",
   "card_text": "[On Play] You may rest 1 of your DON!! cards: This Character gains [Rush] during this turn.\n(This card can attack on the turn in which it is played.)\n[When Attacking] Give up to 1 of your opponent's Characters -1000 power during this turn.",
-  "market_price": 4.2,
+  "market_price": 3.15,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-007_p1_IbnwLGy.jpg"
  },
  {
@@ -281,7 +281,7 @@
   "attribute": "Special",
   "sub_types": "Whitebeard Pirates",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n\n[On K.O.] You may trash 1 Character card with 6000 power from your hand: Play this Character card from your trash rested.",
-  "market_price": 0.98,
+  "market_price": 0.1,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-008_LVz47gC.jpg"
  },
  {
@@ -300,7 +300,7 @@
   "attribute": "Special",
   "sub_types": "Whitebeard Pirates",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n\n[On K.O.] You may trash 1 Character card with 6000 power from your hand: Play this Character card from your trash rested.",
-  "market_price": 1.03,
+  "market_price": 0.57,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-008_p1_XSBrNbc.jpg"
  },
  {
@@ -338,7 +338,7 @@
   "attribute": "Strike",
   "sub_types": "Giant / Whitebeard Pirates",
   "card_text": "If your Character with 6000 base power would be removed from the field by your opponent's effect, you may trash this Character and draw 1 card instead.",
-  "market_price": 0.87,
+  "market_price": 0.55,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-009_p1_hwyG0E7.jpg"
  },
  {
@@ -357,7 +357,7 @@
   "attribute": "Special",
   "sub_types": "Impel Down / Former Baroque Works",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)[On Play] Up to 1 of your opponent's rested Characters will not become active in your opponent's next Refresh Phase.",
-  "market_price": 0.19,
+  "market_price": 0.17,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-010_YIqqCUS.jpg"
  },
  {
@@ -376,7 +376,7 @@
   "attribute": "Special",
   "sub_types": "Impel Down / Former Baroque Works",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)[On Play] Up to 1 of your opponent's rested Characters will not become active in your opponent's next Refresh Phase.",
-  "market_price": 1.45,
+  "market_price": 1.34,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-010_p1_MFjOUdA.jpg"
  },
  {
@@ -414,7 +414,7 @@
   "attribute": "Slash",
   "sub_types": "Buggy Pirates / Impel Down",
   "card_text": "If your Character with 6000 base power would be removed from the field by your opponent's effect, you may rest this Character instead.[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)",
-  "market_price": 1.94,
+  "market_price": 1.46,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-011_p1_hgpY8ve.jpg"
  },
  {
@@ -433,7 +433,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew / Impel Down",
   "card_text": "[On Play] You may rest 1 of your DON!! cards: This Character gains [Rush] during this turn. (This card can attack on the turn in which it is played.)[When Attacking] Rest up to 1 of your opponent's [Blocker] Characters.",
-  "market_price": 4.16,
+  "market_price": 2.04,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-012_3cEcufv.jpg"
  },
  {
@@ -452,7 +452,7 @@
   "attribute": "Strike",
   "sub_types": "Straw Hat Crew / Impel Down",
   "card_text": "[On Play] You may rest 1 of your DON!! cards: This Character gains [Rush] during this turn. (This card can attack on the turn in which it is played.)[When Attacking] Rest up to 1 of your opponent's [Blocker] Characters.",
-  "market_price": 15.18,
+  "market_price": 8.01,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-012_p1_iKaA9vb.jpg"
  },
  {
@@ -490,7 +490,7 @@
   "attribute": "Strike",
   "sub_types": "Impel Down / Former Baroque Works",
   "card_text": null,
-  "market_price": 0.9,
+  "market_price": 0.66,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-013_p1_W28ANFk.jpg"
  },
  {
@@ -498,7 +498,7 @@
   "card_set_id": "ST30-014",
   "card_name": "Mr.3(Galdino)",
   "set_id": "ST-30",
-  "set_name": "Emperors in the New World",
+  "set_name": "Starter Deck EX: Luffy & Ace",
   "rarity": "C",
   "card_color": "Green",
   "card_type": "Character",
@@ -509,7 +509,7 @@
   "attribute": "Special",
   "sub_types": "Impel Down / Former Baroque Works",
   "card_text": "[Activate: Main] You may rest this Character: Give up to 2 of your Characters with 6000 base power up to 2 rested DON!! cards each.",
-  "market_price": 0.35,
+  "market_price": 0.77,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-014_QpWmWtn.jpg"
  },
  {
@@ -528,7 +528,7 @@
   "attribute": "Special",
   "sub_types": "Impel Down / Former Baroque Works",
   "card_text": "[Activate: Main] You may rest this Character: Give up to 2 of your Characters with 6000 base power up to 2 rested DON!! cards each.",
-  "market_price": 4.39,
+  "market_price": 2.59,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-014_p1_O9IjG9G.jpg"
  },
  {
@@ -566,7 +566,7 @@
   "attribute": null,
   "sub_types": "Whitebeard Pirates",
   "card_text": "[Counter] If you have 2 or more Characters with 6000 base power, up to 1 of your Leader or Character cards gains +4000 power during this battle.\n\n[Trigger] K.O. up to 1 of your opponent's Characters with 6000 power or less.",
-  "market_price": 2.44,
+  "market_price": 0.37,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-015_p1_gWJHpdw.jpg"
  },
  {
@@ -585,7 +585,7 @@
   "attribute": null,
   "sub_types": "Straw Hat Crew / Whitebeard Pirates",
   "card_text": "[Counter] Up to 1 of your Leader or Character cards gains +3000 power during this battle. Then, if you have [Portgas.D.Ace] and [Monkey.D.Luffy] Characters with 6000 base power, draw 1 card.",
-  "market_price": 0.43,
+  "market_price": 0.35,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-016_Y9NfonK.jpg"
  },
  {
@@ -623,7 +623,7 @@
   "attribute": null,
   "sub_types": "Whitebeard Pirates",
   "card_text": "[Main] Look at 5 cards from the top of your deck; reveal up to 1 Character card with 6000 power and add it to your hand. Then, place the rest at the bottom of your deck in any order.\n\n[Trigger] Activate this card's [Main] effect.",
-  "market_price": 0.21,
+  "market_price": 0.14,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST30-017_jFI9cOR.jpg"
  },
  {

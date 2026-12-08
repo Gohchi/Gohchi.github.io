@@ -15,7 +15,7 @@
   "attribute": "Special",
   "sub_types": "FILM / Supernovas / Barto Club",
   "card_text": "[End of Your Turn] You may rest this Character: Set up to 1 of your \"FILM\" type Characters other than [Bartolomeo] as active.",
-  "market_price": 0.27,
+  "market_price": 0.26,
   "card_image": "https://optcgapi.com/media/static/Card_Images/P-029_r1.jpg"
  },
  {
@@ -34,7 +34,7 @@
   "attribute": null,
   "sub_types": "FILM / Music",
   "card_text": "[Main] If your Leader is [Uta], up to 2 of your opponent's rested Characters with a cost of 4 or less will not become active in your opponent's next Refresh Phase.[Trigger] Activate this card's [Main] effect.",
-  "market_price": 0.14,
+  "market_price": 0.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/P-057_p1.jpg"
  },
  {
@@ -53,7 +53,7 @@
   "attribute": null,
   "sub_types": "FILM / Music",
   "card_text": "[Main] If your Leader is [Uta], set all of your \"FILM\" type Characters as active at the end of this turn.[Trigger] Set all of your \"FILM\" type Characters as active.",
-  "market_price": 0.19,
+  "market_price": 0.14,
   "card_image": "https://optcgapi.com/media/static/Card_Images/P-058_p1.jpg"
  },
  {
@@ -72,7 +72,7 @@
   "attribute": null,
   "sub_types": "FILM / Music",
   "card_text": "[Counter] If your Leader is [Uta], you may return any number of Characters on your field to the owner's hand. Up to 1 of your Leader or Character cards gains +2000 power during this battle for every returned Character.",
-  "market_price": 0.18,
+  "market_price": 0.19,
   "card_image": "https://optcgapi.com/media/static/Card_Images/P-059_p1.jpg"
  },
  {
@@ -91,7 +91,7 @@
   "attribute": null,
   "sub_types": "FILM / Music",
   "card_text": "[Main] You may rest 1 of your [Uta] cards: Rest up to 2 of your opponent's DON!! cards.",
-  "market_price": 0.16,
+  "market_price": 0.17,
   "card_image": "https://optcgapi.com/media/static/Card_Images/P-060_p1.jpg"
  },
  {
@@ -110,7 +110,7 @@
   "attribute": "Strike",
   "sub_types": "FILM / Straw Hat Crew",
   "card_text": null,
-  "market_price": 1.62,
+  "market_price": 1.24,
   "card_image": "https://optcgapi.com/media/static/Card_Images/P-061_r1.jpg"
  },
  {
@@ -129,7 +129,7 @@
   "attribute": "Special",
   "sub_types": "FILM",
   "card_text": "[DON!! x1] [When Attacking] [Once Per Turn] Reveal 1 card from the top of your deck and add up to 1 \"FILM\" type card to your hand. Then, place the rest at the bottom of your deck.",
-  "market_price": 2,
+  "market_price": 1.66,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST11-001_p1.jpg"
  },
  {
@@ -148,7 +148,7 @@
   "attribute": null,
   "sub_types": "FILM / Music",
   "card_text": "[Main] If your Leader is [Uta], choose one:• Rest up to 1 of your opponent's Characters with a cost of 5 or less.• K.O. up to 1 of your opponent's rested Characters with a cost of 5 or less.",
-  "market_price": 0.18,
+  "market_price": 0.16,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST11-003_p2.jpg"
  },
  {
@@ -167,7 +167,7 @@
   "attribute": null,
   "sub_types": "FILM / Music",
   "card_text": "[Main] If your Leader is [Uta], look at 3 cards from the top of your deck; reveal up to 1 \"FILM\" type card other than [New Genesis] and add it to your hand. Then, place the rest at the bottom of your deck in any order and set up to 1 of your DON!! cards as active.",
-  "market_price": 0.32,
+  "market_price": 0.26,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST11-004_p2.jpg"
  },
  {
@@ -205,7 +205,7 @@
   "attribute": "Special",
   "sub_types": "FILM",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n\n[Activate: Main] [Once Per Turn] You may trash 1 \"FILM\" type card from your hand: Give up to 1 rested DON!! card to your Leader or 1 of your Characters.",
-  "market_price": 0.52,
+  "market_price": 0.56,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST16-001.jpg"
  },
  {
@@ -224,7 +224,7 @@
   "attribute": "Wisdom",
   "sub_types": "FILM",
   "card_text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)[On Your Opponent's Attack] You may trash any number of \"Music\" type cards from your hand. Your Leader or 1 of your Characters gains +1000 power during this battle for every card trashed.",
-  "market_price": 0.09,
+  "market_price": 0.11,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST16-002.jpg"
  },
  {
@@ -243,7 +243,7 @@
   "attribute": "Strike",
   "sub_types": "FILM / Big Mom Pirates",
   "card_text": "If your Leader has the \"FILM\" type and you have 6 or more rested cards, this Character gains +2000 power.",
-  "market_price": 0.11,
+  "market_price": 0.12,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST16-003.jpg"
  },
  {
@@ -262,7 +262,7 @@
   "attribute": "Slash",
   "sub_types": "FILM / The Four Emperors / Red-Haired Pirates",
   "card_text": "[On Play] K.O. up to 1 of your opponent's rested Characters.",
-  "market_price": 6.58,
+  "market_price": 2.11,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST16-004.jpg"
  },
  {
@@ -281,7 +281,7 @@
   "attribute": "Strike",
   "sub_types": "FILM / Straw Hat Crew / Supernovas",
   "card_text": "If you have a rested [Uta], this Character gains +1000 power.",
-  "market_price": 0.26,
+  "market_price": 0.22,
   "card_image": "https://optcgapi.com/media/static/Card_Images/ST16-005.jpg"
  }
 ]
