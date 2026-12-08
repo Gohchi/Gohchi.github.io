@@ -1,11 +1,13 @@
 import CardFilters from 'components/CardFilters.js';
 import CardTile from 'components/CardTile.js';
 import GroupPicker from 'components/GroupPicker.js';
+import StarterDeckAdd from 'components/StarterDeckAdd.js';
 import { authStore, collectionStore, saleStore, wantedStore, marketStore } from 'store';
 import { getSources, getSourceCards } from 'data/optcg-api.js';
 import { loadAllCards } from 'data/related.js';
 import { fromApi, emptyFilters, filterCards, sortCards, formatPrice } from 'data/cards.js';
 import { NO_GROUP, qtyIn } from 'data/collection.js';
+import { hasDeckList } from 'data/starterDecks.js';
 
 const RANGES = ['cost', 'power', 'counter', 'life', 'price'];
 const ALL = 'all'; // .../sets/all: every set and starter deck, to search them all
@@ -15,7 +17,7 @@ const PAGE = 60; // render in chunks ("All sets" has thousands of cards)
 // The owner (editable) sets quantities here; the copies added go to the "Adding to" group.
 // Visitors see what that person owns and what's missing.
 export default {
-  components: { CardFilters, CardTile, GroupPicker },
+  components: { CardFilters, CardTile, GroupPicker, StarterDeckAdd },
   props: {
     source: String, // "OP-01", "ST-01", "all"… ('' = the first set)
     owned: { type: Object, required: true }, // the page owner's collection cards { [id]: entry }
@@ -40,6 +42,7 @@ export default {
       limit: PAGE,
       partial: 0, // "All sets": how many sets could not be loaded
       all: ALL,
+      notice: '', // after "Add the whole starter deck"
     };
   },
   computed: {
@@ -67,6 +70,10 @@ export default {
       set(id) {
         this.collectionStore.setAddTo(id);
       },
+    },
+    // a starter deck we know the contents of: add it all at once
+    deckList() {
+      return this.editable && this.current?.kind === 'deck' && hasDeckList(this.current.id) && this.cards.length > 0;
     },
     boosters() {
       return this.sources.filter(item => item.kind === 'set');
@@ -175,6 +182,11 @@ export default {
       if (!confirm(`Add 1 copy of ${missing.length} cards?`)) return;
       missing.forEach(card => this.collectionStore.setQty(card, 1, this.addTo));
     },
+    onDeckAdded(message) {
+      this.notice = message;
+      clearTimeout(this.noticeTimer);
+      this.noticeTimer = setTimeout(() => { this.notice = ''; }, 6000);
+    },
     exportJson() {
       const blob = new Blob([JSON.stringify(this.collectionStore.data, null, 2)], { type: 'application/json' });
       const link = document.createElement('a');
@@ -217,6 +229,7 @@ export default {
               </option>
             </optgroup>
           </select>
+          <StarterDeckAdd v-if="deckList" :deck="current" :cards="cards" @added="onDeckAdded" />
           <template v-if="editable">
             <GroupPicker v-model="addTo" />
             <div class="action-row">
@@ -227,6 +240,7 @@ export default {
         </div>
       </div>
 
+      <p v-if="notice" class="banner ok small" role="status">{{ notice }}</p>
       <p v-if="sourcesError" class="error" role="alert">{{ sourcesError }}</p>
       <p v-if="partial" class="banner small">{{ partial }} {{ partial === 1 ? 'set' : 'sets' }} could not be loaded: some cards may be missing.</p>
 
