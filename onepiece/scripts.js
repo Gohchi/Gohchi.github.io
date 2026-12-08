@@ -4,7 +4,6 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 import Home from 'views/Home.js';
 import Collection from 'views/Collection.js';
 import Sale from 'views/Sale.js';
-import Manage from 'views/Manage.js';
 import Profile from 'views/Profile.js';
 import Person from 'views/Person.js';
 import Cart from 'views/Cart.js';
@@ -24,7 +23,8 @@ const NotFound = {
 };
 
 // #/sale, #/collection and #/wanted without a username: go to mine once the profile is known.
-const MyPage = kind => ({
+// suffix(route): what goes after it (#/manage/OP-01 -> #/collection/me/sets/OP-01).
+const MyPage = (kind, suffix = () => '') => ({
   data: () => ({ authStore, profileStore }),
   computed: {
     target() {
@@ -32,7 +32,7 @@ const MyPage = kind => ({
       if (!this.authStore.uid) return '/';
       if (this.profileStore.status !== 'ready' && this.profileStore.status !== 'error') return null;
       const name = this.profileStore.profile?.username;
-      return name ? `/${kind}/${name}` : '/profile';
+      return name ? `/${kind}/${name}${suffix(this.$route)}` : '/profile';
     },
   },
   watch: {
@@ -49,6 +49,7 @@ const MyPage = kind => ({
 const routes = [
   { path: '/', component: Home, name: 'home' },
   // the last segment can be an open card (data/cardLink.js)
+  { path: '/collection/:username/sets/:source?/:cardId?', component: Collection, name: 'collection-sets', props: true },
   { path: '/collection/:username/:cardId?', component: Collection, name: 'collection', props: true },
   { path: '/sale/:username/:groupId?/:cardId?', component: Sale, name: 'sale', props: splitCardParams('groupId') },
   { path: '/collection', component: MyPage('collection') },
@@ -56,7 +57,8 @@ const routes = [
   { path: '/sale', component: MyPage('sale') },
   { path: '/wanted', component: MyPage('wanted') },
   { path: '/market', component: Market, name: 'market' },
-  { path: '/manage/:source?', component: Manage, name: 'manage', props: true },
+  // Manage moved into Collection → Sets: old links go there
+  { path: '/manage/:source?', component: MyPage('collection', route => '/sets' + (route.params.source ? '/' + encodeURIComponent(route.params.source) : '')), name: 'manage' },
   { path: '/profile/:username', component: Person, name: 'person', props: true },
   { path: '/profile', component: Profile, name: 'profile' },
   { path: '/cart', component: Cart, name: 'cart' },

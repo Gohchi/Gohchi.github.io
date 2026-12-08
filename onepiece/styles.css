@@ -2467,3 +2467,17 @@ code {
   .arrow-wide { display: none; }
   .arrow-narrow { display: inline; }
 }
+
+/* ---------- collection → Sets (SetBrowser, was the Manage page) ---------- */
+.view-switch { flex-wrap: wrap; }
+.view-switch a.btn { text-decoration: none; }
+.set-browser-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.set-browser-head h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.set-browser-head p { margin: 0; }
+.set-browser-tools { display: flex; flex-direction: column; gap: 8px; align-items: stretch; max-width: 100%; }
+.set-browser-tools .group-picker { align-self: flex-end; }
+@media (max-width: 640px) {
+  .set-browser-tools { width: 100%; }
+  .set-browser-tools .group-picker { align-self: stretch; }
+  .set-browser-tools .action-row { justify-content: flex-start; }
+}

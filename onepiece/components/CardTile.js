@@ -11,6 +11,7 @@ export default {
     card: { type: Object, required: true },
     qty: { type: Number, default: 0 },
     editable: Boolean,
+    dimMissing: Boolean, // dim cards with no copies even when not editable (Collection → Sets)
     priceTag: String, // e.g. "$4.00" when the card is for sale
     demand: { type: Number, default: 0 }, // collectors looking for it
     wanted: Boolean, // it's on one of my "looking for" lists
@@ -36,7 +37,7 @@ export default {
     },
   },
   template: /*html*/`
-    <article class="card-tile" :class="{ missing: editable && !qty, owned: qty > 0, stacked }">
+    <article class="card-tile" :class="{ missing: (editable || dimMissing) && !qty, owned: qty > 0, stacked }">
       <div class="card-stack" :style="{ '--max-layers': ${QTY_LEVELS - 1} }">
         <img
           v-for="n in layers" :key="n"

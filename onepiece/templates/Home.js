@@ -91,7 +91,7 @@ export default /*html*/`
 
         <section class="quick-grid">
           <router-link to="/manage" class="quick">
-            <strong>Manage</strong><span class="muted small">Add cards and list them for sale</span>
+            <strong>➕ Add cards</strong><span class="muted small">Browse the sets in your collection</span>
           </router-link>
           <router-link v-if="username" :to="'/wanted/' + username" class="quick">
             <strong>Wanted</strong><span class="muted small">{{ wantedCount ? wantedCount + ' cards on your lists' : 'Make a list of cards you want' }}</span>

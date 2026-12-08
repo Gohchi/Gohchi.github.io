@@ -6,6 +6,7 @@ import QrShare from 'components/QrShare.js';
 import VisitTheme from 'components/VisitTheme.js';
 import CollectionImport from 'components/CollectionImport.js';
 import FolderBoard from 'components/FolderBoard.js';
+import SetBrowser from 'components/SetBrowser.js';
 import template from 'templates/Collection.js';
 import publicPage from 'views/publicPage.js';
 import cardLink from 'views/cardLink.js';
@@ -18,9 +19,14 @@ const PAGE = 60; // render in chunks: big collections stay smooth on phones
 const SETS_OPEN_KEY = 'optcg-sets-open'; // the set list: one scrolling row, or every set
 
 // #/collection/:username — public, read-only. The owner can edit from the card dialog.
+// #/collection/:username/sets/:source: a whole set next to their copies (SetBrowser); the owner
+// adds cards there (it used to be the Manage page).
 export default {
   mixins: [publicPage('collection'), cardLink],
-  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme, CollectionImport, FolderBoard },
+  props: {
+    source: String, // Sets view: "OP-01", "all"…
+  },
+  components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme, CollectionImport, FolderBoard, SetBrowser },
   data() {
     return {
       collectionStore,
@@ -29,7 +35,8 @@ export default {
       sort: 'code',
       limit: PAGE,
       group: '', // '' = all the cards, NO_GROUP or a group id
-      view: 'grid', // 'grid' | 'folders' (owner only)
+      view: 'grid', // 'grid' | 'folders' (owner only); the Sets view comes from the route
+      setCards: [], // Sets view: the cards of the set on screen (for the card dialog)
       folder: NO_GROUP, // open folder of the folder view
       setsOpen: localStorage.getItem(SETS_OPEN_KEY) === '1',
     };
@@ -40,8 +47,19 @@ export default {
       return Object.entries(cards).map(([id, entry]) => fromEntry(id, entry, sets));
     },
     // the card dialog (views/cardLink.js) looks the URL's card up here
+    // (Sets view: also the cards of the set on screen, owned or not)
     cardPool() {
-      return this.cards;
+      return this.isSets ? [...this.setCards, ...this.cards] : this.cards;
+    },
+    // #/collection/:username/sets/:source
+    isSets() {
+      return this.$route.name === 'collection-sets';
+    },
+    basePath() {
+      return '/collection/' + (this.owner?.profile.username || this.username);
+    },
+    setsPath() {
+      return this.basePath + '/sets';
     },
     // filters + sort, every group
     filtered() {
@@ -124,7 +142,16 @@ export default {
     },
     onImported(groupId) {
       this.folder = groupId;
-      this.view = 'folders';
+      this.showView('folders');
+    },
+    // ▦ Cards / 📁 Folders (from the Sets view: back to the collection's own URL)
+    showView(view) {
+      this.view = view;
+      if (this.isSets) this.$router.push(this.basePath);
+    },
+    // #/collection/:username/sets without a set: the first one
+    onResolveSet(id) {
+      if (this.isSets && !this.source) this.$router.replace(this.setsPath + '/' + encodeURIComponent(id));
     },
     // price tags only on my own page (visitors see prices in the sale page)
     priceTag(card) {
@@ -137,7 +164,8 @@ export default {
       this.filters.set = this.filters.set === id ? '' : id;
     },
     onChange(card, qty) {
-      if (this.isMine) this.collectionStore.setQty(card, qty);
+      // Sets view: added copies go to the "Adding to" group (as SetBrowser's −/+)
+      if (this.isMine) this.collectionStore.setQty(card, qty, this.isSets ? this.collectionStore.addToGroup : undefined);
     },
   },
   template,

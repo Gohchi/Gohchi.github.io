@@ -61,7 +61,7 @@ export default {
     <div class="trade-picker">
       <input v-model="search" type="search" class="trade-search" placeholder="Search your collection…" aria-label="Search your collection" autocomplete="off" />
       <p class="muted small">
-        <template v-if="!cards.length">Your collection is empty: add the cards you own in <router-link to="/manage">Manage</router-link> to offer them.</template>
+        <template v-if="!cards.length">Your collection is empty: add the cards you own in <router-link to="/manage">your collection → Sets</router-link> to offer them.</template>
         <template v-else-if="wantedCount">♥ {{ wantedCount }} of your cards {{ wantedCount === 1 ? 'is' : 'are' }} on {{ sellerName }}’s “Looking for” lists (shown first).</template>
         <template v-else-if="wantedStatus === 'ready'">{{ sellerName }} has no “Looking for” cards that you own.</template>
       </p>
