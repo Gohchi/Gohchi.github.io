@@ -8,6 +8,7 @@ import QtyViewSwitch from 'components/QtyViewSwitch.js';
 import GotItDialog from 'components/GotItDialog.js';
 import template from 'templates/Wanted.js';
 import publicPage from 'views/publicPage.js';
+import cardLink from 'views/cardLink.js';
 
 import { collectionStore, wantedStore, marketStore } from 'store';
 import { sortedLists, fromWantedItem, LIST_NAME_MAX, LIST_NOTE_MAX, DEFAULT_LIST_NAME } from 'data/wanted.js';
@@ -18,7 +19,7 @@ import { publicLink } from 'data/profile.js';
 // (each has its own link + QR). Each card shows who sells it
 // (from the Market). On my own page I can manage the lists.
 export default {
-  mixins: [publicPage('wanted')],
+  mixins: [publicPage('wanted'), cardLink],
   components: { MainHeader, CardTile, CardModal, QrShare, StackImage, VisitTheme, QtyViewSwitch, GotItDialog },
   props: {
     listId: String, // optional: show only this list
@@ -32,7 +33,6 @@ export default {
       noteMax: LIST_NOTE_MAX,
       newList: '',
       editing: null, // { id, name, note }
-      selected: null,
       gotNotice: '', // after "Got it"
     };
   },
@@ -58,6 +58,10 @@ export default {
     },
     missingList() {
       return !!this.listId && !this.single;
+    },
+    // the card dialog (views/cardLink.js) looks the URL's card up here
+    cardPool() {
+      return this.lists.flatMap(list => list.cards);
     },
     shownLists() {
       return this.listId ? (this.single ? [this.single] : []) : this.lists;
@@ -90,7 +94,7 @@ export default {
         : `${offers.length} sellers`;
     },
     open(card) {
-      this.selected = card;
+      this.openCard(card);
     },
     // "1,234.50" (no currency: the poster shows it in berries ฿)
     bountyLabel(value) {

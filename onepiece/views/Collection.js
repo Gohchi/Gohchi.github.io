@@ -8,6 +8,7 @@ import CollectionImport from 'components/CollectionImport.js';
 import FolderBoard from 'components/FolderBoard.js';
 import template from 'templates/Collection.js';
 import publicPage from 'views/publicPage.js';
+import cardLink from 'views/cardLink.js';
 
 import { collectionStore, saleStore } from 'store';
 import { fromEntry, qtyIn, sortedGroups, groupsLabel, NO_GROUP, NO_GROUP_NAME } from 'data/collection.js';
@@ -18,7 +19,7 @@ const SETS_OPEN_KEY = 'optcg-sets-open'; // the set list: one scrolling row, or 
 
 // #/collection/:username — public, read-only. The owner can edit from the card dialog.
 export default {
-  mixins: [publicPage('collection')],
+  mixins: [publicPage('collection'), cardLink],
   components: { MainHeader, CardFilters, CardTile, CardModal, QrShare, VisitTheme, CollectionImport, FolderBoard },
   data() {
     return {
@@ -27,7 +28,6 @@ export default {
       filters: emptyFilters(['cost', 'power', 'counter', 'life', 'price']),
       sort: 'code',
       limit: PAGE,
-      selected: null,
       group: '', // '' = all the cards, NO_GROUP or a group id
       view: 'grid', // 'grid' | 'folders' (owner only)
       folder: NO_GROUP, // open folder of the folder view
@@ -38,6 +38,10 @@ export default {
     cards() {
       const { cards, sets } = this.pageData;
       return Object.entries(cards).map(([id, entry]) => fromEntry(id, entry, sets));
+    },
+    // the card dialog (views/cardLink.js) looks the URL's card up here
+    cardPool() {
+      return this.cards;
     },
     // filters + sort, every group
     filtered() {

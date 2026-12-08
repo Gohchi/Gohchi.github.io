@@ -15,6 +15,7 @@ import Admin from 'views/Admin.js';
 import Chats from 'views/Chats.js';
 import Friends from 'views/Friends.js';
 import { authStore, profileStore } from 'store';
+import { splitCardParams } from 'data/cardLink.js';
 
 const app = createApp({});
 
@@ -47,10 +48,11 @@ const MyPage = kind => ({
 
 const routes = [
   { path: '/', component: Home, name: 'home' },
-  { path: '/collection/:username', component: Collection, name: 'collection', props: true },
-  { path: '/sale/:username/:groupId?', component: Sale, name: 'sale', props: true },
+  // the last segment can be an open card (data/cardLink.js)
+  { path: '/collection/:username/:cardId?', component: Collection, name: 'collection', props: true },
+  { path: '/sale/:username/:groupId?/:cardId?', component: Sale, name: 'sale', props: splitCardParams('groupId') },
   { path: '/collection', component: MyPage('collection') },
-  { path: '/wanted/:username/:listId?', component: Wanted, name: 'wanted', props: true },
+  { path: '/wanted/:username/:listId?/:cardId?', component: Wanted, name: 'wanted', props: splitCardParams('listId') },
   { path: '/sale', component: MyPage('sale') },
   { path: '/wanted', component: MyPage('wanted') },
   { path: '/market', component: Market, name: 'market' },

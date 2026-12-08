@@ -93,7 +93,7 @@ export default /*html*/`
           :cards="allCards"
           :groups="groups"
           :start-group="single ? single.id : ''"
-          @open="selectedId = $event.id"
+          @open="openCard"
           @close="arranging = false"
         />
 
@@ -168,7 +168,9 @@ export default /*html*/`
       :sale-item="selected ? pageData.items[selected.id] : null"
       :can-buy="!isMine"
       :cart-qty="selected ? cartQty(selected) : 0"
-      @close="selectedId = null"
+      :share-link="cardShareLink"
+      @close="closeCard"
+      @shown="onShown"
       @change="onChange"
       @add-to-cart="addToCart"
     />

@@ -2,6 +2,7 @@ import SaleForm from 'components/SaleForm.js';
 import OfferList from 'components/OfferList.js';
 import WantedBox from 'components/WantedBox.js';
 import RelatedCards from 'components/RelatedCards.js';
+import QrShare from 'components/QrShare.js';
 import { authStore, collectionStore, saleStore, marketStore } from 'store';
 import { getSourceCards } from 'data/optcg-api.js';
 import { fromApi, colorList, COLOR_HEX, formatPrice, qtyLevel } from 'data/cards.js';
@@ -15,7 +16,7 @@ import { conditionLabel, sortedGroups, modeLabel } from 'data/sale.js';
 //  - offers: Market mode -> every seller of the card
 // Signed-in users also get the "Looking for" box, and sellers see who is looking for it.
 export default {
-  components: { SaleForm, OfferList, WantedBox, RelatedCards },
+  components: { SaleForm, OfferList, WantedBox, RelatedCards, QrShare },
   props: {
     card: Object, // null = closed
     qty: { type: Number, default: 0 },
@@ -25,8 +26,9 @@ export default {
     cartQty: { type: Number, default: 0 },
     offers: Array,
     inGroups: { type: String, default: '' }, // collection groups: "Zoro deck ×2 · No group ×2"
+    shareLink: { type: String, default: '' }, // QR code + copy link of this card (public pages)
   },
-  emits: ['close', 'change', 'add-to-cart'],
+  emits: ['close', 'change', 'add-to-cart', 'shown'],
   data() {
     // trail: the related cards opened from this one ("← Back" walks it back)
     return { authStore, collectionStore, saleStore, marketStore, full: null, loadingDetails: false, trail: [] };
@@ -95,9 +97,10 @@ export default {
     },
     current: {
       immediate: true,
-      async handler(card) {
+      async handler(card, old) {
         this.full = null;
         if (!card) return;
+        if (card.id !== old?.id) this.$emit('shown', card); // the page keeps the URL in step
         if (card.text != null || !card.setId) return;
         this.loadingDetails = true;
         try {
@@ -170,6 +173,9 @@ export default {
             <span class="tag">{{ details.id }}</span>
             <span class="tag rarity" :data-rarity="details.rarity">{{ details.rarity }}</span>
             <span v-for="color in colors" :key="color.name" class="tag color" :style="{ '--chip': color.hex }">{{ color.name }}</span>
+            <span v-if="shareLink" class="card-share">
+              <QrShare :url="shareLink" :title="details.name" :filename="'optcg-' + details.id" />
+            </span>
           </p>
 
           <div v-if="saleItem && !editable && !isRelated" class="sale-box">
