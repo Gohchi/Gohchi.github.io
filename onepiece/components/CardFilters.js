@@ -1,8 +1,11 @@
 import {
   COLORS, RARITIES, TYPES, ATTRIBUTES, RANGE_FIELDS, SORTS,
-  filtersActive, clearedFilters,
+  filtersActive, clearedFilters, cardTraits, setTraitSplitter,
 } from 'data/cards.js';
 import QtyViewSwitch from 'components/QtyViewSwitch.js';
+import { loadIndex, traitsOf } from 'data/related.js';
+
+let uid = 0;
 
 // Search + filter bar. Mutates the `filters` object it receives (reactive in the parent).
 // "More filters" shows attribute + one min/max pair per key of filters.ranges.
@@ -11,6 +14,7 @@ export default {
   props: {
     filters: { type: Object, required: true },
     sets: { type: Array, default: () => [] }, // [{ id, name }]: shows the set select when not empty
+    cards: { type: Array, default: () => [] }, // the cards of the view: the traits to offer
     showOwned: Boolean, // manage mode: all / owned / missing
     showMode: Boolean, // listings: any / for sale / for trade
     sort: String, // shows the sort select when given (v-model:sort)
@@ -25,6 +29,9 @@ export default {
       types: TYPES,
       attributes: ATTRIBUTES,
       showMore: false,
+      traitListId: 'trait-options-' + ++uid,
+      traitInput: '',
+      traitIndex: null, // data/related.js: splits "Straw Hat Crew Supernovas" into its traits
     };
   },
   computed: {
@@ -43,8 +50,50 @@ export default {
         .filter(range => range.min !== '' || range.max !== '').length;
       return ranges + (this.filters.attribute ? 1 : 0);
     },
+    // traits of the cards that still match the traits picked so far (so every option finds
+    // something), "FILM" / "Film" as one, with how many cards have each
+    traitOptions() {
+      if (!this.traitIndex) return [];
+      const picked = (this.filters.traits || []).map(trait => trait.toLowerCase());
+      const counts = new Map();
+      for (const card of this.cards) {
+        const own = cardTraits(card).map(trait => trait.toLowerCase());
+        if (!picked.every(trait => own.includes(trait))) continue;
+        for (const key of new Set(own)) {
+          if (!picked.includes(key)) counts.set(key, (counts.get(key) || 0) + 1);
+        }
+      }
+      return [...counts]
+        .map(([key, count]) => ({ name: this.traitIndex.displayTrait(key), count }))
+        .sort((a, b) => a.name.localeCompare(b.name));
+    },
+  },
+  async mounted() {
+    try {
+      const index = await loadIndex();
+      setTraitSplitter(card => traitsOf(card, index));
+      this.traitIndex = index;
+    } catch {
+      // offline with nothing cached: no trait picker
+    }
   },
   methods: {
+    // picked from the list (not while typing: "Navy" is the start of "Navy SWORD")
+    onTraitInput(event) {
+      if (!event.inputType || event.inputType === 'insertReplacementText') this.addTrait();
+    },
+    // typed or picked from the list: only a trait that is offered
+    addTrait() {
+      const typed = this.traitInput.trim().toLowerCase();
+      const match = typed && this.traitOptions.find(option => option.name.toLowerCase() === typed);
+      if (!match) return;
+      if (!this.filters.traits) this.filters.traits = [];
+      this.filters.traits.push(match.name);
+      this.traitInput = '';
+    },
+    removeTrait(trait) {
+      this.filters.traits = this.filters.traits.filter(item => item !== trait);
+    },
     clear() {
       Object.assign(this.filters, clearedFilters(this.filters));
     },
@@ -76,6 +125,22 @@ export default {
           <option value="">All types</option>
           <option v-for="type in types" :key="type" :value="type">{{ type }}</option>
         </select>
+        <input
+          v-if="traitIndex"
+          v-model="traitInput"
+          type="search"
+          class="trait-input"
+          :list="traitListId"
+          :placeholder="filters.traits?.length ? '+ Another trait' : 'Trait…'"
+          aria-label="Add a trait filter"
+          autocomplete="off"
+          @input="onTraitInput"
+          @change="addTrait"
+          @keydown.enter.prevent="addTrait"
+        />
+        <datalist v-if="traitIndex" :id="traitListId">
+          <option v-for="option in traitOptions" :key="option.name" :value="option.name">{{ option.count }} {{ option.count === 1 ? 'card' : 'cards' }}</option>
+        </datalist>
         <select v-if="sort !== undefined" :value="sort" @change="$emit('update:sort', $event.target.value)" aria-label="Sort by">
           <option v-for="option in sorts" :key="option.key" :value="option.key">Sort: {{ option.label }}</option>
         </select>
@@ -98,6 +163,16 @@ export default {
         >{{ showMore ? 'Fewer filters' : 'More filters' }}<template v-if="moreCount"> ({{ moreCount }})</template></button>
         <button v-if="active" type="button" class="btn ghost small" @click="clear">Clear</button>
         <QtyViewSwitch />
+      </div>
+
+      <div v-if="filters.traits?.length" class="trait-filters" role="group" aria-label="Traits: cards with all of them">
+        <span class="muted small">Traits:</span>
+        <button
+          v-for="trait in filters.traits" :key="trait"
+          type="button" class="tag trait-chip active"
+          :aria-label="'Remove the trait ' + trait"
+          @click="removeTrait(trait)"
+        >{{ trait }} <span aria-hidden="true">✕</span></button>
       </div>
 
       <div v-if="hasMore && showMore" class="more-filters">

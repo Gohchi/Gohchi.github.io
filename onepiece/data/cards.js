@@ -73,6 +73,7 @@ export const emptyFilters = (rangeKeys = []) => ({
   rarity: '',
   type: '',
   attribute: '',
+  traits: [], // every one of them (a card can be "Straw Hat Crew" and "Supernovas")
   mode: '', // '' | 'sale' | 'trade' (listings: card.sale / card.trade)
   owned: 'all', // 'all' | 'owned' | 'missing' (manage mode only)
   ranges: Object.fromEntries(rangeKeys.map(key => [key, { min: '', max: '' }])),
@@ -80,6 +81,7 @@ export const emptyFilters = (rangeKeys = []) => ({
 
 export const filtersActive = filters =>
   ['query', 'set', 'color', 'rarity', 'type', 'attribute', 'mode'].some(key => filters[key]) ||
+  filters.traits?.length > 0 ||
   filters.owned !== 'all' ||
   Object.values(filters.ranges || {}).some(range => range.min !== '' || range.max !== '');
 
@@ -92,11 +94,22 @@ const isSet = value => value !== '' && value != null;
 // "5000" -> 5000, "-" / null -> NaN
 const numberOf = value => (value === '' || value == null ? NaN : Number(String(value).replace(/[^\d.-]/g, '')));
 
+// sub_types runs traits together ("Straw Hat Crew Supernovas") and saved cards (collection,
+// sale) don't keep it: CardFilters hands over card -> traits (data/related.js loadIndex)
+// once the catalog is loaded; until then, the "/" parts of the card's own sub_types
+let traitSplitter = null;
+export const setTraitSplitter = split => { traitSplitter = split; };
+export const cardTraits = card => (traitSplitter
+  ? traitSplitter(card)
+  : String(card.subTypes ?? '').split('/').map(part => part.trim()).filter(Boolean));
+
 // qtyOf(card) -> number, only needed for the `owned` filter
 export function filterCards(cards, filters, qtyOf = () => 0) {
   const terms = normalize(filters.query).split(/\s+/).filter(Boolean);
   const ranges = Object.entries(filters.ranges || {})
     .filter(([, range]) => isSet(range.min) || isSet(range.max));
+
+  const traits = (filters.traits || []).map(normalize);
 
   return cards.filter(card => {
     if (filters.set && card.setId !== filters.set) return false;
@@ -104,6 +117,10 @@ export function filterCards(cards, filters, qtyOf = () => 0) {
     if (filters.rarity && card.rarity !== filters.rarity) return false;
     if (filters.type && card.type !== filters.type) return false;
     if (filters.attribute && !normalize(card.attribute).includes(normalize(filters.attribute))) return false;
+    if (traits.length) {
+      const own = cardTraits(card).map(normalize);
+      if (!traits.every(trait => own.includes(trait))) return false;
+    }
     if (filters.mode === 'sale' && !card.sale) return false;
     if (filters.mode === 'trade' && !card.trade) return false;
     if (filters.owned === 'owned' && !qtyOf(card)) return false;

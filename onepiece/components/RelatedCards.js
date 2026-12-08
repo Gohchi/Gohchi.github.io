@@ -1,18 +1,8 @@
 import CardTile from 'components/CardTile.js';
 import { collectionStore } from 'store';
-import { loadAllCards, buildIndex, relatedTo, traitCards } from 'data/related.js';
+import { loadIndex as getIndex, relatedTo, traitCards } from 'data/related.js';
 
 const PAGE = 12; // tiles per group before "Show all"
-
-// built once per page load, shared by every card dialog
-let indexPromise = null;
-function getIndex() {
-  if (!indexPromise) {
-    indexPromise = loadAllCards().then(({ cards }) => buildIndex(cards));
-    indexPromise.catch(() => { indexPromise = null; });
-  }
-  return indexPromise;
-}
 
 // "Related cards" in the card dialog (like Master Duel): other versions, the same character,
 // the cards it names, the cards that name it, and its traits. Every set is loaded the first

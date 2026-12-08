@@ -244,7 +244,7 @@ export default {
       <p v-if="sourcesError" class="error" role="alert">{{ sourcesError }}</p>
       <p v-if="partial" class="banner small">{{ partial }} {{ partial === 1 ? 'set' : 'sets' }} could not be loaded: some cards may be missing.</p>
 
-      <CardFilters :filters="filters" :sets="setOptions" show-owned v-model:sort="sort" />
+      <CardFilters :filters="filters" :cards="cards" :sets="setOptions" show-owned v-model:sort="sort" />
       <p v-if="isAll && !filters.query && !loading" class="muted small">Type a name or number above (e.g. Zoro or OP12-020) to search every set.</p>
 
       <div v-if="loading" class="empty">

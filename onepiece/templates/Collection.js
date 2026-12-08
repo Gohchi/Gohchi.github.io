@@ -105,7 +105,7 @@ export default /*html*/`
             </button>
           </section>
 
-          <CardFilters :filters="filters" :sets="setOptions" v-model:sort="sort" />
+          <CardFilters :filters="filters" :cards="cards" :sets="setOptions" v-model:sort="sort" />
 
           <FolderBoard
             v-if="isMine && view === 'folders'"

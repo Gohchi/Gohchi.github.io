@@ -48,6 +48,7 @@ export default /*html*/`
       <template v-else>
         <CardFilters
           :filters="filters"
+          :cards="inView"
           :sets="setOptions"
           :sorts="sorts"
           v-model:sort="sort"

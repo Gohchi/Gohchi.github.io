@@ -113,6 +113,7 @@ export default /*html*/`
         <template v-else>
           <CardFilters
             :filters="filters"
+            :cards="cards"
             :sets="setOptions"
             :sorts="sorts"
             show-mode
