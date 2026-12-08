@@ -58,7 +58,16 @@ export async function deckCards(sourceId, cards) {
   let catalog = null;
   const items = [];
   const missing = [];
-  for (const [key, qty] of Object.entries(list)) { const code = baseCode(key); // the exact printing, else the deck's own entry for that code (e.g. a "_r1" reprint id) let card = byId.get(key) || sameCode(cards, code); if (!card) {   catalog = catalog || (await loadAllCards()).cards;   card = catalog.find(item => item.id === key) || sameCode(catalog, code) || null; } if (card) items.push({ card, qty }); else missing.push(key);
+  for (const [key, qty] of Object.entries(list)) {
+    const code = baseCode(key);
+    // the exact printing, else the deck's own entry for that code (e.g. a "_r1" reprint id)
+    let card = byId.get(key) || sameCode(cards, code);
+    if (!card) {
+      catalog = catalog || (await loadAllCards()).cards;
+      card = catalog.find(item => item.id === key) || sameCode(catalog, code) || null;
+    }
+    if (card) items.push({ card, qty });
+    else missing.push(key);
   }
   return { items, missing, total: items.reduce((sum, item) => sum + item.qty, 0), size: DECK_SIZE };
 }
