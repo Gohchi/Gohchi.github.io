@@ -182,3 +182,20 @@ export function traitCards(trait, index) {
     mentionedBy: unique(index.mentions.get(key) || [], none),
   };
 }
+
+// the index above, built once per page load (card dialogs, the trait filter)
+let indexPromise = null;
+export function loadIndex() {
+  if (!indexPromise) {
+    indexPromise = loadAllCards().then(({ cards }) => buildIndex(cards));
+    indexPromise.catch(() => { indexPromise = null; });
+  }
+  return indexPromise;
+}
+
+// a card's traits, from the catalog when the card doesn't carry them (saved collection /
+// sale cards only keep name, code, set…): the exact printing, else the same code
+export const traitsOf = (card, index) => {
+  const subTypes = card.subTypes ?? (index.byCardId.get(card.id) || index.byCode.get(card.code)?.[0])?.subTypes;
+  return index.splitTraits(subTypes);
+};

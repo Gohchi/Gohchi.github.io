@@ -264,6 +264,8 @@ input[type="search"]:focus-visible, select:focus-visible, button:focus-visible, 
 .filters .search { width: 100%; }
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .filter-row select { flex: 1 1 130px; max-width: 260px; }
+.filter-row .trait-input { flex: 1 1 150px; max-width: 260px; }
+.trait-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
 .segmented {
   display: inline-flex;
