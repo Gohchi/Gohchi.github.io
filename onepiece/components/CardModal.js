@@ -62,6 +62,9 @@ export default {
       const more = this.demand.length - names.length;
       return names.join(', ') + (more > 0 ? ` and ${more} more` : '');
     },
+    setPath() {
+      return '/manage/' + encodeURIComponent(this.details.setId || '');
+    },
     details() {
       return { ...this.current, ...(this.full || {}) };
     },
@@ -147,6 +150,12 @@ export default {
       this.trail = this.trail.slice(0, -1);
       this.toTop();
     },
+    // the set name: Manage with that set picked. Other pages unmount (and take the dialog with
+    // them); Manage stays, so close it there first.
+    openSet() {
+      if (this.$route.name === 'manage') this.close();
+      if (this.$route.path !== this.setPath) this.$router.push(this.setPath);
+    },
     toTop() {
       this.$nextTick(() => this.$refs.modal?.scrollTo({ top: 0 }));
     },
@@ -167,7 +176,10 @@ export default {
           <p v-if="details.subTypes" class="subtypes">{{ details.subTypes }}</p>
         </aside>
         <div class="modal-body">
-          <p class="eyebrow">{{ details.setId }} · {{ details.setName }}</p>
+          <p class="eyebrow">
+            <a v-if="details.setId" :href="'#' + setPath" class="eyebrow-link" :title="'See every card of this set in Manage'" @click.prevent="openSet">{{ details.setId }} · {{ details.setName }}</a>
+            <template v-else>{{ details.setName }}</template>
+          </p>
           <h2>{{ details.name }}</h2>
           <p class="modal-tags">
             <span class="tag">{{ details.id }}</span>
