@@ -14,7 +14,7 @@ import Admin from 'views/Admin.js';
 import Chats from 'views/Chats.js';
 import Friends from 'views/Friends.js';
 import { authStore, profileStore } from 'store';
-import { splitCardParams } from 'data/cardLink.js';
+import { splitCardParams, keepsScroll } from 'data/cardLink.js';
 
 const app = createApp({});
 
@@ -51,9 +51,9 @@ const routes = [
   // the last segment can be an open card (data/cardLink.js)
   { path: '/collection/:username/sets/:source?/:cardId?', component: Collection, name: 'collection-sets', props: true },
   { path: '/collection/:username/:cardId?', component: Collection, name: 'collection', props: true },
-  { path: '/sale/:username/:groupId?/:cardId?', component: Sale, name: 'sale', props: splitCardParams('groupId') },
+  { path: '/sale/:username/:groupId?/:cardId?', component: Sale, name: 'sale', props: splitCardParams('groupId'), meta: { cardSlot: 'groupId' } },
   { path: '/collection', component: MyPage('collection') },
-  { path: '/wanted/:username/:listId?/:cardId?', component: Wanted, name: 'wanted', props: splitCardParams('listId') },
+  { path: '/wanted/:username/:listId?/:cardId?', component: Wanted, name: 'wanted', props: splitCardParams('listId'), meta: { cardSlot: 'listId' } },
   { path: '/sale', component: MyPage('sale') },
   { path: '/wanted', component: MyPage('wanted') },
   { path: '/market', component: Market, name: 'market' },
@@ -72,7 +72,8 @@ const routes = [
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
-  scrollBehavior() { return { top: 0 }; },
+  // opening / closing / switching the card dialog keeps the list where it was
+  scrollBehavior(to, from, saved) { return keepsScroll(to, from) ? false : saved || { top: 0 }; },
 });
 
 app.use(router);
