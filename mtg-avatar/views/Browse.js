@@ -4,9 +4,10 @@ import CardFilters from 'components/CardFilters.js';
 import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
 import JumpstartAdd from 'components/JumpstartAdd.js';
+import EditGroupPicker from 'components/EditGroupPicker.js';
 import template from 'templates/Browse.js';
 
-import { authStore, cardsStore, collectionStore } from 'store';
+import { authStore, cardsStore, collectionStore, displayStore } from 'store';
 import { emptyFilters, filterCards, sortCards, cardLine } from 'data/cards.js';
 import { entryKey } from 'data/collection.js';
 
@@ -16,7 +17,7 @@ const NONE = Object.freeze({ nonfoil: 0, foil: 0, etched: 0 });
 // #/browse/:set? — every card of the Avatar sets, owned or not. The owner sets the copies
 // here (−/+ per finish); anyone can see and copy the list of missing cards.
 export default {
-  components: { MainHeader, PageFooter, CardFilters, CardTile, CardModal, JumpstartAdd },
+  components: { MainHeader, PageFooter, CardFilters, CardTile, CardModal, JumpstartAdd, EditGroupPicker },
   props: {
     set: String, // route param: "tla", "tle"… (none = every set)
   },
@@ -81,8 +82,8 @@ export default {
     addedOf(card) {
       return ['nonfoil', 'foil', 'etched'].map(finish => this.collectionStore.cards[entryKey(card.id, finish)]?.a || '').sort().pop();
     },
-    onChange(card, finish, qty) {
-      this.collectionStore.setQty(card, finish, qty);
+    onStep(card, finish, delta) {
+      this.collectionStore.stepCopies(card, finish, delta, displayStore.targetGroup);
     },
     // one regular copy (or the first finish it comes in) of every missing card on screen
     addMissing() {

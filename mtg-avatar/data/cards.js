@@ -169,3 +169,11 @@ export const qtyLevel = q => Math.max(0, Math.min(QTY_LEVELS, Math.round(Number(
 
 // "{2}{R}{G}" -> ['2', 'R', 'G'] (mana symbols for the modal)
 export const manaSymbols = mana => [...String(mana || '').matchAll(/\{([^}]+)\}|( \/\/ )/g)].map(match => match[1] ?? '//');
+
+// the cards that represent a group: rarest first, then the most valuable (up to `count`)
+export function coverCards(cards, count = 3) {
+  const rank = card => RARITIES.indexOf(card.rarity);
+  return [...new Set(cards)]
+    .sort((a, b) => rank(b) - rank(a) || (bestPrice(b) ?? -1) - (bestPrice(a) ?? -1) || a.name.localeCompare(b.name))
+    .slice(0, count);
+}

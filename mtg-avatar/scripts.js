@@ -3,6 +3,7 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 
 import Collection from 'views/Collection.js';
 import Browse from 'views/Browse.js';
+import Groups from 'views/Groups.js';
 
 const app = createApp({});
 
@@ -13,6 +14,7 @@ const NotFound = {
 const routes = [
   { path: '/', component: Collection, name: 'collection' },
   { path: '/browse/:set?', component: Browse, name: 'browse', props: true },
+  { path: '/groups/:groupId?', component: Groups, name: 'groups', props: true },
   { path: '/:pathMatch(.*)*', name: '404', component: NotFound },
 ];
 

@@ -8,7 +8,7 @@ import { sortDecks } from 'data/jumpstart.js';
 import { withSet } from 'data/cards.js';
 import {
   emptyCollection, sanitizeCollection, withGroups, qtyIn, makeGroup, entryKey, clampQty, countsByCard,
-  NO_GROUP, DEFAULT_IMPORT_NAME,
+  NO_GROUP, DEFAULT_IMPORT_NAME, MAX_QTY,
 } from 'data/collection.js';
 
 const SILENT_AUTH_ERRORS = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'];
@@ -222,6 +222,38 @@ export const collectionStore = reactive({
     this.changed();
   },
 
+  // copies of one finish in a group (NO_GROUP: the ones in no named group)
+  qtyInGroup(id, finish, groupId) {
+    return qtyIn(this.data.cards[entryKey(id, finish)], groupId);
+  },
+  // +1 / −1 (delta) in a chosen group. groupId '' = automatic: added to "No group",
+  // removed from "No group" first, then the newest groups (setQty). Returns copies changed.
+  stepCopies(card, finish, delta, groupId = '') {
+    if (!this.canEdit || !delta) return 0;
+    const known = groupId === NO_GROUP || this.groups[groupId];
+    const before = this.qty(card.id, finish);
+    if (!groupId || !known) {
+      this.setQty(card, finish, before + delta);
+      return Math.abs(this.qty(card.id, finish) - before);
+    }
+    const key = entryKey(card.id, finish);
+    const entry = this.data.cards[key];
+    const inGroup = qtyIn(entry, groupId);
+    const n = delta > 0 ? Math.min(delta, MAX_QTY - before) : -Math.min(-delta, inGroup);
+    if (!n) return 0;
+    const q = before + n;
+    const cards = { ...this.data.cards };
+    if (q <= 0) delete cards[key];
+    else {
+      const g = { ...(entry?.g || {}) };
+      if (groupId !== NO_GROUP) g[groupId] = (g[groupId] || 0) + n;
+      cards[key] = withGroups({ q, a: entry?.a || new Date().toISOString(), g }, this.groups);
+    }
+    this.data = { ...this.data, cards };
+    this.changed();
+    return Math.abs(n);
+  },
+
   // --- groups (folders). "No group" (NO_GROUP) is every copy not in a named group ---
   addGroup(name) {
     if (!this.canEdit) return '';
@@ -233,8 +265,17 @@ export const collectionStore = reactive({
   renameGroup(id, name) {
     const group = this.groups[id];
     if (!this.canEdit || !group) return;
-    const next = makeGroup(name, group.createdAt);
+    const next = makeGroup(name, group.createdAt, group.cover);
     if (next.name === group.name) return;
+    this.data = { ...this.data, groups: { ...this.groups, [id]: next } };
+    this.changed();
+  },
+  // the group's preview cards (up to 3 card ids, in order); [] = picked automatically
+  setGroupCover(id, cardIds) {
+    const group = this.groups[id];
+    if (!this.canEdit || !group) return;
+    const next = makeGroup(group.name, group.createdAt, cardIds);
+    if (JSON.stringify(next.cover || []) === JSON.stringify(group.cover || [])) return;
     this.data = { ...this.data, groups: { ...this.groups, [id]: next } };
     this.changed();
   },
@@ -263,6 +304,27 @@ export const collectionStore = reactive({
     this.data = { ...this.data, cards: { ...this.data.cards, [key]: withGroups({ ...entry, g }, this.groups) } };
     this.changed();
     return count;
+  },
+  // moves: [{ key, n }] from one group to another (group ids or NO_GROUP), one save; returns copies moved
+  moveMany(moves, from, to) {
+    if (!this.canEdit || from === to) return 0;
+    if ((from !== NO_GROUP && !this.groups[from]) || (to !== NO_GROUP && !this.groups[to])) return 0;
+    const cards = { ...this.data.cards };
+    let moved = 0;
+    for (const { key, n = Infinity } of moves) {
+      const entry = cards[key];
+      const count = Math.min(qtyIn(entry, from), Math.max(0, Math.floor(n)));
+      if (!count) continue;
+      const g = { ...(entry.g || {}) };
+      if (from !== NO_GROUP) g[from] -= count;
+      if (to !== NO_GROUP) g[to] = (g[to] || 0) + count;
+      cards[key] = withGroups({ ...entry, g }, this.groups);
+      moved += count;
+    }
+    if (!moved) return 0;
+    this.data = { ...this.data, cards };
+    this.changed();
+    return moved;
   },
   // items: [{ card, finish, qty }]. Adds the copies, all in a new group. One save. Returns its id.
   importCards(items, groupName) {
@@ -302,6 +364,15 @@ const loadQtyView = () => {
   }
 };
 
+const EDIT_GROUP_KEY = 'mtg-avatar-edit-group';
+const loadEditGroup = () => {
+  try {
+    return localStorage.getItem(EDIT_GROUP_KEY) || '';
+  } catch {
+    return '';
+  }
+};
+
 export const displayStore = reactive({
   qtyView: loadQtyView(),
   setQtyView(view) {
@@ -312,6 +383,21 @@ export const displayStore = reactive({
     } catch {
       // private mode: just for this visit
     }
+  },
+  // where the −/+ buttons add and remove copies: '' automatic, NO_GROUP or a group id
+  editGroup: loadEditGroup(),
+  setEditGroup(groupId) {
+    this.editGroup = String(groupId || '');
+    try {
+      localStorage.setItem(EDIT_GROUP_KEY, this.editGroup);
+    } catch {
+      // private mode: just for this visit
+    }
+  },
+  // the group in use: a deleted group falls back to automatic
+  get targetGroup() {
+    const id = this.editGroup;
+    return id === NO_GROUP || collectionStore.groups[id] ? id : '';
   },
 });
 

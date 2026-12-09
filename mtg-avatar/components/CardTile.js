@@ -1,10 +1,11 @@
 import QtyStepper from 'components/QtyStepper.js';
-import { displayStore } from 'store';
+import { displayStore, collectionStore } from 'store';
 import { qtyLevel, QTY_LEVELS, RARITY_LABELS, FINISH_MARKS } from 'data/cards.js';
 
 // One card in a grid: image, badges for the copies of each finish (×2 regular, ✦1 foil)
 // or, with the "Stack" view, the card piled once per copy (up to 5).
-// editable: −/+ for every finish the printing comes in; cards I don't own are dimmed.
+// editable: −/+ for every finish the printing comes in (copies in the group picked for −/+,
+// displayStore.targetGroup, or all of them); cards I don't own are dimmed.
 export default {
   components: { QtyStepper },
   props: {
@@ -13,9 +14,9 @@ export default {
     editable: Boolean,
     dimMissing: Boolean,
   },
-  emits: ['open', 'change'], // change: (card, finish, qty)
+  emits: ['open', 'step'], // step: (card, finish, delta): −1 / +1 in displayStore.targetGroup
   data() {
-    return { displayStore };
+    return { displayStore, collectionStore };
   },
   computed: {
     total() {
@@ -42,6 +43,10 @@ export default {
   },
   methods: {
     qtyLevel,
+    stepQty(finish) {
+      const group = this.displayStore.targetGroup;
+      return group ? this.collectionStore.qtyInGroup(this.card.id, finish, group) : this.counts[finish] || 0;
+    },
   },
   template: /*html*/`
     <article class="card-tile" :class="{ missing: (editable || dimMissing) && !total, owned: total > 0, stacked }">
@@ -77,9 +82,9 @@ export default {
         <QtyStepper
           v-for="finish in card.finishes" :key="finish"
           :finish="finish"
-          :qty="counts[finish] || 0"
+          :qty="stepQty(finish)"
           :name="card.name"
-          @change="$emit('change', card, finish, $event)"
+          @change="$emit('step', card, finish, $event - stepQty(finish))"
         />
       </div>
     </article>

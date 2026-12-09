@@ -3,7 +3,7 @@
 // {
 //   v: 1,
 //   cards: { [entryKey]: { q, a, g } },
-//   groups: { [groupId]: { name, createdAt } },   // folders: decks, binders, imports…
+//   groups: { [groupId]: { name, createdAt, cover? } },   // folders: decks, binders, imports…
 //   updatedAt: ISO string,
 // }
 //
@@ -30,10 +30,18 @@ export const splitKey = key => {
 const cleanName = (name, fallback = DEFAULT_GROUP_NAME) =>
   String(name ?? '').replace(/\s+/g, ' ').trim().slice(0, GROUP_NAME_MAX) || fallback;
 
-export const makeGroup = (name, createdAt) => ({
-  name: cleanName(name),
-  createdAt: createdAt || new Date().toISOString(),
-});
+export const COVER_MAX = 3;
+
+// cover: up to 3 card ids picked for the group's preview (none: picked automatically)
+export const cleanCover = cover =>
+  [...new Set((Array.isArray(cover) ? cover : []).map(String).filter(id => /^[\w-]{1,64}$/.test(id)))].slice(0, COVER_MAX);
+
+export function makeGroup(name, createdAt, cover) {
+  const group = { name: cleanName(name), createdAt: createdAt || new Date().toISOString() };
+  const ids = cleanCover(cover);
+  if (ids.length) group.cover = ids;
+  return group;
+}
 
 // copies of the entry in named groups (not "No group")
 export const groupedQty = entry => Object.values(entry?.g || {}).reduce((sum, n) => sum + n, 0);
@@ -89,7 +97,7 @@ export function sanitizeCollection(input) {
   if (!input || typeof input !== 'object') return result;
 
   for (const [id, group] of Object.entries(input.groups || {})) {
-    if (group && typeof group === 'object') result.groups[id] = makeGroup(group.name, group.createdAt);
+    if (group && typeof group === 'object') result.groups[id] = makeGroup(group.name, group.createdAt, group.cover);
   }
   for (const [key, entry] of Object.entries(input.cards || {})) {
     const q = clampQty(entry?.q);
@@ -107,4 +115,14 @@ export function countsByCard(cards) {
     (counts[id] ||= { nonfoil: 0, foil: 0, etched: 0 })[finish] = entry.q || 0;
   }
   return counts;
+}
+
+// the copies in one group (or NO_GROUP): [{ key, id, finish, n }]
+export function groupEntries(cards, groupId) {
+  const list = [];
+  for (const [key, entry] of Object.entries(cards || {})) {
+    const n = qtyIn(entry, groupId);
+    if (n > 0) list.push({ key, ...splitKey(key), n });
+  }
+  return list;
 }

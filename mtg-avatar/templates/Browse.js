@@ -40,7 +40,10 @@ export default /*html*/`
 
         <CardFilters :filters="filters" :sets="cardsStore.sets" show-owned v-model:sort="sort" />
 
-        <p class="result-count muted small">{{ visible.length }} cards</p>
+        <div class="result-row">
+          <p class="result-count muted small">{{ visible.length }} cards</p>
+          <EditGroupPicker v-if="isOwner" />
+        </div>
         <section class="card-grid" :class="{ editing: isOwner }">
           <CardTile
             v-for="card in shown" :key="card.id"
@@ -49,7 +52,7 @@ export default /*html*/`
             :editable="isOwner"
             dim-missing
             @open="selected = $event"
-            @change="onChange"
+            @step="onStep"
           />
         </section>
         <div v-if="shown.length < visible.length" class="more">
