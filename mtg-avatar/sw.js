@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mtg-avatar-store-v1.0';
+const CACHE_NAME = 'mtg-avatar-store-v1.1';
 const CACHE_ASSETS = [
   '/common.js',
   '/mtg-avatar/',
@@ -13,7 +13,10 @@ const CACHE_ASSETS = [
   '/mtg-avatar/components/CardModal.js',
   '/mtg-avatar/components/CardTile.js',
   '/mtg-avatar/components/CollectionImport.js',
+  '/mtg-avatar/components/EditGroupPicker.js',
   '/mtg-avatar/components/FolderBoard.js',
+  '/mtg-avatar/components/GroupBoard.js',
+  '/mtg-avatar/components/JumpstartAdd.js',
   '/mtg-avatar/components/MainHeader.js',
   '/mtg-avatar/components/PageFooter.js',
   '/mtg-avatar/components/QtyStepper.js',
@@ -24,12 +27,15 @@ const CACHE_ASSETS = [
   '/mtg-avatar/data/db.js',
   '/mtg-avatar/data/firebase.js',
   '/mtg-avatar/data/importer.js',
+  '/mtg-avatar/data/jumpstart.js',
   '/mtg-avatar/data/scryfall.js',
   '/mtg-avatar/data/storage.js',
   '/mtg-avatar/templates/Browse.js',
   '/mtg-avatar/templates/Collection.js',
+  '/mtg-avatar/templates/Groups.js',
   '/mtg-avatar/views/Browse.js',
   '/mtg-avatar/views/Collection.js',
+  '/mtg-avatar/views/Groups.js',
   '/cdn/vue.esm-browser.prod.js',
   '/cdn/vue-router.esm-browser.prod.js',
 ];

@@ -3,6 +3,8 @@ import {
   filtersActive, emptyFilters,
 } from 'data/cards.js';
 import QtyViewSwitch from 'components/QtyViewSwitch.js';
+import { cardsStore } from 'store';
+import { deckGroups, deckLabel } from 'data/jumpstart.js';
 
 // Search + filter bar. Mutates the `filters` object it receives (reactive in the parent).
 export default {
@@ -31,12 +33,17 @@ export default {
     rangeFields() {
       return Object.keys(this.filters.ranges || {}).map(key => ({ key, ...RANGE_FIELDS[key] }));
     },
+    // Jumpstart packs by theme color + the Beginner Box decks, for the Jumpstart select
+    deckGroups() {
+      return deckGroups(cardsStore.decks);
+    },
     moreCount() {
       const ranges = Object.values(this.filters.ranges || {}).filter(range => range.min !== '' || range.max !== '').length;
       return ranges + (this.filters.treatment ? 1 : 0) + (this.filters.finish ? 1 : 0);
     },
   },
   methods: {
+    label: deckLabel,
     clear() {
       Object.assign(this.filters, emptyFilters());
     },
@@ -74,6 +81,14 @@ export default {
         <select v-model="filters.type" aria-label="Type">
           <option value="">All types</option>
           <option v-for="type in types" :key="type" :value="type">{{ type }}</option>
+        </select>
+        <select v-if="deckGroups.length" v-model="filters.jumpstart" aria-label="Jumpstart pack">
+          <option value="">Jumpstart: any card</option>
+          <option value="any">In a Jumpstart / Beginner Box pack</option>
+          <option value="none">Not in any pack</option>
+          <optgroup v-for="group in deckGroups" :key="group.name" :label="group.name">
+            <option v-for="deck in group.decks" :key="deck.id" :value="deck.id">{{ label(deck) }}</option>
+          </optgroup>
         </select>
         <select v-if="sort !== undefined" :value="sort" @change="$emit('update:sort', $event.target.value)" aria-label="Sort by">
           <option v-for="option in sorts" :key="option.key" :value="option.key">Sort: {{ option.label }}</option>

@@ -61,12 +61,13 @@ export const emptyFilters = () => ({
   type: '',
   treatment: '',
   finish: '', // '' | 'foil' (owns a foil / etched copy) | 'nonfoil'
+  jumpstart: '', // '' | 'any' (in some Jumpstart pack) | 'none' | a deck id ("Adept1_TLE")
   owned: 'all', // 'all' | 'owned' | 'missing'
   ranges: Object.fromEntries(Object.keys(RANGE_FIELDS).map(key => [key, { min: '', max: '' }])),
 });
 
 export const filtersActive = filters =>
-  ['query', 'set', 'color', 'rarity', 'type', 'treatment', 'finish'].some(key => filters[key]) ||
+  ['query', 'set', 'color', 'rarity', 'type', 'treatment', 'finish', 'jumpstart'].some(key => filters[key]) ||
   filters.owned !== 'all' ||
   Object.values(filters.ranges || {}).some(range => range.min !== '' || range.max !== '');
 
@@ -87,7 +88,8 @@ const treatmentMatch = (card, key) => {
 };
 
 // counts(card) -> { nonfoil, foil, etched }, only needed for the owned / finish filters
-export function filterCards(cards, filters, counts = () => ({})) {
+// decksOf(card) -> [Jumpstart deck id], only needed for the jumpstart filter
+export function filterCards(cards, filters, counts = () => ({}), decksOf = () => []) {
   const terms = normalize(filters.query).split(/\s+/).filter(Boolean);
   const ranges = Object.entries(filters.ranges || {}).filter(([, range]) => isSet(range.min) || isSet(range.max));
   const total = q => (q.nonfoil || 0) + (q.foil || 0) + (q.etched || 0);
@@ -98,6 +100,10 @@ export function filterCards(cards, filters, counts = () => ({})) {
     if (filters.rarity && card.rarity !== filters.rarity) return false;
     if (filters.type && !normalize(card.type).includes(normalize(filters.type))) return false;
     if (filters.treatment && !treatmentMatch(card, filters.treatment)) return false;
+    if (filters.jumpstart) {
+      const decks = decksOf(card);
+      if (filters.jumpstart === 'any' ? !decks.length : filters.jumpstart === 'none' ? decks.length : !decks.includes(filters.jumpstart)) return false;
+    }
     if (filters.owned !== 'all' || filters.finish) {
       const q = counts(card);
       if (filters.owned === 'owned' && !total(q)) return false;
@@ -163,3 +169,11 @@ export const qtyLevel = q => Math.max(0, Math.min(QTY_LEVELS, Math.round(Number(
 
 // "{2}{R}{G}" -> ['2', 'R', 'G'] (mana symbols for the modal)
 export const manaSymbols = mana => [...String(mana || '').matchAll(/\{([^}]+)\}|( \/\/ )/g)].map(match => match[1] ?? '//');
+
+// the cards that represent a group: rarest first, then the most valuable (up to `count`)
+export function coverCards(cards, count = 3) {
+  const rank = card => RARITIES.indexOf(card.rarity);
+  return [...new Set(cards)]
+    .sort((a, b) => rank(b) - rank(a) || (bestPrice(b) ?? -1) - (bestPrice(a) ?? -1) || a.name.localeCompare(b.name))
+    .slice(0, count);
+}

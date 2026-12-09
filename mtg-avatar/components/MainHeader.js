@@ -31,6 +31,7 @@ export default {
       <nav class="header-nav" aria-label="Sections">
         <router-link to="/" class="nav-link" :class="{ on: $route.name === 'collection' }">Collection</router-link>
         <router-link to="/browse" class="nav-link" :class="{ on: $route.name === 'browse' }">All cards</router-link>
+        <router-link to="/groups" class="nav-link" :class="{ on: $route.name === 'groups' }">Groups</router-link>
       </nav>
 
       <div class="header-auth">

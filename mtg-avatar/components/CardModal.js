@@ -1,5 +1,6 @@
 import QtyStepper from 'components/QtyStepper.js';
-import { collectionStore } from 'store';
+import EditGroupPicker from 'components/EditGroupPicker.js';
+import { collectionStore, displayStore } from 'store';
 import {
   FINISH_LABELS, FINISH_MARKS, RARITY_LABELS, COLORS,
   formatPrice, priceOf, qtyLevel, manaSymbols,
@@ -9,14 +10,14 @@ import { entryKey, qtyIn, sortedGroups, NO_GROUP, NO_GROUP_NAME } from 'data/col
 // Big image (with a flip button for double-faced cards) + details, prices and copies per finish.
 // The owner gets −/+ per finish; visitors see what I own.
 export default {
-  components: { QtyStepper },
+  components: { QtyStepper, EditGroupPicker },
   props: {
     card: Object, // null = closed
     editable: Boolean,
   },
   emits: ['close'],
   data() {
-    return { collectionStore, back: false, RARITY_LABELS };
+    return { collectionStore, displayStore, back: false, RARITY_LABELS };
   },
   computed: {
     counts() {
@@ -54,6 +55,10 @@ export default {
       }
       return parts.join(' · ');
     },
+    groupName() {
+      const id = this.displayStore.targetGroup;
+      return id === NO_GROUP ? NO_GROUP_NAME : this.collectionStore.groups[id]?.name || '';
+    },
     image() {
       return this.back && this.card.imageBack ? this.card.imageBack : this.card.image;
     },
@@ -83,8 +88,13 @@ export default {
     onKey(event) {
       if (event.key === 'Escape') this.close();
     },
+    // copies the stepper shows: in the picked group, or all of them (automatic)
+    stepQty(finish) {
+      const group = this.displayStore.targetGroup;
+      return group ? this.collectionStore.qtyInGroup(this.card.id, finish, group) : this.counts[finish] || 0;
+    },
     change(finish, qty) {
-      this.collectionStore.setQty(this.card, finish, qty);
+      this.collectionStore.stepCopies(this.card, finish, qty - this.stepQty(finish), this.displayStore.targetGroup);
     },
   },
   template: /*html*/`
@@ -110,16 +120,22 @@ export default {
           <p class="type-line">{{ card.type }}</p>
           <p v-if="card.text" class="card-text">{{ card.text }}</p>
 
+          <EditGroupPicker v-if="editable" />
           <table class="finish-table">
             <thead>
-              <tr><th>Finish</th><th class="num">Price</th><th class="num">{{ editable ? 'Copies' : 'Owned' }}</th></tr>
+              <tr>
+                <th>Finish</th><th class="num">Price</th>
+                <th v-if="editable && displayStore.targetGroup" class="num">Owned</th>
+                <th class="num">{{ !editable ? 'Owned' : displayStore.targetGroup ? 'In ' + groupName : 'Copies' }}</th>
+              </tr>
             </thead>
             <tbody>
               <tr v-for="item in finishes" :key="item.finish" :class="'finish-' + item.finish">
                 <td><span v-if="item.mark" aria-hidden="true">{{ item.mark }} </span>{{ item.label }}</td>
                 <td class="num">{{ formatPrice(item.price) }}</td>
+                <td v-if="editable && displayStore.targetGroup" class="num">{{ item.q || '—' }}</td>
                 <td class="num">
-                  <QtyStepper v-if="editable" :finish="item.finish" :qty="item.q" :name="card.name" big @change="change(item.finish, $event)" />
+                  <QtyStepper v-if="editable" :finish="item.finish" :qty="stepQty(item.finish)" :name="card.name" big @change="change(item.finish, $event)" />
                   <span v-else-if="item.q" class="owned-pill" :data-qty="qtyLevel(item.q)">×{{ item.q }}</span>
                   <span v-else class="muted">—</span>
                 </td>

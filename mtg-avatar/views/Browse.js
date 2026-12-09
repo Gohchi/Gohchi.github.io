@@ -3,9 +3,11 @@ import PageFooter from 'components/PageFooter.js';
 import CardFilters from 'components/CardFilters.js';
 import CardTile from 'components/CardTile.js';
 import CardModal from 'components/CardModal.js';
+import JumpstartAdd from 'components/JumpstartAdd.js';
+import EditGroupPicker from 'components/EditGroupPicker.js';
 import template from 'templates/Browse.js';
 
-import { authStore, cardsStore, collectionStore } from 'store';
+import { authStore, cardsStore, collectionStore, displayStore } from 'store';
 import { emptyFilters, filterCards, sortCards, cardLine } from 'data/cards.js';
 import { entryKey } from 'data/collection.js';
 
@@ -15,7 +17,7 @@ const NONE = Object.freeze({ nonfoil: 0, foil: 0, etched: 0 });
 // #/browse/:set? — every card of the Avatar sets, owned or not. The owner sets the copies
 // here (−/+ per finish); anyone can see and copy the list of missing cards.
 export default {
-  components: { MainHeader, PageFooter, CardFilters, CardTile, CardModal },
+  components: { MainHeader, PageFooter, CardFilters, CardTile, CardModal, JumpstartAdd, EditGroupPicker },
   props: {
     set: String, // route param: "tla", "tle"… (none = every set)
   },
@@ -38,12 +40,18 @@ export default {
     current() {
       return this.cardsStore.sets.find(set => set.code === this.filters.set) || null;
     },
-    // the cards of the picked set (or all), before the other filters: for the progress bar
+    // a Jumpstart pack picked in the filters
+    pack() {
+      return this.cardsStore.deck(this.filters.jumpstart);
+    },
+    // the cards of the picked pack / set (or all), before the other filters: for the progress bar
     pool() {
+      if (this.pack) return this.cardsStore.list.filter(card => this.cardsStore.decksOf(card.id).includes(this.pack.id));
       return this.filters.set ? this.cardsStore.list.filter(card => card.set === this.filters.set) : this.cardsStore.list;
     },
     visible() {
-      return sortCards(filterCards(this.cardsStore.list, this.filters, this.countsOf), this.sort, card => this.addedOf(card));
+      const decks = card => this.cardsStore.decksOf(card.id);
+      return sortCards(filterCards(this.cardsStore.list, this.filters, this.countsOf, decks), this.sort, card => this.addedOf(card));
     },
     shown() {
       return this.visible.slice(0, this.limit);
@@ -74,8 +82,8 @@ export default {
     addedOf(card) {
       return ['nonfoil', 'foil', 'etched'].map(finish => this.collectionStore.cards[entryKey(card.id, finish)]?.a || '').sort().pop();
     },
-    onChange(card, finish, qty) {
-      this.collectionStore.setQty(card, finish, qty);
+    onStep(card, finish, delta) {
+      this.collectionStore.stepCopies(card, finish, delta, displayStore.targetGroup);
     },
     // one regular copy (or the first finish it comes in) of every missing card on screen
     addMissing() {
@@ -104,6 +112,9 @@ export default {
       link.download = filename;
       link.click();
       URL.revokeObjectURL(link.href);
+    },
+    onPackAdded(message) {
+      this.say(message);
     },
     say(text) {
       this.copied = text;

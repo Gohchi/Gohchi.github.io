@@ -5,8 +5,8 @@ export default /*html*/`
     <main class="page">
       <section class="hero">
         <div>
-          <p class="eyebrow">{{ current ? current.code.toUpperCase() : 'Every set' }} · All cards</p>
-          <h1>{{ current ? current.name : 'Avatar: The Last Airbender' }}</h1>
+          <p class="eyebrow">{{ pack ? (pack.product === 'beginner' ? 'Beginner Box deck' : 'Jumpstart pack') : current ? current.code.toUpperCase() : 'Every set' }} · All cards</p>
+          <h1>{{ pack ? pack.name : current ? current.name : 'Avatar: The Last Airbender' }}</h1>
           <p class="muted">{{ progress.owned }} / {{ progress.size }} cards owned ({{ progress.percent }}%)</p>
           <span class="bar wide"><span :style="{ width: progress.percent + '%' }"></span></span>
         </div>
@@ -14,6 +14,7 @@ export default /*html*/`
           <div class="action-row">
             <button type="button" class="btn ghost small" :disabled="!missingShown.length" @click="copyMissing">⧉ Copy missing list ({{ missingShown.length }})</button>
             <template v-if="isOwner">
+              <JumpstartAdd :deck-id="filters.jumpstart" @added="onPackAdded" />
               <button type="button" class="btn ghost small" :disabled="!missingShown.length" @click="addMissing">+1 to all missing shown</button>
               <button type="button" class="btn ghost small" @click="exportJson">Export JSON</button>
             </template>
@@ -39,7 +40,10 @@ export default /*html*/`
 
         <CardFilters :filters="filters" :sets="cardsStore.sets" show-owned v-model:sort="sort" />
 
-        <p class="result-count muted small">{{ visible.length }} cards</p>
+        <div class="result-row">
+          <p class="result-count muted small">{{ visible.length }} cards</p>
+          <EditGroupPicker v-if="isOwner" />
+        </div>
         <section class="card-grid" :class="{ editing: isOwner }">
           <CardTile
             v-for="card in shown" :key="card.id"
@@ -48,7 +52,7 @@ export default /*html*/`
             :editable="isOwner"
             dim-missing
             @open="selected = $event"
-            @change="onChange"
+            @step="onStep"
           />
         </section>
         <div v-if="shown.length < visible.length" class="more">
