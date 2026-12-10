@@ -13,6 +13,23 @@ body {
   color-scheme: dark;
 }
 
+/* text inputs of the admin's Upload form */
+.field {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #f4f4f5;
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 0.75rem;
+  outline: none;
+}
+.field:focus {
+  border-color: #71717a;
+}
+
 .hidden {
 	display: none !important;
 }

@@ -1,6 +1,7 @@
 # Makes the grid thumbnails: images/thumbs/<name>.jpg, 800px wide JPEG, for every
-# images/*.png that doesn't have one yet (or is newer than its thumbnail).
-# The full PNG is still used on the scene page and in the lightbox.
+# images/*.png|jpg that doesn't have one yet (or is newer than its thumbnail).
+# The full image is still used on the scene page and in the lightbox.
+# The admin's Upload tab (run locally) does the same in the browser.
 #
 #   powershell -ExecutionPolicy Bypass -File gallery/make-thumbs.ps1
 #   powershell -ExecutionPolicy Bypass -File gallery/make-thumbs.ps1 -Force   # redo all
@@ -21,7 +22,7 @@ $params = New-Object System.Drawing.Imaging.EncoderParameters 1
 $params.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), ([long]$Quality)
 
 $made = 0
-foreach ($file in Get-ChildItem $images -Filter *.png) {
+foreach ($file in Get-ChildItem $images -File | Where-Object { $_.Extension -match '^\.(png|jpe?g)$' }) {
   if ($skip -contains $file.Name) { continue }
   $out = Join-Path $thumbs ($file.BaseName + '.jpg')
   if (-not $Force -and (Test-Path $out) -and (Get-Item $out).LastWriteTime -ge $file.LastWriteTime) { continue }

@@ -2,8 +2,8 @@ import { movies } from './movies.js';
 
 // The catalog: every scene, plus helpers to search, filter and relate them.
 
-// ./images/name.png -> ./images/thumbs/name.jpg (made by make-thumbs.ps1)
-const thumbOf = image => image.replace(/\/([^/]+)\.png$/, '/thumbs/$1.jpg');
+// ./images/name.png|jpg -> ./images/thumbs/name.jpg (made by make-thumbs.ps1 or the Upload tab)
+const thumbOf = image => image.replace(/\/([^/]+)\.(png|jpe?g)$/i, '/thumbs/$1.jpg');
 
 export const scenes = movies.map(scene => ({
   mood: [],

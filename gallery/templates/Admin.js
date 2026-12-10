@@ -28,9 +28,16 @@ export default /*html*/`
           Chats
           <span v-if="chatStore.unreadCount" class="rounded-full bg-emerald-500 text-black text-xs font-semibold min-w-5 h-5 px-1 flex items-center justify-center">{{ chatStore.unreadCount }}</span>
         </button>
+        <button type="button" role="tab" :aria-selected="view === 'upload'"
+          class="rounded-xl px-4 py-1.5 text-sm cursor-pointer"
+          :class="view === 'upload' ? 'bg-white text-black' : 'text-zinc-300'"
+          @click="view = 'upload'"
+        >Upload</button>
       </div>
 
-      <section v-if="view === 'chats'">
+      <UploadTool v-if="view === 'upload'" @notify="message => toastStore.show('Zip ready', message)" />
+
+      <section v-else-if="view === 'chats'">
         <p v-if="chatStore.listStatus === 'loading'" class="text-zinc-400">Loading chats…</p>
         <p v-else-if="chatStore.listStatus === 'error'" class="text-red-400">Could not load the chats.</p>
         <p v-else-if="!chatStore.list.length" class="rounded-3xl border border-dashed border-zinc-800 p-8 text-center text-zinc-400">

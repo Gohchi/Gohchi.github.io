@@ -1,17 +1,22 @@
 import OrderCard from 'components/OrderCard.js';
+import UploadTool from 'components/UploadTool.js';
 
 import template from 'templates/Admin.js';
 
-import { authStore, ordersStore, chatStore, ORDER_STATUSES } from 'store';
+import { authStore, ordersStore, chatStore, toastStore, ORDER_STATUSES } from 'store';
 import { byId } from 'data/scenes.js';
 
 // Orders that still need stickers printed.
 const TO_PRINT = ['pending', 'accepted'];
 
 // #/admin (owner only): every order, live; status changes; what to print; the chats.
+// Upload: prepares new pictures as a zip to add to the repo.
 export default {
-  components: { OrderCard },
-  data: () => ({ authStore, ordersStore, chatStore, tab: 'open', view: 'orders', statuses: ORDER_STATUSES }),
+  components: { OrderCard, UploadTool },
+  data: () => ({
+    authStore, ordersStore, chatStore, toastStore,
+    tab: 'open', view: 'orders', statuses: ORDER_STATUSES,
+  }),
   methods: {
     when(date) {
       if (!date) return '';
