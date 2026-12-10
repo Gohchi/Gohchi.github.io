@@ -30,6 +30,32 @@ body {
   border-color: #71717a;
 }
 
+/* grid cards: the info fades into the picture */
+.scene-card-info {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+/* tags only on hover, where there is hover; never on touch screens */
+.scene-card-tags {
+  display: none;
+}
+@media (hover: hover) {
+  .scene-card-tags {
+    display: flex;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.3s ease, margin-top 0.3s ease;
+  }
+  .group:hover .scene-card-tags,
+  .group:focus-within .scene-card-tags {
+    max-height: 4rem;
+    opacity: 1;
+    margin-top: 0.5rem;
+  }
+}
+
 .hidden {
 	display: none !important;
 }
