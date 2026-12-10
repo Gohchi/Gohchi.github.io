@@ -110,12 +110,23 @@ export function sortItems(items, key) {
   return [...items].sort(compare);
 }
 
+// Name of the site an item's data comes from
+const SOURCE_NAMES = { 'tercerafundacion.net': 'Tercera Fundación', 'ivrea.com.ar': 'Ivrea' };
+function sourceName(url) {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return SOURCE_NAMES[host] || host;
+  } catch {
+    return 'Source';
+  }
+}
+
 // "Where to read more" links, built from the item (no API calls)
 export function lookupLinks(item) {
   const title = item.originalTitle || item.title;
   const q = encodeURIComponent([title, item.author].filter(Boolean).join(' '));
   return [
-    item.source && { label: 'Tercera Fundación', url: item.source },
+    item.source && { label: sourceName(item.source), url: item.source },
     { label: 'Wikipedia', url: `https://en.wikipedia.org/w/index.php?search=${q}` },
     { label: 'Goodreads', url: `https://www.goodreads.com/search?q=${q}` },
     { label: 'Open Library', url: `https://openlibrary.org/search?q=${q}` },
