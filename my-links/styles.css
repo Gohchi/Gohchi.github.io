@@ -1,74 +1,245 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
-  font-family: Inter,Helvetica,Arial,system-ui,-apple-system;
-  background-color: rgb(0, 182, 182);
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, "Segoe UI", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+  color: #10181a;
+  background-color: rgb(0, 140, 140);
+  padding: max(24px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
 }
 body::before {
   content: "";
   position: fixed;
-  width: 100%;
-  height: 100%;
-  top: 0px;
-  background-image: url(https://s-media-cache-ak0.pinimg.com/originals/e4/e1/16/e4e11649ebd8e4acc7a0700d99cb90c9.gif);
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 40, 48, 0.25), rgba(0, 40, 48, 0.55)),
+    url(https://i.pinimg.com/originals/e4/e1/16/e4e11649ebd8e4acc7a0700d99cb90c9.gif);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
-  opacity: 0.7;
+  opacity: 0.8;
   filter: blur(5px);
-  transition: filter 1000ms linear;
+  transform: scale(1.05);
   z-index: -1;
 }
+
 .main-column {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin: 0px auto;
-  height: 100%;
+  margin: 0 auto;
   width: 100%;
-  max-width: 680px;
+  max-width: 640px;
+  gap: 24px;
+}
+
+/* Profile */
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.profile h1 {
+  margin: 12px 0 4px;
+  font-size: 1.6rem;
+}
+.profile p {
+  margin: 0 0 14px;
+  opacity: 0.95;
+}
+.profile-picture {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: border-radius 600ms ease, transform 600ms ease;
+}
+.profile-picture:hover {
+  border-radius: 22%;
+  transform: rotate(-4deg);
+}
+
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 150ms ease;
+}
+.share-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.share-button svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Groups */
+section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-.main-column .item {
-  padding: 16px 20px;
-
-  text-align: center;
-
-  width: 80%;
-  z-index: 0;
-  overflow: hidden;
-  border: none;
-  background-color: rgba(255, 255, 255, 0.8);
-  color: rgb(0, 0, 0);
-  transition: transform 0.15s cubic-bezier(0, 0.2, 0.5, 3) 0s;
-  box-shadow: rgba(10, 11, 13, 0.08) 0px 2px 4px 0px;
-  border-radius: 4px;
-  min-height: 18px;
+/* The heading is the first child, so a lone last item sits at an even position. */
+section h2,
+section .item:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+section h2 {
+  margin: 0 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
-.main-column a.item {
+/* Link items */
+.item {
+  --accent: #0f4f55;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.88);
+  color: inherit;
   text-decoration: none;
+  box-shadow: 0 2px 6px rgba(10, 11, 13, 0.12);
+  backdrop-filter: blur(6px);
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
-.main-column p {
-  margin: 5px 0;
+.item:hover {
+  transform: translateY(-2px);
+  background-color: #fff;
+  box-shadow: 0 8px 18px rgba(10, 11, 13, 0.2);
 }
-.main-column p.bold {
-  font-weight: bold;
+.item:active {
+  transform: translateY(0);
 }
-.main-column .item:hover {
-  transform: scale(1.1);
+.item:focus-visible,
+.share-button:focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 3px;
 }
-.main-column .item.color-youtube:hover {
-  background-color: rgba(255, 0, 0, 0.8)
+
+.item-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
 }
-.main-column .item.color-more:hover {
-  background-color: rgba(191, 191, 191, 0.8);
+.item-icon.glyph {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
 }
-.main-column .profile-picture {
-  border-radius: 50%;
-  transition: transform 1000ms ease-in, border-radius 3000ms ease-in;
-  width: 200px;
+.item-icon.glyph svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
 }
-.main-column .profile-picture:hover {
-  transform: scale(1.1);
-  border-radius: 10%;
+
+.item-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.item-title {
+  font-weight: 700;
+}
+.item-subtitle {
+  font-size: 0.85rem;
+  color: #4a5558;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-arrow {
+  flex: none;
+  font-size: 1.3rem;
+  color: var(--accent);
+  transition: transform 150ms ease;
+}
+.item:hover .item-arrow {
+  transform: translateX(3px);
+}
+
+.item.color-onepiece { --accent: #0b1d3a; }
+.item.color-ygo      { --accent: #5a2391; }
+.item.color-youtube  { --accent: #e00000; }
+.item.color-twitch   { --accent: #9146ff; }
+.item.color-more     { --accent: #3d4a4d; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(16, 24, 26, 0.9);
+  color: #fff;
+  font-size: 0.9rem;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Two narrow columns on phones: tighter cards, no arrow. */
+@media (max-width: 480px) {
+  .item {
+    gap: 10px;
+    padding: 10px 10px 10px 12px;
+  }
+  .item-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .item-title {
+    font-size: 0.95rem;
+  }
+  .item-subtitle {
+    font-size: 0.78rem;
+  }
+  .item-arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
