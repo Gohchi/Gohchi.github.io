@@ -12,7 +12,7 @@ export default {
       class="group relative flex gap-3 rounded-2xl overflow-hidden border border-zinc-800 hover:border-zinc-600 transition-colors bg-zinc-900"
     >
       <router-link :to="{ name: 'scene', params: { id: scene.id } }" class="shrink-0">
-        <img :src="scene.image" :alt="scene.title" loading="lazy" decoding="async"
+        <img :src="scene.thumb" :alt="scene.title" loading="lazy" decoding="async"
           class="w-32 h-20 object-cover" />
       </router-link>
       <div class="py-2 pr-3 flex-1 min-w-0 flex flex-col justify-between">
@@ -29,7 +29,7 @@ export default {
     >
       <router-link :to="{ name: 'scene', params: { id: scene.id } }" class="block">
         <div class="overflow-hidden bg-zinc-800">
-          <img :src="scene.image" :alt="scene.title" loading="lazy" decoding="async"
+          <img :src="scene.thumb" :alt="scene.title" loading="lazy" decoding="async"
             class="w-full aspect-video object-cover group-hover:scale-[1.03] transition-transform duration-500" />
         </div>
         <div class="p-4">

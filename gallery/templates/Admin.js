@@ -91,7 +91,7 @@ export default /*html*/`
           <p v-if="!printList.length" class="text-sm text-zinc-500">Nothing to print.</p>
           <ul v-else class="space-y-2">
             <li v-for="line in printList" :key="line.id" class="flex items-center gap-3">
-              <img v-if="line.image" :src="line.image" :alt="line.title" loading="lazy" class="w-16 aspect-video object-cover rounded-lg" />
+              <img v-if="line.thumb" :src="line.thumb" :alt="line.title" loading="lazy" class="w-16 aspect-video object-cover rounded-lg" />
               <div class="flex-1 min-w-0">
                 <p class="text-sm truncate">{{ line.title }}</p>
                 <p class="text-xs text-zinc-500 truncate">{{ line.show }}</p>

@@ -27,6 +27,7 @@ const CACHE_ASSETS = [
   '/gallery/components/SelectionPanel.js',
   '/gallery/data/admin.js',
   '/gallery/data/breaking-bad.js',
+  '/gallery/data/films.js',
   '/gallery/data/firebase.js',
   '/gallery/data/movies.js',
   '/gallery/data/oldboy.js',
@@ -71,7 +72,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // scene images: too big to precache, kept once they've been seen
+  // scene images and their thumbs (images/thumbs/): too many to precache, kept once seen
   if (url.pathname.startsWith('/gallery/images/')) {
     e.respondWith(
       caches.open(CACHE_NAME).then(cache => cache.match(request).then(cached => cached || fetch(request).then(response => {

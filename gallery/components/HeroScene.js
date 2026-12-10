@@ -39,9 +39,13 @@ export default {
   },
   template: /*html*/`
     <div class="relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900">
-      <button type="button" class="block w-full cursor-zoom-in" @click="lightbox = true">
+      <!-- the thumbnail (already cached from the grid) shows while the full PNG loads -->
+      <button type="button" class="block w-full cursor-zoom-in bg-cover bg-center"
+        :style="{ backgroundImage: 'url(' + scene.thumb + ')' }"
+        @click="lightbox = true"
+      >
         <span class="sr-only">View full screen</span>
-        <img :src="scene.image" :alt="scene.title"
+        <img :key="scene.id" :src="scene.image" :alt="scene.title"
           class="w-full aspect-video object-cover" />
       </button>
 

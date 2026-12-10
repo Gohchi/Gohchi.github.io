@@ -44,7 +44,7 @@ export default {
           totals[item.id] = (totals[item.id] || 0) + item.qty;
         }));
       return Object.entries(totals)
-        .map(([id, qty]) => ({ id, qty, title: byId[id]?.title || id, show: byId[id]?.show || '', image: byId[id]?.image || '' }))
+        .map(([id, qty]) => ({ id, qty, title: byId[id]?.title || id, show: byId[id]?.show || '', thumb: byId[id]?.thumb || '' }))
         .sort((a, b) => b.qty - a.qty);
     },
     printTotal() {
