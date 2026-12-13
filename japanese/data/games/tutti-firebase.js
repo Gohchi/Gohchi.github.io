@@ -8,7 +8,7 @@
 // Every write needs Google sign-in (profileStore.user). The SDK is loaded lazily by data/firebase.js.
 
 import { loadFirebase } from 'data/firebase.js';
-import { MAX_PLAYERS } from 'data/games/tutti.js';
+import { maxPlayersOf } from 'data/games/tutti.js';
 
 const SESSIONS = 'tuttiSessions';
 export const OPEN_FOR_MS = 2 * 60 * 60 * 1000; // lobbies older than this are not listed
@@ -53,7 +53,7 @@ export async function watchOpenSessions(callback, onError = console.warn) {
   }, onError);
 }
 
-// settings: { mode, kanjiLevel, columns, rounds, roundSeconds }. Returns the new id.
+// settings: { mode, kanjiLevel, columns, rounds, roundSeconds, maxPlayers }. Returns the new id.
 export async function createSession(user, name, settings) {
   const firebase = await loadFirebase();
   const { fs, db } = firebase;
@@ -66,6 +66,7 @@ export async function createSession(user, name, settings) {
     columns: settings.columns,
     rounds: settings.rounds,
     roundSeconds: settings.roundSeconds,
+    maxPlayers: settings.maxPlayers,
     status: 'lobby',
     round: { n: 0, letter: '', startedAt: null, stoppedBy: null, stoppedAt: null, reason: '' },
     usedLetters: [],
@@ -87,7 +88,7 @@ export async function joinSession(id, user, name) {
     const session = snap.data();
     if (session.playerUids.includes(user.uid)) return;
     if (session.status !== 'lobby') throw new Error('This game already started.');
-    if (session.playerUids.length >= MAX_PLAYERS) throw new Error('This game is full.');
+    if (session.playerUids.length >= maxPlayersOf(session)) throw new Error('This game is full.');
     transaction.update(sessionRef(firebase, id), {
       playerUids: fs.arrayUnion(user.uid),
       [`players.${user.uid}`]: { name, score: 0 },

@@ -12,8 +12,7 @@ import template from 'templates/TuttiFrutti.js';
 import { profileStore } from 'store';
 import { ALL_COLUMNS, DEFAULT_COLUMNS, MAX_COLUMNS, columnOf } from 'data/games/tutti-columns.js';
 import {
-  MODES, KANJI_LEVELS, ROUND_SECONDS, ROUND_COUNTS, MAX_PLAYERS,
-  ROUNDS_MIN, ROUNDS_MAX, SECONDS_MIN, SECONDS_MAX, clampRounds, clampSeconds,
+  MODES, KANJI_LEVELS, NUMBER_SETTINGS, clampSetting, defaultOf, maxPlayersOf,
   modeOf, drawLetter, readingOf, cleanAnswer, scoreRound, loadBest, saveBest,
 } from 'data/games/tutti.js';
 import {
@@ -30,6 +29,7 @@ const defaultSettings = () => ({
   columns: [...DEFAULT_COLUMNS],
   rounds: 3,
   roundSeconds: 90,
+  maxPlayers: 8,
 });
 
 const errorText = error => {
@@ -50,13 +50,11 @@ export default {
   },
   data() {
     return {
-      MODES, KANJI_LEVELS, ROUND_SECONDS, ROUND_COUNTS, ALL_COLUMNS, MAX_COLUMNS, MAX_PLAYERS,
-      ROUNDS_MIN, ROUNDS_MAX, SECONDS_MIN, SECONDS_MAX,
+      MODES, KANJI_LEVELS, ALL_COLUMNS, MAX_COLUMNS,
       profileStore,
       settings: defaultSettings(),
       setupFor: '', // '' | 'solo' | 'host'
-      customRounds: '', // text of the custom fields ('' = a preset is chosen)
-      customSeconds: '',
+      custom: { rounds: '', roundSeconds: '', maxPlayers: '' }, // text of the custom fields ('' = a preset is chosen)
       busy: false,
       error: '',
 
@@ -222,6 +220,7 @@ export default {
   },
   methods: {
     columnOf,
+    maxPlayersOf,
     signIn() {
       profileStore.signIn();
     },
@@ -242,18 +241,28 @@ export default {
     resetColumns() {
       this.settings.columns = [...DEFAULT_COLUMNS];
     },
-    // a custom value out of range (or empty) snaps to the nearest allowed one
+    // rounds / time / players: the solo setup has no player count
+    numberRows() {
+      return NUMBER_SETTINGS.filter(row => !row.online || this.setupFor === 'host');
+    },
+    pickPreset(field, value) {
+      this.settings[field] = value;
+      this.custom[field] = '';
+    },
+    isPreset(row, value) {
+      return this.custom[row.field] === '' && this.settings[row.field] === value;
+    },
     setCustom(field, text) {
-      if (field === 'rounds') this.customRounds = text;
-      else this.customSeconds = text;
-      if (text === '') this.settings[field] = defaultSettings()[field]; // emptied: back to the default preset
+      this.custom[field] = text;
+      if (text === '') this.settings[field] = defaultOf(field); // emptied: back to the default preset
       else if (Number(text) > 0) this.settings[field] = Number(text);
     },
+    // a custom value out of range snaps to the nearest allowed one (on leaving the field, and on Start)
     fixCustom() {
-      this.settings.rounds = clampRounds(this.settings.rounds);
-      this.settings.roundSeconds = clampSeconds(this.settings.roundSeconds);
-      if (this.customRounds !== '') this.customRounds = String(this.settings.rounds);
-      if (this.customSeconds !== '') this.customSeconds = String(this.settings.roundSeconds);
+      for (const { field } of NUMBER_SETTINGS) {
+        this.settings[field] = clampSetting(field, this.settings[field]);
+        if (this.custom[field] !== '') this.custom[field] = String(this.settings[field]);
+      }
     },
     confirmSetup() {
       this.fixCustom();
