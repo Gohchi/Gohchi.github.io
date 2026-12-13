@@ -18,7 +18,7 @@ export default {
 
       <slot />
 
-      <div v-if="images.length" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div v-if="images.length" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-0.5 rounded-3xl overflow-hidden">
         <SceneCard v-for="img in images" :key="img.id" :scene="img" />
       </div>
       <div v-else class="rounded-3xl border border-dashed border-zinc-800 p-10 text-center text-zinc-400">

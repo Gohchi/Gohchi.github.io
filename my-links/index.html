@@ -10,23 +10,85 @@
 
       gtag('config', 'G-P1FG5RC4F7');
     </script>
-    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" name="viewport">
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+    <meta name="description" content="Gohchi's links: card collections, streams and projects.">
+    <meta name="theme-color" content="#0f4f55">
 
-    <title>Links</title>
-		<link rel="shortcut icon" type="image/svg+xml" href="favicon.svg"/>
+    <title>Gohchi · Links</title>
+    <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg"/>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div>
-      <div class="main-column">
-        <img src="https://avatars.githubusercontent.com/u/3942257" class="profile-picture"></img>
-        <p class="bold">Hello stranger</p>
-        <p>Choose your destiny...</p>
-        <a href="/ygo" class="item">Yu-Gi-Oh! collection</a>
-        <a href="https://www.youtube.com/@gohchi" class="item color-youtube">YouTube</a>
-        <a href="https://www.twitch.tv/gohchi" class="item color-twitch">Twitch</a>
-        <a href="https://www.fromprototype.com/japanese/" class="item color-more">Japanese</a>
-      </div>
-    </div>
+    <main class="main-column">
+      <header class="profile">
+        <img src="https://avatars.githubusercontent.com/u/3942257" class="profile-picture" alt="Gohchi's avatar" width="128" height="128">
+        <h1>Gohchi</h1>
+        <p>Hello stranger, choose your destiny...</p>
+        <button type="button" class="share-button" id="share" aria-label="Share this page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg>
+          <span id="share-label">Share</span>
+        </button>
+      </header>
+
+      <section aria-labelledby="collections-title">
+        <h2 id="collections-title">Card collections</h2>
+        <a href="/onepiece/" class="item color-onepiece">
+          <img src="/onepiece/images/icons/favicon.svg" alt="" class="item-icon">
+          <span class="item-text">
+            <span class="item-title">One Piece TCG</span>
+            <span class="item-subtitle">Collection &amp; trades</span>
+          </span>
+          <span class="item-arrow" aria-hidden="true">›</span>
+        </a>
+        <a href="/ygo/" class="item color-ygo">
+          <img src="/ygo/images/icons/icon.svg" alt="" class="item-icon">
+          <span class="item-text">
+            <span class="item-title">Yu-Gi-Oh! TCG</span>
+            <span class="item-subtitle">Card collection</span>
+          </span>
+          <span class="item-arrow" aria-hidden="true">›</span>
+        </a>
+      </section>
+
+      <section aria-labelledby="watch-title">
+        <h2 id="watch-title">Watch</h2>
+        <a href="https://www.youtube.com/@gohchi" class="item color-youtube" target="_blank" rel="noopener">
+          <span class="item-icon glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>
+          </span>
+          <span class="item-text">
+            <span class="item-title">YouTube</span>
+            <span class="item-subtitle">@gohchi</span>
+          </span>
+          <span class="item-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://www.twitch.tv/gohchi" class="item color-twitch" target="_blank" rel="noopener">
+          <span class="item-icon glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4.3 1 2 5.2v15.3h5.2V23h3l2.5-2.5h4L22 15V1zm15.6 12.9-3.2 3.2h-5.1l-2.8 2.7v-2.7H4.6V3h15.3zM16.7 6.4h-2v5.8h2zm-5.4 0h-2v5.8h2z"/></svg>
+          </span>
+          <span class="item-text">
+            <span class="item-title">Twitch</span>
+            <span class="item-subtitle">twitch.tv/gohchi</span>
+          </span>
+          <span class="item-arrow" aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <section aria-labelledby="more-title">
+        <h2 id="more-title">More</h2>
+        <a href="https://www.fromprototype.com/japanese/" class="item color-more">
+          <span class="item-icon glyph" aria-hidden="true">あ</span>
+          <span class="item-text">
+            <span class="item-title">Japanese - Mando Notes</span>
+            <span class="item-subtitle">My notes for learning Japanese</span>
+          </span>
+          <span class="item-arrow" aria-hidden="true">›</span>
+        </a>
+      </section>
+
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </main>
+    <script src="scripts.js"></script>
   </body>
 </html>

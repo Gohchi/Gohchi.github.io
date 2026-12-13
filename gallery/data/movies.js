@@ -1,5 +1,7 @@
 import oldboy from './oldboy.js';
 import breakingBad from './breaking-bad.js';
+import films from './films.js';
+import uploads from './uploads.js';
 
 
 export const movies = [
@@ -27,6 +29,8 @@ export const movies = [
       './images/matrix-hallway.png',
   },
   ...oldboy,
+  ...films,
+  ...uploads,
 ];
 
 export const _movies = [

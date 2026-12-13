@@ -2,11 +2,15 @@ import { movies } from './movies.js';
 
 // The catalog: every scene, plus helpers to search, filter and relate them.
 
+// ./images/name.png|jpg -> ./images/thumbs/name.jpg (made by make-thumbs.ps1 or the Upload tab)
+const thumbOf = image => image.replace(/\/([^/]+)\.(png|jpe?g)$/i, '/thumbs/$1.jpg');
+
 export const scenes = movies.map(scene => ({
   mood: [],
   visualTags: [],
   extraTags: [],
   movieTags: [],
+  thumb: thumbOf(scene.image), // small JPEG for grids and lists; image: full PNG
   ...scene,
 }));
 
@@ -51,7 +55,7 @@ export function filterScenes(list, { query = '', show = '', mood = '', tag = '' 
     if (tag && !scene.visualTags.includes(tag)) return false;
     if (!words.length) return true;
     const haystack = [
-      scene.title, scene.show, scene.director, String(scene.year),
+      scene.title, scene.show, scene.director || '', String(scene.year || ''),
       ...scene.mood, ...scene.visualTags, ...scene.extraTags, ...scene.movieTags,
     ].join(' ').toLowerCase();
     return words.every(word => haystack.includes(word));

@@ -25,9 +25,13 @@ const CACHE_ASSETS = [
   '/gallery/components/RelatedPanel.js',
   '/gallery/components/SceneCard.js',
   '/gallery/components/SelectionPanel.js',
+  '/gallery/components/UploadTool.js',
   '/gallery/data/admin.js',
   '/gallery/data/breaking-bad.js',
+  '/gallery/data/films.js',
   '/gallery/data/firebase.js',
+  '/gallery/data/uploadKit.js',
+  '/gallery/data/uploads.js',
   '/gallery/data/movies.js',
   '/gallery/data/oldboy.js',
   '/gallery/data/scenes.js',
@@ -71,7 +75,10 @@ self.addEventListener('fetch', e => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // scene images: too big to precache, kept once they've been seen
+  // running locally: always the files on disk (so added scenes show after a reload)
+  if (['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) return;
+
+  // scene images and their thumbs (images/thumbs/): too many to precache, kept once seen
   if (url.pathname.startsWith('/gallery/images/')) {
     e.respondWith(
       caches.open(CACHE_NAME).then(cache => cache.match(request).then(cached => cached || fetch(request).then(response => {

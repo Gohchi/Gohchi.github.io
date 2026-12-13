@@ -10,7 +10,7 @@ export default {
     <ul class="divide-y divide-zinc-800 rounded-3xl border border-zinc-800 bg-zinc-900 overflow-hidden">
       <li v-for="line in lines" :key="line.id" class="flex items-center gap-3 md:gap-4 p-3">
         <router-link :to="{ name: 'scene', params: { id: line.id } }" class="shrink-0">
-          <img :src="line.image" :alt="line.title" loading="lazy"
+          <img :src="line.thumb" :alt="line.title" loading="lazy"
             class="w-24 md:w-36 aspect-video object-cover rounded-xl" />
         </router-link>
         <router-link :to="{ name: 'scene', params: { id: line.id } }" class="flex-1 min-w-0">

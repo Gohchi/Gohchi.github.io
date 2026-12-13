@@ -28,9 +28,16 @@ export default /*html*/`
           Chats
           <span v-if="chatStore.unreadCount" class="rounded-full bg-emerald-500 text-black text-xs font-semibold min-w-5 h-5 px-1 flex items-center justify-center">{{ chatStore.unreadCount }}</span>
         </button>
+        <button type="button" role="tab" :aria-selected="view === 'upload'"
+          class="rounded-xl px-4 py-1.5 text-sm cursor-pointer"
+          :class="view === 'upload' ? 'bg-white text-black' : 'text-zinc-300'"
+          @click="view = 'upload'"
+        >Upload</button>
       </div>
 
-      <section v-if="view === 'chats'">
+      <UploadTool v-if="view === 'upload'" @notify="message => toastStore.show('Zip ready', message)" />
+
+      <section v-else-if="view === 'chats'">
         <p v-if="chatStore.listStatus === 'loading'" class="text-zinc-400">Loading chats…</p>
         <p v-else-if="chatStore.listStatus === 'error'" class="text-red-400">Could not load the chats.</p>
         <p v-else-if="!chatStore.list.length" class="rounded-3xl border border-dashed border-zinc-800 p-8 text-center text-zinc-400">
@@ -91,7 +98,7 @@ export default /*html*/`
           <p v-if="!printList.length" class="text-sm text-zinc-500">Nothing to print.</p>
           <ul v-else class="space-y-2">
             <li v-for="line in printList" :key="line.id" class="flex items-center gap-3">
-              <img v-if="line.image" :src="line.image" :alt="line.title" loading="lazy" class="w-16 aspect-video object-cover rounded-lg" />
+              <img v-if="line.thumb" :src="line.thumb" :alt="line.title" loading="lazy" class="w-16 aspect-video object-cover rounded-lg" />
               <div class="flex-1 min-w-0">
                 <p class="text-sm truncate">{{ line.title }}</p>
                 <p class="text-xs text-zinc-500 truncate">{{ line.show }}</p>

@@ -21,7 +21,7 @@ export default {
   data: () => ({ statuses: ORDER_STATUSES, busy: false }),
   computed: {
     lines() {
-      return (this.order.items || []).map(item => ({ ...item, image: byId[item.id]?.image || '' }));
+      return (this.order.items || []).map(item => ({ ...item, thumb: byId[item.id]?.thumb || '' }));
     },
     statusClass() {
       return STATUS_STYLES[this.order.status] || STATUS_STYLES.pending;
@@ -60,7 +60,7 @@ export default {
       <ul class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
         <li v-for="line in lines" :key="line.id" class="relative rounded-xl overflow-hidden border border-zinc-800 bg-zinc-800">
           <router-link :to="{ name: 'scene', params: { id: line.id } }">
-            <img v-if="line.image" :src="line.image" :alt="line.title" loading="lazy" class="w-full aspect-video object-cover" />
+            <img v-if="line.thumb" :src="line.thumb" :alt="line.title" loading="lazy" class="w-full aspect-video object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
             <div class="absolute bottom-0 inset-x-0 p-2">
               <p class="text-xs font-medium truncate">{{ line.title }}</p>
