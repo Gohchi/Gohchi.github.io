@@ -1,0 +1,120 @@
+rules_version = '2';
+// マンドー メモ (/japanese/) has its own Firebase project (mando-memo): deploy this file there.
+// BEFORE deploying, compare it with the rules in the Firebase console: the first part restates what
+// the app needs today (users/{uid}/data + the admin page); anything else you have there must be kept.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isUser(uid) { return signedIn() && request.auth.uid == uid; }
+    // the site owner (data/admin.js): reads everything on #/admin
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'martin.akg1991@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // -----------------------------------------------------------------------
+    // Synced data (data/sync.js): users/{uid}/data/{name}  { json, updatedAt }
+    // -----------------------------------------------------------------------
+    match /users/{uid}/data/{name} {
+      allow read, write: if isUser(uid);
+    }
+    // Admin page: one collection-group query over every user's data
+    match /{path=**}/data/{name} {
+      allow read: if isAdmin();
+    }
+
+    // -----------------------------------------------------------------------
+    // Games: online Tutti Frutti (data/games/tutti-firebase.js)
+    //   tuttiSessions/{id}                   settings, status, round, players
+    //   tuttiSessions/{id}/answers/{n}_{uid} { uid, round, answers, updatedAt }
+    //   tuttiSessions/{id}/votes/{n}_{uid}   { uid, round, rejects, updatedAt }
+    // -----------------------------------------------------------------------
+    function sessionPath(id) { return /databases/$(database)/documents/tuttiSessions/$(id); }
+    function isMember(session) { return signedIn() && request.auth.uid in session.playerUids; }
+    function validSession(data) {
+      return data.columns is list && data.columns.size() > 0 && data.columns.size() <= 12
+        && data.playerUids is list && data.playerUids.size() <= 8
+        && data.players is map
+        && data.mode in ['hiragana', 'katakana', 'kanji']
+        && data.rounds is int && data.rounds > 0 && data.rounds <= 10
+        && data.roundSeconds is int && data.roundSeconds >= 30 && data.roundSeconds <= 600
+        && data.hostName is string && data.hostName.size() <= 30;
+    }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    match /tuttiSessions/{id} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && validSession(request.resource.data)
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.status == 'lobby'
+        && request.resource.data.playerUids == [request.auth.uid]
+        && request.resource.data.players.keys().hasOnly([request.auth.uid])
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn() && validSession(request.resource.data) && (
+        // the host runs the game
+        (resource.data.hostUid == request.auth.uid
+          && request.resource.data.hostUid == resource.data.hostUid)
+        // a player joins an open lobby
+        || (resource.data.status == 'lobby'
+          && changed().hasOnly(['playerUids', 'players', 'updatedAt'])
+          && !(request.auth.uid in resource.data.playerUids)
+          && request.resource.data.playerUids == resource.data.playerUids.concat([request.auth.uid])
+          && request.resource.data.players.diff(resource.data.players).affectedKeys().hasOnly([request.auth.uid])
+          && request.resource.data.players[request.auth.uid].score == 0)
+        // a player leaves (any time)
+        || (request.auth.uid in resource.data.playerUids
+          && request.auth.uid != resource.data.hostUid
+          && changed().hasOnly(['playerUids', 'players', 'updatedAt'])
+          && request.resource.data.playerUids == resource.data.playerUids.removeAll([request.auth.uid])
+          && request.resource.data.players.diff(resource.data.players).affectedKeys().hasOnly([request.auth.uid])
+          && !(request.auth.uid in request.resource.data.players))
+        // a player presses STOP, or their timer ran out
+        || (isMember(resource.data)
+          && resource.data.status == 'playing'
+          && request.resource.data.status == 'review'
+          && changed().hasOnly(['status', 'round', 'updatedAt'])
+          && request.resource.data.round.diff(resource.data.round).affectedKeys().hasOnly(['stoppedBy', 'stoppedAt', 'reason'])
+          && request.resource.data.round.stoppedBy == request.auth.uid
+          && request.resource.data.round.stoppedAt == request.time)
+      );
+
+      allow delete: if signedIn() && resource.data.hostUid == request.auth.uid;
+
+      // what each player wrote. Others' answers are hidden while the round is being played.
+      match /answers/{answerId} {
+        allow read: if isMember(get(sessionPath(id)).data)
+          && (resource.data.uid == request.auth.uid || get(sessionPath(id)).data.status != 'playing');
+        allow create, update: if isMember(get(sessionPath(id)).data)
+          && request.resource.data.keys().hasOnly(['uid', 'round', 'answers', 'updatedAt'])
+          && request.resource.data.uid == request.auth.uid
+          && answerId == string(request.resource.data.round) + '_' + request.auth.uid
+          && request.resource.data.round == get(sessionPath(id)).data.round.n
+          && request.resource.data.answers is map
+          && request.resource.data.answers.size() <= 12
+          && (get(sessionPath(id)).data.status == 'playing'
+            // a few seconds after STOP, so the last letters typed still arrive
+            || (get(sessionPath(id)).data.status == 'review'
+              && request.time < get(sessionPath(id)).data.round.stoppedAt + duration.value(5, 's')));
+        allow delete: if false;
+      }
+
+      // the answers each player rejects during the review
+      match /votes/{voteId} {
+        allow read: if isMember(get(sessionPath(id)).data);
+        allow create, update: if isMember(get(sessionPath(id)).data)
+          && get(sessionPath(id)).data.status == 'review'
+          && request.resource.data.keys().hasOnly(['uid', 'round', 'rejects', 'updatedAt'])
+          && request.resource.data.uid == request.auth.uid
+          && voteId == string(request.resource.data.round) + '_' + request.auth.uid
+          && request.resource.data.round == get(sessionPath(id)).data.round.n
+          && request.resource.data.rejects is map
+          && request.resource.data.rejects.size() <= 100;
+        allow delete: if false;
+      }
+    }
+  }
+}

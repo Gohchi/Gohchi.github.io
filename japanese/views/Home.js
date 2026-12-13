@@ -20,6 +20,7 @@ const SECTIONS = [
   { to: '/location-practice', title: 'Location Practice', text: 'See where an icon is and pick (or type) the word: 上, 下, 隣, 後ろ, 中...' },
   { to: '/speech-practice', title: 'Speech Practice', text: 'Say a word out loud and check your pronunciation with your browser\'s speech recognition. A small test for now.' },
   { to: '/translations', title: 'Translations', text: 'Fan translations of books and stories I\'m reading, alongside the original text.' },
+  { to: '/games', title: 'Games', text: 'Play with what you know: Tutti Frutti in hiragana, katakana or kanji, alone or online with friends.' },
   { to: '/print-practice', title: 'Print Practice', text: 'Printable handwriting worksheets for kana and kanji.' },
   { to: '/settings', title: 'Settings', text: 'Edit every practice pool in one place: search, filter by JLPT level or memory, include or exclude words in bulk.' },
   { to: '/donate', title: 'Donate ♥', text: 'Found this useful? Here\'s how you can help me keep it going. I\'d be so grateful.' },
