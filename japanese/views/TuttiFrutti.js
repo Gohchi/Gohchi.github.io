@@ -13,6 +13,7 @@ import { profileStore } from 'store';
 import { ALL_COLUMNS, DEFAULT_COLUMNS, MAX_COLUMNS, columnOf } from 'data/games/tutti-columns.js';
 import {
   MODES, KANJI_LEVELS, ROUND_SECONDS, ROUND_COUNTS, MAX_PLAYERS,
+  ROUNDS_MIN, ROUNDS_MAX, SECONDS_MIN, SECONDS_MAX, clampRounds, clampSeconds,
   modeOf, drawLetter, readingOf, cleanAnswer, scoreRound, loadBest, saveBest,
 } from 'data/games/tutti.js';
 import {
@@ -50,9 +51,12 @@ export default {
   data() {
     return {
       MODES, KANJI_LEVELS, ROUND_SECONDS, ROUND_COUNTS, ALL_COLUMNS, MAX_COLUMNS, MAX_PLAYERS,
+      ROUNDS_MIN, ROUNDS_MAX, SECONDS_MIN, SECONDS_MAX,
       profileStore,
       settings: defaultSettings(),
       setupFor: '', // '' | 'solo' | 'host'
+      customRounds: '', // text of the custom fields ('' = a preset is chosen)
+      customSeconds: '',
       busy: false,
       error: '',
 
@@ -238,7 +242,21 @@ export default {
     resetColumns() {
       this.settings.columns = [...DEFAULT_COLUMNS];
     },
+    // a custom value out of range (or empty) snaps to the nearest allowed one
+    setCustom(field, text) {
+      if (field === 'rounds') this.customRounds = text;
+      else this.customSeconds = text;
+      if (text === '') this.settings[field] = defaultSettings()[field]; // emptied: back to the default preset
+      else if (Number(text) > 0) this.settings[field] = Number(text);
+    },
+    fixCustom() {
+      this.settings.rounds = clampRounds(this.settings.rounds);
+      this.settings.roundSeconds = clampSeconds(this.settings.roundSeconds);
+      if (this.customRounds !== '') this.customRounds = String(this.settings.rounds);
+      if (this.customSeconds !== '') this.customSeconds = String(this.settings.roundSeconds);
+    },
     confirmSetup() {
+      this.fixCustom();
       if (this.setupFor === 'solo') this.startSolo();
       else this.hostGame();
     },

@@ -17,6 +17,18 @@ export const modeOf = id => MODES.find(mode => mode.id === id) || MODES[0];
 export const KANJI_LEVELS = ['N5', 'N4', 'N3'];
 export const ROUND_SECONDS = [60, 90, 120, 180];
 export const ROUND_COUNTS = [1, 3, 5, 8];
+// custom values: the same limits as the Firestore rules (japanese/firestore.rules)
+export const ROUNDS_MIN = 1;
+export const ROUNDS_MAX = 10;
+export const SECONDS_MIN = 30;
+export const SECONDS_MAX = 600;
+
+const clamp = (value, min, max, fallback) => {
+  const number = Math.round(Number(value));
+  return Number.isFinite(number) && number > 0 ? Math.min(max, Math.max(min, number)) : fallback;
+};
+export const clampRounds = value => clamp(value, ROUNDS_MIN, ROUNDS_MAX, 3);
+export const clampSeconds = value => clamp(value, SECONDS_MIN, SECONDS_MAX, 90);
 export const MAX_PLAYERS = 8;
 export const MAX_ANSWER = 30;
 

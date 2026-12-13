@@ -370,3 +370,34 @@
   }
   li.me { font-weight: 700; }
 }
+
+/* custom rounds / seconds next to the presets */
+.tutti-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  font-size: .85rem;
+
+  input {
+    width: 5.5rem;
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: .25rem .6rem;
+    border-radius: 999px;
+    border: 1px solid light-dark(#cfcfcf, #444);
+    background: light-dark(#fff, #1d1d1d);
+    color: inherit;
+    font: inherit;
+  }
+  &.on input { border: 2px solid var(--color-chopsticks); }
+}
+.tutti-range { font-size: .75rem; opacity: .65; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -100,15 +100,31 @@ export default /*html*/`
           <legend>Rounds and time</legend>
           <div class="tutti-inline">
             <span>Rounds</span>
-            <label v-for="count in ROUND_COUNTS" :key="count" class="tutti-pill" :class="{ on: settings.rounds === count }">
-              <input type="radio" name="tutti-rounds" :value="count" v-model.number="settings.rounds" />{{ count }}
+            <label v-for="count in ROUND_COUNTS" :key="count" class="tutti-pill" :class="{ on: customRounds === '' && settings.rounds === count }">
+              <input type="radio" name="tutti-rounds" :value="count" v-model.number="settings.rounds" @change="customRounds = ''" />{{ count }}
             </label>
+            <label class="tutti-custom" :class="{ on: customRounds !== '' }">
+              <span class="visually-hidden">Custom number of rounds</span>
+              <input type="number" inputmode="numeric" :min="ROUNDS_MIN" :max="ROUNDS_MAX" step="1" placeholder="Custom"
+                     :value="customRounds"
+                     @input="setCustom('rounds', $event.target.value)"
+                     @change="fixCustom" />
+            </label>
+            <small class="tutti-range">{{ ROUNDS_MIN }}–{{ ROUNDS_MAX }}</small>
           </div>
           <div class="tutti-inline">
             <span>Time</span>
-            <label v-for="seconds in ROUND_SECONDS" :key="seconds" class="tutti-pill" :class="{ on: settings.roundSeconds === seconds }">
-              <input type="radio" name="tutti-time" :value="seconds" v-model.number="settings.roundSeconds" />{{ seconds }}s
+            <label v-for="seconds in ROUND_SECONDS" :key="seconds" class="tutti-pill" :class="{ on: customSeconds === '' && settings.roundSeconds === seconds }">
+              <input type="radio" name="tutti-time" :value="seconds" v-model.number="settings.roundSeconds" @change="customSeconds = ''" />{{ seconds }}s
             </label>
+            <label class="tutti-custom" :class="{ on: customSeconds !== '' }">
+              <span class="visually-hidden">Custom seconds per round</span>
+              <input type="number" inputmode="numeric" :min="SECONDS_MIN" :max="SECONDS_MAX" step="5" placeholder="Custom"
+                     :value="customSeconds"
+                     @input="setCustom('roundSeconds', $event.target.value)"
+                     @change="fixCustom" />s
+            </label>
+            <small class="tutti-range">{{ SECONDS_MIN }}–{{ SECONDS_MAX }}s</small>
           </div>
         </fieldset>
 
