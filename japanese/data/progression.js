@@ -172,7 +172,7 @@ export const MENU = [
     ],
   },
   { id: 'speech', to: '/speech-practice', label: 'SPEECH', practice: true, requires: { hiragana: 4 } },
-  { id: 'print', to: '/print-practice', label: 'PRINT', practice: true },
+  { id: 'games', to: '/games', label: 'GAMES', soft: true },
 
   // Reference content: hidden until it makes sense, never blocked.
   {
@@ -182,6 +182,7 @@ export const MENU = [
       { id: 'common-phrases', to: '/common-phrases', label: 'COMMON PHRASES', practice: true, soft: true, requires: { hiragana: 3 } },
       { id: 'translations', to: '/translations', label: 'TRANSLATIONS', soft: true, requires: { hiragana: 5 } },
       { id: 'notes', to: '/notes', label: 'NOTES', soft: true },
+      { id: 'print', to: '/print-practice', label: 'PRINT', practice: true },
       { id: 'gacha', to: '/gacha', label: 'GACHA', soft: true },
     ],
   },
