@@ -34,7 +34,10 @@ service cloud.firestore {
     function isMember(session) { return signedIn() && request.auth.uid in session.playerUids; }
     function validSession(data) {
       return data.columns is list && data.columns.size() > 0 && data.columns.size() <= 12
-        && data.playerUids is list && data.playerUids.size() <= 8
+        // the host picks 2-16 players (sessions from before the setting count as 8)
+        && data.get('maxPlayers', 8) is int
+        && data.get('maxPlayers', 8) >= 2 && data.get('maxPlayers', 8) <= 16
+        && data.playerUids is list && data.playerUids.size() <= data.get('maxPlayers', 8)
         && data.players is map
         && data.mode in ['hiragana', 'katakana', 'kanji']
         && data.rounds is int && data.rounds > 0 && data.rounds <= 10
@@ -48,6 +51,7 @@ service cloud.firestore {
 
       allow create: if signedIn()
         && validSession(request.resource.data)
+        && request.resource.data.maxPlayers is int
         && request.resource.data.hostUid == request.auth.uid
         && request.resource.data.status == 'lobby'
         && request.resource.data.playerUids == [request.auth.uid]

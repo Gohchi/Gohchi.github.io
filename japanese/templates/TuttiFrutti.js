@@ -45,12 +45,12 @@ export default /*html*/`
                   <strong>{{ s.hostName }}</strong>
                   <span class="pending-chip">{{ modeLabel(s.mode) }}<template v-if="s.mode === 'kanji'"> {{ s.kanjiLevel }}</template></span>
                   <div class="xp-caption" lang="ja">{{ columnsText(s.columns) }}</div>
-                  <div class="xp-caption">{{ s.playerUids.length }}/{{ MAX_PLAYERS }} players · {{ s.rounds }} rounds · {{ s.roundSeconds }}s</div>
+                  <div class="xp-caption">{{ s.playerUids.length }}/{{ maxPlayersOf(s) }} players · {{ s.rounds }} rounds · {{ s.roundSeconds }}s</div>
                 </div>
                 <button
                   type="button"
                   class="tutti-button small"
-                  :disabled="busy || (s.playerUids.length >= MAX_PLAYERS && !s.playerUids.includes(uid))"
+                  :disabled="busy || (s.playerUids.length >= maxPlayersOf(s) && !s.playerUids.includes(uid))"
                   @click="s.playerUids.includes(uid) ? $router.push('/games/tutti-frutti/' + s.id) : join(s.id)"
                 >{{ s.playerUids.includes(uid) ? 'Open' : 'Join' }}</button>
               </li>
@@ -97,34 +97,20 @@ export default /*html*/`
         </fieldset>
 
         <fieldset>
-          <legend>Rounds and time</legend>
-          <div class="tutti-inline">
-            <span>Rounds</span>
-            <label v-for="count in ROUND_COUNTS" :key="count" class="tutti-pill" :class="{ on: customRounds === '' && settings.rounds === count }">
-              <input type="radio" name="tutti-rounds" :value="count" v-model.number="settings.rounds" @change="customRounds = ''" />{{ count }}
+          <legend>{{ setupFor === 'host' ? 'Rounds, time and players' : 'Rounds and time' }}</legend>
+          <div v-for="row in numberRows()" :key="row.field" class="tutti-inline" role="group" :aria-label="row.label">
+            <span>{{ row.label }}</span>
+            <label v-for="value in row.presets" :key="value" class="tutti-pill" :class="{ on: isPreset(row, value) }">
+              <input type="radio" :name="'tutti-' + row.field" :value="value" :checked="isPreset(row, value)" @change="pickPreset(row.field, value)" />{{ value }}{{ row.unit }}
             </label>
-            <label class="tutti-custom" :class="{ on: customRounds !== '' }">
-              <span class="visually-hidden">Custom number of rounds</span>
-              <input type="number" inputmode="numeric" :min="ROUNDS_MIN" :max="ROUNDS_MAX" step="1" placeholder="Custom"
-                     :value="customRounds"
-                     @input="setCustom('rounds', $event.target.value)"
-                     @change="fixCustom" />
+            <label class="tutti-custom" :class="{ on: custom[row.field] !== '' }">
+              <span class="visually-hidden">Custom {{ row.label.toLowerCase() }}</span>
+              <input type="number" inputmode="numeric" :min="row.min" :max="row.max" :step="row.step" placeholder="Custom"
+                     :value="custom[row.field]"
+                     @input="setCustom(row.field, $event.target.value)"
+                     @change="fixCustom" />{{ row.unit }}
             </label>
-            <small class="tutti-range">{{ ROUNDS_MIN }}–{{ ROUNDS_MAX }}</small>
-          </div>
-          <div class="tutti-inline">
-            <span>Time</span>
-            <label v-for="seconds in ROUND_SECONDS" :key="seconds" class="tutti-pill" :class="{ on: customSeconds === '' && settings.roundSeconds === seconds }">
-              <input type="radio" name="tutti-time" :value="seconds" v-model.number="settings.roundSeconds" @change="customSeconds = ''" />{{ seconds }}s
-            </label>
-            <label class="tutti-custom" :class="{ on: customSeconds !== '' }">
-              <span class="visually-hidden">Custom seconds per round</span>
-              <input type="number" inputmode="numeric" :min="SECONDS_MIN" :max="SECONDS_MAX" step="5" placeholder="Custom"
-                     :value="customSeconds"
-                     @input="setCustom('roundSeconds', $event.target.value)"
-                     @change="fixCustom" />s
-            </label>
-            <small class="tutti-range">{{ SECONDS_MIN }}–{{ SECONDS_MAX }}s</small>
+            <small class="tutti-range">{{ row.min }}–{{ row.max }}{{ row.unit }}</small>
           </div>
         </fieldset>
 
@@ -167,7 +153,7 @@ export default /*html*/`
         </p>
         <p class="tutti-columns-line" lang="ja">{{ columnsText(session.columns) }}</p>
 
-        <h2>Players ({{ players.length }}/{{ MAX_PLAYERS }})</h2>
+        <h2>Players ({{ players.length }}/{{ maxPlayersOf(session) }})</h2>
         <ul class="tutti-players">
           <li v-for="player in players" :key="player.uid">
             <span>{{ player.name }}<template v-if="player.host"> 👑</template><template v-if="player.uid === uid"> (you)</template></span>
@@ -184,7 +170,7 @@ export default /*html*/`
             <button type="button" class="tutti-button" :disabled="busy" @click="leave">Leave</button>
             <span class="xp-caption">Waiting for the host to start...</span>
           </template>
-          <button v-else type="button" class="tutti-button primary" :disabled="busy || players.length >= MAX_PLAYERS" @click="join(id)">Join</button>
+          <button v-else type="button" class="tutti-button primary" :disabled="busy || players.length >= maxPlayersOf(session)" @click="join(id)">Join</button>
         </div>
         <p class="xp-caption">Share this page's link: anyone signed in can join from it or from the open games list.</p>
       </section>

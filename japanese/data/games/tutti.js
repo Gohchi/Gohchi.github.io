@@ -15,21 +15,28 @@ export const MODES = [
 export const modeOf = id => MODES.find(mode => mode.id === id) || MODES[0];
 
 export const KANJI_LEVELS = ['N5', 'N4', 'N3'];
-export const ROUND_SECONDS = [60, 90, 120, 180];
-export const ROUND_COUNTS = [1, 3, 5, 8];
-// custom values: the same limits as the Firestore rules (japanese/firestore.rules)
-export const ROUNDS_MIN = 1;
-export const ROUNDS_MAX = 10;
-export const SECONDS_MIN = 30;
-export const SECONDS_MAX = 600;
+// Number settings: preset pills + a custom value within [min, max].
+// The limits are the same as the Firestore rules (japanese/firestore.rules).
+//   players: only for online games (the host picks how many can join)
+export const NUMBER_SETTINGS = [
+  { field: 'rounds', label: 'Rounds', presets: [1, 3, 5, 8], min: 1, max: 10, step: 1, fallback: 3, unit: '' },
+  { field: 'roundSeconds', label: 'Time', presets: [60, 90, 120, 180], min: 30, max: 600, step: 5, fallback: 90, unit: 's' },
+  { field: 'maxPlayers', label: 'Players', presets: [2, 4, 6, 8], min: 2, max: 16, step: 1, fallback: 8, unit: '', online: true },
+];
+const NUMBER_BY_FIELD = Object.fromEntries(NUMBER_SETTINGS.map(setting => [setting.field, setting]));
 
-const clamp = (value, min, max, fallback) => {
+// a typed value -> a whole number within the limits (empty / invalid -> the default)
+export function clampSetting(field, value) {
+  const { min, max, fallback } = NUMBER_BY_FIELD[field];
   const number = Math.round(Number(value));
   return Number.isFinite(number) && number > 0 ? Math.min(max, Math.max(min, number)) : fallback;
-};
-export const clampRounds = value => clamp(value, ROUNDS_MIN, ROUNDS_MAX, 3);
-export const clampSeconds = value => clamp(value, SECONDS_MIN, SECONDS_MAX, 90);
-export const MAX_PLAYERS = 8;
+}
+export const defaultOf = field => NUMBER_BY_FIELD[field].fallback;
+
+// sessions created before maxPlayers existed allowed 8
+export const DEFAULT_MAX_PLAYERS = 8;
+export const maxPlayersOf = session => session?.maxPlayers || DEFAULT_MAX_PLAYERS;
+
 export const MAX_ANSWER = 30;
 
 export const POINTS = { unique: 10, repeated: 5, none: 0 };

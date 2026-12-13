@@ -7,7 +7,7 @@ export const GAMES = [
     title: 'Tutti Frutti',
     jp: 'あいうえおゲーム',
     icon: '🍉',
-    players: '1–8',
+    players: '1–16',
     text: 'A kana (or a kanji) is drawn: fill every column (a name, a food, a color...) with a word that starts with it. Play alone or online, then vote on everyone\'s answers.',
   },
 ];
