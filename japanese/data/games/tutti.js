@@ -81,8 +81,12 @@ const KATAKANA_RE = /^[ァ-ヺー]+$/;
 const JAPANESE_RE = /^[ぁ-ゖァ-ヺー一-鿿々〆]+$/;
 const SMALL_RE = /^[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮー]/;
 
-// trimmed, no inner spaces, full-width letters folded (NFKC keeps kana as they are)
-export const cleanAnswer = word => String(word ?? '').normalize('NFKC').replace(/\s+/g, '').slice(0, MAX_ANSWER);
+// any dash a keyboard can type (-, full-width, en/em dash, half-width ｰ) is the long vowel mark ー
+export const DASHES = /[-－‐‑‒–—―ｰ]/g;
+export const fixLongVowel = text => String(text ?? '').replace(DASHES, 'ー');
+
+// trimmed, no inner spaces, full-width letters folded (NFKC keeps kana as they are), dashes as ー
+export const cleanAnswer = word => fixLongVowel(String(word ?? '').normalize('NFKC').replace(/\s+/g, '')).slice(0, MAX_ANSWER);
 
 // { ok, reason }: reason is '' | 'empty' | 'script' | 'letter'
 // A voiced kana counts for its plain one (が for か, ぱ for は): the usual house rule.

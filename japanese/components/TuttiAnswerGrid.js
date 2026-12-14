@@ -5,7 +5,7 @@
 //                    :answers="answers" @answer="(colId, word) => ..." :disabled="locked" />
 
 import { columnOf } from 'data/games/tutti-columns.js';
-import { checkAnswer, REASON_TEXT, MAX_ANSWER } from 'data/games/tutti.js';
+import { checkAnswer, REASON_TEXT, MAX_ANSWER, fixLongVowel } from 'data/games/tutti.js';
 import { romajiInput, romajiToKana } from 'data/romaji-input.js';
 import { toKatakana } from 'data/kana-romaji.js';
 
@@ -43,12 +43,15 @@ export default {
   },
   methods: {
     onInput(id, event) {
-      let text = event.target.value;
+      const typed = event.target.value;
+      let text = typed;
       if (this.mode !== 'kanji' && romajiInput.on && /[a-z]/i.test(text)) {
         text = romajiToKana(text.toLowerCase());
         if (this.mode === 'katakana') text = toKatakana(text);
-        event.target.value = text;
       }
+      // "-" (or any dash) is the long vowel mark: レ + - = レー, also after the kana is already there
+      text = fixLongVowel(text);
+      if (text !== typed) event.target.value = text;
       this.$emit('answer', id, text.slice(0, MAX_ANSWER));
     },
     onBlur(id, event) {
