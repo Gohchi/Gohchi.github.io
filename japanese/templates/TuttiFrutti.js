@@ -186,7 +186,7 @@ export default /*html*/`
           <ruby v-if="letterReading">{{ game.letter }}<rt>{{ letterReading }}</rt></ruby>
           <template v-else>{{ game.letter }}</template>
         </div>
-        <p class="tutti-hint xp-caption">{{ modeInfo.text }}</p>
+        <p class="tutti-hint xp-caption">{{ modeInfo.text }} Long vowel ー: type <kbd>-</kbd>.</p>
 
         <TuttiAnswerGrid
           :columns="game.columns"
