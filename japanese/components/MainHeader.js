@@ -5,6 +5,7 @@ import {
   zoomStore,
   furiganaStore,
   profileStore,
+  authStatusLabel,
 } from 'store';
 
 import {
@@ -17,6 +18,24 @@ import NavMenu from 'components/NavMenu.js';
 import LevelNotifier from 'components/LevelNotifier.js';
 import { notificationStore, timeAgo } from 'data/notifications.js';
 import { claimPopover, releasePopover } from 'data/popovers.js';
+
+// the "not signed in" dot on the avatar is shown until the panel is opened once on this device
+const HINT_KEY = 'jp-signin-hint-seen';
+const signInHintSeen = () => {
+  try {
+    return localStorage.getItem(HINT_KEY) === 'true';
+  } catch {
+    return true;
+  }
+};
+const markSignInHintSeen = () => {
+  try {
+    localStorage.setItem(HINT_KEY, 'true');
+  } catch {
+    // ignore privacy-mode errors
+  }
+  return true;
+};
 
 
 export default {
@@ -59,9 +78,23 @@ export default {
       voiceStore,
       profileStore,
       notificationStore,
-      showNotifications: false,
+      showPanel: false, // the account + notifications panel under the avatar
       newIds: [], // ids that were unread when the list was opened (shown highlighted)
+      hintSeen: signInHintSeen(),
     };
+  },
+  computed: {
+    authStatusText() {
+      return authStatusLabel(profileStore.authStatus);
+    },
+    // a small dot on the avatar until a signed-out person opens the panel once
+    showSignInHint() {
+      return !this.hintSeen && !profileStore.user && !profileStore.authStatus;
+    },
+    avatarLabel() {
+      if (profileStore.user) return notificationStore.unread ? `Profile · ${notificationStore.unread} new notifications` : 'Profile';
+      return notificationStore.unread ? `Profile · not signed in · ${notificationStore.unread} new notifications` : 'Profile · not signed in';
+    },
   },
   watch: {
     // opening one popover closes the others (filters, kanji dialog...)
@@ -69,32 +102,43 @@ export default {
       if (isOpen) claimPopover('main-menu', () => { this.showMenu = false; });
       else releasePopover('main-menu');
     },
-    showNotifications(isOpen) {
-      if (isOpen) claimPopover('notifications', () => this.closeNotifications());
-      else releasePopover('notifications');
+    showPanel(isOpen) {
+      if (isOpen) {
+        claimPopover('notifications', () => this.closePanel());
+        document.addEventListener('keydown', this.onPanelKey);
+      } else {
+        releasePopover('notifications');
+        document.removeEventListener('keydown', this.onPanelKey);
+      }
     },
+  },
+  created() {
+    this.onPanelKey = event => {
+      if (event.key === 'Escape') this.closePanel({ focusAvatar: true });
+    };
   },
   beforeUnmount() {
     releasePopover('main-menu');
     releasePopover('notifications');
+    document.removeEventListener('keydown', this.onPanelKey);
   },
   methods: {
     timeAgo,
-    toggleNotifications() {
-      if (this.showNotifications) return this.closeNotifications();
-      // nothing to read: the icon is just a shortcut to the profile
-      if (!notificationStore.items.length) {
-        this.showMenu = false;
-        return this.$router.push('/profile');
-      }
+    togglePanel() {
+      if (this.showPanel) return this.closePanel();
       this.showMenu = false;
       this.newIds = notificationStore.items.filter(item => !item.read).map(item => item.id);
       notificationStore.markAllRead();
-      this.showNotifications = true;
+      if (!this.hintSeen) this.hintSeen = markSignInHintSeen();
+      this.showPanel = true;
     },
-    closeNotifications() {
-      this.showNotifications = false;
+    closePanel({ focusAvatar = false } = {}) {
+      this.showPanel = false;
       this.newIds = [];
+      if (focusAvatar) this.$nextTick(() => this.$refs.avatarButton?.focus());
+    },
+    signIn() {
+      profileStore.signIn();
     },
     showDialog,
     closeDialog,
@@ -150,7 +194,7 @@ export default {
   },
   template: /*html*/`
     <div class="backdrop" v-if="showMenu" @click="showMenu=false"></div>
-    <div class="backdrop" v-if="showNotifications" @click="closeNotifications"></div>
+    <div class="backdrop" v-if="showPanel" @click="closePanel"></div>
     <header>
       <div class="title">
         <div>
@@ -190,21 +234,46 @@ export default {
       <div class="profile-wrap">
         <button
           type="button"
+          ref="avatarButton"
           class="icon-profile"
-          :class="{ selected: isActive('/profile') || showNotifications, loading: profileStore.authBusy }"
-          :title="notificationStore.unread ? notificationStore.unread + ' new notifications' : (notificationStore.items.length ? 'Notifications and profile' : 'Profile')"
-          :aria-label="notificationStore.items.length ? 'Notifications and profile' : 'Profile'"
-          :aria-haspopup="notificationStore.items.length ? 'true' : undefined"
-          :aria-expanded="notificationStore.items.length ? showNotifications : undefined"
-          @click="toggleNotifications"
+          :class="{ selected: isActive('/profile') || showPanel, loading: profileStore.authBusy }"
+          :title="avatarLabel"
+          :aria-label="avatarLabel"
+          aria-haspopup="dialog"
+          :aria-expanded="showPanel"
+          aria-controls="account-panel"
+          @click="togglePanel"
         >
           <img v-if="profileStore.user && profileStore.user.photoURL" :src="profileStore.user.photoURL" alt="" />
           <span v-else>{{ profileStore.profile.avatar || '👤' }}</span>
         </button>
         <span v-if="notificationStore.unread" class="notif-badge" aria-hidden="true">{{ notificationStore.unread > 9 ? '9+' : notificationStore.unread }}</span>
+        <span v-else-if="showSignInHint" class="signin-hint-dot" aria-hidden="true"></span>
 
-        <div v-if="showNotifications" class="notif-panel" role="menu">
-          <router-link to="/profile" class="notif-profile" role="menuitem" @click="closeNotifications">Go to profile →</router-link>
+        <div v-if="showPanel" id="account-panel" class="notif-panel" role="dialog" aria-label="Account and notifications">
+          <section class="notif-account">
+            <p v-if="profileStore.authStatus" class="notif-account-status" role="status">{{ authStatusText }}</p>
+
+            <div v-else-if="profileStore.user" class="notif-account-user">
+              <img v-if="profileStore.user.photoURL" :src="profileStore.user.photoURL" alt="" />
+              <span v-else class="notif-account-avatar" aria-hidden="true">{{ profileStore.profile.avatar || '👤' }}</span>
+              <div>
+                <strong>{{ profileStore.user.displayName || profileStore.profile.displayName || 'Signed in' }}</strong>
+                <small>{{ profileStore.user.email }}</small>
+                <small class="notif-account-synced">Synced across your devices ✓</small>
+              </div>
+            </div>
+
+            <template v-else>
+              <p class="notif-account-text">💾 Your progress is saved only in this browser. Sign in to keep it safe and use it on any device.</p>
+              <button type="button" class="notif-signin" @click="signIn">
+                <span class="notif-signin-g" aria-hidden="true">G</span> Sign in with Google
+              </button>
+              <p v-if="profileStore.authError" class="notif-account-error" role="alert">{{ profileStore.authError }}</p>
+            </template>
+
+            <router-link to="/profile" class="notif-profile" @click="closePanel">Go to profile →</router-link>
+          </section>
 
           <div class="notif-head">
             <span>Notifications</span>
@@ -213,7 +282,7 @@ export default {
 
           <ul class="notif-list" v-if="notificationStore.items.length">
             <li v-for="item in notificationStore.items" :key="item.id" :class="{ 'is-new': newIds.includes(item.id) }">
-              <router-link v-if="item.to" :to="item.to" class="notif-item" @click="closeNotifications">
+              <router-link v-if="item.to" :to="item.to" class="notif-item" @click="closePanel">
                 <span aria-hidden="true">{{ item.icon }}</span>
                 <span class="notif-text">{{ item.text }}</span>
                 <small>{{ timeAgo(item.ts) }}</small>
@@ -225,7 +294,7 @@ export default {
               </div>
             </li>
           </ul>
-          <p class="notif-empty" v-else>Nothing yet.</p>
+          <p class="notif-empty" v-else>No notifications yet.</p>
         </div>
       </div>
       

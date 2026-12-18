@@ -2,7 +2,7 @@ import MainHeader from 'components/MainHeader.js';
 import KanjiWithRuby from 'components/KanjiWithRuby.js';
 import template from 'templates/Profile.js';
 
-import { profileStore } from 'store';
+import { profileStore, authStatusLabel } from 'store';
 import {
   AVATARS,
   TARGET_LEVELS,
@@ -74,12 +74,7 @@ export default {
       return Math.min(100, Math.round((this.todayAnswers / goal) * 100));
     },
     authStatusText() {
-      return {
-        'checking': 'Checking your session…',
-        'signing-in': 'Signing in…',
-        'syncing': 'Syncing your data…',
-        'signing-out': 'Signing out…',
-      }[profileStore.authStatus] || '';
+      return authStatusLabel(profileStore.authStatus);
     },
     avatarUrl() {
       return profileStore.user?.photoURL || '';
