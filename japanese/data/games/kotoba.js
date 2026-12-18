@@ -219,16 +219,13 @@ export const fullRows = board => board
   .map((row, r) => (row.every(Boolean) ? r : -1))
   .filter(r => r >= 0);
 
-// empties the cells, then every column's blocks fall to the bottom
-export function clearAndSettle(board, cells) {
+// Empties the cells of the words found; the blocks above stay where they are (holes are left).
+// Full rows are taken out and the rows above them move down one row each, as in the classic genre.
+export function clearBoard(board, cells, rows = []) {
   const next = board.map(row => row.slice());
   for (const [r, c] of cells) next[r][c] = null;
-  for (let c = 0; c < COLS; c++) {
-    const column = [];
-    for (let r = ROWS - 1; r >= 0; r--) if (next[r][c]) column.push(next[r][c]);
-    for (let r = ROWS - 1, i = 0; r >= 0; r--, i++) next[r][c] = column[i] || null;
-  }
-  return next;
+  const kept = next.filter((row, r) => !rows.includes(r));
+  return [...Array.from({ length: ROWS - kept.length }, () => Array(COLS).fill(null)), ...kept];
 }
 
 // ---------------------------------------------------------------------------

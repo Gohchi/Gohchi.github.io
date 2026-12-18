@@ -10,7 +10,7 @@ import template from 'templates/KotobaBlocks.js';
 import {
   MODES, COLS, ROWS, MIN_WORD, MAX_WORD, WORDS_PER_LEVEL,
   wordSet, createFeeder, nextPiece, emptyBoard, collides, moved, rotateWithKicks, dropDistance, lockPiece,
-  findWords, fullRows, clearAndSettle, levelFor, fallDelay, wordPoints, rowPoints, loadBest, saveBest,
+  findWords, fullRows, clearBoard, levelFor, fallDelay, wordPoints, rowPoints, loadBest, saveBest,
 } from 'data/games/kotoba.js';
 
 const FLASH_MS = 320;
@@ -130,7 +130,7 @@ export default {
       this.piece = null;
       this.resolve(1);
     },
-    // find words and full rows, flash them, clear, let blocks fall, and look again (combo)
+    // find words and full rows, flash them, clear them (full rows move the rows above down), and look again (combo)
     resolve(combo) {
       const words = findWords(this.board, wordSet(this.mode));
       const rows = fullRows(this.board);
@@ -154,7 +154,7 @@ export default {
         }
         if (words.length) this.showToast(words.at(-1).word, combo);
 
-        this.board = clearAndSettle(this.board, [...keys].map(key => key.split(',').map(Number)));
+        this.board = clearBoard(this.board, [...keys].map(key => key.split(',').map(Number)), rows);
         this.flash = [];
         this.resolve(combo + 1);
       }, FLASH_MS);
