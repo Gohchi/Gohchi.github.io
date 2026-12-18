@@ -1,4 +1,4 @@
-const CACHE_NAME = 'japanese-store-v1.38';
+const CACHE_NAME = 'japanese-store-v1.39';
 const CACHE_ASSETS = [
   '/common.js',
   '/japanese/',
@@ -42,6 +42,8 @@ const CACHE_ASSETS = [
   '/japanese/components/GameTimer.js',
   '/japanese/components/TuttiAnswerGrid.js',
   '/japanese/components/TuttiReviewTable.js',
+  '/japanese/components/BlockBoard.js',
+  '/japanese/components/FoundWords.js',
   '/japanese/components/TopicRecommendations.js',
   '/japanese/components/MainHeader.js',
   '/japanese/components/NavMenu.js',
@@ -93,6 +95,8 @@ const CACHE_ASSETS = [
   '/japanese/data/games/tutti.js',
   '/japanese/data/games/tutti-columns.js',
   '/japanese/data/games/tutti-firebase.js',
+  '/japanese/data/games/kotoba.js',
+  '/japanese/data/games/kotoba-words.js',
   '/japanese/data/verbs.js',
   '/japanese/data/words.js',
   '/japanese/data/counters.js',
@@ -113,6 +117,7 @@ const CACHE_ASSETS = [
   '/japanese/templates/Gachamon.js',
   '/japanese/templates/Games.js',
   '/japanese/templates/TuttiFrutti.js',
+  '/japanese/templates/KotobaBlocks.js',
   '/japanese/templates/Home.js',
   '/japanese/templates/Notes.js',
   '/japanese/templates/NotFound.js',
@@ -136,6 +141,7 @@ const CACHE_ASSETS = [
   '/japanese/views/Gachamon.js',
   '/japanese/views/Games.js',
   '/japanese/views/TuttiFrutti.js',
+  '/japanese/views/KotobaBlocks.js',
   '/japanese/views/HiraganaPractice.js',
   '/japanese/views/HiraganaKeyboard.js',
   '/japanese/views/HiraganaListen.js',

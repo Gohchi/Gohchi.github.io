@@ -15,7 +15,7 @@ export default /*html*/`
           :to="game.to"
           :icon="game.icon"
           :title="game.title"
-          :text="game.text + ' · ' + game.players + ' players'"
+          :text="game.text + ' · ' + (game.players === '1' ? 'solo' : game.players + ' players')"
           heading="h2"
         />
       </div>

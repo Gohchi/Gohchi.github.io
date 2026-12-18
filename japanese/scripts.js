@@ -29,6 +29,7 @@ import Gachamon from 'views/Gachamon.js';
 import Admin from 'views/Admin.js';
 import Games from 'views/Games.js';
 import TuttiFrutti from 'views/TuttiFrutti.js';
+import KotobaBlocks from 'views/KotobaBlocks.js';
 import NotFound from 'views/NotFound.js';
 import { isRouteUnlocked } from 'data/progression.js';
 import 'data/keyboard-open.js'; // <html class="keyboard-open"> while a phone keyboard is up
@@ -69,6 +70,7 @@ const routes = [
   { path: '/gacha', component: Gachamon, name: 'gacha' },
   { path: '/games', component: Games, name: 'games' },
   { path: '/games/tutti-frutti/:id?', component: TuttiFrutti, name: 'tutti-frutti', props: true },
+  { path: '/games/kotoba-blocks', component: KotobaBlocks, name: 'kotoba-blocks' },
   { path: '/donate', component: Donate, name: 'donate' },
   { path: '/:pathMatch(.*)*', name: '404', component: NotFound }
 ];
