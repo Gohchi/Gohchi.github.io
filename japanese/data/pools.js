@@ -17,6 +17,7 @@ import { unlockContext, wordStatus, requirementText } from 'data/progression.js'
 import { LOCATIONS, LOCATION_GROUPS } from 'data/locations.js';
 import { COLORS, COLOR_GROUPS } from 'data/colors.js';
 import { ANIMALS, ANIMAL_GROUPS } from 'data/animals.js';
+import { RADICAL_ITEMS, LAYOUT_GROUPS } from 'data/radicals.js';
 
 import { loadSelection, saveSelection } from 'components/FilterMenu.js';
 
@@ -174,6 +175,22 @@ export const POOLS = [
       }));
     },
   })),
+  {
+    id: 'kanji-radicals',
+    label: 'Kanji radicals',
+    route: '/kanji-radicals',
+    storageKey: 'kanji-radicals-excluded',
+    facetLabel: 'Shape',
+    facets: LAYOUT_GROUPS,
+    getItems() {
+      const entries = entriesOf('kanji-radicals');
+      return RADICAL_ITEMS.map(({ word, reading, meaning, level, layout }) => makeItem({
+        key: word, word, reading, meaning, level,
+        facet: layout, facets: LAYOUT_GROUPS,
+        parts: [['memory', entries[word]]],
+      }));
+    },
+  },
 ];
 
 export const getPool = id => POOLS.find(pool => pool.id === id) || null;

@@ -430,6 +430,7 @@ export const kanjiTranslations = {
   "山田": { eng: ["Yamada"], esp: ["Yamada"] },
 
   // Visual practices (colors, animals)
+  "呼": { eng: ["call"], esp: ["llamar"] },
   "色": { eng: ["color"], esp: ["color"] },
   "黄色": { eng: ["yellow"], esp: ["amarillo"] },
   "茶色": { eng: ["brown"], esp: ["marrón"] },

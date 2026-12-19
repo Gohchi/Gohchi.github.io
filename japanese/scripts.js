@@ -14,6 +14,7 @@ import KatakanaKeyboard from 'views/KatakanaKeyboard.js';
 import KatakanaWords from 'views/KatakanaWords.js';
 import KatakanaListen from 'views/KatakanaListen.js';
 import KanjiPractice from 'views/KanjiPractice.js';
+import RadicalsPractice from 'views/RadicalsPractice.js';
 import VerbsPractice from 'views/VerbsPractice.js';
 import AdjectivesPractice from 'views/AdjectivesPractice.js';
 import LocationPractice from 'views/LocationPractice.js';
@@ -58,6 +59,7 @@ const routes = [
   { path: '/katakana-words', component: KatakanaWords, name: 'katakana-words' },
   { path: '/kanji-meaning', component: KanjiPractice, name: 'kanji-meaning', props: { mode: 'choice' } },
   { path: '/kanji-reading', component: KanjiPractice, name: 'kanji-reading', props: { mode: 'type' } },
+  { path: '/kanji-radicals', component: RadicalsPractice, name: 'kanji-radicals' },
   // old links keep working
   { path: '/kana-keyboard', redirect: '/hiragana-keyboard' },
   { path: '/kanji-practice', redirect: '/kanji-meaning' },

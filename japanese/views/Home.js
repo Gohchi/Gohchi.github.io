@@ -15,6 +15,7 @@ const SECTIONS = [
   { to: '/topics', title: 'Topics', text: 'Grammar and vocabulary explained by JLPT level, with examples, common mistakes and what to study next.' },
   { to: '/common-phrases', title: 'Common Phrases', text: 'A running list of everyday phrases I\'ve picked up, with furigana and translations.' },
   { to: '/kanji-meaning', title: 'Kanji Practice', text: 'Write the reading in hiragana or the word itself in kanji, by JLPT-adjacent vocabulary.' },
+  { to: '/kanji-radicals', title: 'Kanji Radicals', text: 'Build a kanji from its parts: put 亻 and 木 in place to make 休, or 言, 五 and 口 to make 語.' },
   { to: '/verbs-practice', title: 'Verb Practice', text: 'Conjugation practice for godan, ichidan and irregular verbs, by JLPT level.' },
   { to: '/adjectives-practice', title: 'Adjective Practice', text: 'Multiple-choice meanings and hiragana typing drills for い and な adjectives, by JLPT level.' },
   { to: '/location-practice', title: 'Location Practice', text: 'See where an icon is and pick (or type) the word: 上, 下, 隣, 後ろ, 中...' },

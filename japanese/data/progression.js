@@ -151,6 +151,7 @@ export const MENU = [
     children: [
       { id: 'kanji-meaning', to: '/kanji-meaning', label: 'MEANING', primary: true },
       { id: 'kanji-reading', to: '/kanji-reading', label: 'READING' },
+      { id: 'kanji-radicals', to: '/kanji-radicals', label: 'RADICALS' },
     ],
   },
   {

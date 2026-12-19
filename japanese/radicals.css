@@ -1,0 +1,148 @@
+/* Kanji radicals practice (/kanji-radicals, views/RadicalsPractice.js). Loaded after practice.css. */
+
+.radicals-practice {
+  --box: min(13rem, 62vw);
+
+  .rad-clue {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem .6rem;
+    margin: .25rem 0 .5rem;
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .rad-level {
+    padding: 0 .45rem;
+    border-radius: 999px;
+    background: light-dark(#e8def8, #4a4458);
+    font-size: .75rem;
+    font-weight: 700;
+  }
+
+  .rad-reading { font-size: 1.2rem; opacity: .85; }
+
+  .rad-listen {
+    min-width: 36px;
+    min-height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: light-dark(#f2f2f2, #2a2a2c);
+    cursor: pointer;
+  }
+
+  /* the kanji, split into placeholders: every slot is placed with --x --y --w --h (fractions) */
+  .rad-box {
+    position: relative;
+    width: var(--box);
+    aspect-ratio: 1;
+    margin: .25rem auto .5rem;
+    border-radius: 12px;
+    background: light-dark(#f6f6f6, #1a1a1a);
+    outline: 2px dashed light-dark(#cfcfcf, #3a3a3a);
+    outline-offset: 4px;
+  }
+
+  .rad-slot {
+    position: absolute;
+    left: calc(var(--x) * 100% + 3px);
+    top: calc(var(--y) * 100% + 3px);
+    width: calc(var(--w) * 100% - 6px);
+    height: calc(var(--h) * 100% - 6px);
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 2px dashed light-dark(#9a9a9a, #6a6a6a);
+    border-radius: 8px;
+    background: light-dark(#fff, #242424);
+    color: inherit;
+    font: 400 calc(var(--box) * var(--s) * .78)/1 'Noto Sans JP', Meiryo, sans-serif;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+
+    /* an enclosing part (囗 門 辶 广): the whole box, behind the inner placeholder */
+    &.frame {
+      z-index: 0;
+      background: transparent;
+      font-size: calc(var(--box) * .9);
+    }
+
+    &.selected {
+      border: 3px solid var(--color-salmon);
+      background: color-mix(in srgb, var(--color-salmon) 14%, light-dark(#fff, #242424));
+    }
+    &.frame.selected { background: color-mix(in srgb, var(--color-salmon) 10%, transparent); }
+
+    &.filled {
+      border-style: solid;
+      border-color: transparent;
+      background: transparent;
+      cursor: default;
+      animation: rad-pop .25s ease;
+    }
+  }
+
+  .rad-box.complete {
+    display: grid;
+    place-items: center;
+    animation: rad-pop .3s ease;
+  }
+
+  .rad-kanji {
+    font-size: calc(var(--box) * .7);
+    line-height: 1.1;
+
+    rt { font-size: .18em; }
+  }
+
+  .rad-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .5rem;
+    max-width: 26rem;
+    margin: .75rem auto 0;
+  }
+
+  .rad-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    padding: .35rem .25rem;
+    border: 2px solid light-dark(#d0d0d0, #3d3d3d);
+    border-radius: 10px;
+    background: light-dark(#fff, #222);
+    color: inherit;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { border-color: var(--color-salmon); }
+    &.used { visibility: hidden; }
+    &.wrong { border-color: var(--fb-bad, #c62828); opacity: .45; }
+    &.shake { animation: rad-shake .35s ease; }
+  }
+
+  .rad-glyph { font: 400 1.9rem/1.1 'Noto Sans JP', Meiryo, sans-serif; }
+  .rad-meaning { font-size: .68rem; opacity: .75; line-height: 1.1; text-align: center; }
+  .rad-key { position: absolute; top: 2px; left: 5px; font-size: .6rem; opacity: .45; }
+}
+
+@keyframes rad-pop {
+  from { transform: scale(.85); opacity: .4; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes rad-shake {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radicals-practice .rad-slot,
+  .radicals-practice .rad-box.complete,
+  .radicals-practice .rad-tile { animation: none !important; transition: none; }
+}
