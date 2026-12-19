@@ -15,6 +15,8 @@ import { VERB_FORMS, FORM_LABELS } from 'data/conjugate.js';
 import { MAX_MEMORY, getCategoryEntries } from 'data/progress.js';
 import { unlockContext, wordStatus, requirementText } from 'data/progression.js';
 import { LOCATIONS, LOCATION_GROUPS } from 'data/locations.js';
+import { COLORS, COLOR_GROUPS } from 'data/colors.js';
+import { ANIMALS, ANIMAL_GROUPS } from 'data/animals.js';
 
 import { loadSelection, saveSelection } from 'components/FilterMenu.js';
 
@@ -152,6 +154,26 @@ export const POOLS = [
       }));
     },
   },
+  // colors and animals: same shape as location (views/VisualPractice.js)
+  ...[
+    { id: 'colors', label: 'Colors', items: COLORS, facets: COLOR_GROUPS, facetLabel: 'Kind' },
+    { id: 'animals', label: 'Animals', items: ANIMALS, facets: ANIMAL_GROUPS, facetLabel: 'Lives in' },
+  ].map(({ id, label, items, facets, facetLabel }) => ({
+    id,
+    label,
+    route: `/${id}-practice`,
+    storageKey: `${id}-practice-excluded`,
+    facetLabel,
+    facets,
+    getItems() {
+      const entries = entriesOf(id);
+      return items.map(({ word, reading, meaning, level, group }) => makeItem({
+        key: word, word, reading, meaning, level,
+        facet: group, facets,
+        parts: [['memory', entries[word]]],
+      }));
+    },
+  })),
 ];
 
 export const getPool = id => POOLS.find(pool => pool.id === id) || null;

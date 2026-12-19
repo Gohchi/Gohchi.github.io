@@ -12,6 +12,8 @@ import { getFavorites } from 'data/favorites.js';
 import { getSnapshot, pendingSummary, totalXp } from 'data/progression.js';
 import { getCompleted } from 'data/roadmap-progress.js';
 import { LOCATIONS } from 'data/locations.js';
+import { COLORS } from 'data/colors.js';
+import { ANIMALS } from 'data/animals.js';
 import {
   MAX_MEMORY,
   dateKey,
@@ -43,7 +45,9 @@ const CATEGORIES = [
   { id: 'words-kanji-meaning', group: 'Kanji', label: 'Kanji: meaning', route: '/kanji-meaning', total: wordsData.filter(w => w.type === 'kanji').length },
   { id: 'verbs', group: 'Grammar', label: 'Verb conjugation', route: '/verbs-practice', total: verbsData.length * VERB_FORMS.length },
   { id: 'adjectives', group: 'Grammar', label: 'Adjectives', route: '/adjectives-practice', total: adjectivesData.length },
-  { id: 'location', group: 'Grammar', label: 'Location words', route: '/location-practice', total: LOCATIONS.length },
+  { id: 'location', group: 'Visual', label: 'Location words', route: '/location-practice', total: LOCATIONS.length },
+  { id: 'colors', group: 'Visual', label: 'Colors', route: '/colors-practice', total: COLORS.length },
+  { id: 'animals', group: 'Visual', label: 'Animals', route: '/animals-practice', total: ANIMALS.length },
 ];
 function summarize(category) {
   const entries = getCategoryEntries(category.id).filter(([, e]) => e.correct + e.wrong > 0);
