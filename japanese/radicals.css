@@ -14,24 +14,7 @@
     text-align: center;
   }
 
-  .rad-level {
-    padding: 0 .45rem;
-    border-radius: 999px;
-    background: light-dark(#e8def8, #4a4458);
-    font-size: .75rem;
-    font-weight: 700;
-  }
-
   .rad-reading { font-size: 1.2rem; opacity: .85; }
-
-  .rad-listen {
-    min-width: 36px;
-    min-height: 36px;
-    border: 0;
-    border-radius: 50%;
-    background: light-dark(#f2f2f2, #2a2a2c);
-    cursor: pointer;
-  }
 
   /* the kanji, split into placeholders: every slot is placed with --x --y --w --h (fractions) */
   .rad-box {
@@ -121,7 +104,6 @@
     cursor: pointer;
 
     &:hover:not(:disabled) { border-color: var(--color-salmon); }
-    &.used { visibility: hidden; }
     &.wrong { border-color: var(--fb-bad, #c62828); opacity: .45; }
     &.shake { animation: rad-shake .35s ease; }
   }

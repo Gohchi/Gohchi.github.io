@@ -28,6 +28,8 @@ export default /*html*/`
     <main>
       <div class="card choice-card" :class="feedbackClass">
         <template v-if="target">
+          <WordCorner :word="target.word" :speech="target.reading" :level="target.level" />
+
           <InfoIcons
             :streak="streak"
             :score="score"
@@ -37,10 +39,8 @@ export default /*html*/`
           />
 
           <div class="rad-clue">
-            <span class="rad-level">{{ target.level }}</span>
             <strong>{{ target.meaning }}</strong>
             <span lang="ja" class="rad-reading">{{ target.reading }}</span>
-            <button type="button" class="rad-listen" @click="listen" title="Listen" aria-label="Listen to the reading">🔊</button>
           </div>
 
           <div class="rad-box" :class="{ complete: done || revealed }">
@@ -68,8 +68,8 @@ export default /*html*/`
               v-for="(tile, i) in tiles" :key="target.word + tile.id"
               type="button"
               class="rad-tile"
-              :class="{ used: tile.used, wrong: tile.wrongFor.includes(selected), shake: shaking === tile.id }"
-              :disabled="tile.used || done || revealed || tile.wrongFor.includes(selected)"
+              :class="{ wrong: tile.wrongFor.includes(selected), shake: shaking === tile.id }"
+              :disabled="done || revealed || tile.wrongFor.includes(selected)"
               :aria-label="tile.part + ', ' + (RADICALS[tile.part]?.meaning || '')"
               @click="pickTile(tile)"
             >

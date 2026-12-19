@@ -8,6 +8,7 @@
 
 import MainHeader from 'components/MainHeader.js';
 import SessionHistory from 'components/SessionHistory.js';
+import WordCorner from 'components/WordCorner.js';
 import FilterMenu, { loadSelection, saveSelection } from 'components/FilterMenu.js';
 import KanjiPoolMenu from 'components/KanjiPoolMenu.js';
 import InfoIcons from 'components/InfoIcons.js';
@@ -17,7 +18,7 @@ import template from 'templates/RadicalsPractice.js';
 
 import { RADICALS, LAYOUTS, LOOK_ALIKE, RADICAL_ITEMS } from 'data/radicals.js';
 import { feedbackMixin } from 'data/feedback.js';
-import { shuffle, speak } from 'tools';
+import { shuffle } from 'tools';
 import {
   MAX_MEMORY,
   getEntry,
@@ -31,8 +32,7 @@ import {
 const CATEGORY = 'kanji-radicals';
 const HISTORY_LIMIT = 50;
 const NEXT_DELAY = 1400; // ms the finished kanji stays before the next one
-const MIN_TILES = 6;
-const MAX_TILES = 8;
+const TILES = 8; // always 8 options; a tile can be used again (森 = 木 three times)
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const LEVELS_KEY = 'kanji-radicals-levels';
@@ -55,6 +55,7 @@ export default {
   components: {
     MainHeader,
     SessionHistory,
+    WordCorner,
     FilterMenu,
     KanjiPoolMenu,
     InfoIcons,
@@ -73,7 +74,7 @@ export default {
       target: null, // an item of RADICAL_ITEMS
       slots: [], // [{ part, rect, filled }]
       selected: 0, // index of the selected placeholder
-      tiles: [], // [{ id, part, used, wrongFor: [slot indexes] }]
+      tiles: [], // [{ id, part, wrongFor: [slot indexes] }]
       shaking: null, // id of the tile that shakes
       mistakes: 0,
       revealed: false,
@@ -127,9 +128,6 @@ export default {
       const state = slot.filled ? `: ${slot.part}` : '';
       return `Part ${index + 1} of ${this.slots.length}, ${where}${state}`;
     },
-    listen() {
-      if (this.target?.reading) speak(this.target.reading);
-    },
     pushHistory(entry) {
       this.sessionHistory.unshift({ ...entry, id: Date.now() + '-' + Math.random() });
       if (this.sessionHistory.length > HISTORY_LIMIT) this.sessionHistory.length = HISTORY_LIMIT;
@@ -150,15 +148,14 @@ export default {
       if (!this.target || !this.filteredItems.includes(this.target)) this.newTarget();
     },
 
-    // the needed parts (twice when used twice: 林) + look-alikes + random parts, 6 to 8 tiles
+    // each needed part once (林 and 森 reuse the 木 tile) + look-alikes + random parts: 8 tiles
     buildTiles(parts) {
-      const total = Math.min(MAX_TILES, Math.max(MIN_TILES, parts.length + 4));
       const needed = new Set(parts);
       const similar = shuffle([...new Set(LOOK_ALIKE.filter(group => group.some(part => needed.has(part))).flat())])
         .filter(part => !needed.has(part) && RADICALS[part]);
       const others = shuffle(ALL_PARTS.filter(part => !needed.has(part) && !similar.includes(part)));
-      const wrong = [...similar.slice(0, 3), ...others].slice(0, total - parts.length);
-      return shuffle([...parts, ...wrong]).map((part, id) => ({ id, part, used: false, wrongFor: [] }));
+      const wrong = [...similar.slice(0, 3), ...others].slice(0, TILES - needed.size);
+      return shuffle([...needed, ...wrong]).map((part, id) => ({ id, part, wrongFor: [] }));
     },
 
     // --- flow ---
@@ -218,13 +215,12 @@ export default {
       }
     },
     pickTile(tile) {
-      if (!tile || tile.used || this.done || this.revealed) return;
+      if (!tile || this.done || this.revealed) return;
       const slot = this.slots[this.selected];
       if (!slot || slot.filled || tile.wrongFor.includes(this.selected)) return;
 
       if (tile.part === slot.part) {
         slot.filled = true;
-        tile.used = true;
         const next = this.nextEmpty(this.selected);
         if (next === -1) return this.finish();
         this.selected = next;
@@ -255,12 +251,13 @@ export default {
       this.flash(correct, correct ? this.streak : 0);
       this.status = `${correct ? 'Correct!' : 'Done.'} ${this.breakdown}`;
       this.statusClass = correct ? 'status ok' : 'status fair';
+      const addMeaning = part => `${part} (${RADICALS[part]?.meaning || '?'})`;
       this.pushHistory({
         type: 'radicals',
         prompt: this.target.word,
         detail: this.target.meaning,
-        chosen: correct ? this.target.parts.join(' + ') : `${this.mistakes} wrong ${this.mistakes === 1 ? 'part' : 'parts'}`,
-        correctAnswer: this.target.parts.join(' + '),
+        chosen: correct ? this.target.parts.map(addMeaning).join(' + ') : `${this.mistakes} wrong ${this.mistakes === 1 ? 'part' : 'parts'}`,
+        correctAnswer: this.target.parts.map(addMeaning).join(' + '),
         isCorrect: correct,
       });
       this.timer = setTimeout(() => this.newTarget(), NEXT_DELAY);
@@ -269,7 +266,6 @@ export default {
       if (!this.target || this.done || this.revealed) return;
       this.revealed = true;
       this.slots.forEach(slot => { slot.filled = true; });
-      this.tiles.forEach(tile => { if (this.target.parts.includes(tile.part)) tile.used = true; });
 
       recordAnswer(CATEGORY, this.target.word, false);
       this.progressVersion++;
