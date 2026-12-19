@@ -15,6 +15,10 @@ import { VERB_FORMS, FORM_LABELS } from 'data/conjugate.js';
 import { MAX_MEMORY, getCategoryEntries } from 'data/progress.js';
 import { unlockContext, wordStatus, requirementText } from 'data/progression.js';
 import { LOCATIONS, LOCATION_GROUPS } from 'data/locations.js';
+import { COLORS, COLOR_GROUPS } from 'data/colors.js';
+import { ANIMALS, ANIMAL_GROUPS } from 'data/animals.js';
+import { EMOTIONS, EMOTION_GROUPS } from 'data/emotions.js';
+import { RADICAL_ITEMS, LAYOUT_GROUPS } from 'data/radicals.js';
 
 import { loadSelection, saveSelection } from 'components/FilterMenu.js';
 
@@ -148,6 +152,43 @@ export const POOLS = [
       return LOCATIONS.map(({ word, reading, meaning, level, group }) => makeItem({
         key: word, word, reading, meaning, level,
         facet: group, facets: LOCATION_GROUPS,
+        parts: [['memory', entries[word]]],
+      }));
+    },
+  },
+  // colors, animals and emotions: same shape as location (views/VisualPractice.js)
+  ...[
+    { id: 'colors', label: 'Colors', items: COLORS, facets: COLOR_GROUPS, facetLabel: 'Kind' },
+    { id: 'animals', label: 'Animals', items: ANIMALS, facets: ANIMAL_GROUPS, facetLabel: 'Lives in' },
+    { id: 'emotions', label: 'Emotions', items: EMOTIONS, facets: EMOTION_GROUPS, facetLabel: 'Feeling' },
+  ].map(({ id, label, items, facets, facetLabel }) => ({
+    id,
+    label,
+    route: `/${id}-practice`,
+    storageKey: `${id}-practice-excluded`,
+    facetLabel,
+    facets,
+    getItems() {
+      const entries = entriesOf(id);
+      return items.map(({ word, reading, meaning, level, group }) => makeItem({
+        key: word, word, reading, meaning, level,
+        facet: group, facets,
+        parts: [['memory', entries[word]]],
+      }));
+    },
+  })),
+  {
+    id: 'kanji-radicals',
+    label: 'Kanji radicals',
+    route: '/kanji-radicals',
+    storageKey: 'kanji-radicals-excluded',
+    facetLabel: 'Shape',
+    facets: LAYOUT_GROUPS,
+    getItems() {
+      const entries = entriesOf('kanji-radicals');
+      return RADICAL_ITEMS.map(({ word, reading, meaning, level, layout }) => makeItem({
+        key: word, word, reading, meaning, level,
+        facet: layout, facets: LAYOUT_GROUPS,
         parts: [['memory', entries[word]]],
       }));
     },

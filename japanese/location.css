@@ -98,3 +98,50 @@
   .location-practice .loc-item,
   .location-practice .loc-blank { transition: none; }
 }
+/* Colors / animals practice (views/VisualPractice.js): one big picture instead of the 5 x 5 grid */
+.visual-practice {
+  .vis-scene {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, 15rem);
+    aspect-ratio: 4 / 3;
+    margin: .5rem auto;
+    border: 2px dashed light-dark(#cfcfcf, #3a3a3a);
+    border-radius: 14px;
+    background: light-dark(#f6f6f6, #1a1a1a);
+    overflow: hidden;
+
+    > * { grid-area: 1 / 1; }
+  }
+
+  .vis-swatch {
+    width: 62%;
+    aspect-ratio: 1;
+    border-radius: 18px;
+    background: var(--swatch);
+    border: 2px solid light-dark(#0002, #fff3); /* white and black still show their edge */
+    box-shadow: 0 4px 12px rgb(0 0 0 / .2);
+  }
+
+  .vis-emoji {
+    font-size: clamp(3.5rem, 22vw, 5rem);
+    line-height: 1;
+    user-select: none;
+
+    /* with a swatch: the object sits on its corner */
+    &.small {
+      place-self: end end;
+      margin: 0 .6rem .4rem 0;
+      font-size: clamp(2rem, 12vw, 2.8rem);
+      filter: drop-shadow(0 2px 3px rgb(0 0 0 / .3));
+    }
+  }
+
+  .vis-place {
+    place-self: start start;
+    margin: .4rem 0 0 .5rem;
+    font-size: 1.8rem;
+    opacity: .7;
+  }
+}

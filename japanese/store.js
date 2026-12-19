@@ -97,6 +97,15 @@ const AUTH_ERRORS = {
 };
 const authMessage = error => AUTH_ERRORS[error?.code] || 'Could not sign in right now. Are you offline?';
 
+// What the account is doing right now, for status lines (Profile page, header panel)
+const AUTH_STATUS_LABELS = {
+  'checking': 'Checking your session…',
+  'signing-in': 'Signing in…',
+  'syncing': 'Syncing your data…',
+  'signing-out': 'Signing out…',
+};
+export const authStatusLabel = status => AUTH_STATUS_LABELS[status] || '';
+
 // User profile + login.
 //  - localStorage stays the source of truth (works offline).
 //  - Signing in with Google syncs progress, activity, profile, favorites and roadmap

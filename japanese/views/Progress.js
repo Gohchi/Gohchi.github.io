@@ -12,6 +12,10 @@ import { getFavorites } from 'data/favorites.js';
 import { getSnapshot, pendingSummary, totalXp } from 'data/progression.js';
 import { getCompleted } from 'data/roadmap-progress.js';
 import { LOCATIONS } from 'data/locations.js';
+import { KANJI_PARTS } from 'data/radicals.js';
+import { COLORS } from 'data/colors.js';
+import { ANIMALS } from 'data/animals.js';
+import { EMOTIONS } from 'data/emotions.js';
 import {
   MAX_MEMORY,
   dateKey,
@@ -41,9 +45,13 @@ const CATEGORIES = [
   { id: 'words-katakana-meaning', group: 'Words', label: 'Katakana words: meaning', route: '/katakana-words', total: wordsData.filter(w => w.type === 'katakana').length },
   { id: 'words-kanji', group: 'Kanji', label: 'Kanji: reading', route: '/kanji-reading', total: wordsData.filter(w => w.type === 'kanji').length },
   { id: 'words-kanji-meaning', group: 'Kanji', label: 'Kanji: meaning', route: '/kanji-meaning', total: wordsData.filter(w => w.type === 'kanji').length },
+  { id: 'kanji-radicals', group: 'Kanji', label: 'Kanji: radicals', route: '/kanji-radicals', total: Object.keys(KANJI_PARTS).length },
   { id: 'verbs', group: 'Grammar', label: 'Verb conjugation', route: '/verbs-practice', total: verbsData.length * VERB_FORMS.length },
   { id: 'adjectives', group: 'Grammar', label: 'Adjectives', route: '/adjectives-practice', total: adjectivesData.length },
-  { id: 'location', group: 'Grammar', label: 'Location words', route: '/location-practice', total: LOCATIONS.length },
+  { id: 'location', group: 'Visual', label: 'Location words', route: '/location-practice', total: LOCATIONS.length },
+  { id: 'colors', group: 'Visual', label: 'Colors', route: '/colors-practice', total: COLORS.length },
+  { id: 'animals', group: 'Visual', label: 'Animals', route: '/animals-practice', total: ANIMALS.length },
+  { id: 'emotions', group: 'Visual', label: 'Emotions', route: '/emotions-practice', total: EMOTIONS.length },
 ];
 function summarize(category) {
   const entries = getCategoryEntries(category.id).filter(([, e]) => e.correct + e.wrong > 0);

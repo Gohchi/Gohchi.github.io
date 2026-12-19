@@ -89,9 +89,14 @@ export const roadmap = [
       },
       {
         id: 'location-words',
-        title: 'Practice location words',
-        description: 'Above, below, next to, behind, inside: say where things are.',
-        links: [{ label: 'Location Practice', route: { name: 'location-practice' } }],
+        title: 'Practice with pictures',
+        description: 'Name what you see: where things are (above, behind, inside), colors, animals and feelings.',
+        links: [
+          { label: 'Location Practice', route: { name: 'location-practice' } },
+          { label: 'Colors Practice', route: { name: 'colors-practice' } },
+          { label: 'Animals Practice', route: { name: 'animals-practice' } },
+          { label: 'Emotions Practice', route: { name: 'emotions-practice' } },
+        ],
       },
     ],
   },

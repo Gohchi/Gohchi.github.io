@@ -37,7 +37,7 @@ export default {
             <template v-if="entry.detail"> ({{ entry.detail }})</template>
           </span>
           <span class="history-chosen">chose: {{ entry.chosen }}</span>
-          <span v-if="!entry.isCorrect" class="history-correct">correct: {{ entry.correctAnswer }}</span>
+          <span v-if="!entry.isCorrect" class="history-correct">correct: <PhraseToRuby :text="entry.correctAnswer" /></span>
         </li>
       </ul>
     </section>

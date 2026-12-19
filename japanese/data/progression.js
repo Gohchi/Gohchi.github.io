@@ -151,6 +151,7 @@ export const MENU = [
     children: [
       { id: 'kanji-meaning', to: '/kanji-meaning', label: 'MEANING', primary: true },
       { id: 'kanji-reading', to: '/kanji-reading', label: 'READING' },
+      { id: 'kanji-radicals', to: '/kanji-radicals', label: 'RADICALS' },
     ],
   },
   {
@@ -165,10 +166,14 @@ export const MENU = [
       { id: 'adjectives-practice', to: '/adjectives-practice', label: 'PRACTICE', primary: true },
     ],
   },
+  // Picture practices: an image and a sentence with a blank (views/LocationPractice.js, views/VisualPractice.js)
   {
-    id: 'location', label: 'LOCATION', practice: true, requires: { hiragana: 6 },
+    id: 'visual', label: 'VISUAL', practice: true, requires: { hiragana: 6 },
     children: [
-      { id: 'location-practice', to: '/location-practice', label: 'PRACTICE', primary: true },
+      { id: 'location-practice', to: '/location-practice', label: 'LOCATION', primary: true },
+      { id: 'colors-practice', to: '/colors-practice', label: 'COLORS' },
+      { id: 'animals-practice', to: '/animals-practice', label: 'ANIMALS' },
+      { id: 'emotions-practice', to: '/emotions-practice', label: 'EMOTIONS' },
     ],
   },
   { id: 'speech', to: '/speech-practice', label: 'SPEECH', practice: true, requires: { hiragana: 4 } },
