@@ -21,6 +21,7 @@ const SECTIONS = [
   { to: '/location-practice', title: 'Location Practice', text: 'See where an icon is and pick (or type) the word: 上, 下, 隣, 後ろ, 中...' },
   { to: '/colors-practice', title: 'Colors Practice', text: 'See a color (and something that color) and pick or type its name: 赤, 青, 黄色, 緑...' },
   { to: '/animals-practice', title: 'Animals Practice', text: 'See an animal where it lives and pick or type its name: 犬, 猫, 馬, ライオン...' },
+  { to: '/emotions-practice', title: 'Emotions Practice', text: 'See a face and pick or type how they feel: 嬉しい, 悲しい, 怖い, 眠い...' },
   { to: '/speech-practice', title: 'Speech Practice', text: 'Say a word out loud and check your pronunciation with your browser\'s speech recognition. A small test for now.' },
   { to: '/translations', title: 'Translations', text: 'Fan translations of books and stories I\'m reading, alongside the original text.' },
   { to: '/games', title: 'Games', text: 'Play with what you know: Tutti Frutti in hiragana, katakana or kanji, alone or online with friends.' },

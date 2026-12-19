@@ -173,6 +173,7 @@ export const MENU = [
       { id: 'location-practice', to: '/location-practice', label: 'LOCATION', primary: true },
       { id: 'colors-practice', to: '/colors-practice', label: 'COLORS' },
       { id: 'animals-practice', to: '/animals-practice', label: 'ANIMALS' },
+      { id: 'emotions-practice', to: '/emotions-practice', label: 'EMOTIONS' },
     ],
   },
   { id: 'speech', to: '/speech-practice', label: 'SPEECH', practice: true, requires: { hiragana: 4 } },

@@ -17,6 +17,7 @@ import { unlockContext, wordStatus, requirementText } from 'data/progression.js'
 import { LOCATIONS, LOCATION_GROUPS } from 'data/locations.js';
 import { COLORS, COLOR_GROUPS } from 'data/colors.js';
 import { ANIMALS, ANIMAL_GROUPS } from 'data/animals.js';
+import { EMOTIONS, EMOTION_GROUPS } from 'data/emotions.js';
 import { RADICAL_ITEMS, LAYOUT_GROUPS } from 'data/radicals.js';
 
 import { loadSelection, saveSelection } from 'components/FilterMenu.js';
@@ -155,10 +156,11 @@ export const POOLS = [
       }));
     },
   },
-  // colors and animals: same shape as location (views/VisualPractice.js)
+  // colors, animals and emotions: same shape as location (views/VisualPractice.js)
   ...[
     { id: 'colors', label: 'Colors', items: COLORS, facets: COLOR_GROUPS, facetLabel: 'Kind' },
     { id: 'animals', label: 'Animals', items: ANIMALS, facets: ANIMAL_GROUPS, facetLabel: 'Lives in' },
+    { id: 'emotions', label: 'Emotions', items: EMOTIONS, facets: EMOTION_GROUPS, facetLabel: 'Feeling' },
   ].map(({ id, label, items, facets, facetLabel }) => ({
     id,
     label,

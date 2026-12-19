@@ -15,6 +15,7 @@ import { LOCATIONS } from 'data/locations.js';
 import { KANJI_PARTS } from 'data/radicals.js';
 import { COLORS } from 'data/colors.js';
 import { ANIMALS } from 'data/animals.js';
+import { EMOTIONS } from 'data/emotions.js';
 import {
   MAX_MEMORY,
   dateKey,
@@ -50,6 +51,7 @@ const CATEGORIES = [
   { id: 'location', group: 'Visual', label: 'Location words', route: '/location-practice', total: LOCATIONS.length },
   { id: 'colors', group: 'Visual', label: 'Colors', route: '/colors-practice', total: COLORS.length },
   { id: 'animals', group: 'Visual', label: 'Animals', route: '/animals-practice', total: ANIMALS.length },
+  { id: 'emotions', group: 'Visual', label: 'Emotions', route: '/emotions-practice', total: EMOTIONS.length },
 ];
 function summarize(category) {
   const entries = getCategoryEntries(category.id).filter(([, e]) => e.correct + e.wrong > 0);

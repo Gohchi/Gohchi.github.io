@@ -473,4 +473,16 @@ export const ruby = {
   "池": { reading: "いけ", JLPT_level: "N4" },
   "牧場": { reading: "ぼくじょう", JLPT_level: "N3" },
   "動物園": { reading: "どうぶつえん", JLPT_level: "N4" },
+
+  // Visual practice: emotions (adjective stems read like 楽 = たの)
+  "嬉": { reading: "うれ", JLPT_level: "N4" },
+  "悲": { reading: "かな", JLPT_level: "N4" },
+  "寂": { reading: "さび", JLPT_level: "N4" },
+  "怖": { reading: "こわ", JLPT_level: "N4" },
+  "恥": { reading: "は", JLPT_level: "N4" },
+  "眠": { reading: "ねむ", JLPT_level: "N4" },
+  "痛": { reading: "いた", JLPT_level: "N5" },
+  "大丈夫": { reading: "だいじょうぶ", JLPT_level: "N4" },
+  "退屈": { reading: "たいくつ", JLPT_level: "N3" },
+  "子供": { reading: "こども", JLPT_level: "N5" },
 };

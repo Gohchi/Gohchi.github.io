@@ -469,7 +469,19 @@ export const kanjiTranslations = {
   "庭": { eng: ["garden", "yard"], esp: ["jardín"] },
   "池": { eng: ["pond"], esp: ["estanque"] },
   "牧場": { eng: ["farm", "ranch"], esp: ["granja", "rancho"] },
-  "動物園": { eng: ["zoo"], esp: ["zoológico"] }
+  "動物園": { eng: ["zoo"], esp: ["zoológico"] },
+
+  // Visual practice: emotions
+  "嬉": { eng: ["glad", "happy"], esp: ["contento", "feliz"] },
+  "悲": { eng: ["sad"], esp: ["triste"] },
+  "寂": { eng: ["lonely"], esp: ["solitario"] },
+  "怖": { eng: ["scary", "afraid"], esp: ["miedo"] },
+  "恥": { eng: ["shame", "embarrassment"], esp: ["vergüenza"] },
+  "眠": { eng: ["sleep", "sleepy"], esp: ["sueño"] },
+  "痛": { eng: ["pain", "painful"], esp: ["dolor"] },
+  "大丈夫": { eng: ["all right", "OK"], esp: ["bien", "no pasa nada"] },
+  "退屈": { eng: ["boring", "bored"], esp: ["aburrido"] },
+  "子供": { eng: ["child", "children"], esp: ["niño", "niños"] }
 };
 
 // Meanings in the requested language; falls back to English while a translation is missing.

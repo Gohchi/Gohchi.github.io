@@ -1,4 +1,4 @@
-const CACHE_NAME = 'japanese-store-v1.39';
+const CACHE_NAME = 'japanese-store-v1.40';
 const CACHE_ASSETS = [
   '/common.js',
   '/japanese/',
@@ -76,6 +76,7 @@ const CACHE_ASSETS = [
   '/japanese/data/radicals.js',
   '/japanese/data/colors.js',
   '/japanese/data/animals.js',
+  '/japanese/data/emotions.js',
   '/japanese/data/phrases.js',
   '/japanese/data/pools.js',
   '/japanese/data/profile.js',
@@ -166,6 +167,7 @@ const CACHE_ASSETS = [
   '/japanese/views/VisualPractice.js',
   '/japanese/views/ColorsPractice.js',
   '/japanese/views/AnimalsPractice.js',
+  '/japanese/views/EmotionsPractice.js',
   '/japanese/views/PrintPractice.js',
   '/japanese/views/Profile.js',
   '/japanese/views/Progress.js',
