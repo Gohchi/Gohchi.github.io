@@ -25,7 +25,7 @@ export const ANIMAL_PLACES = {
   sea: { emoji: '🌊', word: '海', reading: 'うみ' },
   birds: { emoji: '🌳', word: '木', reading: 'き' },
   bugs: { emoji: '🌼', word: '庭', reading: 'にわ' },
-  pond: { emoji: '🪷', word: '池', reading: 'いけ' },
+  pond: { emoji: '🏞️', word: '池', reading: 'いけ' },
   forest: { emoji: '🌲', word: '森', reading: 'もり' },
 };
 

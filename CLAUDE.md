@@ -10,3 +10,4 @@
 - When working with similar functionalities, make them as components.
 - Always answer in English
 - Don't change the CACHE_NAME version. I'll do it manually since depends on the PR.
+- Every time a kanji will be part of a phrase, you should use PhraseToRuby component.

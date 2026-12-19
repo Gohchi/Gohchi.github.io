@@ -58,17 +58,9 @@ export default /*html*/`
           <div class="loc-sentence" lang="ja">
             <template v-for="(token, i) in sentence" :key="i">
               <span v-if="token.blank" class="loc-blank" :class="{ filled: locked || revealed }">
-                <template v-if="locked || revealed">
-                  <template v-for="(part, j) in rubyParts(target.word, target.reading)" :key="j">
-                    <ruby v-if="part.rt && furiganaStore.showFurigana">{{ part.text }}<rp>(</rp><rt>{{ part.rt }}</rt><rp>)</rp></ruby>
-                    <template v-else>{{ part.text }}</template>
-                  </template>
-                </template>
+                <PhraseToRuby v-if="locked || revealed" :text="target.word"></PhraseToRuby>
               </span>
-              <template v-else v-for="(part, j) in rubyParts(token.text, token.reading || token.text)" :key="i + '-' + j">
-                <ruby v-if="part.rt && furiganaStore.showFurigana">{{ part.text }}<rp>(</rp><rt>{{ part.rt }}</rt><rp>)</rp></ruby>
-                <template v-else>{{ part.text }}</template>
-              </template>
+              <PhraseToRuby v-else :text="token.text"></PhraseToRuby>
             </template>
           </div>
 
