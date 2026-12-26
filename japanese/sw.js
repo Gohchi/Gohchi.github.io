@@ -1,4 +1,4 @@
-const CACHE_NAME = 'japanese-store-v1.41';
+const CACHE_NAME = 'japanese-store-v1.42';
 const CACHE_ASSETS = [
   '/common.js',
   '/japanese/',
@@ -50,6 +50,7 @@ const CACHE_ASSETS = [
   '/japanese/components/NumberSettings.js',
   '/japanese/components/OpenGames.js',
   '/japanese/components/GameLobby.js',
+  '/japanese/components/ShareLink.js',
   '/japanese/components/GameRanking.js',
   '/japanese/components/OnlineNotice.js',
   '/japanese/components/FoundWords.js',
@@ -110,6 +111,7 @@ const CACHE_ASSETS = [
   '/japanese/data/games/tutti-firebase.js',
   '/japanese/data/games/kotoba.js',
   '/japanese/data/games/kotoba-words.js',
+  '/japanese/data/qrcode.js',
   '/japanese/data/games/sessions.js',
   '/japanese/data/games/number-settings.js',
   '/japanese/data/games/wordsearch.js',
