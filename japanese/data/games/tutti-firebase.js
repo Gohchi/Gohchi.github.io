@@ -8,120 +8,29 @@
 // Every write needs Google sign-in (profileStore.user). The SDK is loaded lazily by data/firebase.js.
 
 import { loadFirebase } from 'data/firebase.js';
+import { sessionStore } from 'data/games/sessions.js';
 import { maxPlayersOf } from 'data/games/tutti.js';
 
-const SESSIONS = 'tuttiSessions';
-export const OPEN_FOR_MS = 2 * 60 * 60 * 1000; // lobbies older than this are not listed
+export const tuttiSessions = sessionStore('tuttiSessions', {
+  maxPlayersOf,
+  newPlayer: (session, name) => ({ name, score: 0 }),
+});
 
-const sessionRef = ({ fs, db }, id) => fs.doc(db, SESSIONS, id);
-const subRef = ({ fs, db }, id, kind, round, uid) => fs.doc(db, SESSIONS, id, kind, `${round}_${uid}`);
-
-const toMillis = value => (value?.toMillis ? value.toMillis() : value ?? null);
-
-// Firestore doc -> plain object (timestamps as ms, pending server times estimated)
-function plain(snap) {
-  const data = snap.data({ serverTimestamps: 'estimate' });
-  return {
-    id: snap.id,
-    ...data,
-    createdAt: toMillis(data.createdAt),
-    updatedAt: toMillis(data.updatedAt),
-    round: data.round && {
-      ...data.round,
-      startedAt: toMillis(data.round.startedAt),
-      stoppedAt: toMillis(data.round.stoppedAt),
-    },
-  };
-}
-
-// ---------------------------------------------------------------------------
-// Lobby
-// ---------------------------------------------------------------------------
-
-// callback(sessions) with the open lobbies, newest first. Returns unsubscribe.
-// Only an equality filter: no composite index needed; age and order are done here.
-export async function watchOpenSessions(callback, onError = console.warn) {
-  const firebase = await loadFirebase();
-  const { fs, db } = firebase;
-  const query = fs.query(fs.collection(db, SESSIONS), fs.where('status', '==', 'lobby'), fs.limit(50));
-  return fs.onSnapshot(query, snapshot => {
-    const now = Date.now();
-    callback(snapshot.docs
-      .map(plain)
-      .filter(session => !session.createdAt || now - session.createdAt < OPEN_FOR_MS)
-      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
-  }, onError);
-}
+const sessionRef = tuttiSessions.ref;
+const subRef = ({ fs, db }, id, kind, round, uid) => fs.doc(db, tuttiSessions.name, id, kind, `${round}_${uid}`);
 
 // settings: { mode, kanjiLevel, columns, rounds, roundSeconds, maxPlayers }. Returns the new id.
-export async function createSession(user, name, settings) {
-  const firebase = await loadFirebase();
-  const { fs, db } = firebase;
-  const ref = fs.doc(fs.collection(db, SESSIONS));
-  await fs.setDoc(ref, {
-    hostUid: user.uid,
-    hostName: name,
-    mode: settings.mode,
-    kanjiLevel: settings.kanjiLevel,
-    columns: settings.columns,
-    rounds: settings.rounds,
-    roundSeconds: settings.roundSeconds,
-    maxPlayers: settings.maxPlayers,
-    status: 'lobby',
-    round: { n: 0, letter: '', startedAt: null, stoppedBy: null, stoppedAt: null, reason: '' },
-    usedLetters: [],
-    history: [],
-    playerUids: [user.uid],
-    players: { [user.uid]: { name, score: 0 } },
-    createdAt: fs.serverTimestamp(),
-    updatedAt: fs.serverTimestamp(),
-  });
-  return ref.id;
-}
-
-export async function joinSession(id, user, name) {
-  const firebase = await loadFirebase();
-  const { fs } = firebase;
-  await fs.runTransaction(firebase.db, async transaction => {
-    const snap = await transaction.get(sessionRef(firebase, id));
-    if (!snap.exists()) throw new Error('This game does not exist anymore.');
-    const session = snap.data();
-    if (session.playerUids.includes(user.uid)) return;
-    if (session.status !== 'lobby') throw new Error('This game already started.');
-    if (session.playerUids.length >= maxPlayersOf(session)) throw new Error('This game is full.');
-    transaction.update(sessionRef(firebase, id), {
-      playerUids: fs.arrayUnion(user.uid),
-      [`players.${user.uid}`]: { name, score: 0 },
-      updatedAt: fs.serverTimestamp(),
-    });
-  });
-}
-
-export async function leaveSession(id, uid) {
-  const firebase = await loadFirebase();
-  const { fs } = firebase;
-  await fs.updateDoc(sessionRef(firebase, id), {
-    playerUids: fs.arrayRemove(uid),
-    [`players.${uid}`]: fs.deleteField(),
-    updatedAt: fs.serverTimestamp(),
-  });
-}
-
-// host only
-export const removePlayer = leaveSession;
-
-export async function deleteSession(id) {
-  const firebase = await loadFirebase();
-  await firebase.fs.deleteDoc(sessionRef(firebase, id));
-}
-
-// callback(session | null). Returns unsubscribe.
-export async function watchSession(id, callback, onError = console.warn) {
-  const firebase = await loadFirebase();
-  return firebase.fs.onSnapshot(sessionRef(firebase, id), snap => {
-    callback(snap.exists() ? plain(snap) : null);
-  }, onError);
-}
+export const createSession = (user, name, settings) => tuttiSessions.create(user, name, {
+  mode: settings.mode,
+  kanjiLevel: settings.kanjiLevel,
+  columns: settings.columns,
+  rounds: settings.rounds,
+  roundSeconds: settings.roundSeconds,
+  maxPlayers: settings.maxPlayers,
+  round: { n: 0, letter: '', startedAt: null, stoppedBy: null, stoppedAt: null, reason: '' },
+  usedLetters: [],
+  history: [],
+});
 
 // ---------------------------------------------------------------------------
 // Rounds
@@ -239,7 +148,7 @@ export async function saveVotes(id, round, uid, rejects) {
 export async function watchRound(id, kind, round, callback, onError = console.warn) {
   const firebase = await loadFirebase();
   const { fs, db } = firebase;
-  const query = fs.query(fs.collection(db, SESSIONS, id, kind), fs.where('round', '==', round));
+  const query = fs.query(fs.collection(db, tuttiSessions.name, id, kind), fs.where('round', '==', round));
   return fs.onSnapshot(query, snapshot => {
     const byUid = {};
     for (const doc of snapshot.docs) {

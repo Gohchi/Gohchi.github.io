@@ -19,4 +19,13 @@ export const GAMES = [
     players: '1',
     text: 'Falling pieces with a character on every block. Spell a word along a row or down a column to clear it. Hiragana, katakana or kanji.',
   },
+  {
+    id: 'word-search',
+    to: '/games/word-search',
+    title: 'Word Search',
+    jp: 'ことばさがし',
+    icon: '🔍',
+    players: '1–16',
+    text: 'Find the hiragana or katakana words hidden in the board. Play alone against the clock, or online on a shared board where the first to find a word keeps it.',
+  },
 ];

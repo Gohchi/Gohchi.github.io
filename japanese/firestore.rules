@@ -120,5 +120,147 @@ service cloud.firestore {
         allow delete: if false;
       }
     }
+
+    // -----------------------------------------------------------------------
+    // Games: online Word Search (data/games/wordsearch-firebase.js)
+    //   wordSearchSessions/{id}                 settings, status, round (the board), players
+    //   wordSearchSessions/{id}/claims/{n}_{i}  { uid, color, round, word, from, to, at }: who found word i
+    // -----------------------------------------------------------------------
+    function wordSearch(id) { return get(/databases/$(database)/documents/wordSearchSessions/$(id)).data; }
+    function validWordSearch(data) {
+      return data.mode in ['hiragana', 'katakana']
+        && data.clue in ['kana', 'meaning']
+        && data.difficulty in ['easy', 'medium', 'hard']
+        && data.rounds is int && data.rounds >= 1 && data.rounds <= 10
+        && data.roundSeconds is int && data.roundSeconds >= 30 && data.roundSeconds <= 600
+        && data.maxPlayers is int && data.maxPlayers >= 2 && data.maxPlayers <= 16
+        && data.roundCategories is list && data.roundCategories.size() == data.rounds
+        && data.playerUids is list && data.playerUids.size() <= data.maxPlayers
+        && data.players is map
+        && data.firstRound is int
+        && data.round.n is int
+        && data.round.words is list && data.round.words.size() <= 10
+        && data.round.rows is list && data.round.rows.size() <= 12
+        && data.hostName is string && data.hostName.size() <= 30;
+    }
+    function validPlayer(player) {
+      return player.keys().hasOnly(['name', 'color'])
+        && player.name is string && player.name.size() <= 30
+        && player.color is int && player.color >= 0 && player.color <= 15;
+    }
+
+    match /wordSearchSessions/{id} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && validWordSearch(request.resource.data)
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.status == 'lobby'
+        && request.resource.data.playerUids == [request.auth.uid]
+        && request.resource.data.players.keys().hasOnly([request.auth.uid])
+        && validPlayer(request.resource.data.players[request.auth.uid])
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn() && validWordSearch(request.resource.data) && (
+        // the host runs the game (ending a round has its own case below)
+        (resource.data.hostUid == request.auth.uid
+          && request.resource.data.hostUid == resource.data.hostUid
+          && !(resource.data.status == 'playing' && request.resource.data.status == 'result'))
+        // a player joins an open lobby
+        || (resource.data.status == 'lobby'
+          && changed().hasOnly(['playerUids', 'players', 'updatedAt'])
+          && !(request.auth.uid in resource.data.playerUids)
+          && request.resource.data.playerUids == resource.data.playerUids.concat([request.auth.uid])
+          && request.resource.data.players.diff(resource.data.players).affectedKeys().hasOnly([request.auth.uid])
+          && validPlayer(request.resource.data.players[request.auth.uid]))
+        // a player leaves (any time)
+        || (request.auth.uid in resource.data.playerUids
+          && request.auth.uid != resource.data.hostUid
+          && changed().hasOnly(['playerUids', 'players', 'updatedAt'])
+          && request.resource.data.playerUids == resource.data.playerUids.removeAll([request.auth.uid])
+          && request.resource.data.players.diff(resource.data.players).affectedKeys().hasOnly([request.auth.uid])
+          && !(request.auth.uid in request.resource.data.players))
+        // any player ends the round: every word was found, or the time is up by the server's clock
+        || (isMember(resource.data)
+          && resource.data.status == 'playing'
+          && request.resource.data.status == 'result'
+          && changed().hasOnly(['status', 'round', 'updatedAt'])
+          && request.resource.data.round.diff(resource.data.round).affectedKeys().hasOnly(['endedAt', 'reason'])
+          && request.resource.data.round.endedAt == request.time
+          && (request.resource.data.round.reason == 'solved'
+            || (request.resource.data.round.reason == 'time'
+              && request.time >= resource.data.round.startedAt + duration.value(resource.data.roundSeconds, 's'))))
+      );
+
+      allow delete: if signedIn() && resource.data.hostUid == request.auth.uid;
+
+      // Create only: a second claim of the same word is an update, so it is refused.
+      match /claims/{claimId} {
+        allow read: if isMember(wordSearch(id));
+        allow create: if isMember(wordSearch(id))
+          && wordSearch(id).status == 'playing'
+          && request.resource.data.keys().hasOnly(['uid', 'color', 'round', 'word', 'from', 'to', 'at'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.color == wordSearch(id).players[request.auth.uid].color
+          && request.resource.data.round == wordSearch(id).round.n
+          && request.resource.data.word is int
+          && request.resource.data.word >= 0
+          && request.resource.data.word < wordSearch(id).round.words.size()
+          && claimId == string(request.resource.data.round) + '_' + string(request.resource.data.word)
+          && request.resource.data.from is list && request.resource.data.from.size() == 2
+          && request.resource.data.to is list && request.resource.data.to.size() == 2
+          && request.resource.data.at == request.time
+          && request.time <= wordSearch(id).round.startedAt + duration.value(wordSearch(id).roundSeconds + 2, 's');
+        allow update, delete: if false;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // Word Search leaderboard (data/games/wordsearch-stats.js)
+    //   wordSearchStats/{uid}        read by every signed-in player
+    //   wordSearchStatsHidden/{uid}  the same document, for players who hide themselves
+    // -----------------------------------------------------------------------
+    function validStats(stats) {
+      return stats.keys().hasOnly(['words', 'games', 'soloWins', 'onlineWins', 'bestTime'])
+        && stats.words is int && stats.words >= 0
+        && stats.games is int && stats.games >= 0
+        && stats.soloWins is int && stats.soloWins >= 0
+        && stats.onlineWins is int && stats.onlineWins >= 0
+        && (!('bestTime' in stats) || (stats.bestTime is int && stats.bestTime > 0));
+    }
+    function validStatsDoc(data) {
+      return data.keys().hasOnly(['name', 'updatedAt', 'counted', 'easy', 'medium', 'hard'])
+        && data.name is string && data.name.size() <= 30
+        && data.updatedAt == request.time
+        && data.counted is list && data.counted.size() <= 20
+        && (!('easy' in data) || validStats(data.easy))
+        && (!('medium' in data) || validStats(data.medium))
+        && (!('hard' in data) || validStats(data.hard));
+    }
+    // counters never go down
+    function grows(before, after, level) {
+      return !(level in before) || (level in after
+        && after[level].words >= before[level].words
+        && after[level].games >= before[level].games
+        && after[level].soloWins >= before[level].soloWins
+        && after[level].onlineWins >= before[level].onlineWins);
+    }
+    function statsGrow() {
+      return grows(resource.data, request.resource.data, 'easy')
+        && grows(resource.data, request.resource.data, 'medium')
+        && grows(resource.data, request.resource.data, 'hard');
+    }
+
+    match /wordSearchStats/{uid} {
+      allow read: if signedIn();
+      allow create: if isUser(uid) && validStatsDoc(request.resource.data);
+      allow update: if isUser(uid) && validStatsDoc(request.resource.data) && statsGrow();
+      allow delete: if isUser(uid);
+    }
+    match /wordSearchStatsHidden/{uid} {
+      allow read, delete: if isUser(uid);
+      allow create: if isUser(uid) && validStatsDoc(request.resource.data);
+      allow update: if isUser(uid) && validStatsDoc(request.resource.data) && statsGrow();
+    }
   }
 }
