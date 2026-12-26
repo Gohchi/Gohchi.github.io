@@ -123,6 +123,10 @@ export const profileStore = reactive({
     return this.authStatus !== '';
   },
   
+  // the name other players see in online games
+  get playerName() {
+    return (this.profile.displayName || this.user?.displayName || 'Player').trim().slice(0, 30);
+  },
   get isAdmin() {
     return isAdminUser(this.user);
   },

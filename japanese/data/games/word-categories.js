@@ -465,6 +465,10 @@ export const CATEGORIES = [
 // the categories that have words in 'hiragana' / 'katakana'
 export const categoriesFor = mode => CATEGORIES.filter(category => category[mode]);
 
+// 'Fruits, Animals' / 'All words'
+export const categoriesText = ids => CATEGORIES
+  .filter(({ id }) => ids.includes(id)).map(({ label }) => label).join(', ') || 'All words';
+
 // [{ word, reading, meaning }] of the chosen categories (ids); a word in two of them comes once
 export function categoryWords(mode, ids) {
   const words = new Map();

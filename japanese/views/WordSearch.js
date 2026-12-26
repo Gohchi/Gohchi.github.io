@@ -1,19 +1,29 @@
 // /games/word-search - ことばさがし: find the kana words hidden in the board.
-// The clock counts up (it stops while the tab is hidden) and the best time is kept per settings.
+// This page has the start screen, the setup (solo or host) and the solo game. An online game has its own
+// page (views/WordSearchOnline.js), and so has the leaderboard (views/WordSearchLeaderboard.js).
+// Solo: the clock counts up (it stops while the tab is hidden) and the best time is kept per settings.
 // Puzzle, matching and best times: data/games/wordsearch.js. Selecting: components/WordSearchBoard.js.
 
 import MainHeader from 'components/MainHeader.js';
 import WordSearchBoard from 'components/WordSearchBoard.js';
+import WordSearchList from 'components/WordSearchList.js';
+import CategoryPicker from 'components/CategoryPicker.js';
+import NumberSettings from 'components/NumberSettings.js';
+import OpenGames from 'components/OpenGames.js';
 import FoundWords from 'components/FoundWords.js';
 
 import template from 'templates/WordSearch.js';
 
+import { profileStore } from 'store';
 import {
-  MODES, CLUES, DIFFICULTIES, HINT_SECONDS,
+  MODES, CLUES, DIFFICULTIES, HINT_SECONDS, ONLINE_SETTINGS, MAX_ROUNDS, RING_COLORS, difficultyOf,
   buildPuzzle, textOf, matchWord, loadBest, saveBest, timeText,
 } from 'data/games/wordsearch.js';
 import { categoriesFor } from 'data/games/word-categories.js';
-import { COLORS } from 'data/games/kotoba.js';
+import { clampNumber } from 'data/games/number-settings.js';
+import { errorText } from 'data/games/sessions.js';
+import { wordSearchSessions, createSession } from 'data/games/wordsearch-firebase.js';
+import { addStats } from 'data/games/wordsearch-stats.js';
 
 const keyOf = cell => cell.join(',');
 
@@ -21,6 +31,10 @@ export default {
   components: {
     MainHeader,
     WordSearchBoard,
+    WordSearchList,
+    CategoryPicker,
+    NumberSettings,
+    OpenGames,
     FoundWords,
   },
   data() {
@@ -29,13 +43,24 @@ export default {
       CLUES,
       DIFFICULTIES,
       HINT_SECONDS,
+      ONLINE_SETTINGS,
+      profileStore,
+      wordSearchSessions,
 
       mode: 'hiragana',
       clue: 'kana',
       difficulty: 'easy',
       categories: [], // ids; none = every word
 
-      status: 'start', // start | playing | done
+      // host only
+      online: Object.fromEntries(ONLINE_SETTINGS.map(({ field, fallback }) => [field, fallback])),
+      perRound: false, // categories: the same for every round, or chosen for each one
+      roundCategories: Array.from({ length: MAX_ROUNDS }, () => []), // kept when the number of rounds changes
+      busy: false,
+      error: '',
+
+      setupFor: 'solo', // solo | host
+      status: 'start', // start | setup | playing | done
       grid: [],
       words: [], // [{ word, reading, meaning, cells, found }]
       outlines: [], // [{ cells, color }] of the found words
@@ -53,8 +78,9 @@ export default {
     settings() {
       return { mode: this.mode, clue: this.clue, difficulty: this.difficulty, categories: this.categories };
     },
-    categoryOptions() {
-      return categoriesFor(this.mode);
+    // while typing a custom number of rounds, it can be out of range
+    rounds() {
+      return clampNumber(ONLINE_SETTINGS.find(({ field }) => field === 'rounds'), this.online.rounds);
     },
     best() {
       this.status; // read again after each game, it lives in localStorage
@@ -74,11 +100,49 @@ export default {
   watch: {
     // not every category has words in both scripts
     mode() {
-      this.categories = this.categories.filter(id => this.categoryOptions.some(category => category.id === id));
+      const available = categoriesFor(this.mode).map(({ id }) => id);
+      const keep = ids => ids.filter(id => available.includes(id));
+      this.categories = keep(this.categories);
+      this.roundCategories = this.roundCategories.map(keep);
     },
   },
   methods: {
     timeText,
+
+    // --- setup ---
+    openSetup(kind) {
+      this.error = '';
+      this.setupFor = kind;
+      this.status = 'setup';
+    },
+    // start from what was picked for every round
+    choosePerRound(value) {
+      if (value && this.roundCategories.every(ids => !ids.length)) {
+        this.roundCategories = this.roundCategories.map(() => [...this.categories]);
+      }
+      this.perRound = value;
+    },
+    async host() {
+      for (const row of ONLINE_SETTINGS) this.online[row.field] = clampNumber(row, this.online[row.field]);
+      this.busy = true;
+      this.error = '';
+      try {
+        const id = await createSession(profileStore.user, profileStore.playerName, {
+          ...this.settings,
+          ...this.online,
+          roundCategories: this.roundCategories.slice(0, this.rounds).map(ids => [...(this.perRound ? ids : this.categories)]),
+        });
+        this.$router.push('/games/word-search/' + id);
+      } catch (error) {
+        console.warn('[wordsearch]', error);
+        this.error = errorText(error);
+      } finally {
+        this.busy = false;
+      }
+    },
+    details(session) {
+      return `${difficultyOf(session.difficulty).label} · ${MODES.find(({ id }) => id === session.mode)?.label}`;
+    },
 
     // --- clock ---
     runClock() {
@@ -102,6 +166,7 @@ export default {
     // --- game ---
     start() {
       this.stopClock();
+      this.saveUnfinished();
       const { grid, words } = buildPuzzle(this.settings);
       this.grid = grid;
       this.words = words.map(entry => ({ ...entry, found: false }));
@@ -113,13 +178,14 @@ export default {
       this.newRecord = false;
       this.status = 'playing';
       this.runClock();
+      addStats(this.difficulty, { games: 1 });
     },
     onSelect(cells) {
       if (this.status !== 'playing') return;
       const match = matchWord(textOf(this.grid, cells), this.words.filter(({ found }) => !found));
       if (!match) return;
 
-      this.outlines.push({ cells, color: this.foundCount % COLORS });
+      this.outlines.push({ cells, color: this.foundCount % RING_COLORS });
       match.found = true;
       if (this.hintFor === match) this.hintFor = null;
       this.message = `${match.word} · ${match.meaning}`;
@@ -139,10 +205,16 @@ export default {
       this.stopClock();
       this.newRecord = saveBest(this.settings, this.seconds);
       this.status = 'done';
+      addStats(this.difficulty, { words: this.foundCount, soloWins: 1, time: Math.max(1, this.seconds) });
+    },
+    // leaving a board half way: the words found still count for the leaderboard
+    saveUnfinished() {
+      if (this.status === 'playing' && this.foundCount) addStats(this.difficulty, { words: this.foundCount });
     },
     quit() {
       this.stopClock();
-      this.status = 'start';
+      this.saveUnfinished();
+      this.status = 'setup';
     },
   },
   mounted() {
@@ -150,6 +222,7 @@ export default {
   },
   beforeUnmount() {
     this.stopClock();
+    this.saveUnfinished();
     document.removeEventListener('visibilitychange', this.onVisibility);
   },
   template,

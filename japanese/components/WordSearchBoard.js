@@ -7,7 +7,7 @@
 //   - tap the first cell, then the last one (tap the first again to cancel);
 //   - keyboard: arrows move, Enter / Space mark the first and the last cell, Escape cancels.
 
-import { lineBetween } from 'data/games/wordsearch.js';
+import { lineBetween, ringClass } from 'data/games/wordsearch.js';
 
 const ARROWS = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
 
@@ -18,7 +18,7 @@ const same = (a, b) => a[0] === b[0] && a[1] === b[1];
 export default {
   props: {
     grid: { type: Array, required: true }, // [[kana]]
-    found: { type: Array, default: () => [] }, // [{ cells, color }]: words to outline (0-5, .ws-ring-N)
+    found: { type: Array, default: () => [] }, // [{ cells, color }]: words to outline, color 0-15 (see ringClass)
     hints: { type: Array, default: () => [] }, // cells pointed at by a hint
   },
   emits: ['select'],
@@ -32,6 +32,9 @@ export default {
     };
   },
   computed: {
+    gridText() {
+      return this.grid.map(row => row.join('')).join(' ');
+    },
     size() {
       return this.grid.length;
     },
@@ -57,13 +60,14 @@ export default {
     },
   },
   watch: {
-    // a new puzzle
-    grid() {
+    // a new puzzle (not just the same one received again, in the middle of a selection)
+    gridText() {
       this.focus = [0, 0];
       this.cancel();
     },
   },
   methods: {
+    ringClass,
     cellClass(r, c) {
       const key = `${r},${c}`;
       return {
@@ -162,7 +166,7 @@ export default {
         <svg class="ws-rings" :viewBox="'0 0 ' + size + ' ' + size" aria-hidden="true">
           <rect
             v-for="(ring, i) in rings" :key="i"
-            :class="'ws-ring-' + ring.color"
+            :class="ringClass(ring.color)"
             :x="ring.x" :y="ring.y" :width="ring.width" :height="RING" :rx="RING / 2"
             :transform="ring.turn"
           />

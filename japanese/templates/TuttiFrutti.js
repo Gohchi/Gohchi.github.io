@@ -30,33 +30,11 @@ export default /*html*/`
           </template>
         </p>
 
-        <section class="tutti-open">
-          <h2>Open games</h2>
-          <div v-if="!user" class="tutti-signin">
-            <p>Sign in with Google to host a game or join one. Your name comes from your profile.</p>
-            <button type="button" class="tutti-button" :disabled="authBusy" @click="signIn">Sign in with Google</button>
-          </div>
-          <template v-else>
-            <p v-if="!openLoaded" class="xp-caption">Looking for games...</p>
-            <p v-else-if="!openSessions.length" class="xp-caption">No open games right now. Host one and share the link!</p>
-            <ul v-else class="tutti-session-list">
-              <li v-for="s in openSessions" :key="s.id">
-                <div>
-                  <strong>{{ s.hostName }}</strong>
-                  <span class="pending-chip">{{ modeLabel(s.mode) }}<template v-if="s.mode === 'kanji'"> {{ s.kanjiLevel }}</template></span>
-                  <div class="xp-caption" lang="ja">{{ columnsText(s.columns) }}</div>
-                  <div class="xp-caption">{{ s.playerUids.length }}/{{ maxPlayersOf(s) }} players · {{ s.rounds }} rounds · {{ s.roundSeconds }}s</div>
-                </div>
-                <button
-                  type="button"
-                  class="tutti-button small"
-                  :disabled="busy || (s.playerUids.length >= maxPlayersOf(s) && !s.playerUids.includes(uid))"
-                  @click="s.playerUids.includes(uid) ? $router.push('/games/tutti-frutti/' + s.id) : join(s.id)"
-                >{{ s.playerUids.includes(uid) ? 'Open' : 'Join' }}</button>
-              </li>
-            </ul>
-          </template>
-        </section>
+        <OpenGames :store="tuttiSessions" path="/games/tutti-frutti" v-slot="{ session: s }">
+          <span class="pending-chip">{{ modeLabel(s.mode) }}<template v-if="s.mode === 'kanji'"> {{ s.kanjiLevel }}</template></span>
+          <div class="xp-caption" lang="ja">{{ columnsText(s.columns) }}</div>
+          <div class="xp-caption">{{ s.playerUids.length }}/{{ maxPlayersOf(s) }} players · {{ s.rounds }} rounds · {{ s.roundSeconds }}s</div>
+        </OpenGames>
       </template>
 
       <!-- ===================== setup (solo or host) ===================== -->
@@ -98,20 +76,7 @@ export default /*html*/`
 
         <fieldset>
           <legend>{{ setupFor === 'host' ? 'Rounds, time and players' : 'Rounds and time' }}</legend>
-          <div v-for="row in numberRows()" :key="row.field" class="tutti-inline" role="group" :aria-label="row.label">
-            <span>{{ row.label }}</span>
-            <label v-for="value in row.presets" :key="value" class="tutti-pill" :class="{ on: isPreset(row, value) }">
-              <input type="radio" :name="'tutti-' + row.field" :value="value" :checked="isPreset(row, value)" @change="pickPreset(row.field, value)" />{{ value }}{{ row.unit }}
-            </label>
-            <label class="tutti-custom" :class="{ on: custom[row.field] !== '' }">
-              <span class="visually-hidden">Custom {{ row.label.toLowerCase() }}</span>
-              <input type="number" inputmode="numeric" :min="row.min" :max="row.max" :step="row.step" placeholder="Custom"
-                     :value="custom[row.field]"
-                     @input="setCustom(row.field, $event.target.value)"
-                     @change="fixCustom" />{{ row.unit }}
-            </label>
-            <small class="tutti-range">{{ row.min }}–{{ row.max }}{{ row.unit }}</small>
-          </div>
+          <NumberSettings :rows="numberRows()" :settings="settings" name="tutti" @set="(field, value) => settings[field] = value" />
         </fieldset>
 
         <div class="tutti-actions">
@@ -122,58 +87,20 @@ export default /*html*/`
         </div>
       </section>
 
-      <!-- ===================== online: states ===================== -->
-      <p v-else-if="screen === 'loading'" class="xp-caption">Loading the game...</p>
+      <!-- ===================== online: states and lobby ===================== -->
+      <OnlineNotice v-else-if="['loading', 'gone', 'signin', 'closed'].includes(screen)" :screen="screen" back="/games/tutti-frutti" />
 
-      <section v-else-if="screen === 'gone'" class="tutti-message">
-        <h1>This game is over</h1>
-        <p>The host closed it, or the link is wrong.</p>
-        <router-link to="/games/tutti-frutti" class="go-back">← Open games</router-link>
-      </section>
-
-      <section v-else-if="screen === 'signin'" class="tutti-message">
-        <h1>Sign in to play</h1>
-        <p>Online games need Google sign-in. Your name comes from your profile.</p>
-        <button type="button" class="tutti-button primary" :disabled="authBusy" @click="signIn">Sign in with Google</button>
-      </section>
-
-      <section v-else-if="screen === 'closed'" class="tutti-message">
-        <h1>This game already started</h1>
-        <p>Only the players who joined in the lobby can play it.</p>
-        <router-link to="/games/tutti-frutti" class="go-back">← Open games</router-link>
-      </section>
-
-      <!-- ===================== online: lobby ===================== -->
-      <section v-else-if="screen === 'lobby'" class="tutti-lobby">
-        <p class="eyebrow">Lobby</p>
-        <h1>{{ session.hostName }}'s game</h1>
+      <GameLobby
+        v-else-if="screen === 'lobby'"
+        :session="session" :max="maxPlayersOf(session)" :uid="uid" :busy="busy"
+        @start="start" @leave="leave" @join="join(id)" @kick="kick"
+      >
         <p class="xp-caption">
           {{ modeLabel(session.mode) }}<template v-if="session.mode === 'kanji'"> (up to {{ session.kanjiLevel }})</template>
           · {{ session.rounds }} rounds · {{ session.roundSeconds }}s each
         </p>
         <p class="tutti-columns-line" lang="ja">{{ columnsText(session.columns) }}</p>
-
-        <h2>Players ({{ players.length }}/{{ maxPlayersOf(session) }})</h2>
-        <ul class="tutti-players">
-          <li v-for="player in players" :key="player.uid">
-            <span>{{ player.name }}<template v-if="player.host"> 👑</template><template v-if="player.uid === uid"> (you)</template></span>
-            <button v-if="isHost && !player.host" type="button" class="linklike" @click="kick(player.uid)">Remove</button>
-          </li>
-        </ul>
-
-        <div class="tutti-actions">
-          <template v-if="isHost">
-            <button type="button" class="tutti-button" :disabled="busy" @click="leave">Close game</button>
-            <button type="button" class="tutti-button primary" :disabled="busy" @click="start">Start{{ players.length === 1 ? ' (alone)' : '' }}</button>
-          </template>
-          <template v-else-if="isMember">
-            <button type="button" class="tutti-button" :disabled="busy" @click="leave">Leave</button>
-            <span class="xp-caption">Waiting for the host to start...</span>
-          </template>
-          <button v-else type="button" class="tutti-button primary" :disabled="busy || players.length >= maxPlayersOf(session)" @click="join(id)">Join</button>
-        </div>
-        <p class="xp-caption">Share this page's link: anyone signed in can join from it or from the open games list.</p>
-      </section>
+      </GameLobby>
 
       <!-- ===================== a round (solo or online) ===================== -->
       <section v-else-if="screen === 'round' || screen === 'solo-playing'" class="tutti-round">
@@ -261,13 +188,7 @@ export default /*html*/`
 
       <section v-else-if="screen === 'finished'" class="tutti-final">
         <p class="eyebrow">Results</p>
-        <h1>🏆 {{ ranking[0]?.name }}</h1>
-        <ol class="tutti-ranking">
-          <li v-for="(player, index) in ranking" :key="player.uid" :class="{ me: player.uid === uid }">
-            <span>{{ ['🥇', '🥈', '🥉'][index] || (index + 1) + '.' }} {{ player.name }}</span>
-            <strong>{{ player.score }}</strong>
-          </li>
-        </ol>
+        <GameRanking :players="players" :uid="uid" />
         <p v-if="session.history?.length" class="xp-caption" lang="ja">
           Letters: {{ session.history.map(r => r.letter).join(' · ') }}
         </p>

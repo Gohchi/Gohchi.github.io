@@ -24,7 +24,7 @@ const SECTIONS = [
   { to: '/emotions-practice', title: 'Emotions Practice', text: 'See a face and pick or type how they feel: 嬉しい, 悲しい, 怖い, 眠い...' },
   { to: '/speech-practice', title: 'Speech Practice', text: 'Say a word out loud and check your pronunciation with your browser\'s speech recognition. A small test for now.' },
   { to: '/translations', title: 'Translations', text: 'Fan translations of books and stories I\'m reading, alongside the original text.' },
-  { to: '/games', title: 'Games', text: 'Play with what you know: Tutti Frutti alone or online with friends, falling Kotoba Blocks, or a kana word search.' },
+  { to: '/games', title: 'Games', text: 'Play with what you know: Tutti Frutti alone or online with friends, falling Kotoba Blocks, or a kana word search, alone or online.' },
   { to: '/print-practice', title: 'Print Practice', text: 'Printable handwriting worksheets for kana and kanji.' },
   { to: '/settings', title: 'Settings', text: 'Edit every practice pool in one place: search, filter by JLPT level or memory, include or exclude words in bulk.' },
   { to: '/donate', title: 'Donate ♥', text: 'Found this useful? Here\'s how you can help me keep it going. I\'d be so grateful.' },

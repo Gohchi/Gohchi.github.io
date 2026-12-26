@@ -7,17 +7,23 @@ import MainHeader from 'components/MainHeader.js';
 import GameTimer from 'components/GameTimer.js';
 import TuttiAnswerGrid from 'components/TuttiAnswerGrid.js';
 import TuttiReviewTable from 'components/TuttiReviewTable.js';
+import NumberSettings from 'components/NumberSettings.js';
+import OpenGames from 'components/OpenGames.js';
+import GameLobby from 'components/GameLobby.js';
+import GameRanking from 'components/GameRanking.js';
+import OnlineNotice from 'components/OnlineNotice.js';
 import template from 'templates/TuttiFrutti.js';
 
 import { profileStore } from 'store';
 import { ALL_COLUMNS, DEFAULT_COLUMNS, MAX_COLUMNS, columnOf } from 'data/games/tutti-columns.js';
 import {
-  MODES, KANJI_LEVELS, NUMBER_SETTINGS, clampSetting, defaultOf, maxPlayersOf,
+  MODES, KANJI_LEVELS, NUMBER_SETTINGS, maxPlayersOf,
   modeOf, drawLetter, readingOf, cleanAnswer, scoreRound, loadBest, saveBest,
 } from 'data/games/tutti.js';
+import { clampNumber } from 'data/games/number-settings.js';
+import { errorText } from 'data/games/sessions.js';
 import {
-  watchOpenSessions, createSession, joinSession, leaveSession, removePlayer, deleteSession,
-  watchSession, startRound, stopRound, finishReview, playAgain, saveAnswers, saveVotes, watchRound,
+  tuttiSessions, createSession, startRound, stopRound, finishReview, playAgain, saveAnswers, saveVotes, watchRound,
 } from 'data/games/tutti-firebase.js';
 
 const SOLO = 'me';
@@ -32,12 +38,6 @@ const defaultSettings = () => ({
   maxPlayers: 8,
 });
 
-const errorText = error => {
-  if (error?.code === 'permission-denied') return 'Firestore refused it (are the game rules deployed?).';
-  if (error?.code === 'unavailable') return 'You seem to be offline.';
-  return error?.message || 'Something went wrong.';
-};
-
 export default {
   props: {
     id: String, // online session id
@@ -47,20 +47,21 @@ export default {
     GameTimer,
     TuttiAnswerGrid,
     TuttiReviewTable,
+    NumberSettings,
+    OpenGames,
+    GameLobby,
+    GameRanking,
+    OnlineNotice,
   },
   data() {
     return {
       MODES, KANJI_LEVELS, ALL_COLUMNS, MAX_COLUMNS,
       profileStore,
+      tuttiSessions,
       settings: defaultSettings(),
       setupFor: '', // '' | 'solo' | 'host'
-      custom: { rounds: '', roundSeconds: '', maxPlayers: '' }, // text of the custom fields ('' = a preset is chosen)
       busy: false,
       error: '',
-
-      // start screen
-      openSessions: [],
-      openLoaded: false,
 
       // solo game
       solo: null, // { settings, n, letter, used, endsAt, status: 'playing'|'review'|'finished', history }
@@ -83,7 +84,7 @@ export default {
       return this.user?.uid || '';
     },
     playerName() {
-      return (profileStore.profile.displayName || this.user?.displayName || 'Player').trim().slice(0, 30);
+      return profileStore.playerName;
     },
     authBusy() {
       return profileStore.authBusy;
@@ -154,9 +155,6 @@ export default {
         host: uid === this.session.hostUid,
       }));
     },
-    ranking() {
-      return [...this.players].sort((a, b) => b.score - a.score);
-    },
     stoppedByName() {
       const round = this.session?.round;
       if (!round?.stoppedBy) return '';
@@ -197,7 +195,7 @@ export default {
       },
     },
     uid() {
-      if (!this.id) return this.watchLobby();
+      if (!this.id) return;
       this.leaveScreen();
       if (this.uid) this.openSession();
     },
@@ -211,19 +209,12 @@ export default {
       if (this.session?.status === 'playing') this.enterRound();
     },
   },
-  mounted() {
-    if (!this.id) this.watchLobby();
-  },
   unmounted() {
     this.leaveScreen();
-    this.stopLobby();
   },
   methods: {
     columnOf,
     maxPlayersOf,
-    signIn() {
-      profileStore.signIn();
-    },
 
     // ---------- setup ----------
     openSetup(kind) {
@@ -245,27 +236,8 @@ export default {
     numberRows() {
       return NUMBER_SETTINGS.filter(row => !row.online || this.setupFor === 'host');
     },
-    pickPreset(field, value) {
-      this.settings[field] = value;
-      this.custom[field] = '';
-    },
-    isPreset(row, value) {
-      return this.custom[row.field] === '' && this.settings[row.field] === value;
-    },
-    setCustom(field, text) {
-      this.custom[field] = text;
-      if (text === '') this.settings[field] = defaultOf(field); // emptied: back to the default preset
-      else if (Number(text) > 0) this.settings[field] = Number(text);
-    },
-    // a custom value out of range snaps to the nearest allowed one (on leaving the field, and on Start)
-    fixCustom() {
-      for (const { field } of NUMBER_SETTINGS) {
-        this.settings[field] = clampSetting(field, this.settings[field]);
-        if (this.custom[field] !== '') this.custom[field] = String(this.settings[field]);
-      }
-    },
     confirmSetup() {
-      this.fixCustom();
+      for (const row of NUMBER_SETTINGS) this.settings[row.field] = clampNumber(row, this.settings[row.field]);
       if (this.setupFor === 'solo') this.startSolo();
       else this.hostGame();
     },
@@ -329,26 +301,6 @@ export default {
     },
 
     // ---------- online: lobby ----------
-    async watchLobby() {
-      this.stopLobby();
-      if (!this.uid) return;
-      try {
-        this.unsubLobby = await watchOpenSessions(sessions => {
-          this.openSessions = sessions;
-          this.openLoaded = true;
-        }, error => {
-          this.openLoaded = true;
-          this.error = errorText(error);
-        });
-      } catch (error) {
-        this.openLoaded = true;
-        this.error = errorText(error);
-      }
-    },
-    stopLobby() {
-      this.unsubLobby?.();
-      this.unsubLobby = null;
-    },
     async hostGame() {
       const settings = JSON.parse(JSON.stringify(this.settings));
       await this.run(async () => {
@@ -359,19 +311,18 @@ export default {
     },
     join(id) {
       this.run(async () => {
-        await joinSession(id, this.user, this.playerName);
-        if (this.id !== id) this.$router.push('/games/tutti-frutti/' + id);
+        await tuttiSessions.join(id, this.user, this.playerName);
       });
     },
     leave() {
       this.run(async () => {
-        if (this.isHost) await deleteSession(this.id);
-        else await leaveSession(this.id, this.uid);
+        if (this.isHost) await tuttiSessions.close(this.id);
+        else await tuttiSessions.leave(this.id, this.uid);
         this.$router.push('/games/tutti-frutti');
       });
     },
     kick(uid) {
-      this.run(() => removePlayer(this.id, uid));
+      this.run(() => tuttiSessions.removePlayer(this.id, uid));
     },
     start() {
       const session = this.session;
@@ -392,7 +343,7 @@ export default {
       this.session = undefined;
       this.roundShown = 0;
       try {
-        this.unsubSession = await watchSession(this.id, session => {
+        this.unsubSession = await tuttiSessions.watch(this.id, session => {
           this.session = session;
         }, error => {
           this.error = errorText(error);

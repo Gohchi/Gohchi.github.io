@@ -35,6 +35,8 @@ import Games from 'views/Games.js';
 import TuttiFrutti from 'views/TuttiFrutti.js';
 import KotobaBlocks from 'views/KotobaBlocks.js';
 import WordSearch from 'views/WordSearch.js';
+import WordSearchOnline from 'views/WordSearchOnline.js';
+import WordSearchLeaderboard from 'views/WordSearchLeaderboard.js';
 import NotFound from 'views/NotFound.js';
 import { isRouteUnlocked } from 'data/progression.js';
 import 'data/keyboard-open.js'; // <html class="keyboard-open"> while a phone keyboard is up
@@ -81,6 +83,8 @@ const routes = [
   { path: '/games/tutti-frutti/:id?', component: TuttiFrutti, name: 'tutti-frutti', props: true },
   { path: '/games/kotoba-blocks', component: KotobaBlocks, name: 'kotoba-blocks' },
   { path: '/games/word-search', component: WordSearch, name: 'word-search' },
+  { path: '/games/word-search/leaderboard', component: WordSearchLeaderboard, name: 'word-search-leaderboard' },
+  { path: '/games/word-search/:id', component: WordSearchOnline, name: 'word-search-online', props: true },
   { path: '/donate', component: Donate, name: 'donate' },
   { path: '/:pathMatch(.*)*', name: '404', component: NotFound }
 ];

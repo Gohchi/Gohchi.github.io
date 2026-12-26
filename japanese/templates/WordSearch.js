@@ -12,6 +12,28 @@ export default /*html*/`
           <router-link to="/games" class="go-back">← All games</router-link>
         </section>
 
+        <div class="tutti-actions">
+          <button type="button" class="tutti-button primary" @click="openSetup('solo')">🎯 Play solo</button>
+          <button type="button" class="tutti-button" :disabled="!profileStore.user" @click="openSetup('host')">🌐 Host an online game</button>
+          <router-link to="/games/word-search/leaderboard" class="tutti-button">🏆 Leaderboard</router-link>
+        </div>
+
+        <OpenGames :store="wordSearchSessions" path="/games/word-search" v-slot="{ session }">
+          <span class="pending-chip">{{ details(session) }}</span>
+          <div class="xp-caption">{{ session.playerUids.length }}/{{ session.maxPlayers }} players · {{ session.rounds }} rounds · {{ session.roundSeconds }}s</div>
+        </OpenGames>
+      </template>
+
+      <!-- ===================== setup (solo or host) ===================== -->
+      <template v-else-if="status === 'setup'">
+        <h1>{{ setupFor === 'solo' ? 'Solo game' : 'Host an online game' }}</h1>
+        <p v-if="error" class="tutti-error" role="alert">{{ error }}</p>
+
+        <fieldset v-if="setupFor === 'host'" class="kb-modes">
+          <legend>Rounds, time and players</legend>
+          <NumberSettings :rows="ONLINE_SETTINGS" :settings="online" name="ws" @set="(field, value) => online[field] = value" />
+        </fieldset>
+
         <fieldset class="kb-modes">
           <legend>Kana</legend>
           <div class="tutti-choices">
@@ -25,13 +47,22 @@ export default /*html*/`
 
         <fieldset class="kb-modes">
           <legend>Categories</legend>
-          <div class="tutti-columns">
-            <button type="button" class="tutti-pill" :class="{ on: !categories.length }" :aria-pressed="!categories.length" @click="categories = []">All words</button>
-            <label v-for="item in categoryOptions" :key="item.id" class="tutti-pill" :class="{ on: categories.includes(item.id) }">
-              <input type="checkbox" :value="item.id" v-model="categories" />
-              {{ item.label }}
+          <div v-if="setupFor === 'host'" class="tutti-inline ws-per-round">
+            <label class="tutti-pill" :class="{ on: !perRound }">
+              <input type="radio" name="ws-per-round" :checked="!perRound" @change="choosePerRound(false)" />Same for every round
+            </label>
+            <label class="tutti-pill" :class="{ on: perRound }">
+              <input type="radio" name="ws-per-round" :checked="perRound" @change="choosePerRound(true)" />Choose for each round
             </label>
           </div>
+
+          <template v-if="setupFor === 'host' && perRound">
+            <div v-for="n in rounds" :key="n" class="ws-round-categories" role="group" :aria-label="'Round ' + n">
+              <strong>Round {{ n }}</strong>
+              <CategoryPicker v-model="roundCategories[n - 1]" :mode="mode" />
+            </div>
+          </template>
+          <CategoryPicker v-else v-model="categories" :mode="mode" />
           <small>Pick one or more, or leave it on All words.</small>
         </fieldset>
 
@@ -57,10 +88,12 @@ export default /*html*/`
           </div>
         </fieldset>
 
-        <p class="ws-best">{{ best === null ? 'No best time for this choice yet.' : 'Best time for this choice: ' + timeText(best) }}</p>
+        <p v-if="setupFor === 'solo'" class="ws-best">{{ best === null ? 'No best time for this choice yet.' : 'Best time for this choice: ' + timeText(best) }}</p>
 
         <div class="tutti-actions">
-          <button type="button" class="tutti-button primary" @click="start">Start</button>
+          <button type="button" class="tutti-button" @click="status = 'start'">← Back</button>
+          <button v-if="setupFor === 'solo'" type="button" class="tutti-button primary" @click="start">Start</button>
+          <button v-else type="button" class="tutti-button primary" :disabled="busy || !profileStore.user" @click="host">Create game</button>
         </div>
       </template>
 
@@ -77,13 +110,7 @@ export default /*html*/`
             <p class="ws-message" role="status">{{ message }}</p>
           </div>
 
-          <ul class="ws-words" aria-label="Words to find">
-            <li v-for="item in words" :key="item.word" :class="{ found: item.found }">
-              <span v-if="item.found" aria-label="Found">✓</span>
-              <strong v-if="clue === 'kana' || item.found" lang="ja">{{ item.word }}</strong>
-              <span v-if="clue === 'meaning' || item.found">{{ item.meaning }}</span>
-            </li>
-          </ul>
+          <WordSearchList :words="words" :clue="clue" />
         </div>
 
         <div class="tutti-actions">

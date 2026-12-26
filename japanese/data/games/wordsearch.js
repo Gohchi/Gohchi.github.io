@@ -28,7 +28,22 @@ export const DIFFICULTIES = [
   { id: 'hard', label: 'Hard', size: 12, words: 10, directions: [...FORWARD, ...DIAGONAL, ...BACKWARD], text: '12×12, 10 words. Every direction, backwards too' },
 ];
 
-export const HINT_SECONDS = 15; // added to the clock by each hint
+export const difficultyOf = id => DIFFICULTIES.find(difficulty => difficulty.id === id) || DIFFICULTIES[0];
+
+export const HINT_SECONDS = 15; // added to the clock by each hint (solo only)
+
+// Online games (data/games/number-settings.js). The limits are the same as the Firestore rules.
+export const ONLINE_SETTINGS = [
+  { field: 'rounds', label: 'Rounds', presets: [1, 3, 5, 8], min: 1, max: 10, step: 1, fallback: 3, unit: '' },
+  { field: 'roundSeconds', label: 'Time', presets: [60, 120, 180, 300], min: 30, max: 600, step: 5, fallback: 180, unit: 's' },
+  { field: 'maxPlayers', label: 'Players', presets: [2, 4, 8, 16], min: 2, max: 16, step: 1, fallback: 8, unit: '' },
+];
+export const MAX_ROUNDS = 10;
+
+// Outlines of the found words (.ws-ring-N in games.css): 8 colors, then the same 8 dashed.
+export const RING_COLORS = 8;
+export const PLAYER_COLORS = 16;
+export const ringClass = color => [`ws-ring-${color % RING_COLORS}`, { 'ws-dashed': color >= RING_COLORS }];
 
 const MIN_LENGTH = 3; // two-kana words turn up by accident
 const MAX_LENGTH = 5;
@@ -95,7 +110,7 @@ function place(grid, word, directions) {
 
 // { size, grid: [[kana]], words: [{ word, reading, meaning, cells }] }
 export function buildPuzzle({ mode, difficulty, categories = [] }) {
-  const { size, words: count, directions } = DIFFICULTIES.find(({ id }) => id === difficulty);
+  const { size, words: count, directions } = difficultyOf(difficulty);
 
   // Draws again when a word doesn't fit or a small category gives too few words; both are rare.
   for (let tries = 0; ; tries++) {
