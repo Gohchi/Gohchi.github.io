@@ -1,11 +1,16 @@
-// The lobby of an online game: who is in, and Start / Close / Leave / Join.
+// The lobby of an online game: who is in, Start / Close / Leave / Join, and the link + QR to invite others.
 //
 //   <GameLobby :session="session" :max="8" :uid="uid" :busy="busy" @start @leave @join @kick="uid => ...">
 //     ...the settings of the game...
 //     <template #mark="{ player }"> (optional) something before each name </template>
 //   </GameLobby>
 
+import ShareLink from 'components/ShareLink.js';
+
 export default {
+  components: {
+    ShareLink,
+  },
   props: {
     session: { type: Object, required: true },
     max: { type: Number, required: true },
@@ -14,6 +19,13 @@ export default {
   },
   emits: ['start', 'leave', 'join', 'kick'],
   computed: {
+    // this page, without anything the address may carry before the #
+    link() {
+      return `${location.origin}${location.pathname}#${this.$route.path}`;
+    },
+    title() {
+      return `${this.session.hostName}'s game`;
+    },
     players() {
       return this.session.playerUids.map(uid => ({
         ...this.session.players[uid],
@@ -32,7 +44,7 @@ export default {
   template: /*html*/`
     <section class="tutti-lobby">
       <p class="eyebrow">Lobby</p>
-      <h1>{{ session.hostName }}'s game</h1>
+      <h1>{{ title }}</h1>
       <slot></slot>
 
       <h2>Players ({{ players.length }}/{{ max }})</h2>
@@ -54,7 +66,9 @@ export default {
         </template>
         <button v-else type="button" class="tutti-button primary" :disabled="busy || players.length >= max" @click="$emit('join')">Join</button>
       </div>
-      <p class="xp-caption">Share this page's link: anyone signed in can join from it or from the open games list.</p>
+      <h2>Invite players</h2>
+      <p class="xp-caption">Scan the code or open the link. Anyone signed in can join, also from the open games list.</p>
+      <ShareLink :url="link" :title="title" />
     </section>
   `,
 };

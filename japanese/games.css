@@ -229,6 +229,26 @@
   }
 }
 
+/* invite: link + QR (components/ShareLink.js) */
+.share-link {
+  .share-qr {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 288px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 1rem auto .75rem;
+    padding: 24px; /* the white margin a QR needs to be read */
+    border-radius: 12px;
+    background: #fff;
+    color: #000;
+  }
+  img { display: block; width: 100%; height: auto; }
+  .share-url { display: block; font-size: .8rem; overflow-wrap: anywhere; user-select: all; }
+  .tutti-actions { margin: .75rem 0; }
+}
+
 /* ---------- round ---------- */
 .tutti-round-head {
   display: flex;
