@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+
+    <title>Quests</title>
+    <meta name="description" content="Nuestras quests: los mandados que no son para ahora.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#3a2a1c">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="images/icons/favicon.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Quests">
+
+    <script defer src="../common.js"></script>
+    <script defer src="register.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "vue": "/cdn/vue.esm-browser.prod.js",
+          "vue-router": "/cdn/vue-router.esm-browser.prod.js",
+          "components/": "./components/",
+          "templates/": "./templates/",
+          "views/": "./views/",
+          "data/": "./data/",
+          "store": "./store.js"
+        }
+      }
+    </script>
+    <script type="module" src="scripts.js"></script>
+  </head>
+  <body>
+    <!-- replaced when Vue mounts -->
+    <div id="app">
+      <div class="gate"><div class="spinner" role="status" aria-label="Cargando"></div></div>
+    </div>
+  </body>
+</html>

@@ -31,6 +31,7 @@ My personal site. It's a collection of small apps and tools served by GitHub Pag
 | [my-links/](my-links/) | Links tool |
 | [ps202/](ps202/) | Gamelist editor |
 | [collections/](collections/) | My collections (books I have / want), stored in Firestore |
+| [quests/](quests/) | Shared to-do list with a history, in Spanish (PWA, Firebase; private: only two accounts) |
 | [3DS/](3DS/), [PSVita/](PSVita/) | Pages and tools for the handheld browsers |
 | [devontrain/](devontrain/), [metro/](metro/) | Old projects, kept for history |
 
