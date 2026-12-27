@@ -1,0 +1,45 @@
+rules_version = '2';
+// Quests (/quests/) has its own Firebase project: deploy this file there
+// (console -> Firestore Database -> Rules).
+//
+// This repository is public: replace SECOND_EMAIL_HERE only in the console, never in this file.
+// Emails go in lowercase.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function allowed() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'martin.akg1991@gmail.com',
+          'SECOND_EMAIL_HERE'
+        ];
+    }
+
+    // The model is described in data/quests.js
+    function validQuest(data) {
+      return data.keys().hasOnly(['title', 'type', 'status', 'items', 'createdBy', 'createdAt', 'updatedAt', 'completedAt', 'completedBy'])
+        && data.title is string && data.title.size() <= 80
+        && data.type is string && data.type.size() <= 30
+        && data.items is map && data.items.size() <= 250
+        && data.createdBy is string && data.createdBy.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time
+        // completedAt only exists while the quest is completed: the history is ordered by it
+        && ((data.status == 'active' && !('completedAt' in data) && !('completedBy' in data))
+          || (data.status == 'done' && data.completedAt is timestamp
+            && data.completedBy is string && data.completedBy.size() <= 40));
+    }
+
+    match /quests/{id} {
+      allow read, delete: if allowed();
+      allow create: if allowed()
+        && validQuest(request.resource.data)
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time;
+      allow update: if allowed()
+        && validQuest(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.createdBy == resource.data.createdBy;
+    }
+  }
+}
