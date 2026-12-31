@@ -6,7 +6,7 @@ export default /*html*/`
       aria-label="Buscar en el historial" :value="query" @input="query = $event.target.value">
 
     <div v-if="!questsStore.history.length" class="empty">
-      <p class="empty-icon" aria-hidden="true">📖</p>
+      <PixelIcon name="book" :size="96" />
       <h2>El libro está en blanco</h2>
       <p class="muted">Las quests que completen van a quedar acá, listas para reactivar.</p>
     </div>

@@ -11,7 +11,7 @@ export default {
   data: () => ({ questsStore }),
   template: /*html*/`
     <header class="app-header">
-      <router-link v-if="back" :to="back" class="icon-button" aria-label="Volver">←</router-link>
+      <router-link v-if="back" :to="back" class="icon-button" aria-label="Volver"><PixelIcon name="back" /></router-link>
       <img v-else src="images/icons/favicon.svg" alt="" width="32" height="32">
       <h1>{{ title }}</h1>
       <span v-if="!questsStore.online" class="chip" title="Los cambios se sincronizan cuando vuelva la conexión">Sin conexión</span>

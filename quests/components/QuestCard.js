@@ -41,7 +41,7 @@ export default {
   template: /*html*/`
     <article class="card quest-card">
       <router-link :to="{ name: 'quest', params: { id: quest.id } }">
-        <span class="quest-icon" aria-hidden="true">{{ type.icon }}</span>
+        <PixelIcon :name="type.icon" :size="32" />
         <div class="quest-body">
           <h3>{{ title }}</h3>
           <p v-if="preview" class="quest-preview">{{ preview }}</p>

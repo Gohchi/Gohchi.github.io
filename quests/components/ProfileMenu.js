@@ -1,6 +1,6 @@
 import { authStore } from 'store';
 
-// Avatar button with a small menu: who is signed in, the history and sign out.
+// Avatar button with a small menu: who is signed in, the history, the settings and sign out.
 export default {
   data: () => ({ authStore, open: false }),
   mounted() {
@@ -33,8 +33,9 @@ export default {
           <strong>{{ authStore.user?.displayName || authStore.name }}</strong>
           <span class="muted small">{{ authStore.user?.email }}</span>
         </p>
-        <router-link to="/historial" @click="open = false"><span aria-hidden="true">📖</span> Historial</router-link>
-        <button type="button" @click="signOut"><span aria-hidden="true">🚪</span> Cerrar sesión</button>
+        <router-link to="/historial" @click="open = false"><PixelIcon name="book" :size="24" /> Historial</router-link>
+        <router-link to="/ajustes" @click="open = false"><PixelIcon name="gear" :size="24" /> Ajustes</router-link>
+        <button type="button" @click="signOut"><PixelIcon name="door" :size="24" /> Cerrar sesión</button>
       </div>
     </div>
   `,

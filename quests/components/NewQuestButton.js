@@ -15,7 +15,7 @@ export default {
     },
   },
   template: /*html*/`
-    <button type="button" class="button fab" @click="creating = true"><span aria-hidden="true">+</span> Nueva quest</button>
+    <button type="button" class="button fab" @click="creating = true"><PixelIcon name="plus" /> Nueva quest</button>
     <ModalShell :open="creating" label="Nueva quest" @close="creating = false">
       <QuestForm :start-regular="regular" @save="create" />
     </ModalShell>

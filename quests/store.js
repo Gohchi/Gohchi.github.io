@@ -192,7 +192,7 @@ export const questsStore = reactive({
       console.error('[quests] write failed', error);
       toastStore.show(
         error?.code === 'not-found' ? 'Esa quest ya no existe.' : 'No se pudo guardar el cambio.',
-        { icon: '⚠️' },
+        { icon: 'warning' },
       );
     }
   },
@@ -220,7 +220,7 @@ export const questsStore = reactive({
     const item = quest.items.find(other => other.id === itemId);
     if (quest.regular && !item.done) {
       toastStore.show(`${item.text}: conseguido`, {
-        icon: '✅',
+        icon: 'check',
         undo: () => this.update(quest.id, { [`items.${itemId}.done`]: false }),
       });
     }
@@ -241,13 +241,13 @@ export const questsStore = reactive({
   },
   celebrate(id, undoChanges = {}) {
     toastStore.show('¡Misión cumplida!', {
-      icon: '🏆',
+      icon: 'trophy',
       undo: () => this.update(id, { ...reopenChanges(), ...undoChanges }),
     });
   },
   reactivate(quest) {
     this.update(quest.id, reactivateChanges(quest));
-    toastStore.show('Quest reactivada', { icon: '📜' });
+    toastStore.show('Quest reactivada', { icon: 'scroll' });
   },
 });
 

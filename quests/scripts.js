@@ -5,15 +5,19 @@ import Home from 'views/Home.js';
 import Regular from 'views/Regular.js';
 import Quest from 'views/Quest.js';
 import History from 'views/History.js';
+import Settings from 'views/Settings.js';
 import AccessGate from 'components/AccessGate.js';
+import PixelIcon from 'components/PixelIcon.js';
 import UndoToast from 'components/UndoToast.js';
 import { authStore } from 'store';
+import 'data/settings.js'; // applies the saved font and theme
 
 const routes = [
   { path: '/', component: Regular, name: 'regular' },
   { path: '/activas', component: Home, name: 'home' },
   { path: '/quest/:id', component: Quest, name: 'quest', props: true },
   { path: '/historial', component: History, name: 'history' },
+  { path: '/ajustes', component: Settings, name: 'settings' },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];
 
@@ -30,6 +34,8 @@ const app = createApp({
     <UndoToast />
   `,
 });
+
+app.component('PixelIcon', PixelIcon); // used by almost every component
 
 authStore.init();
 

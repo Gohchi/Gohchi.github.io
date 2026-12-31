@@ -3,7 +3,7 @@ export default /*html*/`
 
   <main class="page">
     <div v-if="!questsStore.regulars.length" class="empty">
-      <p class="empty-icon" aria-hidden="true">🔁</p>
+      <PixelIcon name="basket" :size="96" />
       <h2>No hay quests habituales</h2>
       <p class="muted">Son listas que no se terminan, como lo que va faltando en casa.</p>
     </div>

@@ -7,8 +7,20 @@
     <title>Quests</title>
     <meta name="description" content="Nuestras quests: los mandados que no son para ahora.">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#3a2a1c">
+    <meta name="theme-color" content="#8a4b22">
 
+    <script>
+      // saved look, before the first paint (see data/settings.js)
+      (() => {
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem("quests-settings")); } catch { /* defaults */ }
+        const theme = saved?.theme;
+        const dark = theme === "noche" || (theme !== "dia" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.font = String(saved?.font ?? "mixta");
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+    <link rel="stylesheet" href="fonts/fonts.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="images/icons/favicon.svg" sizes="any" type="image/svg+xml">

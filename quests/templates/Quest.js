@@ -3,7 +3,7 @@ export default /*html*/`
 
   <main v-if="!quest" class="page">
     <div class="empty">
-      <p class="empty-icon" aria-hidden="true">🌫️</p>
+      <PixelIcon name="map" :size="96" />
       <h2>Esta quest ya no existe</h2>
       <router-link to="/" class="button">Volver al inicio</router-link>
     </div>
@@ -11,14 +11,14 @@ export default /*html*/`
 
   <main v-else class="page">
     <div class="quest-info">
-      <span class="chip"><span aria-hidden="true">{{ type.icon }}</span> {{ type.label }}</span>
+      <span class="chip"><PixelIcon :name="type.icon" /> {{ type.label }}</span>
       <span v-if="quest.createdBy" class="muted small">De {{ quest.createdBy }}</span>
       <span class="spacer"></span>
       <button type="button" class="button button-ghost" @click="editing = true">Editar</button>
     </div>
 
     <div v-if="isDone" class="card done-banner">
-      <span aria-hidden="true">🏆</span>
+      <PixelIcon name="trophy" :size="32" />
       <strong>Misión cumplida<template v-if="quest.completedBy"> por {{ quest.completedBy }}</template></strong>
       <button type="button" class="button" @click="questsStore.reactivate(quest)">Reactivar</button>
     </div>

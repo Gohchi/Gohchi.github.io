@@ -49,11 +49,11 @@ export default {
       </label>
 
       <div v-if="!quest" class="field">
-        <span>Ítems</span>
+        <span>Lista</span>
         <ul v-if="items.length" class="draft-items">
           <li v-for="item in items" :key="item.id">
             {{ item.text }}<span v-if="item.qty" class="item-qty">{{ item.qty }}</span>
-            <button type="button" :aria-label="'Quitar ' + item.text" @click="items = items.filter(other => other !== item)">✕</button>
+            <button type="button" :aria-label="'Quitar ' + item.text" @click="items = items.filter(other => other !== item)"><PixelIcon name="close" /></button>
           </li>
         </ul>
         <SuggestInput ref="suggest" inline :type="type" :exclude="items.map(item => item.text)" @add="add" />
