@@ -15,7 +15,7 @@ const list = text => text.trim().split('\n').map(line => {
 
 const fromReadings = entries => entries
   .filter(({ reading }) => /^[ぁ-ゖ]+$/.test(reading))
-  .map(({ reading, meaning }) => ({ word: reading, reading, meaning }));
+  .map(({ reading, meaning, level }) => ({ word: reading, reading, meaning, level }));
 
 export const CATEGORIES = [
   {

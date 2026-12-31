@@ -17,9 +17,10 @@ import {
   MODES, CLUES, difficultyOf, lineBetween, textOf, matchWord, ringClass,
 } from 'data/games/wordsearch.js';
 import { categoriesText } from 'data/games/word-categories.js';
+import { levelsText } from 'data/games/word-levels.js';
 import { errorText } from 'data/games/sessions.js';
 import {
-  wordSearchSessions, startRound, endRound, finishGame, playAgain, claimWord, watchClaims, roundNumber, categoriesOf,
+  wordSearchSessions, startRound, endRound, finishGame, playAgain, claimWord, watchClaims, roundNumber, categoriesOf, levelsOf,
 } from 'data/games/wordsearch-firebase.js';
 import { addStats } from 'data/games/wordsearch-stats.js';
 
@@ -130,7 +131,7 @@ export default {
     settingsText() {
       const { difficulty, mode, clue, rounds, roundSeconds } = this.session;
       const label = (list, id) => list.find(item => item.id === id)?.label;
-      return `${difficultyOf(difficulty).label} · ${label(MODES, mode)} · ${label(CLUES, clue)} list · ${rounds} rounds · ${roundSeconds}s each`;
+      return `${difficultyOf(difficulty).label} · ${label(MODES, mode)} · ${levelsText(levelsOf(this.session))} · ${label(CLUES, clue)} list · ${rounds} rounds · ${roundSeconds}s each`;
     },
     // the categories of each round, or one line when they are all the same
     categoryLines() {

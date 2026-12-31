@@ -1,4 +1,4 @@
-const CACHE_NAME = 'japanese-store-v1.42';
+const CACHE_NAME = 'japanese-store-v1.43';
 const CACHE_ASSETS = [
   '/common.js',
   '/japanese/',
@@ -47,6 +47,7 @@ const CACHE_ASSETS = [
   '/japanese/components/WordSearchBoard.js',
   '/japanese/components/WordSearchList.js',
   '/japanese/components/CategoryPicker.js',
+  '/japanese/components/PillPicker.js',
   '/japanese/components/NumberSettings.js',
   '/japanese/components/OpenGames.js',
   '/japanese/components/GameLobby.js',
@@ -118,6 +119,7 @@ const CACHE_ASSETS = [
   '/japanese/data/games/wordsearch-firebase.js',
   '/japanese/data/games/wordsearch-stats.js',
   '/japanese/data/games/word-categories.js',
+  '/japanese/data/games/word-levels.js',
   '/japanese/data/verbs.js',
   '/japanese/data/words.js',
   '/japanese/data/counters.js',

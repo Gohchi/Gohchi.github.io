@@ -34,16 +34,16 @@ const STEMS = ['素晴', '手伝', '今週何']; // 素晴らしい, 手伝う, 
 
 const sets = {};
 
-// Map(word -> { reading, meaning }) for a mode, built once
+// Map(word -> { reading, meaning, level }) for a mode, built once. The level only when its list has one.
 export function wordSet(mode) {
   if (sets[mode]) return sets[mode];
   const set = new Map();
-  const add = (word, reading, meaning) => {
+  const add = (word, reading, meaning, level) => {
     if (!word || set.has(word) || !sizeOk(word)) return;
     const fits = mode === 'hiragana' ? HIRAGANA_RE.test(word)
       : mode === 'katakana' ? KATAKANA_RE.test(word)
         : KANJI_RE.test(word) && JAPANESE_RE.test(word);
-    if (fits) set.set(word, { reading: reading || word, meaning: meaning || '' });
+    if (fits) set.set(word, { reading: reading || word, meaning: meaning || '', level });
   };
 
   // Single-kanji entries carry the reading the kanji has inside other words (選 = えら, 同 = おな):
@@ -57,18 +57,18 @@ export function wordSet(mode) {
   const entries = [
     ...wordList
       .filter(entry => entry.type !== 'kanji' || ([...entry.word].length > 1 && !isStem(entry.word)))
-      .map(entry => [entry.word, entry.reading, entry.meaning]),
+      .map(entry => [entry.word, entry.reading, entry.meaning, entry.level]),
     ...Object.entries(wordDictionary)
       .filter(([word]) => wholeWord(word))
-      .map(([word, entry]) => [word, entry.reading, (entry.eng || []).join(', ')]),
-    ...[...verbs, ...adjectives].map(entry => [entry.dictionary, entry.reading, entry.meaning]),
+      .map(([word, entry]) => [word, entry.reading, (entry.eng || []).join(', '), entry.JLPT_level]),
+    ...[...verbs, ...adjectives].map(entry => [entry.dictionary, entry.reading, entry.meaning, entry.level]),
     ...KATAKANA_WORDS,
     ...KANJI_WORDS,
   ];
-  for (const [word, reading, meaning] of entries) {
-    add(word, reading, meaning);
+  for (const [word, reading, meaning, level] of entries) {
+    add(word, reading, meaning, level);
     // hiragana mode also takes the reading of kanji words (学校 -> がっこう)
-    if (mode === 'hiragana' && reading && KANJI_RE.test(word)) add(reading, reading, meaning);
+    if (mode === 'hiragana' && reading && KANJI_RE.test(word)) add(reading, reading, meaning, level);
   }
   sets[mode] = set;
   return set;

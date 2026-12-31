@@ -8,6 +8,7 @@ import MainHeader from 'components/MainHeader.js';
 import WordSearchBoard from 'components/WordSearchBoard.js';
 import WordSearchList from 'components/WordSearchList.js';
 import CategoryPicker from 'components/CategoryPicker.js';
+import PillPicker from 'components/PillPicker.js';
 import NumberSettings from 'components/NumberSettings.js';
 import OpenGames from 'components/OpenGames.js';
 import FoundWords from 'components/FoundWords.js';
@@ -17,12 +18,13 @@ import template from 'templates/WordSearch.js';
 import { profileStore } from 'store';
 import {
   MODES, CLUES, DIFFICULTIES, HINT_SECONDS, ONLINE_SETTINGS, MAX_ROUNDS, RING_COLORS, difficultyOf,
-  buildPuzzle, textOf, matchWord, loadBest, saveBest, timeText,
+  buildPuzzle, wordsAvailable, textOf, matchWord, loadBest, saveBest, timeText,
 } from 'data/games/wordsearch.js';
 import { categoriesFor } from 'data/games/word-categories.js';
+import { LEVELS, levelsText } from 'data/games/word-levels.js';
 import { clampNumber } from 'data/games/number-settings.js';
 import { errorText } from 'data/games/sessions.js';
-import { wordSearchSessions, createSession } from 'data/games/wordsearch-firebase.js';
+import { wordSearchSessions, createSession, levelsOf } from 'data/games/wordsearch-firebase.js';
 import { addStats } from 'data/games/wordsearch-stats.js';
 
 const keyOf = cell => cell.join(',');
@@ -33,6 +35,7 @@ export default {
     WordSearchBoard,
     WordSearchList,
     CategoryPicker,
+    PillPicker,
     NumberSettings,
     OpenGames,
     FoundWords,
@@ -50,6 +53,8 @@ export default {
       mode: 'hiragana',
       clue: 'kana',
       difficulty: 'easy',
+      levelOptions: LEVELS.map(level => ({ id: level, label: level })),
+      levels: [], // JLPT; none = every level
       categories: [], // ids; none = every word
 
       // host only
@@ -76,7 +81,22 @@ export default {
   },
   computed: {
     settings() {
-      return { mode: this.mode, clue: this.clue, difficulty: this.difficulty, categories: this.categories };
+      return { mode: this.mode, clue: this.clue, difficulty: this.difficulty, levels: this.levels, categories: this.categories };
+    },
+    // Why the game can't start: the levels and categories leave too few words for the board. '' = it can.
+    shortage() {
+      const needed = difficultyOf(this.difficulty).words;
+      const perRound = this.setupFor === 'host' && this.perRound;
+      const choices = perRound ? this.roundCategories.slice(0, this.rounds) : [this.categories];
+      for (const [index, categories] of choices.entries()) {
+        const found = wordsAvailable({ ...this.settings, categories });
+        if (found >= needed) continue;
+        const where = perRound ? `Round ${index + 1}: ` : '';
+        const what = found ? `only ${found} ${found === 1 ? 'word fits' : 'words fit'}` : 'no words fit';
+        const text = `${where}${what} this choice, and the ${this.difficulty} board needs ${needed}. Add a JLPT level${categories.length ? ' or a category' : ''}${this.difficulty === 'easy' ? '' : ', or pick an easier board'}.`;
+        return text[0].toUpperCase() + text.slice(1);
+      }
+      return '';
     },
     // while typing a custom number of rounds, it can be out of range
     rounds() {
@@ -115,6 +135,10 @@ export default {
       this.setupFor = kind;
       this.status = 'setup';
     },
+    // every level picked is the same as no filter
+    setLevels(levels) {
+      this.levels = levels.length === LEVELS.length ? [] : levels;
+    },
     // start from what was picked for every round
     choosePerRound(value) {
       if (value && this.roundCategories.every(ids => !ids.length)) {
@@ -129,6 +153,7 @@ export default {
       try {
         const id = await createSession(profileStore.user, profileStore.playerName, {
           ...this.settings,
+          levels: [...this.levels],
           ...this.online,
           roundCategories: this.roundCategories.slice(0, this.rounds).map(ids => [...(this.perRound ? ids : this.categories)]),
         });
@@ -141,7 +166,7 @@ export default {
       }
     },
     details(session) {
-      return `${difficultyOf(session.difficulty).label} · ${MODES.find(({ id }) => id === session.mode)?.label}`;
+      return `${difficultyOf(session.difficulty).label} · ${MODES.find(({ id }) => id === session.mode)?.label} · ${levelsText(levelsOf(session))}`;
     },
 
     // --- clock ---
