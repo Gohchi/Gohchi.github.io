@@ -27,11 +27,12 @@ export const wordSearchSessions = sessionStore('wordSearchSessions', {
 const sessionRef = wordSearchSessions.ref;
 const noRound = n => ({ n, rows: [], words: [], startedAt: null, endedAt: null, reason: '' });
 
-// settings: { mode, clue, difficulty, rounds, roundSeconds, maxPlayers, roundCategories: [[id]] }. Returns the new id.
+// settings: { mode, clue, difficulty, levels, rounds, roundSeconds, maxPlayers, roundCategories: [[id]] }. Returns the new id.
 export const createSession = (user, name, settings) => wordSearchSessions.create(user, name, {
   mode: settings.mode,
   clue: settings.clue,
   difficulty: settings.difficulty,
+  levels: settings.levels,
   rounds: settings.rounds,
   roundSeconds: settings.roundSeconds,
   maxPlayers: settings.maxPlayers,
@@ -42,6 +43,7 @@ export const createSession = (user, name, settings) => wordSearchSessions.create
 
 // 1, 2, 3... within the current game
 export const roundNumber = session => session.round.n - session.firstRound + 1;
+export const levelsOf = session => session.levels || []; // games created before the filter have none
 export const categoriesOf = (session, number) => session.roundCategories[number - 1]?.ids || [];
 
 // host: the next round, with a new board of that round's categories
@@ -52,6 +54,7 @@ export async function startRound(id, session) {
   const { grid, words } = buildPuzzle({
     mode: session.mode,
     difficulty: session.difficulty,
+    levels: levelsOf(session),
     categories: categoriesOf(session, n - session.firstRound + 1),
   });
   await fs.updateDoc(sessionRef(firebase, id), {

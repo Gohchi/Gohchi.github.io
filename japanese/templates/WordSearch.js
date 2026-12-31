@@ -46,6 +46,11 @@ export default /*html*/`
         </fieldset>
 
         <fieldset class="kb-modes">
+          <legend>JLPT level</legend>
+          <PillPicker :modelValue="levels" :options="levelOptions" all="All levels" @update:modelValue="setLevels" />
+        </fieldset>
+
+        <fieldset class="kb-modes">
           <legend>Categories</legend>
           <div v-if="setupFor === 'host'" class="tutti-inline ws-per-round">
             <label class="tutti-pill" :class="{ on: !perRound }">
@@ -88,12 +93,13 @@ export default /*html*/`
           </div>
         </fieldset>
 
-        <p v-if="setupFor === 'solo'" class="ws-best">{{ best === null ? 'No best time for this choice yet.' : 'Best time for this choice: ' + timeText(best) }}</p>
+        <p v-if="shortage" class="tutti-error" role="status">{{ shortage }}</p>
+        <p v-else-if="setupFor === 'solo'" class="ws-best">{{ best === null ? 'No best time for this choice yet.' : 'Best time for this choice: ' + timeText(best) }}</p>
 
         <div class="tutti-actions">
           <button type="button" class="tutti-button" @click="status = 'start'">← Back</button>
-          <button v-if="setupFor === 'solo'" type="button" class="tutti-button primary" @click="start">Start</button>
-          <button v-else type="button" class="tutti-button primary" :disabled="busy || !profileStore.user" @click="host">Create game</button>
+          <button v-if="setupFor === 'solo'" type="button" class="tutti-button primary" :disabled="!!shortage" @click="start">Start</button>
+          <button v-else type="button" class="tutti-button primary" :disabled="busy || !profileStore.user || !!shortage" @click="host">Create game</button>
         </div>
       </template>
 

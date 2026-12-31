@@ -3,7 +3,8 @@
 // A cell is [row, col]. One kana per cell: small ゃ / っ and ー get a cell of their own.
 
 import { wordSet } from 'data/games/kotoba.js';
-import { categoryWords } from 'data/games/word-categories.js';
+import { categoriesFor, categoryWords } from 'data/games/word-categories.js';
+import { levelOf } from 'data/games/word-levels.js';
 import { shuffle } from 'tools';
 
 export const MODES = [
@@ -60,17 +61,27 @@ const meaningsOf = meaning => meaning.toLowerCase().split(/[,;/]/).map(part => p
 // one inside the other, in any reading direction: finding one would also mark part of the other
 const overlaps = (a, b) => a.includes(b) || b.includes(a) || a.includes(reverse(b)) || b.includes(reverse(a));
 
-// the words to draw from: every word of the mode, or only the chosen categories
-const poolOf = (mode, categories) => (categories.length
-  ? categoryWords(mode, categories)
-  : [...wordSet(mode)].map(([word, entry]) => ({ word, ...entry })));
+// the app's words, plus the ones that are only in a category
+function allWords(mode) {
+  const set = wordSet(mode);
+  return [
+    ...[...set].map(([word, entry]) => ({ word, ...entry })),
+    ...categoryWords(mode, categoriesFor(mode).map(({ id }) => id)).filter(({ word }) => !set.has(word)),
+  ];
+}
+
+// the words to draw from: every word of the mode, or only the chosen categories and JLPT levels
+function poolOf(mode, categories, levels) {
+  const words = categories.length ? categoryWords(mode, categories) : allWords(mode);
+  return levels.length ? words.filter(entry => levels.includes(levelOf(entry))) : words;
+}
 
 // [{ word, reading, meaning }], with no word inside another and no meaning repeated
-export function pickWords(mode, count, categories = []) {
+export function pickWords(mode, count, categories = [], levels = []) {
   const chosen = [];
   const meanings = new Set();
 
-  for (const { word, reading, meaning } of shuffle(poolOf(mode, categories))) {
+  for (const { word, reading, meaning } of shuffle(poolOf(mode, categories, levels))) {
     if (chosen.length === count) break;
     const length = [...word].length;
     const parts = meaningsOf(meaning);
@@ -81,6 +92,17 @@ export function pickWords(mode, count, categories = []) {
     chosen.push({ word, reading, meaning });
   }
   return chosen;
+}
+
+// How many words a board of these settings would have: its full number, or fewer when the categories and
+// levels leave too little to choose from. Which words fit together is a matter of luck, so it tries a few times.
+export function wordsAvailable({ mode, difficulty, categories = [], levels = [] }) {
+  const { words: count } = difficultyOf(difficulty);
+  let most = 0;
+  for (let tries = 0; tries < 20 && most < count; tries++) {
+    most = Math.max(most, pickWords(mode, count, categories, levels).length);
+  }
+  return most;
 }
 
 // writes the word on the grid in a random valid place; returns its cells, or null when it doesn't fit
@@ -109,13 +131,13 @@ function place(grid, word, directions) {
 }
 
 // { size, grid: [[kana]], words: [{ word, reading, meaning, cells }] }
-export function buildPuzzle({ mode, difficulty, categories = [] }) {
+export function buildPuzzle({ mode, difficulty, categories = [], levels = [] }) {
   const { size, words: count, directions } = difficultyOf(difficulty);
 
   // Draws again when a word doesn't fit or a small category gives too few words; both are rare.
   for (let tries = 0; ; tries++) {
     const grid = Array.from({ length: size }, () => Array(size).fill(''));
-    const words = pickWords(mode, count, categories).sort((a, b) => b.word.length - a.word.length);
+    const words = pickWords(mode, count, categories, levels).sort((a, b) => b.word.length - a.word.length);
     if (words.length < count && tries < 50) continue;
     const placed = words.map(entry => ({ ...entry, cells: place(grid, entry.word, directions) }));
     if (placed.some(({ cells }) => !cells)) continue;
@@ -163,9 +185,9 @@ export const matchWord = (text, words) => words.find(({ word }) => word === text
 // ---------------------------------------------------------------------------
 
 const BEST_KEY = 'jp-games-wordsearch';
-// categories change how hard it is, so each choice of them has its own best time
-const bestId = ({ mode, difficulty, clue, categories = [] }) => (
-  [mode, difficulty, clue, ...[...categories].sort()].join('-')
+// categories and levels change how hard it is, so each choice of them has its own best time
+const bestId = ({ mode, difficulty, clue, categories = [], levels = [] }) => (
+  [mode, difficulty, clue, ...[...categories].sort(), ...[...levels].sort()].join('-')
 );
 
 function readBest() {

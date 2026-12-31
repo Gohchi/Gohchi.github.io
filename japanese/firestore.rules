@@ -131,6 +131,7 @@ service cloud.firestore {
       return data.mode in ['hiragana', 'katakana']
         && data.clue in ['kana', 'meaning']
         && data.difficulty in ['easy', 'medium', 'hard']
+        && data.get('levels', []) is list && data.get('levels', []).size() <= 5
         && data.rounds is int && data.rounds >= 1 && data.rounds <= 10
         && data.roundSeconds is int && data.roundSeconds >= 30 && data.roundSeconds <= 600
         && data.maxPlayers is int && data.maxPlayers >= 2 && data.maxPlayers <= 16
