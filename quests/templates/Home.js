@@ -14,10 +14,6 @@ export default /*html*/`
     </section>
   </main>
 
-  <button type="button" class="button fab" @click="creating = true"><span aria-hidden="true">+</span> Nueva quest</button>
+  <NewQuestButton />
   <BottomNav />
-
-  <ModalShell :open="creating" label="Nueva quest" @close="creating = false">
-    <QuestForm @save="create" />
-  </ModalShell>
 `;

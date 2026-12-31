@@ -1,5 +1,5 @@
 export default /*html*/`
-  <AppHeader title="Historial" />
+  <AppHeader title="Historial" back="/" />
 
   <main class="page">
     <input v-if="questsStore.history.length" type="search" class="search" placeholder="Buscar quest o ítem…"

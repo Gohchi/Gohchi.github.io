@@ -16,6 +16,9 @@ export default {
     progress() {
       return progress(this.quest);
     },
+    missing() {
+      return this.progress.total - this.progress.done;
+    },
     isDone() {
       return this.quest.status === 'done';
     },
@@ -26,6 +29,10 @@ export default {
     },
     footer() {
       const { completedAt, completedBy, createdBy } = this.quest;
+      if (this.quest.regular) {
+        if (!this.missing) return 'Todo al día';
+        return this.missing === 1 ? 'Falta 1' : `Faltan ${this.missing}`;
+      }
       if (!this.isDone) return createdBy && `De ${createdBy}`;
       const date = completedAt ? new Date(completedAt).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
       return [date, completedBy && `por ${completedBy}`].filter(Boolean).join(' ');
@@ -40,9 +47,9 @@ export default {
           <p v-if="preview" class="quest-preview">{{ preview }}</p>
           <p class="muted small">{{ footer }}</p>
         </div>
-        <span v-if="progress.total" class="quest-count">{{ progress.done }}/{{ progress.total }}</span>
+        <span v-if="progress.total && !quest.regular" class="quest-count">{{ progress.done }}/{{ progress.total }}</span>
       </router-link>
-      <div v-if="progress.total && !isDone" class="bar" aria-hidden="true"><div :style="{ width: progress.percent + '%' }"></div></div>
+      <div v-if="progress.total && !isDone && !quest.regular" class="bar" aria-hidden="true"><div :style="{ width: progress.percent + '%' }"></div></div>
       <slot />
     </article>
   `,

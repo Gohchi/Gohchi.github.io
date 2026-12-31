@@ -4,7 +4,7 @@
 // Firestore rules (firestore.rules) can read or write it.
 //
 // Firestore layout (see data/quests.js):
-//   quests/{id}   { title, type, status, items: { [itemId]: { text, qty, done, order } },
+//   quests/{id}   { title, type, status, regular?, items: { [itemId]: { text, qty, done, order } },
 //                   createdBy, createdAt, updatedAt, completedAt?, completedBy? }
 //
 // Firestore keeps a copy on the device, so everything works offline. A write only resolves when

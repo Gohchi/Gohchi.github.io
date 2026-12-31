@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quests-v1.0';
+const CACHE_NAME = 'quests-v1.1';
 const CACHE_ASSETS = [
   '/common.js',
   '/quests/',
@@ -7,6 +7,8 @@ const CACHE_ASSETS = [
   '/quests/components/BottomNav.js',
   '/quests/components/ItemRow.js',
   '/quests/components/ModalShell.js',
+  '/quests/components/NewQuestButton.js',
+  '/quests/components/ProfileMenu.js',
   '/quests/components/QuestCard.js',
   '/quests/components/QuestForm.js',
   '/quests/components/SuggestInput.js',
@@ -30,9 +32,11 @@ const CACHE_ASSETS = [
   '/quests/templates/History.js',
   '/quests/templates/Home.js',
   '/quests/templates/Quest.js',
+  '/quests/templates/Regular.js',
   '/quests/views/History.js',
   '/quests/views/Home.js',
   '/quests/views/Quest.js',
+  '/quests/views/Regular.js',
   '/cdn/vue.esm-browser.prod.js',
   '/cdn/vue-router.esm-browser.prod.js',
 ];

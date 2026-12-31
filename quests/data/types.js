@@ -7,6 +7,7 @@ export const TYPES = [
   { id: 'tramites', label: 'Trámites', icon: '📜' },
   { id: 'compras', label: 'Compras', icon: '🛍️' },
   { id: 'salidas', label: 'Salidas', icon: '🗺️' },
+  { id: 'negocio', label: 'Negocio', icon: '💼' },
   { id: 'otros', label: 'Otros', icon: '⚔️' },
 ];
 
