@@ -29,16 +29,21 @@ export default {
     isDone() {
       return this.quest.status === 'done';
     },
-    // pending first
+    // pending first. The done ones of a regular quest have their own list.
     items() {
+      if (this.quest.regular) return this.quest.items.filter(item => !item.done);
       return [...this.quest.items].sort((a, b) => a.done - b.done);
+    },
+    gotItems() {
+      return this.quest.regular ? this.quest.items.filter(item => item.done) : [];
     },
     // a ticked item can be suggested again: adding it unticks it
     pendingTexts() {
       return this.quest.items.filter(item => !item.done).map(item => item.text);
     },
     back() {
-      return this.quest && this.isDone ? '/historial' : '/';
+      if (!this.quest || this.quest.regular) return '/';
+      return this.isDone ? '/historial' : '/activas';
     },
   },
   methods: {

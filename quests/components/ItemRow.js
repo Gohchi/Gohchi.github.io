@@ -39,7 +39,7 @@ export default {
           <span class="item-text">{{ item.text }}</span>
           <span v-if="item.qty" class="item-qty">{{ item.qty }}</span>
         </label>
-        <button v-if="!readonly" type="button" class="icon-button" :aria-label="'Editar ' + item.text" @click="startEditing">✎</button>
+        <button v-if="!readonly" type="button" class="icon-button" :aria-label="'Editar ' + item.text" @click="startEditing"><PixelIcon name="pencil" /></button>
       </template>
     </li>
   `,

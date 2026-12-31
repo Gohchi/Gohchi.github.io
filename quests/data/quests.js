@@ -1,8 +1,9 @@
 // Quest model: pure functions, no Firebase and no Vue.
 //
-// quest: { id, title, type, status, items, createdBy, createdAt, completedAt, completedBy }
+// quest: { id, title, type, status, regular, items, createdBy, createdAt, completedAt, completedBy }
 //   title:  '' = use the name of the type
 //   status: 'active' | 'done'
+//   regular: a list that never ends ("Habitual"): ticking its last item does not complete it
 //   items:  [{ id, text, qty, done, order }] here, a map by item id in Firestore
 //
 // The functions that change a quest return a flat object of Firestore field paths
@@ -45,6 +46,7 @@ export function sanitizeQuest(raw = {}) {
     title: text(raw.title, LIMITS.title),
     type: typeOf(raw.type).id,
     status: raw.status === 'done' ? 'done' : 'active',
+    regular: raw.regular === true,
     items,
     createdBy: text(raw.createdBy, 40),
     createdAt: millis(raw.createdAt),
@@ -94,11 +96,12 @@ export function addToList(items, { text: value, qty }) {
 
 const stored = ({ text, qty, done, order }) => ({ text, qty, done, order });
 
-export function newQuestDoc({ title, type, items = [] }, userName) {
+export function newQuestDoc({ title, type, regular, items = [] }, userName) {
   return {
     title: text(title, LIMITS.title),
     type: typeOf(type).id,
     status: 'active',
+    ...(regular ? { regular: true } : {}), // absent on the normal ones
     items: Object.fromEntries(items.map((item, order) => [item.id, stored({ ...item, done: false, order })])),
     createdBy: userName,
     createdAt: NOW,
@@ -116,12 +119,12 @@ export const reactivateChanges = quest => ({
   ...Object.fromEntries(quest.items.map(item => [`items.${item.id}.done`, false])),
 });
 
-// Ticking the last pending item also completes the quest
+// Ticking the last pending item also completes the quest, unless it is a regular one
 export function toggleChanges(quest, itemId, userName) {
   const item = quest.items.find(other => other.id === itemId);
   if (!item) return null;
   const done = !item.done;
-  const completes = done && quest.items.every(other => other.id === itemId || other.done);
+  const completes = done && !quest.regular && quest.items.every(other => other.id === itemId || other.done);
   return {
     completes,
     changes: { [`items.${itemId}.done`]: done, ...(completes ? completeChanges(userName) : {}) },
@@ -152,4 +155,8 @@ export function editItemChanges(itemId, values) {
 
 export const removeItemChanges = itemId => ({ [`items.${itemId}`]: REMOVE });
 
-export const infoChanges = ({ title, type }) => ({ title: text(title, LIMITS.title), type: typeOf(type).id });
+export const infoChanges = ({ title, type, regular }) => ({
+  title: text(title, LIMITS.title),
+  type: typeOf(type).id,
+  regular: regular ? true : REMOVE,
+});

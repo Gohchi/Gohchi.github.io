@@ -17,16 +17,18 @@ service cloud.firestore {
 
     // The model is described in data/quests.js
     function validQuest(data) {
-      return data.keys().hasOnly(['title', 'type', 'status', 'items', 'createdBy', 'createdAt', 'updatedAt', 'completedAt', 'completedBy'])
+      return data.keys().hasOnly(['title', 'type', 'status', 'regular', 'items', 'createdBy', 'createdAt', 'updatedAt', 'completedAt', 'completedBy'])
         && data.title is string && data.title.size() <= 80
         && data.type is string && data.type.size() <= 30
+        && (!('regular' in data) || data.regular is bool)
         && data.items is map && data.items.size() <= 250
         && data.createdBy is string && data.createdBy.size() <= 40
         && data.createdAt is timestamp
         && data.updatedAt == request.time
         // completedAt only exists while the quest is completed: the history is ordered by it
         && ((data.status == 'active' && !('completedAt' in data) && !('completedBy' in data))
-          || (data.status == 'done' && data.completedAt is timestamp
+          || (data.status == 'done' && !data.get('regular', false) // these never end
+            && data.completedAt is timestamp
             && data.completedBy is string && data.completedBy.size() <= 40));
     }
 

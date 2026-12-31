@@ -10,7 +10,7 @@ export default {
       <label v-for="type in TYPES" :key="type.id" :class="{ selected: type.id === modelValue }">
         <input type="radio" name="quest-type" :value="type.id" :checked="type.id === modelValue"
           @change="$emit('update:modelValue', type.id)">
-        <span aria-hidden="true">{{ type.icon }}</span> {{ type.label }}
+        <PixelIcon :name="type.icon" /> {{ type.label }}
       </label>
     </fieldset>
   `,

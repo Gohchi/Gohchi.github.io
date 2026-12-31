@@ -76,7 +76,7 @@ export default {
           @focus="closed = false">
         <input type="text" class="suggest-qty" placeholder="Cant." aria-label="Cantidad (opcional)"
           autocomplete="off" :maxlength="LIMITS.qty" :value="qty" @input="qty = $event.target.value">
-        <button type="submit" class="button button-square" aria-label="Agregar" :disabled="!text.trim()">+</button>
+        <button type="submit" class="button button-square" aria-label="Agregar" :disabled="!text.trim()"><PixelIcon name="plus" /></button>
       </div>
       <!-- mousedown.prevent keeps the focus (and the phone keyboard) on the input -->
       <ul v-show="options.length" :id="listId" class="suggest-list" role="listbox" aria-label="Sugerencias" @mousedown.prevent>

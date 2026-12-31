@@ -33,7 +33,7 @@ export default {
         <div ref="dialog" class="modal" role="dialog" aria-modal="true" :aria-label="label" tabindex="-1">
           <div class="modal-head">
             <h2>{{ label }}</h2>
-            <button type="button" class="icon-button" aria-label="Cerrar" @click="$emit('close')">✕</button>
+            <button type="button" class="icon-button" aria-label="Cerrar" @click="$emit('close')"><PixelIcon name="close" /></button>
           </div>
           <slot />
         </div>
